@@ -65,11 +65,37 @@ function drawWeather(weather){
   get('point-status').textContent=confirmedPoint?'A saved point is set.':'No point selected.';
   pointMarker();
 }
+const mapWindow=get('map-window');
+let mapZoom=1;
+function changeMapZoom(next,center){
+  const map=get('map');
+  const viewX=(mapWindow.scrollLeft+mapWindow.clientWidth/2)/Math.max(1,map.offsetWidth);
+  const viewY=(mapWindow.scrollTop+mapWindow.clientHeight/2)/Math.max(1,map.offsetHeight);
+  mapZoom=Math.max(1,Math.min(32,next));
+  map.style.width=(mapZoom*100)+'%';
+  const x=center?.x??viewX,y=center?.y??viewY;
+  mapWindow.scrollLeft=map.offsetWidth*x-mapWindow.clientWidth/2;
+  mapWindow.scrollTop=map.offsetHeight*y-mapWindow.clientHeight/2;
+  get('map-level').textContent=Math.round(mapZoom*100)+'%';
+  get('map-out').disabled=mapZoom<=1;
+  get('map-in').disabled=mapZoom>=32;
+}
+function currentPinCenter(){
+  const p=pointValues();
+  return p?{x:(p.longitude+180)/360,y:(90-p.latitude)/180}:undefined;
+}
+get('map-in').onclick=()=>changeMapZoom(mapZoom*2,currentPinCenter());
+get('map-out').onclick=()=>changeMapZoom(mapZoom/2,currentPinCenter());
+get('map-us').onclick=()=>changeMapZoom(4,{x:(180-97)/360,y:(90-39)/180});
+get('map-reset').onclick=()=>changeMapZoom(1,{x:.5,y:.5});
+get('map-out').disabled=true;
 get('map').onclick=event=>{
   if(event.detail===0){get('latitude').focus();return;}
   const rect=get('map').querySelector('img').getBoundingClientRect();
-  get('latitude').value=(90-180*(event.clientY-rect.top)/rect.height).toFixed(4);
-  get('longitude').value=(360*(event.clientX-rect.left)/rect.width-180).toFixed(4);
+  const x=Math.max(0,Math.min(1,(event.clientX-rect.left)/rect.width));
+  const y=Math.max(0,Math.min(1,(event.clientY-rect.top)/rect.height));
+  get('latitude').value=(90-180*y).toFixed(4);
+  get('longitude').value=(360*x-180).toFixed(4);
   pointMarker();
   get('point-status').textContent='Confirm this point before saving.';
 };

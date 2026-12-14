@@ -21,7 +21,8 @@ button{cursor:pointer;min-height:38px}button:disabled{opacity:.55;cursor:default
 #save{background:#194f70;font-weight:700}
 #status,#test-status{min-height:1.4em;margin:0}
 a{color:var(--accent)}nav{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:16px}
-#map{position:relative;display:block;overflow:hidden;width:100%;max-width:650px;padding:0;line-height:0}
+#map-window{overflow:auto;width:100%;max-width:650px;aspect-ratio:2/1;overscroll-behavior:contain;touch-action:pan-x pan-y;background:#102b45}
+#map{position:relative;display:block;overflow:hidden;width:100%;max-width:none;padding:0;border:0;line-height:0}
 #map img{display:block;width:100%;height:auto;aspect-ratio:2/1}
 #marker{position:absolute;width:13px;height:13px;border-radius:50%;background:#ffd271;border:2px solid #1d2b36;transform:translate(-50%,-50%);pointer-events:none}
 #marker[hidden],fieldset[hidden],div[hidden],p[hidden],label[hidden]{display:none}

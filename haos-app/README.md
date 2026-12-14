@@ -1,6 +1,6 @@
 # Radio Valley Live for Home Assistant OS
 
-Private preview package, version 0.3.2. Copy the supplied **radio_valley_live** app directory into the local apps folder of an authorized HAOS instance, reload local apps, install Radio Valley Live, and select **Open Web UI**. The admin panel uses Home Assistant ingress authentication. It listens on the internal ingress port only, accepts the Supervisor gateway, and requires a valid ingress path. No second admin password or admin host port is created.
+Private preview package, version 0.3.3. Copy the supplied **radio_valley_live** app directory into the local apps folder of an authorized HAOS instance, reload local apps, install Radio Valley Live, and select **Open Web UI**. The admin panel uses Home Assistant ingress authentication. It listens on the internal ingress port only, accepts the Supervisor gateway, and requires a valid ingress path. No second admin password or admin host port is created.
 
 The card editor is the same shared app as the standalone ZIP. Use **Open TV view** inside admin for the private ingress preview. Add your own Home Assistant HTTPS origin and read-only token under Sources to show actual entity readings. This package does not request the Supervisor Core API or account-management permissions. Use a separately authorized HA user/token. Keep all credentials in the authenticated admin.
 

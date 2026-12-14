@@ -46,7 +46,17 @@
   <fieldset id="weather-settings"><legend>Weather sources</legend>
     <label><input id="nwsEnabled" type="checkbox"> Enable NWS point forecasts and official alerts</label>
     <p>Choose a saved point. The map works locally and sends nothing to a map provider. The server sends the confirmed point only to the National Weather Service when enabled.</p>
-    <button id="map" type="button" aria-label="Choose point on world map"><img src="world.svg" alt="World map"><span id="marker" hidden aria-hidden="true"></span></button>
+    <div class="actions" aria-label="Map controls">
+      <button type="button" id="map-out" aria-label="Zoom out">−</button>
+      <button type="button" id="map-in" aria-label="Zoom in">+</button>
+      <button type="button" id="map-us">Zoom to continental U.S.</button>
+      <button type="button" id="map-reset">Reset map view</button>
+      <span id="map-level" aria-live="polite">100%</span>
+    </div>
+    <p id="map-instructions">Zoom, then drag on a touchscreen or use the scrollbar or arrow keys to pan. Tap the map to place a pin. You can still enter coordinates for an exact point.</p>
+    <div id="map-window" role="region" tabindex="0" aria-label="Scrollable weather map" aria-describedby="map-instructions">
+      <button id="map" type="button" aria-label="Choose point on world map"><img src="world.svg" alt="World map" draggable="false"><span id="marker" hidden aria-hidden="true"></span></button>
+    </div>
     <div class="actions">
       <label>Latitude <input id="latitude" type="number" min="-90" max="90" step="0.0001"></label>
       <label>Longitude <input id="longitude" type="number" min="-180" max="180" step="0.0001"></label>

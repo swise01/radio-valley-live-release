@@ -18,11 +18,11 @@ SETUP_HTML = b"""<!doctype html><html lang="en"><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Radio Valley Live | Create your admin password</title>
 <link rel="stylesheet" href="/style.css"><script defer src="/setup.js"></script>
-<header><h1>Set up Radio Valley Live</h1><p>Create the password for the admin screen. Your TV viewer does not need it.</p></header>
+<header><h1>Set up Radio Valley Live</h1><p>Your username is <strong>admin</strong>. Choose a four-digit PIN or a longer unique password. The TV viewer does not require a sign-in.</p></header>
 <main><form id="claim"><fieldset><legend>Set your password</legend>
 <p>Set up this server only on a trusted network. The first person to finish setup becomes its administrator.</p>
-<label>Password (14 characters or more)<input type="password" id="password" autocomplete="new-password" minlength="14" maxlength="128" required></label>
-<label>Confirm password<input type="password" id="confirm" autocomplete="new-password" minlength="14" maxlength="128" required></label>
+<label>Password (4 characters minimum; longer is recommended)<input type="password" id="password" autocomplete="new-password" minlength="4" maxlength="128" required></label>
+<label>Confirm password<input type="password" id="confirm" autocomplete="new-password" minlength="4" maxlength="128" required></label>
 <button>Create password</button><p id="message" role="status"></p>
 </fieldset></form></main></html>"""
 SETUP_JS = b"""'use strict';
@@ -64,6 +64,7 @@ class Ownership:
         self.endpoint=endpoint
         self.lock=Lock()
         self.work=BoundedSemaphore(3)
+        self.failures={}
         self.record=None
         self.claim_until=0
         self.tls=None
@@ -103,17 +104,32 @@ class Ownership:
     def digest(password,salt):
         return hashlib.pbkdf2_hmac('sha256',password,salt,310000)
 
-    def verify(self,password):
+    def limited(self, address):
+        with self.lock:
+            count,until=self.failures.get(address,(0,0))
+            return count>=6 and monotonic()<until
+
+    def verify(self,password,address):
         record=self.record
-        if not record or not 14<=len(password)<=512 or not self.work.acquire(blocking=False):
+        if not record or not 4<=len(password)<=512 or not self.work.acquire(blocking=False):
             return False
         try:
-            return hmac.compare_digest(self.digest(password,record[0]),record[1])
+            ok=hmac.compare_digest(self.digest(password,record[0]),record[1])
+            with self.lock:
+                if ok:
+                    self.failures.pop(address,None)
+                else:
+                    now=monotonic()
+                    count,until=self.failures.get(address,(0,0))
+                    if len(self.failures)>=256 and address not in self.failures:
+                        self.failures.pop(next(iter(self.failures)))
+                    self.failures[address]=(count+1,until) if until>now else (1,now+60)
+            return ok
         finally:
             self.work.release()
 
     def claim(self,password):
-        if not isinstance(password,str) or not 14<=len(password)<=128 or any(ord(c)<32 for c in password):
+        if not isinstance(password,str) or not 4<=len(password)<=128 or any(ord(c)<32 for c in password):
             return False
         with self.lock:
             if self.record or monotonic()>=self.claim_until:

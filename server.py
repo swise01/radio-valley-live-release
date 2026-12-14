@@ -254,9 +254,13 @@ class Handler(BaseHTTPRequestHandler):
             self.json_response(403, {'error':'Use the local admin address.'})
             return False
         owner=getattr(self.server,'owner',None)
-        allowed = self.credentials(b'admin',self.server.app.password,owner.verify if owner else None)
+        address=self.client_address[0]
+        if owner and owner.limited(address):
+            self.send(429,b'Too many attempts. Try again in a minute.','text/plain; charset=utf-8',{'Retry-After':'60'})
+            return False
+        allowed = self.credentials(b'admin',self.server.app.password,(lambda password: owner.verify(password,address)) if owner else None)
         if not allowed:
-            self.send(401,b'',extra={'WWW-Authenticate':'Basic realm="Radio Valley Admin", charset="UTF-8"'})
+            self.send(401,b'',extra={'WWW-Authenticate':'Basic realm="Radio Valley Live - username: admin", charset="UTF-8"'})
         return allowed
 
     def image(self):
