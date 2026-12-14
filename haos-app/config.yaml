@@ -1,7 +1,7 @@
 name: Radio Valley Live
-version: "0.3.5"
+version: "1.0.0"
 slug: radio_valley_live
-description: Private TV wallboard and card editor
+description: Customizable TV wallboard and card editor
 arch:
   - amd64
   - aarch64

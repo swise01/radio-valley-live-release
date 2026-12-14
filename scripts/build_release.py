@@ -83,6 +83,8 @@ def build(output):
         scratch = Path(directory)
         static = scratch/'pages-demo'
         approved_copy(ROOT/'viewer'/'demo.html', static/'index.html')
+        page=static/'index.html'
+        page.write_text(page.read_text(encoding='utf-8').replace('../docs/gallery.html','gallery.html'),encoding='utf-8')
         copy_list(DEMO, static, ROOT/'viewer')
         copy_list([*GALLERY, *captures], static, ROOT/'docs')
         (static/'gallery.html').write_text(gallery.replace('../viewer/demo.html', 'index.html'), encoding='utf-8')

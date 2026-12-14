@@ -2,7 +2,7 @@
 
 A customizable wall calendar and dashboard. Works on its own, with optional Home Assistant integration.
 
-[Try the offline demo](#try-the-offline-demo) · [Screenshot gallery](docs/gallery.html) · [Linux standalone](#linux-standalone) · [Home Assistant OS](#home-assistant-os) · [Mac review](#mac-review)
+[Try the browser demo](https://swise01.github.io/radio-valley-live-release/) · [Download 1.0](https://github.com/swise01/radio-valley-live-release/releases/tag/v1.0.0) · [Screenshot gallery](https://swise01.github.io/radio-valley-live-release/gallery.html) · [Linux standalone](#linux-standalone) · [Home Assistant OS](#home-assistant-os)
 
 [![Home Assistant optional](docs/badges/home-assistant-optional.svg)](#home-assistant-os)
 
@@ -16,11 +16,11 @@ Cameras are optional and private. In the tested setup, a separate go2rtc compani
 
 The [What You Can Build showcase](docs/gallery.html#what-you-can-build) has separate fictional examples for Family Calendar, Work Calendar, and Power & Comfort. These are custom design examples.
 
-## Try the offline demo
+## Try the demo
 
-Use the [private candidate ZIP](https://github.com/swise01/radio-valley-live-release/archive/refs/heads/main.zip), extract it, and open **viewer/demo.html** for a quick look. For both install bundles, run `python3 scripts/build_release.py review-output` and follow the platform instructions below. The demo starts with fictional readings and rotates automatically. Use the arrows or **Scene** to switch pages, **Hold** to pause, and **Scenario** to try a labeled watch, warning, outage, or signal recovery. It needs no server, sensor, account, or internet request.
+[Open Radio Valley Live in your browser](https://swise01.github.io/radio-valley-live-release/). It uses the real viewer with fictional readings. The demo needs no server, account, sensors, or Home Assistant. Use the arrows or **Scene** to switch pages, **Hold** to pause, and **Scenario** to try a labeled watch, warning, outage, or recovery.
 
-The separate **pages-demo** branch contains the same offline experience at its root. Open its **index.html** from a downloaded copy, or serve that folder locally. The Pages site is not enabled for this review.
+Prefer offline? Download the **Offline Demo** ZIP from [release 1.0](https://github.com/swise01/radio-valley-live-release/releases/tag/v1.0.0), unzip it, and open **index.html**. Check out the [screenshot gallery](https://swise01.github.io/radio-valley-live-release/gallery.html) for example layouts.
 
 ## Creator’s Note
 
@@ -28,9 +28,9 @@ Created by Steven Wise, with development assistance from OpenAI Codex.
 
 I built most of my own wallboard by editing the code. For this release, I tried to make setup something you can do in one sitting with the built-in editor. You can still edit the source and configuration directly if that’s how you like to work. If something feels harder than it needs to be, open an issue and tell me where you got stuck. We can make it better together.
 
-## Download a preview
+## Download version 1.0
 
-Get the Linux standalone, Home Assistant OS, or offline demo ZIP and its SHA-256 checksum from the [private releases page](https://github.com/swise01/radio-valley-live-release/releases). In the setup editor, **Display time format** switches between 24-hour time (the default) and 12-hour time with AM/PM. With a saved weather pin and a known timezone, Now and Weather show today’s estimated sunrise and sunset.
+Get the Linux standalone, Home Assistant OS, or offline demo ZIP and its SHA-256 checksum from the [version 1.0 release](https://github.com/swise01/radio-valley-live-release/releases/tag/v1.0.0). In the setup editor, **Display time format** switches between 24-hour time (the default) and 12-hour time with AM/PM. With a saved weather pin and a known timezone, Now and Weather show today’s estimated sunrise and sunset.
 
 ## Linux standalone
 
@@ -55,14 +55,20 @@ For loopback-only review, set `RVL_ADMIN_PASSWORD` interactively and use `python
 
 ## Home Assistant OS
 
-Use the **radio_valley_live** folder inside the HAOS package from a reviewed release build. Place it in the local apps directory of an authorized disposable HAOS instance, reload local apps, install **Radio Valley Live**, and choose **Open Web UI**.
+In Home Assistant OS, open **Settings → Apps → App store → Repositories** and add:
+
+```text
+https://github.com/swise01/radio-valley-live-release#haos
+```
+
+Install **Radio Valley Live**, select **Start**, and choose **Open Web UI**. You can also download the Home Assistant OS ZIP and place its **radio_valley_live** folder in the local apps directory. The app editor uses your Home Assistant login, without a separate password.
 
 | Entry | Default | Access |
 | --- | --- | --- |
 | Admin and TV preview | **Open Web UI** in Home Assistant | Supervisor-authenticated Ingress on internal port **8099**, with no admin host port. |
 | LAN TV | **http://HA-HOST:8780/** | Read-only Guest viewer. Change the host port for **8780/tcp** in the app’s Network section, or switch off **lan_tv** to disable it. |
 
-The installable app is built from the same source as standalone. The amd64 image and a Supervisor-style ingress preview were tested in isolation. A real Supervisor install, upgrade and aarch64 execution are still unverified. Use the local preview for review without installing into an existing HAOS system.
+Both packages use the same renderer and setup editor. Clean installs, Ingress access, and the read-only LAN viewer were tested on an amd64 Home Assistant OS instance during release review. Upgrades and aarch64 have not been independently tested.
 
 ## Mac review
 
