@@ -35,7 +35,7 @@ const exampleScenes = [
     cards:[
       {label:'Space available',value:'1.4',unit:'TB',source:'Sample storage pool',status:'Healthy',layout:'lead'},
       {label:'Host uptime',value:'8',unit:'days',source:'Sample host',status:'Online'},
-      {label:'Latest backup',value:'02:15',unit:'',source:'Sample backup run',status:'Completed today'},
+      {label:'Latest backup',value:'02:15',clock:true,unit:'',source:'Sample backup run',status:'Completed today'},
       {label:'Service checks',value:'4 / 4',unit:'',source:'Sample health readout',status:'Responding'},
     ]},
   {id:'backup', title:'Backup Power', eyebrow:'Power protection', seconds:14,
