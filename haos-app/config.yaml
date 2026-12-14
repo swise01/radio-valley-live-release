@@ -1,12 +1,12 @@
 name: Radio Valley Live
-version: "0.3.1"
+version: "0.3.2"
 slug: radio_valley_live
 description: Private TV wallboard and card editor
 arch:
   - amd64
   - aarch64
 startup: application
-boot: manual
+boot: auto
 init: false
 ingress: true
 ingress_port: 8099
@@ -14,14 +14,14 @@ panel_title: Radio Valley Live
 panel_icon: mdi:television
 panel_admin: true
 ports:
-  8780/tcp: null
+  8780/tcp: 8780
 ports_description:
-  8780/tcp: Optional read-only LAN television
+  8780/tcp: Read-only LAN viewer (change or remove host port)
 map:
   - type: app_config
     read_only: true
     path: /config
 options:
-  lan_tv: false
+  lan_tv: true
 schema:
   lan_tv: bool

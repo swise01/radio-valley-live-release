@@ -34,21 +34,24 @@ Get the Linux standalone, Home Assistant OS, or offline demo ZIP and its SHA-256
 
 ## Linux standalone
 
-Requires Python 3.11 or newer. From the extracted standalone directory run these commands in Bash:
+Requires Python 3.11 or newer, and Bash. Optional HTTPS also requires OpenSSL. Extract the ZIP to a permanent folder, then run the LAN launcher on your Linux server. No desktop or preselected admin password is needed.
 
-    read -rsp 'Local admin password (14+ characters): ' RVL_ADMIN_PASSWORD
-    printf '\n'
-    export RVL_ADMIN_PASSWORD
-    python3 server.py --data ./private-data
-    unset RVL_ADMIN_PASSWORD
+    bash "Start Radio Valley LAN.sh"
 
-| Entry | Default | Access |
+The launcher uses the local IPv4 address selected by the default route. On a multihomed server, specify the intended trusted-LAN address instead: `bash "Start Radio Valley LAN.sh" 192.168.1.25`. Use a DHCP reservation so addresses remain stable.
+
+| Entry | Address | Access |
 | --- | --- | --- |
-| TV viewer | http://127.0.0.1:8780/ | Read-only Guest view. Listener is loopback by default. |
-| Admin | http://127.0.0.1:8781/ | Loopback-only HTTP Basic sign-in. User **admin**, password set above. |
-| Household viewer | http://127.0.0.1:8780/household/ | Available after setting a separate RVL_HOUSEHOLD_PASSWORD. User **household**. Private content must also be enabled. |
+| TV viewer | `http://SERVER-IP:8780/` | Read-only Guest view, no password. Point your kiosk here. |
+| Browser setup | `http://SERVER-IP:8780/admin` | Redirects to the separate admin page on port 8781. |
 
-Run **python3 server.py --help** to change viewer/admin ports or add an optional private relay socket. Off-host viewing is opt-in. Set **--viewer-host** deliberately and use an access-controlled LAN or HTTPS reverse proxy. Use **--secure-viewer-cookies** behind HTTPS for off-host Household sessions. Keep the admin on loopback or access it through an already authorized local forward. A local forward for admin must preserve the admin port. Stop both listeners with **Control-C**.
+On first launch, open the setup page from a device on the same trusted LAN and create your own password within 30 minutes. The first person to finish setup becomes the administrator. Restart the unclaimed server to reopen setup if the window expires. After setup, sign in as **admin** with the password you chose. HTTP does not encrypt admin credentials, so do not use it on a guest or shared network and do not forward either port to the internet. Stop with Control-C.
+
+For a headless systemd server, run `bash "Install Radio Valley LAN Service.sh" SERVER-IP` as your normal Linux user, then run `sudo loginctl enable-linger "$(id -un)"` to start at boot without a login. The service leaves network and firewall settings unchanged.
+
+Optional HTTPS: add `--lan-https` with `--lan-address` when running `server.py`. Use the same ports with `https://` for both endpoints. It generates an installation-local certificate; verify its fingerprint with `openssl x509 -in private-data/lan-admin.crt -noout -sha256 -fingerprint` before trusting it, or configure a trusted reverse proxy separately.
+
+For loopback-only review, set `RVL_ADMIN_PASSWORD` interactively and use `python3 server.py --data ./private-data` with an SSH tunnel. That mode retains the existing optional Home Assistant sign-in preview on `http://127.0.0.1:8781/`. LAN admin uses a manually entered Home Assistant token; no OAuth redirect or household viewer is enabled by LAN quick start.
 
 ## Home Assistant OS
 
@@ -57,7 +60,7 @@ Use the **radio_valley_live** folder inside the HAOS package from a reviewed rel
 | Entry | Default | Access |
 | --- | --- | --- |
 | Admin and TV preview | **Open Web UI** in Home Assistant | Supervisor-authenticated Ingress on internal port **8099**, with no admin host port. |
-| Optional LAN TV | Disabled | Read-only Guest viewer. Turn on **lan_tv** and map container port **8780/tcp** to a host port. Then open **http://HA-HOST:HOST-PORT/** on the trusted LAN. |
+| LAN TV | **http://HA-HOST:8780/** | Read-only Guest viewer. Change the host port for **8780/tcp** in the app’s Network section, or switch off **lan_tv** to disable it. |
 
 The installable app is built from the same source as standalone. The amd64 image and a Supervisor-style ingress preview were tested in isolation. A real Supervisor install, upgrade and aarch64 execution are still unverified. Use the local preview for review without installing into an existing HAOS system.
 

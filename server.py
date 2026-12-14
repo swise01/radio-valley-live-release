@@ -12,6 +12,8 @@ from contextlib import ExitStack
 from http.cookies import CookieError, SimpleCookie
 import os
 import sys
+import ssl
+import subprocess
 from datetime import date
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
@@ -19,6 +21,7 @@ from threading import BoundedSemaphore, Lock, Thread
 from time import monotonic, time
 from urllib.parse import parse_qs, urlsplit
 
+from lan_setup import Ownership, SETUP_HTML, SETUP_JS, private_address
 from settings import CAMERAS, LABELS, METRICS, SCENES, Store, import_layout, layout_document
 from cards import render_card, validate_card
 from sources import CachedSources, entity_picker, entity_state, upstream
@@ -214,11 +217,11 @@ class Handler(BaseHTTPRequestHandler):
     def json_response(self, status, value):
         self.send(status,json.dumps(value).encode())
 
-    def credentials(self, login, expected):
+    def credentials(self, login, expected, verify=None):
         header = self.headers.get('Authorization','')
         try:
             username, _, password = base64.b64decode(header.removeprefix('Basic '),validate=True).partition(b':')
-            return bool(expected) and header.startswith('Basic ') and username == login and hmac.compare_digest(password,expected)
+            return header.startswith('Basic ') and username == login and (verify(password) if verify else bool(expected) and hmac.compare_digest(password,expected))
         except (ValueError, binascii.Error):
             return False
 
@@ -241,10 +244,17 @@ class Handler(BaseHTTPRequestHandler):
                 return True
             self.json_response(403, {'error':'Open the app through Home Assistant Ingress.'})
             return False
+        if getattr(self.server,'owner',None):
+            try:
+                private_address(self.client_address[0])
+            except ValueError:
+                self.json_response(403, {'error':'LAN admin is available only to private network clients.'})
+                return False
         if self.headers.get('Host') != self.server.admin_host:
             self.json_response(403, {'error':'Use the local admin address.'})
             return False
-        allowed = self.credentials(b'admin',self.server.app.password)
+        owner=getattr(self.server,'owner',None)
+        allowed = self.credentials(b'admin',self.server.app.password,owner.verify if owner else None)
         if not allowed:
             self.send(401,b'',extra={'WWW-Authenticate':'Basic realm="Radio Valley Admin", charset="UTF-8"'})
         return allowed
@@ -261,6 +271,20 @@ class Handler(BaseHTTPRequestHandler):
         role = self.server.role
         app = self.server.app
         admin = role in ('admin','ingress')
+        owner=getattr(self.server,'owner',None)
+        if owner and not owner.record and self.headers.get('Host')==self.server.admin_host:
+            try:
+                private_address(self.client_address[0])
+            except ValueError:
+                return self.json_response(403,{'error':'Setup is only available on your trusted LAN.'})
+            if path=='/':
+                return self.send(200, SETUP_HTML, 'text/html; charset=utf-8')
+            if path=='/setup.js':
+                return self.send(200, SETUP_JS, 'text/javascript; charset=utf-8')
+            if path=='/style.css':
+                return self.send(200,(ROOT/'admin/style.css').read_bytes(),'text/css; charset=utf-8')
+        if role=='viewer' and path=='/admin' and getattr(self.server,'admin_url',None):
+            return self.send(303,extra={'Location':self.server.admin_url})
         if admin and not self.authorized():
             return
         static_role='admin' if admin else 'viewer'
@@ -398,9 +422,27 @@ class Handler(BaseHTTPRequestHandler):
     def do_POST(self):
         if self.server.role not in ('admin','ingress'):
             return self.json_response(405, {'error':'Viewer is read only.'})
+        owner=getattr(self.server,'owner',None)
+        if owner and self.route_path()=='/api/claim':
+            if owner.record or self.headers.get('Host')!=self.server.admin_host or self.headers.get('Origin')!=owner.endpoint:
+                return self.json_response(403,{'error':'Setup is not available.'})
+            try:
+                private_address(self.client_address[0])
+                size=int(self.headers.get('Content-Length','0'))
+                if not 0<size<=4096 or self.headers.get_content_type()!='application/json':
+                    raise ValueError
+                request=json.loads(self.rfile.read(size))
+                if owner.claim(request['password']):
+                    return self.json_response(200,{'saved':True})
+            except (ValueError,TypeError,KeyError,UnicodeError):
+                pass
+            except OSError:
+                return self.json_response(500,{'error':'Could not save admin password.'})
+            return self.json_response(403,{'error':'Setup could not be claimed.'})
         if not self.authorized():
             return
-        if self.server.role=='admin' and self.headers.get('Origin') != 'http://'+self.server.admin_host:
+        origin=owner.endpoint if owner else 'http://'+self.server.admin_host
+        if self.server.role=='admin' and self.headers.get('Origin') != origin:
             return self.json_response(403, {'error':'Open the local admin page before saving.'})
         app = self.server.app
         if not hmac.compare_digest(self.headers.get('X-RVL-CSRF','').encode(),app.csrf.encode()):
@@ -464,6 +506,8 @@ def serve(*, gateway=INGRESS_GATEWAY):
     parser.add_argument('--launch-mode', choices=('standalone','ingress'), default='standalone')
     parser.add_argument('--artwork-config', help='Read-only artwork and initial layout folder')
     parser.add_argument('--lan-tv', action='store_true', help='Enable the read-only LAN TV listener in ingress mode')
+    parser.add_argument('--lan-address', help='Serve standalone on a specified trusted private IPv4 address with browser-based first-run admin setup')
+    parser.add_argument('--lan-https', action='store_true', help='Optional HTTPS for both LAN endpoints; uses an installation-local certificate')
     parser.add_argument('--viewer-host', default='127.0.0.1')
     parser.add_argument('--viewer-port', type=int, default=8780)
     parser.add_argument('--admin-port', type=int, default=8781)
@@ -473,7 +517,19 @@ def serve(*, gateway=INGRESS_GATEWAY):
     args = parser.parse_args()
     password = os.environ.pop('RVL_ADMIN_PASSWORD','')
     ingress=args.launch_mode=='ingress'
-    if not ingress and (len(password)<14 or any(ord(char)<32 for char in password)):
+    lan=args.lan_address
+    if args.lan_https and not lan:
+        parser.error('--lan-https requires --lan-address')
+    if lan:
+        if ingress:
+            parser.error('--lan-address is standalone only')
+        try:
+            lan=private_address(lan)
+        except ValueError as error:
+            parser.error(str(error))
+        if password or os.environ.get('RVL_HOUSEHOLD_PASSWORD'):
+            parser.error('LAN quick start creates its own admin password; unset admin and household password variables')
+    if not ingress and not lan and (len(password)<14 or any(ord(char)<32 for char in password)):
         parser.error('Set RVL_ADMIN_PASSWORD to a unique password of at least 14 characters')
     viewer_password = os.environ.pop('RVL_HOUSEHOLD_PASSWORD','')
     if viewer_password and (len(viewer_password)<14 or viewer_password==password or any(ord(ch)<32 for ch in viewer_password)):
@@ -481,25 +537,45 @@ def serve(*, gateway=INGRESS_GATEWAY):
     if viewer_password and args.viewer_host not in ('127.0.0.1','localhost') and not args.secure_viewer_cookies:
         parser.error('Use protected HTTPS and secure viewer cookies for off-host household viewing')
     app = App(args.data,password,viewer_password if not ingress else '',args.relay_socket,args.secure_viewer_cookies,args.artwork_config)
-    if not ingress and not args.disable_ha_sign_in and f'127.0.0.1:{args.admin_port}'==SIGN_IN_HOST:
+    if not ingress and not lan and not args.disable_ha_sign_in and f'127.0.0.1:{args.admin_port}'==SIGN_IN_HOST:
         try:
             app.sign_in = SignIn(app.store)
         except (ValueError, OSError, TypeError, KeyError):
             print('The saved Home Assistant sign-in could not load. Manual tokens are still available.',file=sys.stderr,flush=True)
+    scheme='https' if args.lan_https else 'http'
     with ExitStack() as contexts:
-        admin=contexts.enter_context(ThreadingHTTPServer(('0.0.0.0' if ingress else '127.0.0.1',args.admin_port),Handler))
+        admin=contexts.enter_context(ThreadingHTTPServer(('0.0.0.0' if ingress else lan or '127.0.0.1',args.admin_port),Handler))
+        owner=None
+        if lan:
+            endpoint=f'{scheme}://{lan}:{admin.server_port}'
+            try:
+                owner=Ownership(app.store.directory,endpoint)
+                owner.prepare(lan,args.lan_https)
+                if owner.tls:
+                    admin.socket=owner.tls.wrap_socket(admin.socket,server_side=True,do_handshake_on_connect=False)
+            except (ValueError,OSError,ssl.SSLError,subprocess.SubprocessError) as error:
+                parser.error('Could not initialize LAN admin: '+str(error))
+        admin.owner=owner
         viewer=None
         if not ingress or args.lan_tv:
-            host='0.0.0.0' if ingress else args.viewer_host
+            host='0.0.0.0' if ingress else lan or args.viewer_host
             viewer=contexts.enter_context(ThreadingHTTPServer((host,args.viewer_port),Handler))
+            if owner and owner.tls:
+                viewer.socket=owner.tls.wrap_socket(viewer.socket,server_side=True,do_handshake_on_connect=False)
             viewer.app=app
             viewer.role='viewer'
+            viewer.admin_url=owner.endpoint+'/' if owner else None
             Thread(target=viewer.serve_forever,daemon=True).start()
         admin.app=app
         admin.gateway=gateway
         admin.role='ingress' if ingress else 'admin'
-        admin.admin_host='127.0.0.1:'+str(admin.server_port)
-        admin.viewer_url='http://127.0.0.1:'+str(viewer.server_port)+'/' if viewer else ''
+        admin.admin_host=(lan or '127.0.0.1')+':'+str(admin.server_port)
+        admin.viewer_url=scheme+'://'+(lan or '127.0.0.1')+':'+str(viewer.server_port)+'/' if viewer else ''
+        if owner:
+            owner.open_setup()
+            print('TV: '+admin.viewer_url+' | Setup: '+owner.endpoint+'/',flush=True)
+            if not owner.record:
+                print('Create your admin password in the browser within 30 minutes. Use a trusted LAN only.',flush=True)
         print('Viewer port '+(str(viewer.server_port) if viewer else 'disabled')+'; admin '+admin.admin_host,flush=True)
         try:
             admin.serve_forever()
