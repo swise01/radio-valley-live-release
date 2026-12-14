@@ -258,6 +258,9 @@ function render(){
   else if(!outage&&row?.id==='now'&&state?.welcomeText)get('scene-summary').textContent=state.welcomeText;
   else if(!outage&&weatherView&&weather?.enabled)get('scene-summary').textContent=pointForecast.length?
     'Official NWS point forecast':'NWS forecast '+(weather.forecast.status==='stale'?'stale':'unavailable');
+  const val=get('val-caption'),line=kind==='normal'&&!stale&&!official.length&&!test&&row?state?.val?.[row.id]:null;
+  val.hidden=!line;
+  val.textContent=line?'Val · '+line.text+(demo?' · Fictional demo':''):'';
   get('notice').hidden=!test&&!primary;
   get('notice-title').textContent=primary?.event??test?.title??'';
   get('notice-text').textContent=primary?
@@ -350,6 +353,7 @@ function tick(){
 }
 if(demo){
   state={brand:'Radio Valley Live',theme:'slate',sampleReadings:true,timeFormat:demoQuery.get('time')==='12'?'12h':'24h',
+    val:{now:{text:'The front page of a particularly local paper.'},power:{text:'Current affairs, in the most literal sense available.'},comfort:{text:'The indoor edition of the atmosphere story.'},weather:{text:'Meteorology makes a good case for keeping a notebook.'}},
     welcomeText:exampleScenes[0].summary,scenes:exampleScenes.filter(item=>item.demoEnabled!==false||(['work','cameras'].includes(item.id)&&demoQuery.get(item.id)==='1')),
     cards:{},calendars:{},video:'',workLayout:'travel',familyLayout:demoQuery.get('family')==='month'?'month':'week',
     customCards:demoQuery.get('cards')==='1'?exampleAddedCards:{},
