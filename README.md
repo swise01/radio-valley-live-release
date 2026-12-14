@@ -4,6 +4,8 @@ A customizable wall calendar and dashboard. Works on its own, with optional Home
 
 [Try the offline demo](#try-the-offline-demo) · [Screenshot gallery](docs/gallery.html) · [Linux standalone](#linux-standalone) · [Home Assistant OS](#home-assistant-os) · [Mac review](#mac-review)
 
+[![Home Assistant optional](docs/badges/home-assistant-optional.svg)](#home-assistant-os)
+
 Created by **Steven Wise**. Radio Valley Live rotates through weather, energy, comfort, calendars, and other selected scenes.
 
 The wallboard runs as a web page. A small Python service sends readings, calendar entries, and settings. The browser draws the cards and clock and rotates the scenes. Normal viewing requires no server-composed video stream or encoder. Standalone and Home Assistant OS use the same renderer and settings model.
