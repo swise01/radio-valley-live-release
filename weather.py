@@ -39,7 +39,7 @@ def api(url, identification):
     parsed = urlsplit(url)
     if (parsed.scheme, parsed.netloc) != ('https','api.weather.gov') or parsed.fragment:
         raise ValueError('Invalid NWS endpoint')
-    headers = {'User-Agent':f'RadioValleyStarter/1.0 ({identification})',
+    headers = {'User-Agent':('RadioValleyStarter/1.0'+(f' ({identification})' if identification else '')),
                'Accept':'application/geo+json'}
     with build_opener(NoRedirect()).open(Request(url,headers=headers),timeout=5) as response:
         data=response.read(1_500_001)

@@ -3,23 +3,63 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Radio Valley Live Admin</title><link rel="stylesheet" href="style.css"><script defer src="admin.js"></script>
 </head><body><main>
-<header><h1>Radio Valley Live Admin</h1><p>Start with the sample viewer, then choose your pages and how they get their data.</p></header>
-<nav aria-label="Setup steps"><a href="#setup">1. Setup</a> <a href="#scenes">2. Pages</a> <a href="#weather-settings">3. Sources</a> <a href="#cards-config">4. Cards</a> <a href="#preview">5. Preview and save</a></nav>
+<header><h1>Radio Valley Live Admin</h1><p>Start with the sample wallboard. Connect your own sources when you’re ready.</p>
+<div class="actions"><a id="open-viewer-top" target="_blank" rel="noopener" hidden>Open the sample or saved TV view</a></div></header>
+<nav aria-label="Jump to setup section"><a href="#setup">Getting started</a><a href="#weather-settings">Weather</a><a href="#ha-settings">Home Assistant</a><a href="#scenes">Pages</a><a href="#cards-config">Cards</a><a href="#preview">Review</a></nav>
 <form id="settings">
-  <fieldset id="setup"><legend>Setup mode</legend>
-    <label>Data setup <select id="integration"><option value="standalone">Standalone (skip Home Assistant)</option><option value="ha">Connect Home Assistant</option></select></label>
+  <fieldset id="setup"><legend>Getting started</legend>
+    <div id="ha-settings"><label>Data source <select id="integration"><option value="standalone">No Home Assistant connection</option><option value="ha">Connect to Home Assistant</option></select></label></div>
     <label>Display time format <select id="display-time-format"><option value="24h">24-hour</option><option value="12h">12-hour (AM/PM)</option></select></label>
-    <p>Standalone supports sample readings, optional NWS weather, a private Family Calendar and cameras. Add Home Assistant later for connected household readings.</p>
+    <p>You can leave everything as-is to see fictional readings on the TV. For real forecasts, set a location under Weather. Home Assistant, calendars, and cameras are optional.</p>
+  </fieldset>
+  <fieldset id="weather-settings"><legend>Local weather</legend>
+    <p>For U.S. forecasts, look up an address and choose the match. Then save your changes.</p>
+    <label><input id="nwsEnabled" type="checkbox"> Show local forecasts and alerts from the National Weather Service (U.S.)</label>
+    <label>U.S. street address <input id="weather-address" type="text" maxlength="200" autocomplete="off" placeholder="Street, city, state or ZIP"></label>
+    <button id="weather-address-find" type="button" disabled>Look up address</button>
+    <small>Lookup sends this address to the U.S. Census Geocoder. Radio Valley Live saves only the coordinates you confirm.</small>
+    <p id="weather-address-status" role="status"></p>
+    <div id="weather-address-results"></div>
+    <details id="weather-manual"><summary>Choose on the offline map or enter coordinates</summary>
+    <p>The offline map doesn’t contact a map provider. If forecasts are enabled, the server sends only the selected coordinates to the National Weather Service.</p>
+    <div class="actions" aria-label="Map controls">
+      <button type="button" id="map-out" aria-label="Zoom out">−</button>
+      <button type="button" id="map-in" aria-label="Zoom in">+</button>
+      <button type="button" id="map-us">Zoom to continental U.S.</button>
+      <button type="button" id="map-reset">Reset map view</button>
+      <span id="map-level" aria-live="polite">100%</span>
+    </div>
+    <p id="map-instructions">Zoom, then drag on a touchscreen or use the scrollbar or arrow keys to pan. Tap the map to place a pin. You can still enter coordinates for an exact point.</p>
+    <div id="map-window" role="region" tabindex="0" aria-label="Scrollable weather map" aria-describedby="map-instructions">
+      <button id="map" type="button" aria-label="Choose point on world map"><img src="world.svg" alt="World map" draggable="false"><span id="marker" hidden aria-hidden="true"></span></button>
+    </div>
+    <div class="actions">
+      <label>Latitude <input id="latitude" type="number" min="-90" max="90" step="0.0001"></label>
+      <label>Longitude <input id="longitude" type="number" min="-180" max="180" step="0.0001"></label>
+      <button id="confirm-point" type="button">Confirm point</button>
+    </div>
+    </details>
+    <p id="point-status" role="status"></p>
+    <label>Weather video URL <input id="video" maxlength="300" placeholder="https://www.youtube.com/watch?v=…" autocapitalize="none" spellcheck="false"></label>
+    <small>Optional. Paste a YouTube link or video ID for muted video on the Weather page. Clear the link to turn video off.</small>
+    <details class="settings-panel"><summary>Advanced weather settings</summary>
+    <label>Weather service contact (optional) <input id="nwsContact" maxlength="150"></label>
+    <small>You can leave this blank. If filled in, it is sent to the NWS with forecast requests.</small>
+    <label>Outside temperature <select id="tempSource"><option value="ha">Home Assistant outside sensor</option><option value="nws">Nearby NWS station</option></select></label>
+    <label><input id="tempFallback" type="checkbox"> Use the other source if the selected source is unavailable</label>
+    </details>
   </fieldset>
   <fieldset id="ha" hidden><legend>Home Assistant connection</legend>
-    <label>Home Assistant HTTPS address <input id="ha_url" type="url" maxlength="2048" placeholder="https://home-assistant.example"></label>
+    <label>Home Assistant HTTPS URL <input id="ha_url" type="url" maxlength="2048" placeholder="https://home-assistant.example"></label>
+    <small>This connects your sensor data. Opening setup inside Home Assistant does not automatically give the wallboard access to your entities.</small>
     <div id="ha-methods" role="group" aria-label="Home Assistant connection method" hidden>
       <label><input type="radio" name="ha-method" id="ha-method-token" value="token" checked> Enter a Home Assistant token</label>
       <label><input type="radio" name="ha-method" id="ha-method-sign-in" value="sign-in"> Sign in with Home Assistant (preview)</label>
     </div>
     <div id="ha-token-panel">
       <div id="ha-secret"></div>
-      <button type="submit" id="ha-save">Save settings</button>
+      <small>In Home Assistant, open your profile → Security → Long-lived access tokens. Create one for this install and paste it here. Keep it private.</small>
+      <button type="submit" id="ha-save">Save Home Assistant settings</button>
     </div>
     <div id="ha-sign-in" hidden>
       <p>Continue on your Home Assistant sign-in page, then return here to choose entities.</p>
@@ -38,41 +78,8 @@
     <label>Artwork filename <input id="artwork" list="artwork-files" maxlength="72" aria-describedby="art-help"></label>
     <datalist id="artwork-files"></datalist><small id="art-help">Choose a PNG, JPG or WebP in the installer's artwork folder. Leave blank for the standard backdrop.</small>
   </fieldset>
-  <fieldset><legend>Scene rotation</legend><ol id="scenes"></ol></fieldset>
-  <fieldset><legend>Features</legend><div id="flags"></div>
-    <label>Weather video URL <input id="video" maxlength="300" placeholder="https://www.youtube.com/watch?v=…" autocapitalize="none" spellcheck="false"></label>
-    <small>Optional muted YouTube playback on Weather. Paste a YouTube video link. Existing video IDs still work.</small>
-  </fieldset>
-  <fieldset id="weather-settings"><legend>Weather sources</legend>
-    <label><input id="nwsEnabled" type="checkbox"> Enable NWS point forecasts and official alerts</label>
-    <label>U.S. street address <input id="weather-address" type="text" maxlength="200" autocomplete="off" placeholder="Street, city, state or ZIP"></label>
-    <button id="weather-address-find" type="button" disabled>Look up address</button>
-    <small>Lookup sends this address to the U.S. Census Geocoder. Radio Valley Live saves only the coordinates you confirm.</small>
-    <p id="weather-address-status" role="status"></p>
-    <div id="weather-address-results"></div>
-    <p>Choose a saved point. The map works locally and sends nothing to a map provider. The server sends the confirmed point only to the National Weather Service when enabled.</p>
-    <div class="actions" aria-label="Map controls">
-      <button type="button" id="map-out" aria-label="Zoom out">−</button>
-      <button type="button" id="map-in" aria-label="Zoom in">+</button>
-      <button type="button" id="map-us">Zoom to continental U.S.</button>
-      <button type="button" id="map-reset">Reset map view</button>
-      <span id="map-level" aria-live="polite">100%</span>
-    </div>
-    <p id="map-instructions">Zoom, then drag on a touchscreen or use the scrollbar or arrow keys to pan. Tap the map to place a pin. You can still enter coordinates for an exact point.</p>
-    <div id="map-window" role="region" tabindex="0" aria-label="Scrollable weather map" aria-describedby="map-instructions">
-      <button id="map" type="button" aria-label="Choose point on world map"><img src="world.svg" alt="World map" draggable="false"><span id="marker" hidden aria-hidden="true"></span></button>
-    </div>
-    <div class="actions">
-      <label>Latitude <input id="latitude" type="number" min="-90" max="90" step="0.0001"></label>
-      <label>Longitude <input id="longitude" type="number" min="-180" max="180" step="0.0001"></label>
-      <button id="confirm-point" type="button">Confirm point</button>
-    </div>
-    <p id="point-status" role="status"></p>
-    <label>NWS API contact <input id="nwsContact" maxlength="150"></label>
-    <small>Use a contact email or website for your installation.</small>
-    <label>Outside temperature <select id="tempSource"><option value="ha">Home Assistant outside sensor</option><option value="nws">Nearby NWS station</option></select></label>
-    <label><input id="tempFallback" type="checkbox"> Use the other source as a labeled fallback</label>
-  </fieldset>
+  <fieldset><legend>Pages shown on the TV</legend><p>Turn pages on or off, set how many seconds they show, and use the arrows to change their order.</p><ol id="scenes"></ol></fieldset>
+  <details class="settings-panel"><summary>Optional features</summary><div id="flags"></div></details>
   <fieldset><legend>Calendars and cameras</legend>
     <p>Enable the scene and private content to show it on the trusted viewer. Set separate private Family and Work iCalendar feeds. Work starts disabled. Use go2rtc aliases for RTSP cameras. HTTPS MP4 links can be used for slots without an alias.</p>
     <div id="family-settings"><label>Family Calendar view <select id="family-layout"><option value="week">Week</option><option value="month">Month</option></select></label><div id="family-secret"></div></div><div id="work-secret"></div><div id="cameras"></div>
@@ -84,18 +91,18 @@
       <button type="button" id="add-card">Add card</button></div>
     <p id="card-count" role="status"></p><div id="custom-cards"></div>
   </fieldset>
-  <fieldset><legend>Layout file</legend><p>Export saved design settings. Connection addresses, weather coordinates, feed URLs, and access tokens are excluded.</p>
+  <details class="settings-panel"><summary>Import or export a design</summary><p>Export saved design settings. Connection addresses, weather coordinates, feed URLs, and access tokens are excluded.</p>
     <div class="actions"><button id="export-layout" type="button">Export saved layout</button>
       <label>Import layout into draft <input id="import-layout" type="file" accept="application/json,.json"></label></div>
     <p id="layout-status" role="status"></p>
-  </fieldset>
-  <fieldset id="preview"><legend>Preview this setup</legend>
+  </details>
+  <fieldset id="preview"><legend>Review and open the TV</legend>
     <p id="preview-station"></p><ol id="preview-pages"></ol>
-    <div class="actions"><button id="refresh-preview" type="button">Preview changes</button>
-      <a id="open-viewer" target="_blank" rel="noopener">Open TV view</a></div>
+    <div class="actions"><button id="refresh-preview" type="button">Preview page order</button>
+      <a id="open-viewer" target="_blank" rel="noopener">Open saved TV view</a></div>
   </fieldset>
-  <div class="actions"><button id="save" type="submit" disabled>Save settings</button><button id="reload" type="button">Reload settings</button></div>
-  <p id="status" role="status" aria-live="polite"></p>
+  <div class="save-bar"><div class="actions"><button id="save" type="submit" disabled>Save changes</button><button id="reload" type="button">Discard unsaved changes</button></div>
+  <p id="status" role="status" aria-live="polite"></p></div>
 </form>
 <section aria-labelledby="test-title">
   <h2 id="test-title">Screen rehearsals</h2>

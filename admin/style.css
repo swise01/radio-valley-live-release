@@ -34,3 +34,26 @@ a{color:var(--accent)}nav{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:16p
 .custom-card-form .actions,.card-preview{flex-basis:100%}
 .card-preview{font-variant-numeric:tabular-nums;margin:4px 0}
 .card-preview strong,.card-preview span{display:block}
+
+header .actions{margin-bottom:16px}
+fieldset{min-inline-size:0}
+input,select{min-height:42px}
+input[type=checkbox],input[type=radio]{min-height:0}
+button{min-height:44px}
+input[type=number]{width:105px}
+#weather-address,#video{width:min(100%,420px)}
+#weather-address-results{display:grid;gap:8px;margin:8px 0}
+#weather-address-results:empty{display:none}
+#weather-address-results button{text-align:left;overflow-wrap:anywhere}
+details{margin:10px 0}
+details summary{cursor:pointer;font-weight:650;padding:8px 0}
+.settings-panel{background:var(--panel);border:1px solid #3b526a;border-radius:12px;padding:8px 14px}
+fieldset,nav a,[id]{scroll-margin-bottom:110px}
+.save-bar{position:sticky;z-index:2;bottom:0;background:var(--bg);border:1px solid #3b526a;border-radius:10px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));display:grid;gap:6px}
+#status:empty{display:none}
+@media(max-width:550px){
+  nav{gap:8px 14px}
+  label{align-items:flex-start}
+  label:has(input[type=text],input[type=url],input[type=password],select){flex-direction:column;gap:5px}
+  label:has(input[type=text],input[type=url],input[type=password],select)>input{width:100%}
+}

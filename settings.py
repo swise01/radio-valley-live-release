@@ -158,9 +158,10 @@ def cleaned(settings, secrets):
         if value is not None and (type(value) not in (float,int) or not math.isfinite(value) or abs(value)>limit):
             raise ValueError('Invalid coordinate')
     weather['identification']=text(weather['identification'],150)
-    if weather['enabled'] and (weather['latitude'] is None or weather['longitude'] is None or
-                               not re.fullmatch(r'[ -~]+',weather['identification'])):
-        raise ValueError('NWS mode needs a confirmed point and API contact identification')
+    if weather['identification'] and not re.fullmatch(r'[ -~]+',weather['identification']):
+        raise ValueError('Weather service contact must be plain text')
+    if weather['enabled'] and (weather['latitude'] is None or weather['longitude'] is None):
+        raise ValueError('NWS mode needs a confirmed point')
 
     for key, value in settings['mapping'].items():
         value = text(value, 110)

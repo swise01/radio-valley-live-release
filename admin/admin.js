@@ -104,6 +104,7 @@ for(const id of ['latitude','longitude'])get(id).oninput=()=>{
   pointMarker();get('point-status').textContent='Confirm this point before saving.';
 };
 get('integration').onchange=updateVisibility;
+get('video').oninput=()=>{const flag=get('weatherVideo');if(flag)flag.checked=!!get('video').value.trim();};
 get('refresh-preview').onclick=preview;
 function node(tag,text){
   const el=document.createElement(tag);
@@ -207,6 +208,8 @@ function draw(){
   get('integration').value=settings.useHomeAssistant?'ha':'standalone';
   get('display-time-format').value=settings.timeFormat;
   get('open-viewer').href=model.viewer;
+  get('open-viewer-top').href=model.viewer;
+  get('open-viewer-top').hidden=!model.viewer;
   drawWeather(settings.weather);
   const selected=get('card-scene').value||'now';
   get('card-scene').replaceChildren(...settings.scenes.map(row=>new Option(settings.pageCopy[row.id].name,row.id)));
@@ -230,19 +233,19 @@ async function findWeatherAddress(){
   button.disabled=true;status.textContent='Looking up address…';
   try{
     const {matches}=await request('/api/geocode-address',{address});
-    status.textContent=matches.length?'Pick the matching address.':'No match. Check the address or use the map or coordinates.';
+    status.textContent=matches.length?'Choose an address to use for your forecast.':'No match. Check the address or use the map or coordinates.';
     for(const match of matches){
-      const item=node('button',match.label);
+      const item=node('button','Use '+match.label);
       item.type='button';
       item.onclick=()=>{
         get('latitude').value=match.latitude;
         get('longitude').value=match.longitude;
-        pointMarker();changeMapZoom(8,currentPinCenter());
-        confirmedPoint=null;
-        get('point-status').textContent='Confirm this point before saving.';
+        pointMarker();confirmPoint();
+        get('nwsEnabled').checked=true;
+        if(get('integration').value==='standalone')get('tempSource').value='nws';
         field.value='';list.replaceChildren();
-        status.textContent='Coordinates filled in. Confirm the point, then save settings.';
-        get('confirm-point').focus();
+        status.textContent='Forecast location selected. Save changes to start using it.';
+        button.focus();
       };
       list.append(item);
     }
@@ -280,7 +283,8 @@ async function saveSettings(){
   const point=pointValues();
   if(get('nwsEnabled').checked&&(!point||!confirmedPoint||
      point.latitude!==confirmedPoint.latitude||point.longitude!==confirmedPoint.longitude)){
-    get('status').textContent='Confirm the weather point before saving.';
+    get('status').textContent='Select a forecast location or confirm your coordinates before saving.';
+    get('weather-address').focus();
     get('save').disabled=false;get('ha-save').disabled=false;return false;
   }
   settings.useHomeAssistant=get('integration').value==='ha';
@@ -307,7 +311,8 @@ get('settings').onsubmit=event=>{
   saveSettings();
 };
 get('reload').onclick=()=>{
-  load().then(()=>get('status').textContent='Settings reloaded.').catch(error=>get('status').textContent=error.message);
+  if(!window.confirm('Discard unsaved changes and reload the last saved settings?'))return;
+  load().then(()=>get('status').textContent='Saved settings reloaded.').catch(error=>get('status').textContent=error.message);
 };
 get('tests').onclick=async event=>{
   const kind=event.target.dataset.kind;
