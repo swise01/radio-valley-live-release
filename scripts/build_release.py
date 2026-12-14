@@ -11,7 +11,7 @@ from zipfile import ZIP_DEFLATED, ZipFile
 ROOT = Path(__file__).resolve().parents[1]
 SHARED = (
     'server.py', 'settings.py', 'sources.py', 'weather.py', 'cards.py',
-    'relay_client.py', 'ha_signin.py', 'family_month.py', 'calendar-requirements.txt',
+    'relay_client.py', 'ha_signin.py', 'family_month.py', 'daylight.py', 'calendar-requirements.txt',
     'LICENSE',
     'admin/admin.js', 'admin/index.html', 'admin/style.css', 'admin/world.svg',
     'viewer/index.html', 'viewer/demo.html', 'viewer/style.css', 'viewer/viewer.js',
@@ -90,7 +90,7 @@ def build(output):
         approved_copy(ROOT/'LICENSE', static/'LICENSE')
         standalone = scratch/'standalone'/'Radio Valley Live'
         app = scratch/'haos'/'radio_valley_live'
-        copy_list(('README.md', 'Start Radio Valley.command', *SHARED, *documents, *COMPANIONS), standalone)
+        copy_list(('README.md', 'docs/badges/home-assistant-optional.svg', 'Start Radio Valley.command', *SHARED, *documents, *COMPANIONS), standalone)
         copy_list(HAOS, app, ROOT/'haos-app')
         copy_list(SHARED, app/'app')
         copy_list(('Preview HAOS Ingress.command', 'preview_gateway.py', 'START HERE.md', *documents, *COMPANIONS), app.parent)

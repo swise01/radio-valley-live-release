@@ -1,6 +1,17 @@
 'use strict';
 const get=id=>document.getElementById(id);
-const clockFormat=new Intl.DateTimeFormat(undefined,{hour:'2-digit',minute:'2-digit',hourCycle:'h23'});
+const clocks={
+  '24h':new Intl.DateTimeFormat(undefined,{hour:'2-digit',minute:'2-digit',hourCycle:'h23'}),
+  '12h':new Intl.DateTimeFormat('en-US',{hour:'numeric',minute:'2-digit',hourCycle:'h12'}),
+};
+function clockText(date){return clocks[state?.timeFormat==='12h'?'12h':'24h'].format(date);}
+function scheduleTime(value){
+  if(state?.timeFormat!=='12h'||typeof value!=='string')return value;
+  return value.replace(/^([01]\d|2[0-3]):([0-5]\d)(?=$|\s)/,(_,h,m)=>{
+    const hours=Number(h);
+    return (hours%12||12)+':'+m+(hours<12?' AM':' PM');
+  });
+}
 const selector=get('scene'),guest=get('guest');
 const demo=document.body.dataset.mode==='demo';
 const ingress=document.body.dataset.mode==='ingress';
@@ -36,7 +47,7 @@ function card(data){
   for(const [tag,text] of [['h2',entry.label],['strong',entry.value],['p',entry.status],['p',entry.source]]){
     if(!text)continue;
     const element=document.createElement(tag);
-    element.textContent=text;
+    element.textContent=tag==='strong'&&entry.clock?scheduleTime(text):text;
     if(tag==='strong'&&entry.unit){
       const unit=document.createElement('small');unit.textContent=entry.unit;element.append(unit);
     }
@@ -65,9 +76,9 @@ function renderWork(grid,feed){
     const title=document.createElement('h2');title.textContent=item.title;tile.append(title);
     const lines=[date(item.date)+(item.through===item.date?'':' → '+date(item.through))];
     if(item.allDay)lines.push('All day');
-    if(item.start)lines.push('Scheduled start '+item.start);
-    if(item.finish)lines.push('Expected finish '+item.finish+(item.through===item.date?'':' · '+date(item.through)));
-    if(item.home)lines.push('Expected home '+item.home);
+    if(item.start)lines.push('Scheduled start '+scheduleTime(item.start));
+    if(item.finish)lines.push('Expected finish '+scheduleTime(item.finish)+(item.through===item.date?'':' · '+date(item.through)));
+    if(item.home)lines.push('Expected home '+scheduleTime(item.home));
     if(item.location)lines.push(item.location);
     if(state.workLayout==='travel'){
       for(const [i,stop] of (item.stops??[]).entries())
@@ -99,7 +110,7 @@ function renderWeek(row){
   const monthFits=RadioValleyFamilyMonth.fits();
   const source=sample?'Sample calendar':'Connected calendar';
   if(month&&monthFits&&RadioValleyFamilyMonth.render(grid,sample?RadioValleyFamilyMonth.sampleMonth(now):feed.month,
-      sample?localDay(now):state.familyToday,{sample}))return source+' · Month';
+      sample?localDay(now):state.familyToday,{sample,formatTime:scheduleTime}))return source+' · Month';
   const events=sample?exampleWeek(now):feed.events;
   const days=Array.from({length:7},(_,offset)=>{
     const date=nextDay(monday,offset),day=document.createElement('article');
@@ -113,7 +124,7 @@ function renderWeek(row){
       const list=document.createElement('ul');
       for(const [,clock,name] of entries.slice(0,3)){
         const item=document.createElement('li'),time=document.createElement('span');
-        time.textContent=clock;item.append(time,document.createTextNode(name));list.append(item);
+        time.textContent=scheduleTime(clock);item.append(time,document.createTextNode(name));list.append(item);
       }
       if(entries.length>3){
         const more=document.createElement('li');more.textContent='+'+(entries.length-3)+' more';list.append(more);
@@ -170,7 +181,7 @@ function officialPanel(alerts,primary,status){
   panel.replaceChildren(...alerts.map(alert=>{
     const details=document.createElement('details');
     const label=document.createElement('summary');
-    label.textContent=alert.event+' · Expires '+clockFormat.format(new Date(alert.expires));
+    label.textContent=alert.event+' · Expires '+clockText(new Date(alert.expires));
     details.open=alert===primary&&alert.tier==='warning';
     details.append(label);
     for(const content of [alert.area,alert.headline,alert.instruction]){
@@ -223,7 +234,7 @@ function render(){
   const outsideRelevant=['now','weather'].includes(row?.id);
   const outside=outsideRelevant?state?.outside:null;
   const outsideExpected=outsideRelevant&&(weather?.enabled||state?.linkedHA);
-  const sourceTime=outside?clockFormat.format(new Date(outside.at)):'';
+  const sourceTime=outside?clockText(new Date(outside.at)):'';
   const outsideCard=outside?{label:'Outside',value:String(outside.value),unit:outside.unit,
     source:outside.source,status:'Observed '+sourceTime,layout:'lead'}:
     outsideExpected?{label:'Outside',value:'Unavailable',source:'Selected temperature source'}:null;
@@ -250,10 +261,15 @@ function render(){
   get('notice').hidden=!test&&!primary;
   get('notice-title').textContent=primary?.event??test?.title??'';
   get('notice-text').textContent=primary?
-    (weather.alerts.status==='live'?'Official NWS':'Last received · feed status unavailable')+' · Expires '+clockFormat.format(new Date(primary.expires)):
+    (weather.alerts.status==='live'?'Official NWS':'Last received · feed status unavailable')+' · Expires '+clockText(new Date(primary.expires)):
     test?.detail??'';
   officialPanel(official,primary,weather?.alerts?.status);
   get('standby').hidden=!outage;
+  const daylight=get('daylight'),sun=demo?{riseClock:'06:18',setClock:'17:42'}:weather?.daylight;
+  const sunriseVisible=!blocked&&['now','weather'].includes(row?.id)&&sun&&
+    (demo||Date.now()>=sun.startsAtMs&&Date.now()<sun.expiresAtMs);
+  daylight.hidden=!sunriseVisible;
+  daylight.textContent=sunriseVisible?'Sunrise '+scheduleTime(sun.riseClock)+' · Sunset '+scheduleTime(sun.setClock)+(demo?' · Sample data':''):'';
   const week=renderWeek(blocked?null:row);
   const shown=blocked&&primary?[]:outage?[]:test?.scene?.cards??readings;
   if(week)get('scene-summary').textContent=week==='Sample calendar'?'Fictional events this week.':week;
@@ -322,8 +338,9 @@ selector.onchange=()=>select(selector.value);
 guest.onchange=demo?render:()=>location.assign(guest.checked?'/household/guest':'/household/');
 function tick(){
   const now=new Date(), clock=get('clock');
-  clock.textContent=clockFormat.format(now);
+  clock.textContent=clockText(now);
   clock.dateTime=now.toISOString();
+  if(!demo&&state?.weather?.daylight&&Date.now()>=state.weather.daylight.expiresAtMs)get('daylight').hidden=true;
   get('date').textContent=dateFormat.format(now);
   if(lastKind!=='normal'&&rehearsalUntil&&performance.now()>=rehearsalUntil){
     rehearsalUntil=0;render();
@@ -332,7 +349,7 @@ function tick(){
     state&&performance.now()>=deadline)step(1);
 }
 if(demo){
-  state={brand:'Radio Valley Live',theme:'slate',sampleReadings:true,
+  state={brand:'Radio Valley Live',theme:'slate',sampleReadings:true,timeFormat:demoQuery.get('time')==='12'?'12h':'24h',
     welcomeText:exampleScenes[0].summary,scenes:exampleScenes.filter(item=>item.demoEnabled!==false||(['work','cameras'].includes(item.id)&&demoQuery.get(item.id)==='1')),
     cards:{},calendars:{},video:'',workLayout:'travel',familyLayout:demoQuery.get('family')==='month'?'month':'week',
     customCards:demoQuery.get('cards')==='1'?exampleAddedCards:{},

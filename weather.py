@@ -4,12 +4,16 @@ import math
 import re
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timezone
+from functools import lru_cache
+import os
 from threading import Lock
 from time import monotonic
 from urllib.parse import urlencode, urlsplit
 from urllib.request import Request, build_opener
+from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 
 from sources import NoRedirect
+from daylight import solar_day
 
 ORIGIN = 'https://api.weather.gov'
 MAX_ALERTS = 100
@@ -162,6 +166,35 @@ def nearby_observation(point, metadata, read, now):
     return {'value':value,'unit':'°F','source':f'Nearby NWS station {code}', 'at':at.isoformat()}
 
 
+@lru_cache(maxsize=8)
+def solar_zone(name):
+    if name:
+        try:
+            return ZoneInfo(name)
+        except (ValueError, ZoneInfoNotFoundError):
+            return None
+    local = os.environ.get('TZ', '')
+    if local and (zone:=solar_zone(local.removeprefix(':'))):
+        return zone
+    try:
+        with open('/etc/localtime','rb') as source:
+            return ZoneInfo.from_file(source)
+    except (OSError, ValueError):
+        return datetime.now().astimezone().tzinfo
+
+
+def daylight_at_pin(point, name=None, *, now=None):
+    if not finite(point.get('latitude')) or not finite(point.get('longitude')):
+        return None
+    if point.get('enabled') and not name:
+        return None
+    tz = solar_zone(name)
+    if tz is None:
+        return None
+    current = (now or datetime.now(timezone.utc)).astimezone(tz)
+    return solar_day(current.date(),point['latitude'],point['longitude'],tz)
+
+
 class PointWeather:
     def __init__(self):
         self.work=ThreadPoolExecutor(max_workers=3,thread_name_prefix='nws-point')
@@ -173,7 +206,7 @@ class PointWeather:
 
     def poll(self, point):
         if not point['enabled']:
-            return {'enabled':False}
+            return {'enabled':False,'daylight':daylight_at_pin(point)}
         with self.lock:
             key=(point_path(point),point['identification'])
             if key!=self.key:
@@ -216,8 +249,10 @@ class PointWeather:
         alerts['value']=[row for row in previous if stamp(row['expires'])>logical_now]
         if previous and not alerts['value']:
             alerts['status']='unknown'
+        zone=(report['point']['value'] or {}).get('timeZone')
         return {'enabled':True,'coverage':'verified' if covered else 'unknown','alerts':alerts,
-                'forecast':report['forecast'],'observation':report['observation']}
+                'forecast':report['forecast'],'observation':report['observation'],
+                'daylight':daylight_at_pin(point,zone,now=logical_now)}
 
     def value(self,name,now,limit):
         status,value,at=self.ready.get(name,('unknown',None,now))
@@ -233,7 +268,7 @@ class PointWeather:
         now=datetime.now(timezone.utc)
         if name=='point':
             values=get(f'{ORIGIN}/points/{location}')['properties']
-            return {key:values[key] for key in ('forecast','observationStations')}
+            return {key:values.get(key) for key in ('forecast','observationStations','timeZone')}
         if name=='alerts':
             return active_alerts(get(f'{ORIGIN}/alerts/active?'+urlencode({'point':location})),now)
         if name=='forecast':

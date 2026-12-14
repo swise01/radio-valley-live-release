@@ -82,3 +82,5 @@ button:disabled,select:disabled{opacity:.55}
 body[data-scenario="restored"] .crt{border-color:#80c7e1;box-shadow:0 0 38px #83d6f071,inset 0 0 22px #04101d}
 
 .station-description{margin:.15rem 0 0;color:var(--muted);font-size:clamp(10px,1.55vh,15px);line-height:1.25}
+
+.daylight{margin:0;color:#b7e9e6;font-size:clamp(12px,2vh,23px);font-weight:700;line-height:1.2;font-variant-numeric:tabular-nums}.daylight[hidden]{display:none}

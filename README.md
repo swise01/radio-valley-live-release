@@ -24,7 +24,13 @@ The separate **pages-demo** branch contains the same offline experience at its r
 
 ## Creator’s Note
 
+Created by Steven Wise, with development assistance from OpenAI Codex.
+
 I built most of my own wallboard by editing the code. For this release, I tried to make setup something you can do in one sitting with the built-in editor. You can still edit the source and configuration directly if that’s how you like to work. If something feels harder than it needs to be, open an issue and tell me where you got stuck. We can make it better together.
+
+## Download a preview
+
+Get the Linux standalone, Home Assistant OS, or offline demo ZIP and its SHA-256 checksum from the [private releases page](https://github.com/swise01/radio-valley-live-release/releases). In the setup editor, **Display time format** switches between 24-hour time (the default) and 12-hour time with AM/PM. With a saved weather pin and a known timezone, Now and Weather show today’s estimated sunrise and sunset.
 
 ## Linux standalone
 

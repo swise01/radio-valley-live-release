@@ -19,7 +19,7 @@ globalThis.RadioValleyFamilyMonth=(()=>{
   function fits(){
     return window.innerWidth>=960&&window.innerHeight>=620;
   }
-  function render(host,data,today,{sample=false}={}){
+  function render(host,data,today,{sample=false,formatTime=value=>value}={}){
     if(!data||data.today!==today||!ISO.test(today)||data.month!==today.slice(0,7)+'-01')return false;
     const first=dateOf(data.month),year=first.getUTCFullYear(),month=first.getUTCMonth();
     if(!Number.isFinite(first.getTime()))return false;
@@ -63,7 +63,7 @@ globalThis.RadioValleyFamilyMonth=(()=>{
       if(!ISO.test(next.day))continue;
       const row=element('article','','rvl-month-next');
       row.append(element('p',next.day===today?'Today':fullDate.format(dateOf(next.day))),
-        element('strong',next.time),element('h3',next.title));
+        element('strong',formatTime(next.time)),element('h3',next.title));
       aside.append(row);
     }
     if(sample)aside.append(element('small','Fictional sample calendar'));

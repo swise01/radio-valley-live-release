@@ -153,7 +153,7 @@ class App:
         return {
             'revision': document['revision'], 'privateAllowed':settings['flags']['allowPrivate'] and bool(self.viewer_password),
             'signInAvailable':bool(self.viewer_password), 'brand':settings['brand'],
-            'welcomeText':settings['welcomeText'], 'linkedHA':settings['useHomeAssistant'] and not sample, 'theme':settings['theme'],
+            'welcomeText':settings['welcomeText'], 'linkedHA':settings['useHomeAssistant'] and not sample, 'theme':settings['theme'], 'timeFormat':settings['timeFormat'],
             'artwork': ('artwork' if preview else '/artwork') if self.artwork(artwork) else None,
             'scenes':scenes, 'sampleReadings':sample or settings['flags']['sampleReadings'], 'customCards':selected_cards,
             'video':settings['video'] if settings['flags']['weatherVideo'] and not guest else '',

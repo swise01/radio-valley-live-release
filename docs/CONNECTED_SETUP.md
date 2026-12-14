@@ -12,7 +12,7 @@ For manual start, put your unique password of at least 14 characters in RVL_ADMI
 
 ## Edit a card or scene
 
-Admin edits brand, welcome wording, page names, headlines, order, enabled state and dwell. Saved wording does not change official alert text. Select a palette or place your own 4 MB or smaller PNG, JPG or WebP in the profile’s artwork directory and enter its filename.
+Admin edits brand, welcome wording, page names, headlines, order, enabled state and dwell. Display time format defaults to 24-hour and can use 12-hour AM/PM. It changes displayed times while preserving calendar input formats and durations. Saved wording does not change official alert text. Select a palette or place your own 4 MB or smaller PNG, JPG or WebP in the profile’s artwork directory and enter its filename.
 
 The fictional card definitions are in **viewer/example-cards.js**. A sample Weather card:
 
@@ -78,3 +78,5 @@ Use **Wide** to span two grid columns, and use **Move up**, **Move down**, **Ena
 The artwork picker reads approved PNG, JPG and WebP names from **private-review-data/artwork/** for the Mac launcher, or **artwork/** in the profile selected by the --data option. Use files no larger than 4 MB. **Export saved layout** includes design settings, entity IDs and labels. It excludes addresses, credentials and weather coordinates. Import into a draft, review it and click Save. The two launch modes use the same card and layout format.
 
 The separate HAOS app ZIP contains the local app folder and its instructions. Actual Supervisor install and upgrade are pending verification. The test simulated the documented gateway and nested ingress path and verified saved cards and artwork after a clean process restart. The packaged amd64 container rejected direct ingress, with LAN TV off by default. Aarch64 is declared for Supervisor builds and remains untested.
+
+The optional sunrise and sunset line uses the saved weather pin and the NWS point timezone when NWS mode is on. If NWS mode is off, the server’s configured local timezone is used. The calculation uses the [NOAA solar equations](https://gml.noaa.gov/grad/solcalc/solareqns.PDF). The viewer hides the line when today’s pair cannot be established. The offline demo uses fictional times.

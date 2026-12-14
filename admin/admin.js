@@ -177,6 +177,7 @@ function draw(){
     return section;
   }));
   get('integration').value=settings.useHomeAssistant?'ha':'standalone';
+  get('display-time-format').value=settings.timeFormat;
   get('open-viewer').href=model.viewer;
   drawWeather(settings.weather);
   const selected=get('card-scene').value||'now';
@@ -227,6 +228,7 @@ async function saveSettings(){
   settings.useHomeAssistant=get('integration').value==='ha';
   settings.workLayout=get('work-layout').value;
   settings.familyLayout=get('family-layout').value;
+  settings.timeFormat=get('display-time-format').value;
   settings.weather={
     enabled:get('nwsEnabled').checked, latitude:confirmedPoint?.latitude??null, longitude:confirmedPoint?.longitude??null,
     identification:get('nwsContact').value, temperatureSource:get('tempSource').value,

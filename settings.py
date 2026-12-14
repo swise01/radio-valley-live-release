@@ -28,7 +28,7 @@ DEFAULT = {
     'revision': 0,
     'settings': {
         'brand': 'Radio Valley Live', 'welcomeText': 'Your local station for weather and household updates.',
-        'useHomeAssistant': False, 'customCards':[], 'workLayout':'standard', 'familyLayout':'week',
+        'useHomeAssistant': False, 'customCards':[], 'workLayout':'standard', 'familyLayout':'week', 'timeFormat':'24h',
         'pageCopy': {name:{'name':LABELS[name], 'headline':''} for name in SCENES}, 'theme': 'slate', 'artwork': '', 'video': '',
         'scenes': [{'id': name, 'enabled': name not in ('work','cameras'), 'seconds': 15} for name in SCENES],
         'mapping': {key: '' for key in METRICS},
@@ -106,6 +106,8 @@ def cleaned(settings, secrets):
     settings['customCards']=rows
     settings['brand'] = text(settings['brand'], 60)
     settings['welcomeText'] = text(settings['welcomeText'], 140)
+    if settings['timeFormat'] not in ('12h','24h'):
+        raise ValueError('Invalid display time format')
     if settings['familyLayout'] not in ('week','month'):
         raise ValueError('Invalid Family Calendar layout')
     if settings['workLayout'] not in ('standard','travel'):
@@ -153,7 +155,7 @@ def cleaned(settings, secrets):
     return settings, secrets
 
 
-LAYOUT_KEYS = ('brand','welcomeText','theme','artwork','scenes','pageCopy','customCards','workLayout','familyLayout')
+LAYOUT_KEYS = ('brand','welcomeText','theme','artwork','scenes','pageCopy','customCards','workLayout','familyLayout','timeFormat')
 LAYOUT_FORMAT = 'radio-valley-layout-1'
 
 
@@ -166,8 +168,8 @@ def import_layout(document, settings, secrets):
     if document['format']!=LAYOUT_FORMAT:
         raise ValueError('Unsupported layout format')
     layout=document['layout']
-    if isinstance(layout,dict) and 'familyLayout' not in layout:
-        layout={**layout,'familyLayout':settings['familyLayout']}
+    if isinstance(layout,dict):
+        layout={**{key:settings[key] for key in ('familyLayout','timeFormat')},**layout}
     exact(layout,LAYOUT_KEYS)
     return cleaned(settings|layout,secrets)[0]
 
