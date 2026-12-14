@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file:; connect-src 'none'; img-src 'none'; media-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Radio Valley Live</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="family-month.css">
+<script defer src="example-cards.js"></script><script defer src="fixtures.js"></script><script defer src="family-month.js"></script><script defer src="viewer.js"></script>
+  <meta name="description" content="A customizable wall calendar and dashboard. Works on its own, with optional Home Assistant integration.">
+</head><body data-mode="demo">
+<header class="masthead">
+  <div class="brand"><span class="mark" aria-hidden="true">◈</span><div><h1 id="station">Radio Valley Live</h1><p class="station-description">A customizable wall calendar and dashboard. Works on its own, with optional Home Assistant integration.</p></div></div>
+  <div class="time"><time id="clock" aria-label="Local time"></time><small id="date"></small></div>
+</header>
+<main class="broadcast">
+  <div class="landscape" aria-hidden="true"><i></i><i></i><i></i></div>
+  <img id="artwork" alt="" hidden>
+  <aside id="notice" class="notice" hidden><strong id="notice-title"></strong><span id="notice-text"></span></aside>
+  <section class="scene" aria-labelledby="scene-title">
+    <div id="standby" class="standby" hidden aria-label="Please stand by">
+      <div class="crt"><span class="screen-copy">Please stand by</span><div class="bars" aria-hidden="true"></div></div>
+    </div>
+    <header class="scene-heading"><p id="eyebrow"></p><h2 id="scene-title"></h2><p id="scene-summary"></p></header>
+    <div id="cards" class="cards"></div>
+    <section id="custom-reading" aria-label="Additional readings" hidden>
+      <div id="custom-grid" class="cards custom-grid"></div>
+      <div id="card-navigation" hidden>
+        <button id="card-previous" type="button">Previous cards</button>
+        <span id="card-page" aria-live="polite"></span>
+        <button id="card-next" type="button">More cards</button>
+      </div>
+    </section>
+    <div id="calendar" class="calendar" hidden></div>
+    <div id="official-alerts" hidden></div>
+    <div id="media" hidden></div>
+  </section>
+</main>
+<footer>
+  <div class="transport">
+    <button id="previous" type="button" aria-label="Previous scene">←</button>
+    <button id="pause" type="button" aria-label="Hold rotation" aria-pressed="false">Hold</button>
+    <button id="next" type="button" aria-label="Next scene">→</button>
+    <label>Scene <select id="scene" aria-label="Scene"></select></label>
+  </div>
+  <div class="options"><span id="connection" class="fixture-label" role="status">Connecting</span>
+    <label><input id="guest" type="checkbox" checked> Guest view</label>
+    <label>Scenario <select id="scenario"><option value="normal">Normal</option><option value="advisory">Test advisory</option>
+      <option value="watch">Test watch</option><option value="warning">Test warning</option><option value="offline">Test outage</option><option value="restored">Test restored</option>
+    </select></label></div>
+</footer>
+</body></html>

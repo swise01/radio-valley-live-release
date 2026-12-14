@@ -1,0 +1,355 @@
+'use strict';
+const get=id=>document.getElementById(id);
+const clockFormat=new Intl.DateTimeFormat(undefined,{hour:'2-digit',minute:'2-digit',hourCycle:'h23'});
+const selector=get('scene'),guest=get('guest');
+const demo=document.body.dataset.mode==='demo';
+const ingress=document.body.dataset.mode==='ingress';
+const demoQuery=new URLSearchParams(location.search);
+const dateFormat=new Intl.DateTimeFormat(undefined,{weekday:'short',month:'short',day:'numeric'});
+const weekHeading=new Intl.DateTimeFormat(undefined,{weekday:'short',day:'numeric'});
+const scenario=get('scenario');
+let state=null,active=null,held=false,deadline=0,rehearsalUntil=0,loadId=0,mediaKey=null,stale=false,lastKind=null,workWeek=0,cardPage=0;
+const household=location.pathname==='/household/';
+guest.checked=!household;
+const conditions=sampleConditions;
+const fixture=new Map(exampleScenes.map(scene=>[scene.id,scene]));
+function scene(){
+  return state?.scenes.find(row=>row.id===active);
+}
+function select(id){
+  if(active!==id){workWeek=0;cardPage=0;}
+  active=id;
+  deadline=performance.now()+(scene()?.seconds??15)*1000;
+  selector.value=id??'';
+  render();
+}
+function step(offset){
+  const list=state?.scenes;
+  if(!list?.length)return;
+  const index=list.findIndex(row=>row.id===active);
+  select(list[(index+offset+list.length)%list.length].id);
+}
+function card(data){
+  const entry=Array.isArray(data)?{label:data[0],value:data[1],source:data[2]}:data;
+  const item=document.createElement('article');
+  if(entry.layout)item.dataset.layout=entry.layout;
+  for(const [tag,text] of [['h2',entry.label],['strong',entry.value],['p',entry.status],['p',entry.source]]){
+    if(!text)continue;
+    const element=document.createElement(tag);
+    element.textContent=text;
+    if(tag==='strong'&&entry.unit){
+      const unit=document.createElement('small');unit.textContent=entry.unit;element.append(unit);
+    }
+    if(text===entry.source)element.className='source';
+    item.append(element);
+  }
+  return item;
+}
+function renderWork(grid,feed){
+  const sample=!feed&&state.sampleReadings;
+  if(!feed&&!sample||feed?.status==='unavailable'){
+    grid.hidden=true;grid.replaceChildren();return 'Can’t refresh the Work Calendar';
+  }
+  const now=new Date(),monday=nextDay(now,-((now.getDay()+6)%7)+workWeek*7);
+  const start=localDay(monday),end=localDay(nextDay(monday,6));
+  const rows=(sample?sampleWork(now):feed.events).filter(item=>item.date<=end&&item.through>=start);
+  const next=document.createElement('button');
+  next.type='button';next.textContent=workWeek?'This week':'Next week';
+  next.onclick=()=>{workWeek=1-workWeek;render();};
+  const header=document.createElement('div');
+  header.className='work-week-control';
+  header.append(document.createTextNode(dateFormat.format(monday)+' – '+dateFormat.format(nextDay(monday,6))),next);
+  const cards=rows.map(item=>{
+    const tile=document.createElement('article');tile.className='day';
+    const date=iso=>dateFormat.format(new Date(iso+'T12:00:00'));
+    const title=document.createElement('h2');title.textContent=item.title;tile.append(title);
+    const lines=[date(item.date)+(item.through===item.date?'':' → '+date(item.through))];
+    if(item.allDay)lines.push('All day');
+    if(item.start)lines.push('Scheduled start '+item.start);
+    if(item.finish)lines.push('Expected finish '+item.finish+(item.through===item.date?'':' · '+date(item.through)));
+    if(item.home)lines.push('Expected home '+item.home);
+    if(item.location)lines.push(item.location);
+    if(state.workLayout==='travel'){
+      for(const [i,stop] of (item.stops??[]).entries())
+        lines.push((i+1)+'. '+stop.label+(stop.minutes==null?'':' · '+stop.minutes+' min travel'));
+      lines.push(...(item.details??[]));
+    }
+    for(const line of lines){
+      const detail=document.createElement('p');detail.textContent=line;tile.append(detail);
+    }
+    return tile;
+  });
+  if(!cards.length){
+    const empty=document.createElement('p');empty.textContent='No shifts listed on your Work Calendar';cards.push(empty);
+  }
+  grid.className='calendar work-week';grid.hidden=false;grid.replaceChildren(header,...cards);
+  return sample?'Sample Work calendar':'Connected Work calendar';
+}
+function renderWeek(row){
+  const grid=get('calendar');
+  const feed=state?.calendars?.[row?.id];
+  if(row?.id==='work')return renderWork(grid,feed);
+  grid.className='calendar';
+  if(!row||!['calendar','work'].includes(row.id)){grid.hidden=true;grid.replaceChildren();return null;}
+  const sample=row.id==='calendar'&&!feed&&state.sampleReadings;
+  if(!feed&&!sample){grid.hidden=true;grid.replaceChildren();return 'Calendar unavailable';}
+  if(feed?.status==='unavailable'){grid.hidden=true;grid.replaceChildren();return 'Calendar unavailable';}
+  const now=new Date(),monday=nextDay(now,-((now.getDay()+6)%7));
+  const month=state.familyLayout==='month';
+  const monthFits=RadioValleyFamilyMonth.fits();
+  const source=sample?'Sample calendar':'Connected calendar';
+  if(month&&monthFits&&RadioValleyFamilyMonth.render(grid,sample?RadioValleyFamilyMonth.sampleMonth(now):feed.month,
+      sample?localDay(now):state.familyToday,{sample}))return source+' · Month';
+  const events=sample?exampleWeek(now):feed.events;
+  const days=Array.from({length:7},(_,offset)=>{
+    const date=nextDay(monday,offset),day=document.createElement('article');
+    day.className='day';
+    const label=document.createElement('h2');
+    label.textContent=weekHeading.format(date);day.append(label);
+    const entries=events.filter(event=>event[0]===localDay(date));
+    if(!entries.length){
+      const empty=document.createElement('p');empty.textContent='No events';day.append(empty);
+    }else{
+      const list=document.createElement('ul');
+      for(const [,clock,name] of entries.slice(0,3)){
+        const item=document.createElement('li'),time=document.createElement('span');
+        time.textContent=clock;item.append(time,document.createTextNode(name));list.append(item);
+      }
+      if(entries.length>3){
+        const more=document.createElement('li');more.textContent='+'+(entries.length-3)+' more';list.append(more);
+      }
+      day.append(list);
+    }
+    return day;
+  });
+  grid.hidden=false;grid.replaceChildren(...days);
+  return month?source+(monthFits?' · Month data incomplete, showing Week':' · Showing Week on this display'):source;
+}
+function renderMedia(row,kind){
+  const host=get('media');
+  const cameras=row?.id==='cameras'&&state.cameras.length?state.cameras:null;
+  const weatherVideo=row?.id==='weather'?state.video:'';
+  const key=kind==='normal'&&(cameras?JSON.stringify(cameras):weatherVideo);
+  if(key===mediaKey)return;
+  mediaKey=key;
+  host.replaceChildren();host.hidden=!key;
+  if(!key)return;
+  if(cameras){
+    for(const camera of cameras){
+      const tile=document.createElement('figure'),caption=document.createElement('figcaption');
+      caption.textContent=camera.label;
+      const status=document.createElement('p');
+      status.textContent=demo?'Sample camera slot':camera.configured?'Connecting…':'Unavailable';
+      tile.append(status);
+      if(camera.configured){
+        const video=document.createElement('video');
+        video.autoplay=true;video.playsInline=true;video.defaultMuted=true;video.muted=true;
+        video.src='/household/camera/'+encodeURIComponent(camera.id);
+        video.onplaying=()=>{status.hidden=true;};
+        video.onerror=()=>{video.hidden=true;status.hidden=false;status.textContent='Unavailable';};
+        video.onended=video.onerror;
+        tile.append(video);
+        video.play().catch(()=>{
+          if(video.hidden||!video.isConnected)return;
+          video.controls=true;status.hidden=false;status.textContent='Press Play';
+        });
+      }
+      tile.append(caption);host.append(tile);
+    }
+  }else if(weatherVideo){
+    const frame=document.createElement('iframe');
+    frame.title='Muted weather video';
+    frame.allow='autoplay';
+    frame.src='https://www.youtube-nocookie.com/embed/'+encodeURIComponent(weatherVideo)+'?autoplay=1&mute=1&playsinline=1';
+    host.append(frame);
+  }
+}
+function officialPanel(alerts,primary,status){
+  const panel=get('official-alerts');
+  panel.hidden=!alerts.length;
+  panel.replaceChildren(...alerts.map(alert=>{
+    const details=document.createElement('details');
+    const label=document.createElement('summary');
+    label.textContent=alert.event+' · Expires '+clockFormat.format(new Date(alert.expires));
+    details.open=alert===primary&&alert.tier==='warning';
+    details.append(label);
+    for(const content of [alert.area,alert.headline,alert.instruction]){
+      if(!content)continue;
+      const paragraph=document.createElement('p');paragraph.textContent=content;details.append(paragraph);
+    }
+    if(status!=='live'){
+      const line=document.createElement('p');line.textContent='Last received · live status unavailable';details.append(line);
+    }
+    return details;
+  }));
+}
+
+function renderCustom(row, hidden){
+  const section=get('custom-reading');
+  const cards=!hidden&&row?state?.customCards?.[row.id]??[]:[];
+  section.hidden=!cards.length;
+  const pages=[];
+  let used=0;
+  for(const reading of cards){
+    const width=reading.layout==='wide'?2:1;
+    if(!pages.length||used+width>3){pages.push([]);used=0;}
+    pages.at(-1).push(reading);used+=width;
+  }
+  cardPage=Math.min(cardPage,Math.max(0,pages.length-1));
+  get('custom-grid').replaceChildren(...(pages[cardPage]??[]).map(card));
+  get('card-navigation').hidden=pages.length<2;
+  get('card-page').textContent=pages.length>1?(cardPage+1)+' / '+pages.length:'';
+  get('card-previous').disabled=cardPage===0;
+  get('card-next').disabled=cardPage>=pages.length-1;
+}
+get('card-previous').onclick=()=>{cardPage--;render();};
+get('card-next').onclick=()=>{cardPage++;render();};
+function render(){
+  const row=scene();
+  const weather=state?.weather;
+  const official=stale?[]:weather?.alerts?.value??[];
+  const primary=official[0];
+  const kind=demo?scenario.value:stale?'disconnected':primary?.tier??
+    (performance.now()<rehearsalUntil?state?.rehearsal?.kind??'normal':'normal');
+  lastKind=kind;
+  const test=primary?null:conditions[kind];
+  const restored=demo&&kind==='restored';
+  const outage=kind==='offline'||kind==='disconnected'||restored;
+  const blocked=outage||kind==='warning';
+  const samples=state?.sampleReadings&&row?fixture.get(row.id):null;
+  const cards=row&&state.cards[row.id]?.length?state.cards[row.id]:null;
+  const weatherView=row?.id==='weather';
+  const pointForecast=weatherView&&weather?.enabled&&weather.forecast.status==='live'?weather.forecast.value??[]:[];
+  const outsideRelevant=['now','weather'].includes(row?.id);
+  const outside=outsideRelevant?state?.outside:null;
+  const outsideExpected=outsideRelevant&&(weather?.enabled||state?.linkedHA);
+  const sourceTime=outside?clockFormat.format(new Date(outside.at)):'';
+  const outsideCard=outside?{label:'Outside',value:String(outside.value),unit:outside.unit,
+    source:outside.source,status:'Observed '+sourceTime,layout:'lead'}:
+    outsideExpected?{label:'Outside',value:'Unavailable',source:'Selected temperature source'}:null;
+  let readings=pointForecast.length?[...pointForecast]:cards?.length?[...cards]:
+    weatherView&&weather?.enabled?[]:[...(samples?.cards??[])];
+  if(outsideCard){
+    readings=readings.filter(item=>item.label!=='Outside');
+    readings.unshift(outsideCard);
+  }
+  document.body.dataset.scenario=restored?'restored':outage?'offline':kind;
+  document.body.dataset.scene=row?.id??'now';
+  document.body.dataset.theme=state?.theme??'slate';
+  const definition=row?fixture.get(row.id):null;
+  get('eyebrow').textContent=restored?'Test only':outage?'Transmission interrupted':primary?.tier==='warning'?'Official weather warning':test?.scene?'Weather rehearsal':definition?.eyebrow??'Radio Valley';
+  get('scene-title').textContent=restored?'Signal restored':outage?'Technical difficulties':
+    (primary?.tier==='warning'?primary.event:null)??test?.scene?.title??(row?.headline||definition?.title)??row?.title??'Connecting';
+  get('scene-summary').textContent=restored?'TEST ONLY · Choose Normal to resume the demo.':kind==='offline'?'TEST ONLY · Simulated outage.':kind==='disconnected'?
+    'The connected viewer is trying to reconnect.':test?.scene?.summary??
+    (cards?'Connected readings':samples?samples.summary:row?.id==='cameras'?'':'Awaiting source');
+  if(!outage&&primary?.tier==='warning')get('scene-summary').textContent=primary.headline||'National Weather Service';
+  else if(!outage&&row?.id==='now'&&state?.welcomeText)get('scene-summary').textContent=state.welcomeText;
+  else if(!outage&&weatherView&&weather?.enabled)get('scene-summary').textContent=pointForecast.length?
+    'Official NWS point forecast':'NWS forecast '+(weather.forecast.status==='stale'?'stale':'unavailable');
+  get('notice').hidden=!test&&!primary;
+  get('notice-title').textContent=primary?.event??test?.title??'';
+  get('notice-text').textContent=primary?
+    (weather.alerts.status==='live'?'Official NWS':'Last received · feed status unavailable')+' · Expires '+clockFormat.format(new Date(primary.expires)):
+    test?.detail??'';
+  officialPanel(official,primary,weather?.alerts?.status);
+  get('standby').hidden=!outage;
+  const week=renderWeek(blocked?null:row);
+  const shown=blocked&&primary?[]:outage?[]:test?.scene?.cards??readings;
+  if(week)get('scene-summary').textContent=week==='Sample calendar'?'Fictional events this week.':week;
+  if(row?.id==='calendar'&&get('calendar').classList.contains('rvl-family-month'))get('eyebrow').textContent='The month ahead';
+  const cardsHost=get('cards');
+  cardsHost.hidden=outage||!shown.length;
+  cardsHost.replaceChildren(...shown.map(card));
+  const alertStatus=weatherView&&weather?.enabled&&!primary&&kind!=='watch'?
+    (weather.alerts.status==='live'?'No active NWS alerts at the saved point':'NWS alert status unavailable'):null;
+  const customReadings=row?state?.customCards?.[row.id]??[]:[];
+  const connected=Boolean(cards||outside||customReadings.some(item=>item.status==='Live reading'));
+  const containsSamples=Boolean(samples&&!cards&&!pointForecast.length||customReadings.some(item=>item.source==='Sample data'));
+  const status=connected&&containsSamples?'Mixed sample and connected data':connected?'Connected readings':
+    containsSamples||shown.length?'Sample data':state?'Connected viewer':'Connecting';
+  get('connection').textContent=demo?'Sample data':outage?'Offline':week??alertStatus??(primary?'Official NWS':status);
+  for(const control of [selector,get('previous'),get('next'),get('pause')])control.disabled=blocked||!row;
+  get('pause').textContent=held?'Resume':'Hold';
+  get('pause').setAttribute('aria-pressed',String(held));
+  renderCustom(row,blocked);
+  renderMedia(row,kind);
+}
+async function refresh(){
+  const id=++loadId;
+  try{
+    const sample=new URL(location.href).searchParams.get('sample')==='1';
+    const endpoint=ingress?('api/viewer'+(sample?'?sample=1':'')):household?'/household/api/viewer':'/api/viewer';
+    const response=await fetch(endpoint,{signal:AbortSignal.timeout(3000)});
+    if(response.status===403&&household){location.replace('/');return;}
+    if(!response.ok)throw new Error('Viewer connection failed');
+    const data=await response.json();
+    if(id!==loadId)return;
+    stale=false;
+    guest.checked=!household;
+    guest.disabled=!data.signInAvailable&&!household;
+    const previous=scene();
+    state=data;
+    rehearsalUntil=data.rehearsal?performance.now()+Math.max(0,data.rehearsal.expires-data.serverNow):0;
+    get('station').textContent=data.brand;
+    document.title=data.brand;
+    const art=get('artwork');
+    if(data.artwork&&art.getAttribute('src')!==data.artwork)art.setAttribute('src',data.artwork);
+    if(!data.artwork)art.removeAttribute('src');
+    art.hidden=!data.artwork;
+    const order=state.scenes.map(row=>row.id).join(',');
+    if(selector.dataset.order!==order){
+      selector.replaceChildren(...state.scenes.map(row=>new Option(row.title,row.id)));
+      selector.dataset.order=order;
+    }
+    if(!scene())select(state.scenes[0]?.id);
+    else if(previous?.seconds!==scene().seconds)select(active);
+    else{selector.value=active;render();}
+  }catch(error){
+    if(id!==loadId)return;
+    stale=true;
+    render();
+  }
+}
+get('previous').onclick=()=>step(-1);
+get('next').onclick=()=>step(1);
+get('pause').onclick=()=>{
+  held=!held;
+  if(!held)deadline=performance.now()+(scene()?.seconds??15)*1000;
+  render();
+};
+selector.onchange=()=>select(selector.value);
+guest.onchange=demo?render:()=>location.assign(guest.checked?'/household/guest':'/household/');
+function tick(){
+  const now=new Date(), clock=get('clock');
+  clock.textContent=clockFormat.format(now);
+  clock.dateTime=now.toISOString();
+  get('date').textContent=dateFormat.format(now);
+  if(lastKind!=='normal'&&rehearsalUntil&&performance.now()>=rehearsalUntil){
+    rehearsalUntil=0;render();
+  }
+  if(!stale&&!held&&!document.hidden&&!['warning','offline','restored'].includes(lastKind)&&
+    state&&performance.now()>=deadline)step(1);
+}
+if(demo){
+  state={brand:'Radio Valley Live',theme:'slate',sampleReadings:true,
+    welcomeText:exampleScenes[0].summary,scenes:exampleScenes.filter(item=>item.demoEnabled!==false||(['work','cameras'].includes(item.id)&&demoQuery.get(item.id)==='1')),
+    cards:{},calendars:{},video:'',workLayout:'travel',familyLayout:demoQuery.get('family')==='month'?'month':'week',
+    customCards:demoQuery.get('cards')==='1'?exampleAddedCards:{},
+    cameras:demoQuery.get('cameras')==='1'?['North view','East view','South view','West view'].map((label,id)=>({id,label,configured:false})):[]};
+  for(const item of state.scenes)selector.add(new Option(item.title,item.id));
+  scenario.onchange=()=>{
+    if(scenario.value==='normal')deadline=performance.now()+(scene()?.seconds??15)*1000;
+    render();
+  };
+  const requestedScenario=demoQuery.get('scenario');
+  if([...scenario.options].some(option=>option.value===requestedScenario))scenario.value=requestedScenario;
+  select(state.scenes.some(row=>row.id===demoQuery.get('scene'))?demoQuery.get('scene'):state.scenes[0]?.id);
+}else{
+  render();
+  refresh();
+  setInterval(refresh,2500);
+}
+window.addEventListener('resize',()=>{if(scene()?.id==='calendar')render();});
+tick();
+setInterval(tick,250);
