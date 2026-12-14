@@ -1,0 +1,21 @@
+app:
+  modules: [api, streams, rtsp, mp4]
+
+api:
+  listen: ""
+  unix_listen: /run/rvl-relay/go2rtc.sock
+  allow_paths:
+    - /api/stream.mp4
+
+rtsp:
+  listen: ""
+
+webrtc:
+  listen: ""
+  ice_servers: []
+
+streams: {}
+# Put your own RTSP URL in the private copy, never in the starter archive.
+# Replace the empty map with a mapping such as:
+# streams:
+#   sample_entry: "rtsp://CAMERA_HOST.invalid:554/STREAM_PATH"

@@ -1,0 +1,35 @@
+:root{color-scheme:dark;--bg:#101928;--panel:#172638;--text:#eaf3ff;--muted:#aac4dc;--accent:#99dcff}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.45 system-ui,sans-serif}
+main{max-width:870px;margin:auto;padding:clamp(16px,4vw,48px)}
+h1,h2,p{margin:0 0 12px}
+p,small{color:var(--muted)}
+form,section{display:grid;gap:16px}
+fieldset,section{margin:0;border:1px solid #3b526a;border-radius:12px;padding:14px;background:var(--panel)}
+legend{font-weight:700;padding:0 8px}
+label{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:8px 0}
+input,select,button{font:inherit;color:var(--text);background:#101d2c;border:1px solid #6a849e;border-radius:6px;padding:6px 9px}
+input:not([type=checkbox]),select{max-width:100%}
+input[type=url],input[type=password]{width:min(100%,380px)}
+input[type=number]{width:80px}
+button{cursor:pointer;min-height:38px}button:disabled{opacity:.55;cursor:default}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+#scenes{margin:0;padding:0;list-style:none}
+#scenes li{display:flex;flex-wrap:wrap;align-items:center;gap:9px;border-bottom:1px solid #3b526a;padding:5px 0}
+#scenes strong{min-width:140px}
+.actions{display:flex;flex-wrap:wrap;gap:8px}
+#save{background:#194f70;font-weight:700}
+#status,#test-status{min-height:1.4em;margin:0}
+a{color:var(--accent)}nav{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:16px}
+#map{position:relative;display:block;overflow:hidden;width:100%;max-width:650px;padding:0;line-height:0}
+#map img{display:block;width:100%;height:auto;aspect-ratio:2/1}
+#marker{position:absolute;width:13px;height:13px;border-radius:50%;background:#ffd271;border:2px solid #1d2b36;transform:translate(-50%,-50%);pointer-events:none}
+#marker[hidden],fieldset[hidden],div[hidden],p[hidden],label[hidden]{display:none}
+#scenes .page-note{color:var(--muted);flex-basis:100%}
+#scenes label input[type=text]{width:min(100%,240px)}
+#custom-cards{display:grid;gap:12px}
+.custom-card-form{background:#111e2e;display:flex;flex-wrap:wrap;gap:3px 14px}
+.custom-card-form input[type=text]{width:min(100%,260px)}
+.custom-card-form .actions,.card-preview{flex-basis:100%}
+.card-preview{font-variant-numeric:tabular-nums;margin:4px 0}
+.card-preview strong,.card-preview span{display:block}

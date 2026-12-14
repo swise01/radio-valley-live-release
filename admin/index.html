@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Radio Valley Live Admin</title><link rel="stylesheet" href="style.css"><script defer src="admin.js"></script>
+</head><body><main>
+<header><h1>Radio Valley Live Admin</h1><p>Start with the sample viewer, then choose your pages and how they get their data.</p></header>
+<nav aria-label="Setup steps"><a href="#setup">1. Setup</a> <a href="#scenes">2. Pages</a> <a href="#weather-settings">3. Sources</a> <a href="#cards-config">4. Cards</a> <a href="#preview">5. Preview and save</a></nav>
+<form id="settings">
+  <fieldset id="setup"><legend>Setup mode</legend>
+    <label>Data setup <select id="integration"><option value="standalone">Standalone (skip Home Assistant)</option><option value="ha">Connect Home Assistant</option></select></label>
+    <p>Standalone supports sample readings, optional NWS weather, a private Family Calendar and cameras. Add Home Assistant later for connected household readings.</p>
+  </fieldset>
+  <fieldset id="ha" hidden><legend>Home Assistant connection</legend>
+    <label>Home Assistant HTTPS address <input id="ha_url" type="url" maxlength="2048" placeholder="https://home-assistant.example"></label>
+    <div id="ha-methods" role="group" aria-label="Home Assistant connection method" hidden>
+      <label><input type="radio" name="ha-method" id="ha-method-token" value="token" checked> Enter a Home Assistant token</label>
+      <label><input type="radio" name="ha-method" id="ha-method-sign-in" value="sign-in"> Sign in with Home Assistant (preview)</label>
+    </div>
+    <div id="ha-token-panel">
+      <div id="ha-secret"></div>
+      <button type="submit" id="ha-save">Save settings</button>
+    </div>
+    <div id="ha-sign-in" hidden>
+      <p>Continue on your Home Assistant sign-in page, then return here to choose entities.</p>
+      <button id="ha-sign-in-start" type="button">Open Home Assistant sign-in</button>
+    </div>
+    <div id="ha-sign-in-account" hidden>
+      <button id="ha-sign-in-end" type="button">Disconnect Home Assistant sign-in</button>
+    </div>
+    <p id="ha-sign-in-state" role="status"></p>
+    <div id="mapping"></div>
+  </fieldset>
+  <fieldset><legend>Branding</legend>
+    <label>Station name <input id="brand" maxlength="60" required></label>
+    <label>Welcome wording <input id="welcomeText" maxlength="140"></label>
+    <label>Palette <select id="theme"><option value="slate">Slate</option><option value="navy">Navy</option><option value="amber">Amber</option></select></label>
+    <label>Artwork filename <input id="artwork" list="artwork-files" maxlength="72" aria-describedby="art-help"></label>
+    <datalist id="artwork-files"></datalist><small id="art-help">Choose a PNG, JPG or WebP in the installer's artwork folder. Leave blank for the standard backdrop.</small>
+  </fieldset>
+  <fieldset><legend>Scene rotation</legend><ol id="scenes"></ol></fieldset>
+  <fieldset><legend>Features</legend><div id="flags"></div>
+    <label>Weather video ID <input id="video" maxlength="11" pattern="[A-Za-z0-9_-]{11}"></label>
+    <small>Optional muted YouTube playback on Weather. Enter an 11-character video ID.</small>
+  </fieldset>
+  <fieldset id="weather-settings"><legend>Weather sources</legend>
+    <label><input id="nwsEnabled" type="checkbox"> Enable NWS point forecasts and official alerts</label>
+    <p>Choose a saved point. The map works locally and sends nothing to a map provider. The server sends the confirmed point only to the National Weather Service when enabled.</p>
+    <button id="map" type="button" aria-label="Choose point on world map"><img src="world.svg" alt="World map"><span id="marker" hidden aria-hidden="true"></span></button>
+    <div class="actions">
+      <label>Latitude <input id="latitude" type="number" min="-90" max="90" step="0.0001"></label>
+      <label>Longitude <input id="longitude" type="number" min="-180" max="180" step="0.0001"></label>
+      <button id="confirm-point" type="button">Confirm point</button>
+    </div>
+    <p id="point-status" role="status"></p>
+    <label>NWS API contact <input id="nwsContact" maxlength="150"></label>
+    <small>Use a contact email or website for your installation.</small>
+    <label>Outside temperature <select id="tempSource"><option value="ha">Home Assistant outside sensor</option><option value="nws">Nearby NWS station</option></select></label>
+    <label><input id="tempFallback" type="checkbox"> Use the other source as a labeled fallback</label>
+  </fieldset>
+  <fieldset><legend>Calendars and cameras</legend>
+    <p>Enable the scene and private content to show it on the trusted viewer. Set separate private Family and Work iCalendar feeds. Work starts disabled. Use go2rtc aliases for RTSP cameras. HTTPS MP4 links can be used for slots without an alias.</p>
+    <div id="family-settings"><label>Family Calendar view <select id="family-layout"><option value="week">Week</option><option value="month">Month</option></select></label><div id="family-secret"></div></div><div id="work-secret"></div><div id="cameras"></div>
+    <p id="no-private-sources" hidden>Enable Family Calendar, Work or Cameras to see its source settings.</p>
+  </fieldset>
+  <fieldset id="cards-config"><legend>Cards by scene</legend>
+    <p>Cards are placed below the built-in readings. Preview a fictional example or read the selected entity from your saved Home Assistant connection.</p>
+    <div class="actions"><label>Card scene <select id="card-scene"></select></label>
+      <button type="button" id="add-card">Add card</button></div>
+    <p id="card-count" role="status"></p><div id="custom-cards"></div>
+  </fieldset>
+  <fieldset><legend>Layout file</legend><p>Export saved design settings. Connection addresses, weather coordinates, feed URLs, and access tokens are excluded.</p>
+    <div class="actions"><button id="export-layout" type="button">Export saved layout</button>
+      <label>Import layout into draft <input id="import-layout" type="file" accept="application/json,.json"></label></div>
+    <p id="layout-status" role="status"></p>
+  </fieldset>
+  <fieldset id="preview"><legend>Preview this setup</legend>
+    <p id="preview-station"></p><ol id="preview-pages"></ol>
+    <div class="actions"><button id="refresh-preview" type="button">Preview changes</button>
+      <a id="open-viewer" target="_blank" rel="noopener">Open TV view</a></div>
+  </fieldset>
+  <div class="actions"><button id="save" type="submit" disabled>Save settings</button><button id="reload" type="button">Reload settings</button></div>
+  <p id="status" role="status" aria-live="polite"></p>
+</form>
+<section aria-labelledby="test-title">
+  <h2 id="test-title">Screen rehearsals</h2>
+  <p>These samples only change the connected viewer. They expire in 20 seconds.</p>
+  <div class="actions" id="tests">
+    <button data-kind="advisory">Test advisory</button><button data-kind="watch">Test watch</button>
+    <button data-kind="warning">Test warning</button><button data-kind="offline">Test outage</button>
+    <button data-kind="normal">Stop test</button>
+  </div>
+  <p id="test-status" role="status" aria-live="polite"></p>
+</section>
+</main></body></html>

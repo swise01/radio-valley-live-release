@@ -1,0 +1,18 @@
+services:
+  go2rtc:
+    image: ghcr.io/alexxit/go2rtc:1.10.0@sha256:1908d097d1747e52abc5d17b337869d8bc7c3929938b7d26606550b23287752f
+    user: "${RVL_RELAY_UID:?Set the starter process UID}:${RVL_RELAY_GID:?Set the starter process GID}"
+    command: ["go2rtc", "-config", "/config/go2rtc.yaml"]
+    read_only: true
+    cap_drop: ["ALL"]
+    security_opt: ["no-new-privileges:true"]
+    volumes:
+      - type: bind
+        source: "${RVL_RELAY_CONFIG:?Set the absolute path of the private config directory}"
+        target: /config
+        read_only: true
+      - type: bind
+        source: "${RVL_RELAY_RUN:?Set the absolute path of the private runtime directory}"
+        target: /run/rvl-relay
+    # The default bridge permits outbound RTSP to the installer’s camera.
+    # No host ports are published.

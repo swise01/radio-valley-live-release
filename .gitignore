@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+.DS_Store
+private-data/
+private-review-data/
+private-ingress-preview/
+review-output/
+*.zip

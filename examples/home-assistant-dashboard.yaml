@@ -1,0 +1,24 @@
+title: Broadcast Wallboard Example
+views:
+  - title: Wallboard
+    path: wallboard
+    icon: mdi:television-classic
+    cards:
+      - type: markdown
+        title: Broadcast Wallboard
+        content: |
+          This is an optional companion dashboard. Replace the example URLs and sensor IDs.
+          [Open the viewer](https://wallboard.example.invalid/)
+          [Open the separate admin page](https://wallboard-admin.example.invalid/)
+      - type: entities
+        title: Example source entities
+        show_header_toggle: false
+        entities:
+          - entity: sensor.example_outdoor_temperature
+            name: Outdoor temperature
+          - entity: sensor.example_total_power
+            name: Demand
+          - entity: sensor.example_energy_today
+            name: Energy today
+          - entity: sensor.example_ups_runtime
+            name: Backup runtime
