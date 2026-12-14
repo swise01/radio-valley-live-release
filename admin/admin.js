@@ -182,7 +182,9 @@ function drawHaConnection(){
 }
 function draw(){
   const {settings}=model;
-  for(const key of ['brand','welcomeText','theme','artwork','video','ha_url'])get(key).value=settings[key];
+  for(const key of ['brand','welcomeText','theme','artwork','ha_url'])get(key).value=settings[key];
+  get('video').value=settings.video?'https://www.youtube.com/watch?v='+settings.video:'';
+  get('weather-address-find').disabled=false;
   get('flags').replaceChildren(...Object.entries(flagLabels).map(([key,title])=>label(title,checked(key,settings.flags[key]))));
   get('mapping').replaceChildren(...Object.entries(model.metrics).map(([key,title])=>label(title,input(key,'text',settings.mapping[key]))));
   get('ha-secret').replaceChildren(...secret('ha_token','Access token'));
@@ -219,6 +221,36 @@ async function request(path,data){
   if(!response.ok)throw new Error(result.error||'Request failed.');
   return result;
 }
+async function findWeatherAddress(){
+  if(!model)return;
+  const field=get('weather-address'),list=get('weather-address-results'),status=get('weather-address-status');
+  const address=field.value.trim(),button=get('weather-address-find');
+  list.replaceChildren();
+  if(address.length<5){status.textContent='Enter a street address and city, state or ZIP.';field.focus();return;}
+  button.disabled=true;status.textContent='Looking up address…';
+  try{
+    const {matches}=await request('/api/geocode-address',{address});
+    status.textContent=matches.length?'Pick the matching address.':'No match. Check the address or use the map or coordinates.';
+    for(const match of matches){
+      const item=node('button',match.label);
+      item.type='button';
+      item.onclick=()=>{
+        get('latitude').value=match.latitude;
+        get('longitude').value=match.longitude;
+        pointMarker();changeMapZoom(8,currentPinCenter());
+        confirmedPoint=null;
+        get('point-status').textContent='Confirm this point before saving.';
+        field.value='';list.replaceChildren();
+        status.textContent='Coordinates filled in. Confirm the point, then save settings.';
+        get('confirm-point').focus();
+      };
+      list.append(item);
+    }
+  }catch(error){status.textContent=error.message;}
+  finally{button.disabled=false;}
+}
+get('weather-address-find').onclick=findWeatherAddress;
+get('weather-address').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();if(!get('weather-address-find').disabled)findWeatherAddress();}};
 async function load(){
   model=await request('/api/settings');
   draw();

@@ -22,7 +22,8 @@ from time import monotonic, time
 from urllib.parse import parse_qs, urlsplit
 
 from lan_setup import Ownership, SETUP_HTML, SETUP_JS, private_address
-from settings import CAMERAS, LABELS, METRICS, SCENES, Store, import_layout, layout_document
+from settings import CAMERAS, LABELS, METRICS, SCENES, Store, import_layout, layout_document, video_id
+from geocode import lookup as lookup_address
 from cards import render_card, validate_card
 from sources import CachedSources, entity_picker, entity_state, upstream
 from relay_client import video_from_alias
@@ -48,6 +49,7 @@ class App:
         self.artwork_dirs = (override/'artwork',self.store.directory/'artwork') if override else (self.store.directory/'artwork',)
         self.csrf = secrets.token_urlsafe(32)
         self.admin_sources = BoundedSemaphore(2)
+        self.geocoder = BoundedSemaphore(1)
         self.password = password.encode()
         self.viewer_password = viewer_password.encode()
         self.relay_socket = relay_socket
@@ -445,9 +447,10 @@ class Handler(BaseHTTPRequestHandler):
             return self.json_response(403,{'error':'Setup could not be claimed.'})
         if not self.authorized():
             return
-        origin=owner.endpoint if owner else 'http://'+self.server.admin_host
-        if self.server.role=='admin' and self.headers.get('Origin') != origin:
-            return self.json_response(403, {'error':'Open the local admin page before saving.'})
+        if self.server.role=='admin':
+            origin=owner.endpoint if owner else 'http://'+self.server.admin_host
+            if self.headers.get('Origin') != origin:
+                return self.json_response(403, {'error':'Open the local admin page before saving.'})
         app = self.server.app
         if not hmac.compare_digest(self.headers.get('X-RVL-CSRF','').encode(),app.csrf.encode()):
             return self.json_response(403, {'error':'Reload the admin page to continue.'})
@@ -479,11 +482,26 @@ class Handler(BaseHTTPRequestHandler):
                     return self.json_response(200,render_card(row,current))
                 finally:
                     app.admin_sources.release()
+            if path=='/api/geocode-address':
+                if not app.geocoder.acquire(blocking=False):
+                    return self.json_response(429,{'error':'An address lookup is already running.'})
+                try:
+                    return self.json_response(200,{'matches':lookup_address(data['address'])})
+                except ValueError:
+                    return self.json_response(400,{'error':'Enter a U.S. street address and city, state or ZIP.'})
+                except (OSError,http.client.HTTPException):
+                    return self.json_response(502,{'error':'Address lookup unavailable. Use the map or enter coordinates.'})
+                finally:
+                    app.geocoder.release()
             if path=='/api/import-layout':
                 document=app.store.snapshot()
                 candidate=import_layout(data,document['settings'],document['secrets'])
                 return self.json_response(200,{'settings':candidate})
             if path == '/api/settings':
+                try:
+                    data['settings']['video']=video_id(data['settings'].get('video',''))
+                except (ValueError,TypeError,AttributeError):
+                    return self.json_response(400,{'error':'Paste a direct YouTube video URL, or enter its 11-character ID.'})
                 if not app.store.update(data['revision'],data['settings'],data['secrets']):
                     return self.json_response(409, {'error':'Settings changed. Reload before saving.'})
                 if not data['settings']['flags']['rehearsals']:

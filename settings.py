@@ -7,7 +7,7 @@ import tempfile
 from copy import deepcopy
 from pathlib import Path
 from threading import Lock
-from urllib.parse import urlsplit
+from urllib.parse import parse_qs, urlsplit
 from cards import CARD_LIMIT, SCENE_LIMIT, validate_card
 
 SCENES = ('now', 'weather', 'comfort', 'power', 'backup', 'calendar', 'work', 'cameras')
@@ -24,6 +24,28 @@ ASSET = re.compile(r'[A-Za-z0-9][A-Za-z0-9_.-]{0,63}\.(?:png|jpg|webp)')
 ENTITY = re.compile(r'(?:sensor|binary_sensor)\.[a-z0-9_]{1,100}')
 ALIAS = re.compile(r'[a-z][a-z0-9_-]{0,39}')
 VIDEO = re.compile(r'[A-Za-z0-9_-]{11}')
+def video_id(value):
+    value=text(value,300).strip()
+    if not value or VIDEO.fullmatch(value):
+        return value
+    parts=urlsplit(value)
+    host=parts.hostname
+    if parts.scheme not in ('https','http') or parts.username or parts.password or parts.port is not None:
+        raise ValueError('Use a direct YouTube video URL or an 11-character video ID')
+    path=parts.path.strip('/').split('/')
+    target=''
+    if host=='youtu.be' and len(path)==1:
+        target=path[0]
+    elif host in ('youtube.com','www.youtube.com','m.youtube.com','www.youtube-nocookie.com','youtube-nocookie.com'):
+        if path==['watch'] and host not in ('www.youtube-nocookie.com','youtube-nocookie.com'):
+            values=parse_qs(parts.query,max_num_fields=16).get('v',[])
+            target=values[0] if len(values)==1 else ''
+        elif len(path)==2 and path[0] in ('live','shorts','embed'):
+            target=path[1]
+    if not VIDEO.fullmatch(target):
+        raise ValueError('Use a direct YouTube video URL or an 11-character video ID')
+    return target
+
 DEFAULT = {
     'revision': 0,
     'settings': {
@@ -120,11 +142,11 @@ def cleaned(settings, secrets):
         copy['headline']=text(copy['headline'],75)
     if not settings['brand'] or settings['theme'] not in ('slate','navy','amber'):
         raise ValueError('Choose a brand name and palette')
-    for key, pattern, limit in (('video', VIDEO, 11),('artwork', ASSET, 72)):
-        value = text(settings[key], limit)
-        if value and not pattern.fullmatch(value):
-            raise ValueError(f'Invalid {key}')
-        settings[key] = value
+    settings['video']=video_id(settings['video'])
+    artwork=text(settings['artwork'],72)
+    if artwork and not ASSET.fullmatch(artwork):
+        raise ValueError('Invalid artwork')
+    settings['artwork']=artwork
     settings['ha_url'] = url(settings['ha_url'], origin=True)
     weather=settings['weather']
     exact(weather,DEFAULT['settings']['weather'])

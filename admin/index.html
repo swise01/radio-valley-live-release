@@ -40,11 +40,16 @@
   </fieldset>
   <fieldset><legend>Scene rotation</legend><ol id="scenes"></ol></fieldset>
   <fieldset><legend>Features</legend><div id="flags"></div>
-    <label>Weather video ID <input id="video" maxlength="11" pattern="[A-Za-z0-9_-]{11}"></label>
-    <small>Optional muted YouTube playback on Weather. Enter an 11-character video ID.</small>
+    <label>Weather video URL <input id="video" maxlength="300" placeholder="https://www.youtube.com/watch?v=…" autocapitalize="none" spellcheck="false"></label>
+    <small>Optional muted YouTube playback on Weather. Paste a YouTube video link. Existing video IDs still work.</small>
   </fieldset>
   <fieldset id="weather-settings"><legend>Weather sources</legend>
     <label><input id="nwsEnabled" type="checkbox"> Enable NWS point forecasts and official alerts</label>
+    <label>U.S. street address <input id="weather-address" type="text" maxlength="200" autocomplete="off" placeholder="Street, city, state or ZIP"></label>
+    <button id="weather-address-find" type="button" disabled>Look up address</button>
+    <small>Lookup sends this address to the U.S. Census Geocoder. Radio Valley Live saves only the coordinates you confirm.</small>
+    <p id="weather-address-status" role="status"></p>
+    <div id="weather-address-results"></div>
     <p>Choose a saved point. The map works locally and sends nothing to a map provider. The server sends the confirmed point only to the National Weather Service when enabled.</p>
     <div class="actions" aria-label="Map controls">
       <button type="button" id="map-out" aria-label="Zoom out">−</button>
