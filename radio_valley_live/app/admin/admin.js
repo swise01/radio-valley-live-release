@@ -6,6 +6,7 @@ const flagLabels={
   rehearsals:'Allow shared screen rehearsals',
   allowPrivate:'Show private scenes on trusted household viewers',
 };
+const valScenes={now:'Now',power:'Power & Energy',comfort:'Comfort',weather:'Weather'};
 let model, confirmedPoint=null, haMethod=null;
 const signInResult=new URL(location.href).searchParams.get('ha_sign_in');
 if(signInResult)history.replaceState(null,'',location.pathname);
@@ -187,6 +188,8 @@ function draw(){
   get('video').value=settings.video?'https://www.youtube.com/watch?v='+settings.video:'';
   get('weather-address-find').disabled=false;
   get('flags').replaceChildren(...Object.entries(flagLabels).map(([key,title])=>label(title,checked(key,settings.flags[key]))));
+  get('val-switches').replaceChildren(label('Enable Val captions',checked('val-enabled',settings.val.enabled)),
+    ...Object.entries(valScenes).map(([key,title])=>label(title,checked('val-'+key,settings.val.scenes[key]))));
   get('mapping').replaceChildren(...Object.entries(model.metrics).map(([key,title])=>label(title,input(key,'text',settings.mapping[key]))));
   get('ha-secret').replaceChildren(...secret('ha_token','Access token'));
   drawHaConnection();
@@ -270,6 +273,8 @@ async function saveSettings(){
   const settings=structuredClone(model.settings),secrets={};
   for(const key of ['brand','welcomeText','theme','artwork','video','ha_url'])settings[key]=get(key).value;
   for(const key of Object.keys(flagLabels))settings.flags[key]=get(key).checked;
+  settings.val.enabled=get('val-enabled').checked;
+  for(const key of Object.keys(valScenes))settings.val.scenes[key]=get('val-'+key).checked;
   for(const key of Object.keys(settings.mapping))settings.mapping[key]=get(key).value;
   for(const key of Object.keys(settings.cameraLabels)){
     settings.cameraLabels[key]=get(key).value;settings.cameraAliases[key]=get(key+'-alias').value;

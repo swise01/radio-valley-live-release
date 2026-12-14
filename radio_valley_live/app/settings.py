@@ -18,6 +18,7 @@ METRICS = {
     'runtime': ('backup', 'Estimated runtime'), 'charge': ('backup', 'Battery charge'),
 }
 FLAGS = ('sampleReadings', 'weatherVideo', 'rehearsals', 'allowPrivate')
+VAL_SCENES = ('now', 'power', 'comfort', 'weather')
 CAMERAS = ('camera_1','camera_2','camera_3','camera_4')
 SECRETS = ('ha_token','family_ical','work_ical',*CAMERAS)
 ASSET = re.compile(r'[A-Za-z0-9][A-Za-z0-9_.-]{0,63}\.(?:png|jpg|webp)')
@@ -57,6 +58,7 @@ DEFAULT = {
         'cameraAliases': dict.fromkeys(CAMERAS, ''),
         'cameraLabels': {key: f'Camera {i}' for i, key in enumerate(CAMERAS, 1)},
         'flags': {'sampleReadings': True, 'weatherVideo': False, 'rehearsals': True, 'allowPrivate': False},
+        'val': {'enabled': True, 'scenes': {name: True for name in VAL_SCENES}},
         'ha_url': '',
         'weather': {'enabled':False, 'latitude':None, 'longitude':None, 'identification':'',
                     'temperatureSource':'ha', 'fallback':False},
@@ -98,6 +100,10 @@ def exact(mapping, fields):
 def cleaned(settings, secrets):
     exact(settings, DEFAULT['settings'])
     exact(settings['flags'], FLAGS)
+    exact(settings['val'], ('enabled', 'scenes'))
+    exact(settings['val']['scenes'], VAL_SCENES)
+    if type(settings['val']['enabled']) is not bool or any(type(value) is not bool for value in settings['val']['scenes'].values()):
+        raise ValueError('Val switches must be on or off')
     exact(settings['mapping'], METRICS)
     exact(settings['pageCopy'], SCENES)
     exact(settings['cameraLabels'], CAMERAS)
