@@ -10,7 +10,7 @@ from zipfile import ZIP_DEFLATED, ZipFile
 
 ROOT = Path(__file__).resolve().parents[1]
 SHARED = (
-    'server.py', 'settings.py', 'sources.py', 'weather.py', 'cards.py',
+    'server.py', 'settings.py', 'sources.py', 'weather.py', 'cards.py', 'val.py', 'val-bank.json',
     'relay_client.py', 'ha_signin.py', 'lan_setup.py', 'geocode.py', 'family_month.py', 'daylight.py', 'calendar-requirements.txt',
     'LICENSE',
     'admin/admin.js', 'admin/index.html', 'admin/style.css', 'admin/world.svg',
@@ -97,7 +97,7 @@ def build(output):
         copy_list(SHARED, app/'app')
         copy_list(('Preview HAOS Ingress.command', 'preview_gateway.py', 'START HERE.md', *documents, *COMPANIONS), app.parent)
         archives = []
-        for label, folder in (('Radio Valley Live - Standalone', standalone.parent), ('Radio Valley Live - HAOS Preview', app.parent)):
+        for label, folder in (('Radio Valley Live - Standalone', standalone.parent), ('Radio Valley Live - HAOS Preview', app.parent), ('Radio Valley Live - Offline Demo', static)):
             archive = scratch/(label+'.zip')
             with ZipFile(archive, 'w', compression=ZIP_DEFLATED) as bundle:
                 for file in sorted(folder.rglob('*')):

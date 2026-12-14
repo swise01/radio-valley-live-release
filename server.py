@@ -25,6 +25,7 @@ from lan_setup import Ownership, SETUP_HTML, SETUP_JS, private_address
 from settings import CAMERAS, LABELS, METRICS, SCENES, Store, import_layout, layout_document, video_id
 from geocode import lookup as lookup_address
 from cards import render_card, validate_card
+from val import captions as val_captions
 from sources import CachedSources, entity_picker, entity_state, upstream
 from relay_client import video_from_alias
 from weather import PointWeather, choose_outside
@@ -161,6 +162,7 @@ class App:
             'welcomeText':settings['welcomeText'], 'linkedHA':settings['useHomeAssistant'] and not sample, 'theme':settings['theme'], 'timeFormat':settings['timeFormat'],
             'artwork': ('artwork' if preview else '/artwork') if self.artwork(artwork) else None,
             'scenes':scenes, 'sampleReadings':sample or settings['flags']['sampleReadings'], 'customCards':selected_cards,
+            'val':val_captions(settings, published_scenes),
             'video':settings['video'] if settings['flags']['weatherVideo'] and not guest else '',
             'cards':{key:value for key,value in data.items() if key in published_scenes and key not in ('work','calendar')},
             'calendars':calendar_data, 'familyLayout':settings['familyLayout'], 'familyToday':date.today().isoformat(), 'weather':weather, 'outside':outside,

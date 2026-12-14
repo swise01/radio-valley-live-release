@@ -1,0 +1,197 @@
+{
+  "source": "Val v1.5 ordinary runtime bank; reviewed public page entry captions",
+  "events": {
+    "scene_now": [
+      {
+        "id": "scene_now-001",
+        "text": "The front page of a particularly local paper."
+      },
+      {
+        "id": "scene_now-003",
+        "text": "The station's general assignment desk gets the opening page."
+      },
+      {
+        "id": "scene_now-006",
+        "text": "This is the home edition, without the subscription card."
+      },
+      {
+        "id": "scene_now-008",
+        "text": "A useful view without the four-page editorial."
+      },
+      {
+        "id": "scene_now-010",
+        "text": "A household digest without the glossy insert."
+      },
+      {
+        "id": "scene_now-011",
+        "text": "A survey of the ordinary, in television form."
+      },
+      {
+        "id": "scene_now-014",
+        "text": "The short-form edition of a very local subject."
+      },
+      {
+        "id": "scene_now-015",
+        "text": "A little orientation before the next page of the broadcast."
+      },
+      {
+        "id": "scene_now-021",
+        "text": "The big picture, viewed at a wonderfully domestic scale."
+      },
+      {
+        "id": "scene_now-026",
+        "text": "The rectangle has ambitions beyond merely telling the time."
+      }
+    ],
+    "scene_power": [
+      {
+        "id": "scene_power-001",
+        "text": "Electricity, a subject with an unusually invisible cast."
+      },
+      {
+        "id": "scene_power-002",
+        "text": "The numbers department has a rather conductive specialty."
+      },
+      {
+        "id": "scene_power-004",
+        "text": "The interesting part of electricity is rarely visible to the eye."
+      },
+      {
+        "id": "scene_power-005",
+        "text": "Current affairs, in the most literal sense available."
+      },
+      {
+        "id": "scene_power-007",
+        "text": "The science of sockets deserves a page of its own."
+      },
+      {
+        "id": "scene_power-008",
+        "text": "The electrical story comes with its own vocabulary lesson."
+      },
+      {
+        "id": "scene_power-011",
+        "text": "The current department is not the same as current events."
+      },
+      {
+        "id": "scene_power-012",
+        "text": "A view of the subject behind a great many buttons."
+      },
+      {
+        "id": "scene_power-013",
+        "text": "The power desk is in a rather technical line of business."
+      },
+      {
+        "id": "scene_power-016",
+        "text": "Ohm sweet ohm."
+      },
+      {
+        "id": "scene_power-018",
+        "text": "Current events, with the emphasis on current."
+      },
+      {
+        "id": "scene_power-019",
+        "text": "Electricity is the reason the screen can discuss electricity."
+      }
+    ],
+    "scene_climate": [
+      {
+        "id": "scene_climate-001",
+        "text": "The indoor edition of the atmosphere story."
+      },
+      {
+        "id": "scene_climate-003",
+        "text": "The house has its own chapter of meteorology."
+      },
+      {
+        "id": "scene_climate-004",
+        "text": "Air has a rather interesting professional life indoors."
+      },
+      {
+        "id": "scene_climate-006",
+        "text": "A little atmospheric science without having to go outside."
+      },
+      {
+        "id": "scene_climate-008",
+        "text": "The station has a desk for the weather that lives indoors."
+      },
+      {
+        "id": "scene_climate-009",
+        "text": "A climate feature on the scale of a building."
+      },
+      {
+        "id": "scene_climate-012",
+        "text": "The comfort beat is one of the quiet sciences."
+      },
+      {
+        "id": "scene_climate-014",
+        "text": "A page that takes the atmosphere down to household scale."
+      },
+      {
+        "id": "scene_climate-015",
+        "text": "A little physics in the domestic section of the paper."
+      },
+      {
+        "id": "scene_climate-017",
+        "text": "The house-sized chapter of applied thermodynamics."
+      },
+      {
+        "id": "scene_climate-022",
+        "text": "The great indoors has its own science department."
+      },
+      {
+        "id": "scene_climate-023",
+        "text": "Indoor weather, now with a considerably smaller geographical area."
+      }
+    ],
+    "scene_weather": [
+      {
+        "id": "scene_weather-001",
+        "text": "A feature presentation from the department of looking up."
+      },
+      {
+        "id": "scene_weather-002",
+        "text": "The atmosphere has quite a collection of measurable habits."
+      },
+      {
+        "id": "scene_weather-003",
+        "text": "Meteorology makes a good case for keeping a notebook."
+      },
+      {
+        "id": "scene_weather-004",
+        "text": "A whole branch of science devoted to the view outside."
+      },
+      {
+        "id": "scene_weather-005",
+        "text": "The sky has been making news longer than newspapers."
+      },
+      {
+        "id": "scene_weather-007",
+        "text": "Weather has a larger studio than the rest of the station."
+      },
+      {
+        "id": "scene_weather-009",
+        "text": "A little meteorology, presented without a whiteboard lecture."
+      },
+      {
+        "id": "scene_weather-010",
+        "text": "The sky is a rather ambitious subject for a small screen."
+      },
+      {
+        "id": "scene_weather-011",
+        "text": "An atmosphere is a fairly substantial beat for any reporter."
+      },
+      {
+        "id": "scene_weather-013",
+        "text": "A local chapter in the science of the atmosphere."
+      },
+      {
+        "id": "scene_weather-014",
+        "text": "Meteorology has a rather good view from its office."
+      },
+      {
+        "id": "scene_weather-015",
+        "text": "The weather desk covers a subject bigger than its desk."
+      }
+    ]
+  }
+}
