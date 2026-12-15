@@ -1,8 +1,8 @@
-# Radio Valley Live
+# Radio Valley Live 1.0
 
 A customizable wall calendar and dashboard. Works on its own, with optional Home Assistant integration.
 
-[Try the browser demo](https://swise01.github.io/radio-valley-live-release/) · [Download 1.3](https://github.com/swise01/radio-valley-live-release/releases/tag/v1.3) · [Screenshot gallery](https://swise01.github.io/radio-valley-live-release/gallery.html) · [Linux standalone](#linux-standalone) · [Home Assistant OS](#home-assistant-os)
+[Try the browser demo](https://swise01.github.io/radio-valley-live-release/) · [Download 1.0](https://github.com/swise01/radio-valley-live-release/releases/tag/v1.0) · [Screenshot gallery](https://swise01.github.io/radio-valley-live-release/gallery.html) · [Linux standalone](#linux-standalone) · [Home Assistant OS](#home-assistant-os)
 
 [![Home Assistant optional](docs/badges/home-assistant-optional.svg)](#home-assistant-os)
 
@@ -14,15 +14,15 @@ The wallboard runs as a web page. A small Python service sends readings, calenda
 
 [Open Radio Valley Live in your browser](https://swise01.github.io/radio-valley-live-release/). It uses the real viewer with fictional readings. The demo needs no server, account, sensors, or Home Assistant. Choose **Starter** for included page types or **What’s Possible** for expanded fictional custom layouts. Use the arrows or **Scene** to switch pages, **Hold** to pause, and **Scenario** to preview advisory and watch headers, full-screen warnings, public safety, the silent NWS test, or a service outage and recovery. Optional gentle display motion shifts the normal header and background slightly on larger screens, honors reduced motion, and rests during alerts. It is not a burn-in prevention guarantee. The fictional weather warning previews can play the live Alabama Weather Network feed. It starts muted; use the on-screen switch to hear it. The demo never issues real alerts.
 
-Prefer offline? Download the **Offline Demo** ZIP from [release 1.3](https://github.com/swise01/radio-valley-live-release/releases/tag/v1.3), unzip it, and open **index.html**. Check out the [screenshot gallery](https://swise01.github.io/radio-valley-live-release/gallery.html) for example layouts.
+Prefer offline? Download the **Offline Demo** ZIP from [release 1.0](https://github.com/swise01/radio-valley-live-release/releases/tag/v1.0), unzip it, and open **index.html**. Check out the [screenshot gallery](https://swise01.github.io/radio-valley-live-release/gallery.html) for example layouts.
 
 ![Weather in the updated hosted What’s Possible demo](docs/screenshots/visual-possible-weather.jpg)
 
-The [updated screenshot gallery](docs/gallery.html) separates Starter page types from What’s Possible, the expanded fictional scene examples. The hosted demo previews the new broadcast style; the 1.3 releases remain the current installer downloads.
+The [updated screenshot gallery](docs/gallery.html) separates Starter page types from What’s Possible, the expanded fictional scene examples. The official 1.0 candidate combines the visual identity and standard starter features.
 
-## Download version 1.3
+## Download version 1.0
 
-Get the Linux standalone, manual Home Assistant OS preview, or offline demo ZIP and its SHA-256 checksum from the [version 1.3 release](https://github.com/swise01/radio-valley-live-release/releases/tag/v1.3). In the setup editor, **Display time format** switches between 24-hour time (the default) and 12-hour time with AM/PM. With a saved weather pin and a known timezone, Now and Weather show today’s estimated sunrise and sunset.
+Get the Linux standalone, Home Assistant OS, or offline demo ZIP and its SHA-256 checksum from the [version 1.0 release](https://github.com/swise01/radio-valley-live-release/releases/tag/v1.0). In the setup editor, **Display time format** switches between 24-hour time (the default) and 12-hour time with AM/PM. With a saved weather pin and a known timezone, Now and Weather show today’s estimated sunrise and sunset.
 
 ## NWS alert presentation
 
@@ -51,7 +51,7 @@ For loopback-only review, set `RVL_ADMIN_PASSWORD` interactively and use `python
 
 ## Home Assistant OS
 
-The normal Home Assistant app repository now serves 1.3. Existing installations can update in place after backing up the app and its data; keep the existing repository, app identity, and data volume. See [update and rollback guidance](docs/RELEASE.md). The existing release HAOS Preview ZIP is the same app package.
+Official 1.0 is a clean-install branding reset. Home Assistant uses internal version 1.0.0; the earlier numbered public tests may report a higher numeric version. Do not treat this as a one-click Supervisor update from those tests. See [installation and legacy migration guidance](docs/RELEASE.md).
 
 In Home Assistant OS, open **Settings → Apps → App store → Repositories** and add:
 
@@ -66,7 +66,7 @@ Install **Radio Valley Live**, select **Start**, and choose **Open Web UI**. You
 | Admin and TV preview | **Open Web UI** in Home Assistant | Supervisor-authenticated Ingress on internal port **8099**, with no admin host port. |
 | LAN TV | **http://HA-HOST:8780/** | Read-only Guest viewer. Change the host port for **8780/tcp** in the app’s Network section, or switch off **lan_tv** to disable it. |
 
-Both packages use the same renderer and setup editor. Clean installs, Ingress access, and the read-only LAN viewer were tested on an amd64 Home Assistant OS instance during release review. A populated 1.2.0 → 1.3.0 in-place update also passed on a disposable amd64 Supervisor app, including a save and restart. aarch64 and backup restoration have not been tested.
+Both packages use the same renderer and setup editor. Clean installs, Ingress access, and the read-only LAN viewer were tested on an amd64 Home Assistant OS instance during release review. Earlier numbered tests included a populated in-place Supervisor update; official 1.0 is intended for clean installation. A lower numbered Supervisor migration is not claimed. aarch64 and backup restoration have not been tested.
 
 ## Mac review
 

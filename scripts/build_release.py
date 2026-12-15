@@ -100,10 +100,10 @@ def build(output):
         advanced = scratch/'advanced-val'
         copy_list(('README.md','bank.json','config.example.json','selector.py','test_selector.py','fixture.example.json'), advanced, ROOT/'advanced-val')
         archives = []
-        for label, folder in (('Radio Valley Live 1.4 - Standalone', standalone.parent),
-                              ('Radio Valley Live 1.4 - HAOS Preview', app.parent),
-                              ('Radio Valley Live 1.4 - Offline Demo', static),
-                              ('Radio Valley Live 1.4 - Advanced Val', advanced)):
+        for label, folder in (('Radio Valley Live 1.0 - Standalone', standalone.parent),
+                              ('Radio Valley Live 1.0 - HAOS', app.parent),
+                              ('Radio Valley Live 1.0 - Offline Demo', static),
+                              ('Radio Valley Live 1.0 - Advanced Val', advanced)):
             archive = scratch/(label+'.zip')
             with ZipFile(archive, 'w', compression=ZIP_DEFLATED) as bundle:
                 for file in sorted(folder.rglob('*')):
