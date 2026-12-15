@@ -347,6 +347,7 @@ function render(){
   get('pause').setAttribute('aria-pressed',String(held));
   renderCustom(row,blocked);
   renderMedia(row,kind);
+  if(demo&&typeof renderPossible==="function")renderPossible(row,blocked);
 }
 async function refresh(){
   const id=++loadId;
@@ -419,10 +420,14 @@ if(demo){
   motionControl.onchange=updateMotion;updateMotion();
   function applyDemoMode(mode,initial=false){
     modeControl.value=mode;
+    document.body.dataset.demoMode=mode;
+    if(typeof possiblePools!=="undefined"){state.valPools=mode==="possible"?possiblePools:exampleValPools;const val=get("val-caption");(mode==="possible"?get("possible-rail"):get("scene-summary").parentElement).append(val);state.val={};}
     get('demo-starter').setAttribute('aria-pressed',String(mode==='starter'));
     get('demo-possible').setAttribute('aria-pressed',String(mode==='possible'));
     get('demo-mode-note').textContent=mode==='possible'?'Fictional expanded layouts · custom integration required':'Included page types · live sources and custom cards need setup';
-    state.scenes=demoScenes(mode);selector.replaceChildren(...state.scenes.map(item=>new Option(item.title,item.id)));
+    state.scenes=demoScenes(mode);
+    if(mode==="possible"&&typeof possibleTitles!=="undefined")state.scenes=state.scenes.map(row=>({...row,title:possibleTitles[row.id],eyebrow:"Expanded broadcast · fictional data",summary:"Sample integration · illustrative readings only"}));
+    selector.replaceChildren(...state.scenes.map(item=>new Option(item.title,item.id)));
     if(!initial){const next=state.scenes.some(item=>item.id===active)?active:state.scenes[0].id;select(next,true);}
   }
   applyDemoMode(demoQuery.get('mode')==='possible'?'possible':'starter',true);
