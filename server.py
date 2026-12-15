@@ -62,6 +62,7 @@ class App:
         self.lock = Lock()
         self.rehearsal = None
         self.sign_in = None
+        self.device_preview = None
 
     def session(self, key):
         with self.lock:
@@ -331,6 +332,7 @@ class Handler(BaseHTTPRequestHandler):
                 'revision':document['revision'], 'settings':document['settings'],
                 'configured':{key:bool(value) for key,value in document['secrets'].items()},
                 'haSignIn':app.sign_in.status(document['settings']['ha_url']) if app.sign_in and role=='admin' else None,
+                'devicePreview':app.device_preview is not None,
                 'csrf':app.csrf, 'viewer':self.ingress_path()+'/preview/' if role=='ingress' else self.server.viewer_url, 'labels':LABELS, 'metrics':{key:value[1] for key,value in METRICS.items()},
             })
         if admin and path=='/api/entities':
@@ -481,6 +483,15 @@ class Handler(BaseHTTPRequestHandler):
                 })
             if path=='/api/home-assistant/disconnect' and self.server.role=='admin' and app.sign_in:
                 return self.json_response(200,{'revoked':app.sign_in.disconnect()})
+            if path=='/api/device-preview' and app.device_preview:
+                from device_fixtures import handle_preview
+                try:
+                    result=handle_preview(app.device_preview,data,app.store.snapshot()['settings']['mapping'])
+                    return self.json_response(200,result)
+                except PermissionError:
+                    return self.json_response(403,{'error':'Fictional connection unavailable or registry permission denied. No discovery data returned.'})
+                except ValueError as error:
+                    return self.json_response(400,{'error':str(error)})
             if path=='/api/card-preview':
                 row=validate_card(data['card'],SCENES)
                 if data.get('sample') is True:
@@ -494,6 +505,8 @@ class Handler(BaseHTTPRequestHandler):
                 finally:
                     app.admin_sources.release()
             if path=='/api/geocode-address':
+                if app.device_preview:
+                    return self.json_response(403,{'error':'Address lookup is disabled in the fictional device preview.'})
                 if not app.geocoder.acquire(blocking=False):
                     return self.json_response(429,{'error':'An address lookup is already running.'})
                 try:
@@ -509,6 +522,11 @@ class Handler(BaseHTTPRequestHandler):
                 candidate=import_layout(data,document['settings'],document['secrets'])
                 return self.json_response(200,{'settings':candidate})
             if path == '/api/settings':
+                if app.device_preview:
+                    from device_fixtures import local_only
+                    document=app.store.snapshot()
+                    if not local_only(data['settings'],document['secrets'] | data['secrets']):
+                        return self.json_response(403,{'error':'Use a separate normal installation for live connections, video or weather. This preview is fictional only.'})
                 try:
                     data['settings']['video']=video_id(data['settings'].get('video',''))
                     data['settings']['warningVideo']=video_id(data['settings'].get('warningVideo',''))
@@ -548,10 +566,13 @@ def serve(*, gateway=INGRESS_GATEWAY):
     parser.add_argument('--disable-ha-sign-in',action='store_true',help='Use only manual Home Assistant tokens in standalone admin')
     parser.add_argument('--relay-socket', help='Private go2rtc Unix socket')
     parser.add_argument('--secure-viewer-cookies', action='store_true', help='Required when household viewing is served over HTTPS')
+    parser.add_argument('--device-preview',action='store_true',help='Fictional-only device wizard on loopback standalone admin')
     args = parser.parse_args()
     password = os.environ.pop('RVL_ADMIN_PASSWORD','')
     ingress=args.launch_mode=='ingress'
     lan=args.lan_address
+    if args.device_preview and (ingress or lan or args.viewer_host!='127.0.0.1' or args.relay_socket):
+        parser.error('Use the dedicated local ingress preview for the fictional wizard.')
     if args.lan_https and not lan:
         parser.error('--lan-https requires --lan-address')
     if lan:
@@ -571,7 +592,14 @@ def serve(*, gateway=INGRESS_GATEWAY):
     if viewer_password and args.viewer_host not in ('127.0.0.1','localhost') and not args.secure_viewer_cookies:
         parser.error('Use protected HTTPS and secure viewer cookies for off-host household viewing')
     app = App(args.data,password,viewer_password if not ingress else '',args.relay_socket,args.secure_viewer_cookies,args.artwork_config)
-    if not ingress and not lan and not args.disable_ha_sign_in and f'127.0.0.1:{args.admin_port}'==SIGN_IN_HOST:
+    if args.device_preview:
+        from device_profiles import PreviewStore
+        from device_fixtures import local_only
+        document=app.store.snapshot()
+        if not local_only(document['settings'],document['secrets']):
+            parser.error('Device preview requires a separate fixture data directory with no live sources.')
+        app.device_preview=PreviewStore(app.store.directory/'device-preview.json')
+    if not args.device_preview and not ingress and not lan and not args.disable_ha_sign_in and f'127.0.0.1:{args.admin_port}'==SIGN_IN_HOST:
         try:
             app.sign_in = SignIn(app.store)
         except (ValueError, OSError, TypeError, KeyError):

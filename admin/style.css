@@ -70,3 +70,9 @@ button,input,select{border-color:#7d9cb3;background:#0a2135;color:var(--text)}
 button#save{background:#1a5377}
 :focus-visible{outline:3px solid #a4e8ff;outline-offset:2px}
 @media(max-width:550px){.claim-masthead{margin:12px}.admin-masthead h1{padding-left:32px}.admin-mark{font-size:24px}.admin-masthead{padding:14px}}
+
+.device-fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:10px;margin-block:12px}
+.device-field{display:grid;gap:6px;padding:12px;border:1px solid #6b8299;border-radius:8px;background:rgba(12,27,47,.65)}
+.device-field p{margin:0}
+.device-field-status{font-weight:700;color:#f8db8e}
+.device-field select{width:100%;min-width:0}

@@ -73,6 +73,28 @@
     <p id="ha-sign-in-state" role="status"></p>
     <div id="mapping"></div>
   </fieldset>
+  <fieldset id="device-preview" hidden><legend>Add device · preview</legend>
+    <p><strong>Fictional Home Assistant connection.</strong> Try automatic device selection and review the proposed readings. No connection, device commands, page changes or real mappings are made.</p>
+    <div class="actions">
+      <label>Device type <select id="device-type"><option value="roborock">Roborock · Robot Care</option><option value="tempest">Tempest · Weather station</option></select></label>
+      <label>Fictional scenario <select id="device-scenario"><option value="mixed">Multiple devices / same names</option><option value="single">One robot and one station</option><option value="renamed">Renamed entity</option><option value="no_dock">No dock</option><option value="ambiguous_dock">Unlinked docks</option><option value="denied">Permission denied</option><option value="disconnected">Disconnected</option><option value="other_account">Different fixture account</option></select></label>
+      <button type="button" id="device-discover">Add device / discover</button>
+    </div>
+    <div id="device-selection" hidden>
+      <label>Choose integration and device <select id="device-choice"></select></label>
+      <p id="device-source-note"></p>
+      <button type="button" id="device-review">Review readings</button>
+      <button type="button" id="device-new" hidden>Start a new preview plan for this device</button>
+    </div>
+    <div id="device-plan" hidden>
+      <h3 id="device-plan-title"></h3>
+      <div id="device-dock-panel" hidden><label>Dock association <select id="device-dock"></select></label><p id="device-dock-status"></p></div>
+      <p>Found · Optional not available · Needs choice. Choose an eligible entity or skip a field. Existing manual weather mappings are never replaced.</p>
+      <div id="device-fields" class="device-fields"></div>
+      <button id="device-save" type="button">Save fictional preview plan</button>
+    </div>
+    <p id="device-status" aria-live="polite" role="status"></p>
+  </fieldset>
   <fieldset><legend>Branding</legend>
     <label>Station name <input id="brand" maxlength="60" required></label>
     <label>Welcome wording <input id="welcomeText" maxlength="140"></label>

@@ -187,6 +187,7 @@ function drawHaConnection(){
 }
 function draw(){
   const {settings}=model;
+  get('device-preview').hidden=!model.devicePreview;
   for(const key of ['brand','welcomeText','theme','artwork','ha_url'])get(key).value=settings[key];
   get('video').value=settings.video?'https://www.youtube.com/watch?v='+settings.video:'';
   get('warningVideo').value=settings.warningVideo?'https://www.youtube.com/watch?v='+settings.warningVideo:'';
@@ -470,3 +471,83 @@ load().then(()=>{
     get('ha-sign-in-state').textContent='Home Assistant sign-in wasn’t completed. Try again or choose Enter a Home Assistant token.';
   }
 }).catch(error=>get('status').textContent=error.message);
+
+// Fictional, explicitly enabled wizard. It can never write the existing settings form.
+let deviceChoices=[], deviceOverrides={}, devicePlan=null, deviceNew=false, deviceDock=null;
+const deviceStatus=()=>get('device-status');
+function previewPayload(action){
+  const selection=deviceChoices[Number(get('device-choice').value)];
+  return {action,profile:get('device-type').value,scenario:get('device-scenario').value,
+          selection,dock:deviceDock,overrides:deviceOverrides,new:deviceNew};
+}
+function clearDevicePlan(){
+  deviceChoices=[];deviceOverrides={};devicePlan=null;deviceNew=false;deviceDock=null;
+  get('device-selection').hidden=true;get('device-plan').hidden=true;get('device-new').hidden=true;
+  get('device-fields').replaceChildren();
+}
+async function discoverDevices(){
+  clearDevicePlan();deviceStatus().textContent='Reading fictional registries…';
+  try{
+    const result=await request('/api/device-preview',previewPayload('discover'));
+    deviceChoices=result.devices;
+    if(!deviceChoices.length){deviceStatus().textContent='No eligible device found.';return;}
+    const select=get('device-choice');
+    select.replaceChildren(...deviceChoices.map((d,i)=>new Option(d.label,String(i))));
+    const matched=deviceChoices.findIndex(d=>result.saved&&['device','platform','config'].every(k=>d[k]===result.saved[k]));
+    if(matched>=0&&result.savedAccountMatches)select.value=String(matched);
+    else if(result.savedPresent){get('device-new').hidden=false;}
+    get('device-selection').hidden=false;
+    get('device-source-note').textContent=get('device-type').value==='tempest'?
+      'Local and Cloud sources are separate. Choose one source for one station; they are not merged by their name. NWS forecast and alerts remain unchanged.':
+      'Pick a robot. A dock is matched automatically only by a unique registry relationship.';
+    deviceStatus().textContent=result.devices.length+' eligible fictional device'+(result.devices.length===1?'':'s')+'.';
+    if(result.devices.length===1&&!result.savedPresent)await reviewDevice();
+  }catch(error){clearDevicePlan();deviceStatus().textContent=error.message;}
+}
+async function reviewDevice(action='plan'){
+  get('device-plan').hidden=true;
+  get('device-fields').replaceChildren();
+  deviceStatus().textContent='Reviewing fictional readings…';
+  try{
+    devicePlan=await request('/api/device-preview',previewPayload(action));
+    renderDevicePlan(devicePlan);
+    deviceStatus().textContent=action==='save'?'Fictional plan saved separately. Your real settings and wallboard are unchanged.':'Review the proposals, then save the fictional plan if you choose.';
+    if(action==='save'){deviceNew=false;deviceOverrides={};}
+  }catch(error){
+    devicePlan=null;get('device-plan').hidden=true;
+    get('device-new').hidden=false;
+    deviceStatus().textContent=error.message;
+  }
+}
+function renderDevicePlan(plan){
+  get('device-plan-title').textContent=plan.profile==='roborock'?'Robot Care · Review':'Tempest · Review';
+  get('device-dock-panel').hidden=plan.profile!=='roborock';
+  const dock=get('device-dock');
+  dock.replaceChildren(new Option('Automatic (exact registry link only)',''),new Option('No dock','none'),
+    ...plan.docks.map(d=>new Option(d.label+(d.linked?' · exact link':''),d.id)));
+  dock.value=plan.dock_choice||'';
+  get('device-dock-status').textContent=plan.dockStatus+(plan.dock?' · '+plan.docks.find(d=>d.id===plan.dock).label:'');
+  get('device-fields').replaceChildren(...plan.fields.map(f=>{
+    const card=node('article');card.className='device-field';
+    const title=node('strong',f.label),status=node('span',f.status);status.className='device-field-status';
+    const reading=node('p',f.manualKept?'Existing manual mapping kept.':
+      f.mapDeferred?'Image delivery is not part of this preview.':
+      f.reading?String(f.reading.value)+(f.reading.unit?' '+f.reading.unit:''):'No verified current value.');
+    const picker=node('select');picker.setAttribute('aria-label',f.label+' mapping');
+    picker.replaceChildren(new Option('Choose automatically / keep saved',''),new Option('Skip this field','skip'),
+      ...f.options.map(o=>new Option(o.entity,o.key)));
+    picker.value=f.selected;
+    picker.disabled=f.manualKept;
+    picker.onchange=()=>{if(picker.value)deviceOverrides[f.key]=picker.value;else delete deviceOverrides[f.key];};
+    card.append(title,status,reading,picker);
+    return card;
+  }));
+  get('device-plan').hidden=false;
+}
+get('device-discover').onclick=discoverDevices;
+get('device-review').onclick=()=>reviewDevice();
+get('device-save').onclick=()=>reviewDevice('save');
+get('device-new').onclick=()=>{deviceNew=true;deviceOverrides={};deviceDock=null;reviewDevice();};
+get('device-choice').onchange=()=>{deviceOverrides={};deviceDock=null;deviceNew=false;get('device-plan').hidden=true;get('device-new').hidden=false;};
+get('device-dock').onchange=e=>{deviceDock=e.target.value||null;deviceOverrides={};reviewDevice();};
+for(const id of ['device-type','device-scenario'])get(id).onchange=()=>{clearDevicePlan();deviceStatus().textContent='Select Add device / discover to load the fictional registry.';};

@@ -1,4 +1,5 @@
 """Loopback owner preview of the HAOS app. No Supervisor or real source connection."""
+from argparse import ArgumentParser
 from http.client import HTTPConnection
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
@@ -62,8 +63,15 @@ class LoopbackGateway(BaseHTTPRequestHandler):
 
 
 def main():
+    parser=ArgumentParser()
+    parser.add_argument('--device-preview',action='store_true')
+    parser.add_argument('--port',type=int,default=8791)
+    args=parser.parse_args()
     with TemporaryDirectory(prefix='rvl-local-ingress-') as folder:
         app=App(Path(folder),'','',None,False)
+        if args.device_preview:
+            from device_profiles import PreviewStore
+            app.device_preview=PreviewStore(app.store.directory/'device-preview.json')
         config=app.store.snapshot()['settings']
         config['customCards']=[
             {'id':'a'*32,'title':'Solar export','entity':'sensor.example_export','scene':'now',
@@ -72,7 +80,7 @@ def main():
              'mode':'status','width':'normal','enabled':True,'guest':False},
         ]
         app.store.update(0,config,{})
-        with ThreadingHTTPServer(('127.0.0.1',0),Handler) as backend, ThreadingHTTPServer(('127.0.0.1',8791),LoopbackGateway) as gateway:
+        with ThreadingHTTPServer(('127.0.0.1',0),Handler) as backend, ThreadingHTTPServer(('127.0.0.1',args.port),LoopbackGateway) as gateway:
             backend.role='ingress'
             backend.gateway='127.0.0.1'
             backend.app=app
