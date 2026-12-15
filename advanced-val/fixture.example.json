@@ -1,0 +1,26 @@
+{
+  "scene": "comfort",
+  "cue": "single_climate_action_cooling",
+  "facts": {
+    "fresh": true,
+    "verified": true,
+    "eligible": true,
+    "mapping_confirmed": true,
+    "publication_approved": true,
+    "scene_eligible": true,
+    "event_climate_action_cooling": true,
+    "guest": false,
+    "alert_active": false,
+    "test_active": false,
+    "stale_or_unknown": false,
+    "offline": false,
+    "privacy_block": false,
+    "urgent_action": false,
+    "replay": false,
+    "event": "climate_action_cooling",
+    "observed_at": 1000,
+    "max_age_seconds": 60
+  },
+  "now": 1030,
+  "occurrence": "fictional-visit-1"
+}

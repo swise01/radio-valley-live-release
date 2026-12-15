@@ -14,11 +14,11 @@ SHARED = (
     'relay_client.py', 'ha_signin.py', 'lan_setup.py', 'geocode.py', 'family_month.py', 'daylight.py', 'calendar-requirements.txt',
     'LICENSE',
     'admin/admin.js', 'admin/index.html', 'admin/style.css', 'admin/world.svg',
-    'viewer/index.html', 'viewer/demo.html', 'viewer/style.css', 'viewer/viewer.js',
+    'viewer/index.html', 'viewer/demo.html', 'viewer/style.css', 'viewer/viewer.js', 'viewer/val-visit.js',
     'viewer/fixtures.js', 'viewer/example-cards.js', 'viewer/family-month.js',
     'viewer/family-month.css',
 )
-DEMO = ('style.css', 'viewer.js', 'fixtures.js', 'example-cards.js', 'family-month.js', 'family-month.css')
+DEMO = ('style.css', 'viewer.js', 'val-visit.js', 'fixtures.js', 'example-cards.js', 'family-month.js', 'family-month.css')
 GALLERY = ('gallery.html', 'gallery.css', 'showcase.html', 'showcase.js', 'showcase.css')
 GUIDES = ('CONNECTED_SETUP.md', 'CUSTOMIZE_WITH_CODEX.md', 'HOME_ASSISTANT.md', 'RELEASE.md')
 COMPANIONS = (
@@ -91,15 +91,18 @@ def build(output):
         (static/'.nojekyll').touch()
         approved_copy(ROOT/'LICENSE', static/'LICENSE')
         standalone = scratch/'standalone'/'Radio Valley Live'
-        app = scratch/'haos'/'radio_valley_live_rc'
+        app = scratch/'haos'/'radio_valley_live'
         copy_list(('README.md', 'docs/badges/home-assistant-optional.svg', 'Start Radio Valley.command', 'Start Radio Valley LAN.sh', 'Install Radio Valley LAN Service.sh', *SHARED, *documents, *COMPANIONS), standalone)
         copy_list(HAOS, app, ROOT/'haos-app')
         copy_list(SHARED, app/'app')
         copy_list(('Preview HAOS Ingress.command', 'preview_gateway.py', 'START HERE.md', *documents, *COMPANIONS), app.parent)
+        advanced = scratch/'advanced-val'
+        copy_list(('README.md','bank.json','config.example.json','selector.py','test_selector.py','fixture.example.json'), advanced, ROOT/'advanced-val')
         archives = []
-        for label, folder in (('Radio Valley Live 1.2.0-rc.1 - Standalone', standalone.parent),
-                              ('Radio Valley Live 1.2.0-rc.1 - HAOS RC', app.parent),
-                              ('Radio Valley Live 1.2.0-rc.1 - Offline Demo', static)):
+        for label, folder in (('Radio Valley Live 1.2.0 - Standalone', standalone.parent),
+                              ('Radio Valley Live 1.2.0 - HAOS', app.parent),
+                              ('Radio Valley Live 1.2.0 - Offline Demo', static),
+                              ('Radio Valley Live 1.2.0 - Advanced Val', advanced)):
             archive = scratch/(label+'.zip')
             with ZipFile(archive, 'w', compression=ZIP_DEFLATED) as bundle:
                 for file in sorted(folder.rglob('*')):

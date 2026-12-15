@@ -1,0 +1,10 @@
+const assert=require('node:assert/strict');
+const {newValVisit,visitCaption}=require('./viewer/val-visit.js');
+let visit=newValVisit(); const a={id:'a',text:'a'},b={id:'b',text:'b'};
+assert.deepEqual(visitCaption(visit,a,true),a);
+for(let i=0;i<10;i++)assert.deepEqual(visitCaption(visit,b,true),a);
+assert.equal(visitCaption(visit,null,false),null);
+assert.equal(visitCaption(visit,b,true),null);
+visit=newValVisit();assert.deepEqual(visitCaption(visit,b,true),b);
+visit=newValVisit();assert.equal(visitCaption(visit,null,false),null);assert.equal(visitCaption(visit,a,true),null);
+console.log('Visit pin, suppression latch and fresh visit passed');

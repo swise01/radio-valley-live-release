@@ -33,7 +33,7 @@ from ha_signin import SignIn, HOST as SIGN_IN_HOST, CALLBACK as SIGN_IN_CALLBACK
 
 ROOT = Path(__file__).resolve().parent
 STATIC = {
-    'viewer': {'/':'index.html','/style.css':'style.css','/fixtures.js':'fixtures.js','/example-cards.js':'example-cards.js','/viewer.js':'viewer.js','/family-month.js':'family-month.js','/family-month.css':'family-month.css'},
+    'viewer': {'/':'index.html','/style.css':'style.css','/fixtures.js':'fixtures.js','/example-cards.js':'example-cards.js','/viewer.js':'viewer.js','/val-visit.js':'val-visit.js','/family-month.js':'family-month.js','/family-month.css':'family-month.css'},
     'admin': {'/':'index.html','/style.css':'style.css','/admin.js':'admin.js','/world.svg':'world.svg'},
 }
 SESSION_SECONDS = 8 * 60 * 60

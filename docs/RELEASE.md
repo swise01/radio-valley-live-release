@@ -1,6 +1,6 @@
-# 1.2.0-rc.1 preview
+# 1.2.0 release
 
-Use the RC release ZIPs for this preview. The Home Assistant RC folder is `radio_valley_live_rc` and installs as a separate local app; the normal `#haos` repository remains on stable 1.1.0. The candidate demo and screenshots use fictional data. This RC was exercised through a simulated ingress and local LAN viewer; a physical Home Assistant installation and TV display have not been tested. The verified scope below describes earlier starter checks.
+Use the stable standalone/HAOS ZIPs, offline demo, or separate optional Advanced Val ZIP. Back up the settings file and installed app before upgrade; restore both for rollback to 1.1.0. The normal HAOS app slug is `radio_valley_live`.
 
 # Build and verify
 

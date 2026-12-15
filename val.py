@@ -1,68 +1,37 @@
-"""Bind reviewed public scene captions to fresh or fictional starter data."""
+"""Offline public page commentary, independent of household entity mappings."""
 import hashlib
 import json
 import math
-from datetime import date, datetime, timezone
+from datetime import date
 from pathlib import Path
 
 SCENE_EVENTS = {'now': 'scene_now', 'power': 'scene_power',
-                'comfort': 'scene_climate', 'weather': 'scene_weather'}
-METRIC_UNITS = {'now': {'Indoor': ('°F', '°C'), 'Demand': ('W', 'kW')},
-                'power': {'Demand': ('W', 'kW'), 'Energy today': ('Wh', 'kWh')},
-                'comfort': {'Indoor': ('°F', '°C')}}
+                'comfort': 'scene_climate', 'weather': 'scene_weather', 'backup': 'scene_ups'}
 
 
 def evidence(settings, data, weather, *, outside=None, sample=False):
-    if not isinstance(data, dict) or not isinstance(weather, dict):
+    if not isinstance(weather, dict):
         return {}
     if settings['weather']['enabled'] and not sample:
         alerts = weather.get('alerts')
-        if (not isinstance(alerts, dict) or alerts.get('status') != 'live' or
-                not isinstance(alerts.get('value'), list) or alerts['value']):
+        if (weather.get('coverage') != 'verified' or not isinstance(alerts, dict) or
+                alerts.get('status') != 'live' or alerts.get('value') != []):
             return {}
-    if sample or (not settings['useHomeAssistant'] and settings['flags']['sampleReadings']):
-        return {scene: 'sample' for scene in SCENE_EVENTS
-                if sample or scene != 'weather' or not settings['weather']['enabled']}
-
-    def live_cards(scene):
-        rows = data.get(scene)
-        if not isinstance(rows, list) or not rows:
-            return False
-        for row in rows:
-            if (not isinstance(row, (list, tuple)) or len(row) != 3 or
-                    not all(isinstance(value, str) and value for value in row) or
-                    row[2] != 'Home Assistant'):
-                return False
-            try:
-                value, unit = row[1].rsplit(' ', 1)
-                if unit not in METRIC_UNITS[scene].get(row[0], ()) or not math.isfinite(float(value)):
-                    return False
-            except (KeyError, ValueError):
-                return False
-        return True
-
-    ready = {scene: 'live' for scene in ('now', 'power', 'comfort') if live_cards(scene)}
-    if isinstance(outside, dict):
-        try:
-            stamp = datetime.fromisoformat(outside['at'])
-            source = outside['source']
-            age = (datetime.now(timezone.utc) - stamp).total_seconds()
-            limit = 900 if source.startswith('Home Assistant outside sensor') else 5400 if source.startswith('Nearby NWS station ') else -1
-            if (stamp.tzinfo and 0 <= age <= limit and outside['unit'] in ('°F', '°C') and
-                    type(outside['value']) in (int, float) and math.isfinite(outside['value'])):
-                ready['now'] = 'live'
-        except (AttributeError, KeyError, TypeError, ValueError):
-            pass
-    forecast = weather.get('forecast')
-    if (settings['weather']['enabled'] and weather.get('coverage') == 'verified' and
-            isinstance(forecast, dict) and
-            forecast.get('status') == 'live' and isinstance(forecast.get('value'), list) and
-            forecast['value'] and all(isinstance(row, dict) and
-            row.get('source') == 'NWS point forecast' and
-            row.get('unit') in ('°F', '°C') and
-            type(row.get('value')) in (int, float) and math.isfinite(row['value'])
-            for row in forecast['value'])):
-        ready['weather'] = 'live'
+    fictional = sample or (not settings['useHomeAssistant'] and settings['flags']['sampleReadings'])
+    ready = {scene: 'sample' if fictional else 'neutral' for scene in SCENE_EVENTS if scene != 'backup'}
+    if settings['weather']['enabled'] and not sample:
+        forecast = weather.get('forecast')
+        if (not isinstance(forecast, dict) or forecast.get('status') != 'live' or
+                not isinstance(forecast.get('value'), list) or not forecast['value'] or
+                not all(isinstance(row, dict) and row.get('source') == 'NWS point forecast' and
+                        row.get('unit') in ('°F', '°C') and type(row.get('value')) in (int,float) and
+                        math.isfinite(row['value']) for row in forecast['value'])):
+            ready.pop('weather', None)
+        else:
+            ready['weather'] = 'neutral'
+    # A live backup page cannot establish all-unit normal status from the starter's readings.
+    if fictional:
+        ready['backup'] = 'sample'
     return ready
 
 
@@ -76,11 +45,13 @@ def captions(settings, scenes, ready, today=None):
     day = today or date.today().isoformat()
     result = {}
     for scene in scenes:
-        if ready.get(scene) not in ('live', 'sample') or not settings['val']['scenes'].get(scene):
+        if ready.get(scene) not in ('neutral', 'sample') or not settings['val']['scenes'].get(scene):
             continue
         key = SCENE_EVENTS.get(scene)
+        if not key:
+            continue
         lines = bank.get(key)
-        if not key or not isinstance(lines, list) or not lines:
+        if not isinstance(lines, list) or not lines:
             continue
         prefixes = (key + '-', 'val16.single_' + key + '.', 'val20.single_' + key + '.')
         valid = [row for row in lines if isinstance(row, dict) and

@@ -1,0 +1,1874 @@
+{
+  "version": 1,
+  "cues": {
+    "single_climate_action_cooling": {
+      "scene": "comfort",
+      "target": "climate_action_cooling",
+      "required_true": [
+        "scene_eligible",
+        "event_climate_action_cooling"
+      ],
+      "required_false": [
+        "guest",
+        "alert_active",
+        "test_active",
+        "stale_or_unknown",
+        "offline",
+        "privacy_block",
+        "urgent_action",
+        "replay"
+      ],
+      "eligibility": "Current thermostat action explicitly cooling; no temperature, comfort, equipment type, efficiency or completion claim.",
+      "lines": [
+        {
+          "id": "val16.single_climate_action_cooling.001",
+          "text": "The thermostat's on the cooling beat. Very sensible job description."
+        },
+        {
+          "id": "val16.single_climate_action_cooling.002",
+          "text": "And now the part of comfort that involves moving heat elsewhere."
+        },
+        {
+          "id": "val16.single_climate_action_cooling.003",
+          "text": "The cooling department has a better idea of what to do than I do."
+        },
+        {
+          "id": "val16.single_climate_action_cooling.005",
+          "text": "The thermostat's got a job. I'll try not to narrate it to death."
+        },
+        {
+          "id": "val16.single_climate_action_cooling.006",
+          "text": "A little climate control, quite a lot of engineering behind it."
+        },
+        {
+          "id": "val16.single_climate_action_cooling.008",
+          "text": "The cooling system has a much more literal definition of chilling out."
+        },
+        {
+          "id": "val16.single_climate_action_cooling.009",
+          "text": "Now that's what I call a cool customer."
+        },
+        {
+          "id": "val16.single_climate_action_cooling.011",
+          "text": "A little cooling underway. Modern life has its perks."
+        },
+        {
+          "id": "val16.single_climate_action_cooling.012",
+          "text": "The climate system is doing something I've never managed: playing it cool."
+        },
+        {
+          "id": "val20.single_climate_action_cooling.001",
+          "text": "I was going to tell an air-conditioning joke, but I don't want to blow it."
+        },
+        {
+          "id": "val20.single_climate_action_cooling.002",
+          "text": "And now the department dedicated to making things a bit less warm."
+        },
+        {
+          "id": "val20.single_climate_action_cooling.003",
+          "text": "Climate control. Possibly the best thing anyone ever put on a wall."
+        },
+        {
+          "id": "val20.single_climate_action_cooling.004",
+          "text": "The cooling desk gets a turn with the microphone."
+        }
+      ]
+    },
+    "single_climate_action_heating": {
+      "scene": "comfort",
+      "target": "climate_action_heating",
+      "required_true": [
+        "scene_eligible",
+        "event_climate_action_heating"
+      ],
+      "required_false": [
+        "guest",
+        "alert_active",
+        "test_active",
+        "stale_or_unknown",
+        "offline",
+        "privacy_block",
+        "urgent_action",
+        "replay"
+      ],
+      "eligibility": "Current thermostat action explicitly heating; no temperature, comfort, equipment type, efficiency or completion claim.",
+      "lines": [
+        {
+          "id": "val16.single_climate_action_heating.001",
+          "text": "The thermostat has called in the warm side of the business."
+        },
+        {
+          "id": "val16.single_climate_action_heating.002",
+          "text": "Heating is a pretty good answer to the question the thermostat asked."
+        },
+        {
+          "id": "val16.single_climate_action_heating.003",
+          "text": "The heating equipment has a more useful job than my commentary."
+        },
+        {
+          "id": "val16.single_climate_action_heating.004",
+          "text": "And now a warm word from the climate department, quite literally."
+        },
+        {
+          "id": "val16.single_climate_action_heating.006",
+          "text": "Heat is getting its turn on the indoor news."
+        },
+        {
+          "id": "val16.single_climate_action_heating.007",
+          "text": "The heating desk is on the job. No pep talk from me required."
+        },
+        {
+          "id": "val16.single_climate_action_heating.009",
+          "text": "The heating's on. That's a warm welcome if ever I heard one."
+        },
+        {
+          "id": "val16.single_climate_action_heating.010",
+          "text": "At last, some news with a little warmth to it."
+        },
+        {
+          "id": "val16.single_climate_action_heating.011",
+          "text": "Heating underway. I won't be making a heated argument about it."
+        },
+        {
+          "id": "val20.single_climate_action_heating.001",
+          "text": "Heating. One of the very few departments where being warm and fuzzy is a job description."
+        },
+        {
+          "id": "val20.single_climate_action_heating.002",
+          "text": "The thermostat is in the business of adding a little warmth."
+        },
+        {
+          "id": "val20.single_climate_action_heating.003",
+          "text": "The heating desk is officially on assignment."
+        },
+        {
+          "id": "val20.single_climate_action_heating.004",
+          "text": "The word warm is getting a bit of practical attention."
+        },
+        {
+          "id": "val20.single_climate_action_heating.005",
+          "text": "We're doing the heating part of the climate show at present."
+        }
+      ]
+    },
+    "single_climate_action_fan": {
+      "scene": "comfort",
+      "target": "climate_action_fan",
+      "required_true": [
+        "scene_eligible",
+        "event_climate_action_fan"
+      ],
+      "required_false": [
+        "guest",
+        "alert_active",
+        "test_active",
+        "stale_or_unknown",
+        "offline",
+        "privacy_block",
+        "urgent_action",
+        "replay"
+      ],
+      "eligibility": "Current thermostat action explicitly fan; no temperature, comfort, equipment type, efficiency or completion claim.",
+      "lines": [
+        {
+          "id": "val16.single_climate_action_fan.001",
+          "text": "The climate fan is on the job. At least somebody has a following."
+        },
+        {
+          "id": "val16.single_climate_action_fan.002",
+          "text": "The fan gets a turn on the show, in every sense of the word."
+        },
+        {
+          "id": "val16.single_climate_action_fan.003",
+          "text": "I'm a fan of the fan. Good grief, that was a bad one."
+        },
+        {
+          "id": "val16.single_climate_action_fan.004",
+          "text": "The climate fan has an admirably direct career path."
+        },
+        {
+          "id": "val16.single_climate_action_fan.005",
+          "text": "The fan department isn't taking requests for autographs."
+        },
+        {
+          "id": "val16.single_climate_action_fan.006",
+          "text": "It's a fan, and yes, I am going to make that joke."
+        },
+        {
+          "id": "val16.single_climate_action_fan.007",
+          "text": "The thermostat has given the fan its moment in the spotlight."
+        },
+        {
+          "id": "val20.single_climate_action_fan.001",
+          "text": "Finally, a fan that doesn't demand an autograph."
+        },
+        {
+          "id": "val20.single_climate_action_fan.003",
+          "text": "Our climate desk has a fan on staff, which is more than I can say for my jokes."
+        },
+        {
+          "id": "val20.single_climate_action_fan.004",
+          "text": "The thermostat is reporting fan mode. A little applause seems excessive."
+        },
+        {
+          "id": "val20.single_climate_action_fan.005",
+          "text": "A fan edition of the climate report. Please remain seated."
+        }
+      ]
+    },
+    "single_climate_inside_cooler": {
+      "scene": "comfort",
+      "target": "climate_inside_cooler",
+      "required_true": [
+        "scene_eligible",
+        "event_climate_inside_cooler"
+      ],
+      "required_false": [
+        "guest",
+        "alert_active",
+        "test_active",
+        "stale_or_unknown",
+        "offline",
+        "privacy_block",
+        "urgent_action",
+        "replay"
+      ],
+      "eligibility": "Fresh comparable indoor reading strictly cooler than outside; no cause or comfort judgment.",
+      "lines": [
+        {
+          "id": "val16.single_climate_inside_cooler.001",
+          "text": "Outside and inside are apparently not reading the same script."
+        },
+        {
+          "id": "val16.single_climate_inside_cooler.002",
+          "text": "The house is the cooler customer in this particular comparison."
+        },
+        {
+          "id": "val16.single_climate_inside_cooler.003",
+          "text": "There's a little more cool to be found indoors right now."
+        },
+        {
+          "id": "val20.single_climate_inside_cooler.001",
+          "text": "The indoors is winning the cool contest at the moment."
+        }
+      ]
+    },
+    "single_climate_inside_warmer": {
+      "scene": "comfort",
+      "target": "climate_inside_warmer",
+      "required_true": [
+        "scene_eligible",
+        "event_climate_inside_warmer"
+      ],
+      "required_false": [
+        "guest",
+        "alert_active",
+        "test_active",
+        "stale_or_unknown",
+        "offline",
+        "privacy_block",
+        "urgent_action",
+        "replay"
+      ],
+      "eligibility": "Fresh comparable indoor reading strictly warmer than outside; no cause or comfort judgment.",
+      "lines": [
+        {
+          "id": "val16.single_climate_inside_warmer.001",
+          "text": "Well, there's a bit more warmth on the indoor side of the comparison."
+        },
+        {
+          "id": "val16.single_climate_inside_warmer.003",
+          "text": "Inside has the warmer number. Nice little arrangement."
+        },
+        {
+          "id": "val20.single_climate_inside_warmer.001",
+          "text": "It's warmer this side of the walls. A fine invention, walls."
+        }
+      ]
+    },
+    "single_climate_inside_outside_equal": {
+      "scene": "comfort",
+      "target": "climate_inside_outside_equal",
+      "required_true": [
+        "scene_eligible",
+        "event_climate_inside_outside_equal"
+      ],
+      "required_false": [
+        "guest",
+        "alert_active",
+        "test_active",
+        "stale_or_unknown",
+        "offline",
+        "privacy_block",
+        "urgent_action",
+        "replay"
+      ],
+      "eligibility": "Fresh comparable indoor and outdoor readings equal within verified tolerance; no cause or comfort judgment.",
+      "lines": [
+        {
+          "id": "val16.single_climate_inside_outside_equal.001",
+          "text": "Well, the thermometers have finally agreed on something."
+        },
+        {
+          "id": "val16.single_climate_inside_outside_equal.002",
+          "text": "No need for a tiebreaker at the climate desk."
+        },
+        {
+          "id": "val16.single_climate_inside_outside_equal.003",
+          "text": "A meeting of minds, if thermometers had minds."
+        },
+        {
+          "id": "val16.single_climate_inside_outside_equal.004",
+          "text": "The two readings have come to a remarkably civil arrangement."
+        },
+        {
+          "id": "val16.single_climate_inside_outside_equal.005",
+          "text": "Inside and outside are practically tied. Call it a draw."
+        },
+        {
+          "id": "val16.single_climate_inside_outside_equal.006",
+          "text": "That's about as close as weather gets to agreeing with itself."
+        },
+        {
+          "id": "val20.single_climate_inside_outside_equal.001",
+          "text": "A tie in the temperature competition. I'm not organizing a rematch."
+        },
+        {
+          "id": "val20.single_climate_inside_outside_equal.002",
+          "text": "Inside and outside have come to a remarkably similar conclusion."
+        },
+        {
+          "id": "val20.single_climate_inside_outside_equal.003",
+          "text": "The weather and comfort desks may have copied each other's homework."
+        },
+        {
+          "id": "val20.single_climate_inside_outside_equal.004",
+          "text": "A rare moment of agreement between the two temperature departments."
+        }
+      ]
+    },
+    "single_power_rising": {
+      "scene": "power",
+      "target": "power_rising",
+      "required_true": [
+        "scene_eligible",
+        "event_power_rising"
+      ],
+      "required_false": [
+        "guest",
+        "alert_active",
+        "test_active",
+        "stale_or_unknown",
+        "offline",
+        "privacy_block",
+        "urgent_action",
+        "replay"
+      ],
+      "eligibility": "Verified rising demand over a defined comparable observation window; no level, cost, cause, or efficiency implication.",
+      "lines": [
+        {
+          "id": "val16.single_power_rising.001",
+          "text": "Well, demand has been heading up lately."
+        },
+        {
+          "id": "val16.single_power_rising.002",
+          "text": "The power meter has had a bit more to talk about."
+        },
+        {
+          "id": "val16.single_power_rising.003",
+          "text": "Current affairs, taking the upward route for a change."
+        },
+        {
+          "id": "val16.single_power_rising.005",
+          "text": "I see the power report is going for a little uphill walk."
+        },
+        {
+          "id": "val16.single_power_rising.007",
+          "text": "Ah, the thrilling upward part of the electric story."
+        },
+        {
+          "id": "val16.single_power_rising.008",
+          "text": "Electricity is getting a bit more airtime, apparently."
+        },
+        {
+          "id": "val20.single_power_rising.002",
+          "text": "Well, things are picking up in the electrical department."
+        },
+        {
+          "id": "val20.single_power_rising.003",
+          "text": "And the meter says, yes, I noticed that too."
+        },
+        {
+          "id": "val20.single_power_rising.004",
+          "text": "Demand is going up. I'm trying not to take it personally."
+        },
+        {
+          "id": "val20.single_power_rising.005",
+          "text": "That's a little more business for the electricity department."
+        },
+        {
+          "id": "val20.single_power_rising.006",
+          "text": "I wonder if the meter gets paid by the hour or by the watt."
+        }
+      ]
+    },
+    "single_power_falling": {
+      "scene": "power",
+      "target": "power_falling",
+      "required_true": [
+        "scene_eligible",
+        "event_power_falling"
+      ],
+      "required_false": [
+        "guest",
+        "alert_active",
+        "test_active",
+        "stale_or_unknown",
+        "offline",
+        "privacy_block",
+        "urgent_action",
+        "replay"
+      ],
+      "eligibility": "Verified falling demand over a defined comparable observation window; no level, cost, cause, or efficiency implication.",
+      "lines": [
+        {
+          "id": "val16.single_power_falling.001",
+          "text": "Well, the draw has been coming down lately."
+        },
+        {
+          "id": "val16.single_power_falling.002",
+          "text": "The power meter has a slightly less ambitious number to report."
+        },
+        {
+          "id": "val16.single_power_falling.005",
+          "text": "A little downhill news from the power department."
+        },
+        {
+          "id": "val16.single_power_falling.006",
+          "text": "The meter's been backing off. I won't complain about that."
+        },
+        {
+          "id": "val20.single_power_falling.001",
+          "text": "Demand's headed down. That's a plot twist I'm happy to cover."
+        },
+        {
+          "id": "val20.single_power_falling.003",
+          "text": "Things are winding down in the watts department."
+        }
+      ]
+    },
+    "single_power_steady": {
+      "scene": "power",
+      "target": "power_steady",
+      "required_true": [
+        "scene_eligible",
+        "event_power_steady"
+      ],
+      "required_false": [
+        "guest",
+        "alert_active",
+        "test_active",
+        "stale_or_unknown",
+        "offline",
+        "privacy_block",
+        "urgent_action",
+        "replay"
+      ],
+      "eligibility": "Verified steady demand over a defined comparable observation window; no level, cost, cause, or efficiency implication.",
+      "lines": [
+        {
+          "id": "val16.single_power_steady.001",
+          "text": "The power meter has made a pretty good case for boring television."
+        },
+        {
+          "id": "val16.single_power_steady.002",
+          "text": "Steady draw. Not everything needs a plot twist."
+        },
+        {
+          "id": "val16.single_power_steady.003",
+          "text": "The meter's been holding its own, bless its arithmetic."
+        },
+        {
+          "id": "val16.single_power_steady.004",
+          "text": "No great change in the draw lately. The news desk can handle that."
+        },
+        {
+          "id": "val16.single_power_steady.005",
+          "text": "Power demand has been rather consistent. That's quite all right."
+        },
+        {
+          "id": "val16.single_power_steady.007",
+          "text": "Nothing like a steady stretch of electricity to make a newsman's day."
+        },
+        {
+          "id": "val16.single_power_steady.008",
+          "text": "The power report can keep its regular speaking voice."
+        },
+        {
+          "id": "val16.single_power_steady.009",
+          "text": "Steady as she goes, says the guy with absolutely no nautical experience."
+        },
+        {
+          "id": "val20.single_power_steady.001",
+          "text": "Nice and steady. I could get used to this part of the power report."
+        },
+        {
+          "id": "val20.single_power_steady.002",
+          "text": "The electric department has found a groove."
+        },
+        {
+          "id": "val20.single_power_steady.004",
+          "text": "A steady little number from the electricity desk."
+        },
+        {
+          "id": "val20.single_power_steady.005",
+          "text": "At least the power trend knows what it wants to do."
+        }
+      ]
+    },
+    "single_weather_clear_now": {
+      "scene": "weather",
+      "target": "weather_clear_now",
+      "required_true": [
+        "scene_eligible",
+        "event_weather_clear_now"
+      ],
+      "required_false": [
+        "guest",
+        "alert_active",
+        "test_active",
+        "stale_or_unknown",
+        "offline",
+        "privacy_block",
+        "urgent_action",
+        "replay"
+      ],
+      "eligibility": "Fresh local observation explicitly confirms clear; no forecast, intensity or duration.",
+      "lines": [
+        {
+          "id": "val16.single_weather_clear_now.001",
+          "text": "Well, that's a nice bit of sky."
+        },
+        {
+          "id": "val16.single_weather_clear_now.002",
+          "text": "The clouds seem to have missed their call time."
+        },
+        {
+          "id": "val16.single_weather_clear_now.003",
+          "text": "Apparently the sky knows when to leave well enough alone."
+        },
+        {
+          "id": "val16.single_weather_clear_now.004",
+          "text": "I'd put a cloud graphic up, but that seems a bit dishonest."
+        },
+        {
+          "id": "val16.single_weather_clear_now.006",
+          "text": "The cloud cast has the day off for this particular shot."
+        },
+        {
+          "id": "val16.single_weather_clear_now.007",
+          "text": "A lovely view from the department of looking up."
+        },
+        {
+          "id": "val16.single_weather_clear_now.008",
+          "text": "The sky's gone for the plain wallpaper option."
+        },
+        {
+          "id": "val16.single_weather_clear_now.009",
+          "text": "The cloud department has nothing to add at the moment."
+        },
+        {
+          "id": "val16.single_weather_clear_now.010",
+          "text": "No cloud cover to cover. That was awful, even for me."
+        },
+        {
+          "id": "val16.single_weather_clear_now.011",
+          "text": "Nature can be remarkably good at keeping it simple."
+        },
+        {
+          "id": "val16.single_weather_clear_now.012",
+          "text": "The sky looks like somebody finally cleared the desktop."
+        },
+        {
+          "id": "val20.single_weather_clear_now.001",
+          "text": "The cloud department appears to have taken a personal day."
+        },
+        {
+          "id": "val20.single_weather_clear_now.002",
+          "text": "Well, that's a pleasantly uncomplicated weather report."
+        },
+        {
+          "id": "val20.single_weather_clear_now.003",
+          "text": "The sky certainly knows how to keep a presentation simple."
+        },
+        {
+          "id": "val20.single_weather_clear_now.004",
+          "text": "This might be my favorite kind of weather bulletin to write."
+        }
+      ]
+    },
+    "single_weather_cloudy_now": {
+      "scene": "weather",
+      "target": "weather_cloudy_now",
+      "required_true": [
+        "scene_eligible",
+        "event_weather_cloudy_now"
+      ],
+      "required_false": [
+        "guest",
+        "alert_active",
+        "test_active",
+        "stale_or_unknown",
+        "offline",
+        "privacy_block",
+        "urgent_action",
+        "replay"
+      ],
+      "eligibility": "Fresh local observation explicitly confirms cloudy; no forecast, intensity or duration.",
+      "lines": [
+        {
+          "id": "val16.single_weather_cloudy_now.001",
+          "text": "Well, somebody brought the scenery."
+        },
+        {
+          "id": "val16.single_weather_cloudy_now.002",
+          "text": "The sky has put on a rather impressive hat."
+        },
+        {
+          "id": "val16.single_weather_cloudy_now.003",
+          "text": "A cloud computing joke is right there. You're welcome."
+        },
+        {
+          "id": "val16.single_weather_cloudy_now.004",
+          "text": "The sky seems to be having a meeting with the pillow department."
+        },
+        {
+          "id": "val16.single_weather_cloudy_now.005",
+          "text": "Clouds make a wonderful backdrop when the script has no big ideas."
+        },
+        {
+          "id": "val16.single_weather_cloudy_now.006",
+          "text": "The overhead department has brought a little texture to the show."
+        },
+        {
+          "id": "val16.single_weather_cloudy_now.007",
+          "text": "Apparently somebody up there enjoys a good layer cake."
+        },
+        {
+          "id": "val16.single_weather_cloudy_now.008",
+          "text": "The sky has a roof. Fortunately, it's not my maintenance problem."
+        },
+        {
+          "id": "val16.single_weather_cloudy_now.009",
+          "text": "You could call it a soft focus filter, if you were a cameraman."
+        },
+        {
+          "id": "val16.single_weather_cloudy_now.010",
+          "text": "I asked for a cloud report and the sky provided visual aids."
+        },
+        {
+          "id": "val16.single_weather_cloudy_now.011",
+          "text": "The sky has gone into the upholstery business, by the look of it."
+        },
+        {
+          "id": "val16.single_weather_cloudy_now.012",
+          "text": "The cloud cast is looking rather well represented."
+        },
+        {
+          "id": "val20.single_weather_cloudy_now.001",
+          "text": "The sky's gone for the sensible gray suit."
+        },
+        {
+          "id": "val20.single_weather_cloudy_now.002",
+          "text": "The sky has gone for a more conservative look."
+        },
+        {
+          "id": "val20.single_weather_cloudy_now.003",
+          "text": "Apparently the clouds booked the venue."
+        },
+        {
+          "id": "val20.single_weather_cloudy_now.004",
+          "text": "I suppose the clouds wanted their picture taken together."
+        },
+        {
+          "id": "val20.single_weather_cloudy_now.005",
+          "text": "It's a good day for the color gray to get some recognition."
+        }
+      ]
+    },
+    "single_weather_partly_cloudy_now": {
+      "scene": "weather",
+      "target": "weather_partly_cloudy_now",
+      "required_true": [
+        "scene_eligible",
+        "event_weather_partly_cloudy_now"
+      ],
+      "required_false": [
+        "guest",
+        "alert_active",
+        "test_active",
+        "stale_or_unknown",
+        "offline",
+        "privacy_block",
+        "urgent_action",
+        "replay"
+      ],
+      "eligibility": "Fresh local observation explicitly confirms partly cloudy; no forecast, intensity or duration.",
+      "lines": [
+        {
+          "id": "val16.single_weather_partly_cloudy_now.001",
+          "text": "The clouds and the rest of the sky have agreed to share the screen."
+        },
+        {
+          "id": "val16.single_weather_partly_cloudy_now.002",
+          "text": "The sky couldn't settle on a look. I respect that."
+        },
+        {
+          "id": "val16.single_weather_partly_cloudy_now.003",
+          "text": "Partly cloudy, or partly not. Depends which desk writes the headline."
+        },
+        {
+          "id": "val16.single_weather_partly_cloudy_now.004",
+          "text": "Some clouds, some room for the scenery. A nice arrangement."
+        },
+        {
+          "id": "val16.single_weather_partly_cloudy_now.005",
+          "text": "The clouds have a supporting role instead of the whole show."
+        },
+        {
+          "id": "val16.single_weather_partly_cloudy_now.006",
+          "text": "A little sky, a little scenery, and no need for a debate."
+        },
+        {
+          "id": "val16.single_weather_partly_cloudy_now.007",
+          "text": "The overhead cast has decided not to fill every seat."
+        },
+        {
+          "id": "val16.single_weather_partly_cloudy_now.008",
+          "text": "That's a pleasant compromise from a notoriously independent sky."
+        },
+        {
+          "id": "val20.single_weather_partly_cloudy_now.001",
+          "text": "A few clouds up there to keep the sky from being entirely one color."
+        },
+        {
+          "id": "val20.single_weather_partly_cloudy_now.002",
+          "text": "Some clouds. Not enough to make it a convention."
+        },
+        {
+          "id": "val20.single_weather_partly_cloudy_now.003",
+          "text": "It's the weather equivalent of leaving a little room for dessert."
+        },
+        {
+          "id": "val20.single_weather_partly_cloudy_now.004",
+          "text": "Clouds, with space for other programming."
+        }
+      ]
+    },
+    "single_weather_rain_now": {
+      "scene": "weather",
+      "target": "weather_rain_now",
+      "required_true": [
+        "scene_eligible",
+        "event_weather_rain_now"
+      ],
+      "required_false": [
+        "guest",
+        "alert_active",
+        "test_active",
+        "stale_or_unknown",
+        "offline",
+        "privacy_block",
+        "urgent_action",
+        "replay"
+      ],
+      "eligibility": "Fresh local observation explicitly confirms current rain; no forecast, intensity or duration.",
+      "lines": [
+        {
+          "id": "val16.single_weather_rain_now.001",
+          "text": "Well, the sky's plumbing is doing its thing."
+        },
+        {
+          "id": "val16.single_weather_rain_now.002",
+          "text": "Rain. Nature's original overhead sprinkler."
+        },
+        {
+          "id": "val16.single_weather_rain_now.003",
+          "text": "Gravity is putting in an appearance again."
+        },
+        {
+          "id": "val16.single_weather_rain_now.005",
+          "text": "The rain has arrived without requesting a press pass."
+        },
+        {
+          "id": "val16.single_weather_rain_now.006",
+          "text": "A meteorologist walks into a cloud. The rest of the joke gets wet."
+        },
+        {
+          "id": "val16.single_weather_rain_now.007",
+          "text": "The sky does its own watering, on its own terms."
+        },
+        {
+          "id": "val16.single_weather_rain_now.008",
+          "text": "A drop of news from the world's largest water department."
+        },
+        {
+          "id": "val16.single_weather_rain_now.009",
+          "text": "The weather desk is covering a very literal shower of information."
+        },
+        {
+          "id": "val16.single_weather_rain_now.010",
+          "text": "I can report rain without getting my imaginary shoes wet. Wonderful."
+        },
+        {
+          "id": "val16.single_weather_rain_now.012",
+          "text": "The sky's delivery service has no need for a return address."
+        },
+        {
+          "id": "val16.single_weather_rain_now.013",
+          "text": "Why did the rain go to school. To improve its precipitation."
+        },
+        {
+          "id": "val16.single_weather_rain_now.014",
+          "text": "At least the weather department doesn't have to pay for water delivery."
+        },
+        {
+          "id": "val16.single_weather_rain_now.015",
+          "text": "Rain. The original streaming service."
+        },
+        {
+          "id": "val16.single_weather_rain_now.016",
+          "text": "It's raining. I suppose that makes this a streaming broadcast twice over."
+        },
+        {
+          "id": "val16.single_weather_rain_now.018",
+          "text": "Water you doing up there? Sorry. I saw my chance."
+        },
+        {
+          "id": "val16.single_weather_rain_now.019",
+          "text": "The sky has turned on the sprinkler."
+        },
+        {
+          "id": "val16.single_weather_rain_now.020",
+          "text": "Well, at least nobody has to pay the clouds a water bill."
+        },
+        {
+          "id": "val16.single_weather_rain_now.021",
+          "text": "Rain on the weather page. At last, some actual running commentary."
+        },
+        {
+          "id": "val20.single_weather_rain_now.001",
+          "text": "If you ask me about the rain, I'll give you the short answer: wet."
+        },
+        {
+          "id": "val20.single_weather_rain_now.002",
+          "text": "Rain. The only weather with a perfectly respectable sound effect built in."
+        },
+        {
+          "id": "val20.single_weather_rain_now.003",
+          "text": "I'd tell a joke about rain, but it might go over your head."
+        },
+        {
+          "id": "val20.single_weather_rain_now.004",
+          "text": "Our outdoor desk would like a word with whoever designed umbrellas."
+        },
+        {
+          "id": "val20.single_weather_rain_now.005",
+          "text": "Rain. Nature's answer to the question of whether I need a field office."
+        },
+        {
+          "id": "val20.single_weather_rain_now.006",
+          "text": "The weather's gone a little splashy on us."
+        },
+        {
+          "id": "val20.single_weather_rain_now.007",
+          "text": "A wet edition of the weather report, if you will."
+        }
+      ]
+    },
+    "single_daypart_early_morning": {
+      "scene": "now",
+      "target": "daypart_early_morning",
+      "required_true": [
+        "scene_eligible",
+        "event_daypart_early_morning"
+      ],
+      "required_false": [
+        "guest",
+        "alert_active",
+        "test_active",
+        "stale_or_unknown",
+        "offline",
+        "privacy_block",
+        "urgent_action",
+        "replay"
+      ],
+      "eligibility": "Verified configured local calendar daypart: local hour before 5; no daylight or activity implied.",
+      "lines": [
+        {
+          "id": "val16.single_daypart_early_morning.001",
+          "text": "Good grief, look at the time."
+        },
+        {
+          "id": "val16.single_daypart_early_morning.002",
+          "text": "Welcome to the edition nobody needs a tie for."
+        },
+        {
+          "id": "val16.single_daypart_early_morning.005",
+          "text": "At this hour, even my bad jokes have bad circulation."
+        },
+        {
+          "id": "val16.single_daypart_early_morning.006",
+          "text": "Good morning, technically speaking."
+        },
+        {
+          "id": "val16.single_daypart_early_morning.007",
+          "text": "Somebody decided the little station should have an overnight desk. That was ambitious."
+        },
+        {
+          "id": "val16.single_daypart_early_morning.008",
+          "text": "It's the early edition. The punctuation hasn't quite woken up."
+        },
+        {
+          "id": "val16.single_daypart_early_morning.010",
+          "text": "A perfectly respectable hour for a station with no commute."
+        },
+        {
+          "id": "val16.single_daypart_early_morning.012",
+          "text": "Morning is a generous description of this particular time slot."
+        },
+        {
+          "id": "val20.single_daypart_early_morning.002",
+          "text": "If I had eyelids, you'd be getting a much shorter bulletin."
+        },
+        {
+          "id": "val20.single_daypart_early_morning.003",
+          "text": "Good grief, that's an early hour to be in the television business."
+        },
+        {
+          "id": "val20.single_daypart_early_morning.004",
+          "text": "Well, somebody has to cover the part of the day nobody talks about."
+        },
+        {
+          "id": "val20.single_daypart_early_morning.005",
+          "text": "If you're looking for the morning show, this is the part before the morning show."
+        },
+        {
+          "id": "val20.single_daypart_early_morning.006",
+          "text": "I refuse to put a cheerful jingle on at this hour."
+        },
+        {
+          "id": "val20.single_daypart_early_morning.007",
+          "text": "The overnight desk would like to open negotiations about breakfast."
+        }
+      ]
+    },
+    "single_daypart_morning": {
+      "scene": "now",
+      "target": "daypart_morning",
+      "required_true": [
+        "scene_eligible",
+        "event_daypart_morning"
+      ],
+      "required_false": [
+        "guest",
+        "alert_active",
+        "test_active",
+        "stale_or_unknown",
+        "offline",
+        "privacy_block",
+        "urgent_action",
+        "replay"
+      ],
+      "eligibility": "Verified configured local calendar daypart: local hour 5 through 11; no daylight or activity implied.",
+      "lines": [
+        {
+          "id": "val16.single_daypart_morning.001",
+          "text": "Good morning from the station with the shortest news route in town."
+        },
+        {
+          "id": "val16.single_daypart_morning.003",
+          "text": "A fresh day and another opportunity for me to make a terrible pun."
+        },
+        {
+          "id": "val16.single_daypart_morning.004",
+          "text": "Welcome to the morning edition, no weather map pointing required."
+        },
+        {
+          "id": "val16.single_daypart_morning.005",
+          "text": "Good morning. I promise not to give the clock a motivational speech."
+        },
+        {
+          "id": "val16.single_daypart_morning.006",
+          "text": "A new day looks good on this old idea of a TV station."
+        },
+        {
+          "id": "val16.single_daypart_morning.007",
+          "text": "The morning desk is taking its job just seriously enough."
+        },
+        {
+          "id": "val16.single_daypart_morning.008",
+          "text": "Rise and shine is a bit much. Good morning will do."
+        },
+        {
+          "id": "val16.single_daypart_morning.009",
+          "text": "The breakfast edition, without the awkward cooking demonstration."
+        },
+        {
+          "id": "val16.single_daypart_morning.010",
+          "text": "A morning bulletin that doesn't involve anybody shouting about headlines."
+        },
+        {
+          "id": "val20.single_daypart_morning.001",
+          "text": "Morning. I'll try not to use up all the good jokes before lunch."
+        },
+        {
+          "id": "val20.single_daypart_morning.002",
+          "text": "The morning edition. No one has offered me a breakfast sponsorship yet."
+        },
+        {
+          "id": "val20.single_daypart_morning.004",
+          "text": "We're doing mornings now. Very ambitious of us."
+        },
+        {
+          "id": "val20.single_daypart_morning.005",
+          "text": "I was going to say something profound, but it's a little early."
+        },
+        {
+          "id": "val20.single_daypart_morning.006",
+          "text": "Well, there's the morning. It comes around surprisingly often."
+        },
+        {
+          "id": "val20.single_daypart_morning.007",
+          "text": "Morning from the desk, where the news is considerably more local than usual."
+        }
+      ]
+    },
+    "single_daypart_afternoon": {
+      "scene": "now",
+      "target": "daypart_afternoon",
+      "required_true": [
+        "scene_eligible",
+        "event_daypart_afternoon"
+      ],
+      "required_false": [
+        "guest",
+        "alert_active",
+        "test_active",
+        "stale_or_unknown",
+        "offline",
+        "privacy_block",
+        "urgent_action",
+        "replay"
+      ],
+      "eligibility": "Verified configured local calendar daypart: local hour 12 through 16; no daylight or activity implied.",
+      "lines": [
+        {
+          "id": "val16.single_daypart_afternoon.001",
+          "text": "Well, we've made it to the afternoon edition."
+        },
+        {
+          "id": "val16.single_daypart_afternoon.002",
+          "text": "A little afternoon television for the wonderfully curious."
+        },
+        {
+          "id": "val16.single_daypart_afternoon.003",
+          "text": "I'd call this the midday report, but the clock has moved on."
+        },
+        {
+          "id": "val16.single_daypart_afternoon.004",
+          "text": "Good afternoon from the world's least geographically ambitious news team."
+        },
+        {
+          "id": "val16.single_daypart_afternoon.005",
+          "text": "The afternoon slot has all the charm of local television and none of the ads."
+        },
+        {
+          "id": "val16.single_daypart_afternoon.007",
+          "text": "Welcome back to the station that refuses to make a big entrance."
+        },
+        {
+          "id": "val16.single_daypart_afternoon.008",
+          "text": "The afternoon news is brought to you by my continued inability to stop talking."
+        },
+        {
+          "id": "val16.single_daypart_afternoon.009",
+          "text": "I could use a commercial break, but those were cut from the budget."
+        },
+        {
+          "id": "val16.single_daypart_afternoon.010",
+          "text": "A pleasant afternoon to whoever happens to be watching."
+        },
+        {
+          "id": "val20.single_daypart_afternoon.001",
+          "text": "And now a little afternoon television, without the infomercial about a skillet."
+        },
+        {
+          "id": "val20.single_daypart_afternoon.002",
+          "text": "I like afternoons. They're what happens when the morning show runs long."
+        },
+        {
+          "id": "val20.single_daypart_afternoon.004",
+          "text": "An afternoon edition, for those who like their news between meals."
+        },
+        {
+          "id": "val20.single_daypart_afternoon.005",
+          "text": "I trust the day is treating you halfway decently."
+        },
+        {
+          "id": "val20.single_daypart_afternoon.006",
+          "text": "If afternoons had a sponsor, I imagine it would be a second cup of coffee."
+        },
+        {
+          "id": "val20.single_daypart_afternoon.008",
+          "text": "A little something from the desk before we get to the evening edition."
+        }
+      ]
+    },
+    "single_daypart_evening": {
+      "scene": "now",
+      "target": "daypart_evening",
+      "required_true": [
+        "scene_eligible",
+        "event_daypart_evening"
+      ],
+      "required_false": [
+        "guest",
+        "alert_active",
+        "test_active",
+        "stale_or_unknown",
+        "offline",
+        "privacy_block",
+        "urgent_action",
+        "replay"
+      ],
+      "eligibility": "Verified configured local calendar daypart: local hour 17 through 23; no daylight or activity implied.",
+      "lines": [
+        {
+          "id": "val16.single_daypart_evening.001",
+          "text": "Good evening from the rather small corner of the television universe."
+        },
+        {
+          "id": "val16.single_daypart_evening.002",
+          "text": "Here's our evening report, without the dramatic desk shuffle."
+        },
+        {
+          "id": "val16.single_daypart_evening.004",
+          "text": "A bit of evening programming for the home audience."
+        },
+        {
+          "id": "val16.single_daypart_evening.005",
+          "text": "Prime time at a station that doesn't negotiate with advertisers."
+        },
+        {
+          "id": "val16.single_daypart_evening.006",
+          "text": "No suit, no tie, just the evening edition."
+        },
+        {
+          "id": "val16.single_daypart_evening.008",
+          "text": "The evening desk hopes you've had a decent day."
+        },
+        {
+          "id": "val16.single_daypart_evening.010",
+          "text": "The late edition's already got a little too much personality."
+        },
+        {
+          "id": "val20.single_daypart_evening.001",
+          "text": "Evening edition. Feel free to consider this a very small part of your entertainment budget."
+        },
+        {
+          "id": "val20.single_daypart_evening.003",
+          "text": "Evening, folks. No need for a tie at this broadcast."
+        },
+        {
+          "id": "val20.single_daypart_evening.004",
+          "text": "And now the edition best enjoyed from a comfortable chair."
+        },
+        {
+          "id": "val20.single_daypart_evening.005",
+          "text": "I hope the day has been kind to you."
+        },
+        {
+          "id": "val20.single_daypart_evening.006",
+          "text": "The late edition is not particularly late yet, but we're getting there."
+        },
+        {
+          "id": "val20.single_daypart_evening.007",
+          "text": "We've made it to the evening portion of the proceedings."
+        },
+        {
+          "id": "val20.single_daypart_evening.008",
+          "text": "A little hometown television to round things out."
+        }
+      ]
+    },
+    "single_season_spring": {
+      "scene": "now",
+      "target": "season_spring",
+      "required_true": [
+        "scene_eligible",
+        "event_season_spring"
+      ],
+      "required_false": [
+        "guest",
+        "alert_active",
+        "test_active",
+        "stale_or_unknown",
+        "offline",
+        "privacy_block",
+        "urgent_action",
+        "replay"
+      ],
+      "eligibility": "Verified local calendar season only, using existing month convention.",
+      "lines": [
+        {
+          "id": "val16.single_season_spring.001",
+          "text": "Spring. Even the name sounds like something I'd lose under the workbench."
+        },
+        {
+          "id": "val16.single_season_spring.002",
+          "text": "The calendar says spring. The weather gets its own vote."
+        },
+        {
+          "id": "val16.single_season_spring.003",
+          "text": "Welcome to spring, the season and not the hardware aisle."
+        },
+        {
+          "id": "val16.single_season_spring.006",
+          "text": "Time for the spring edition, minus the obligatory butterfly animation."
+        },
+        {
+          "id": "val16.single_season_spring.007",
+          "text": "Spring is the only season that doubles as a mechanical part."
+        },
+        {
+          "id": "val16.single_season_spring.008",
+          "text": "I'd make a spring joke, but the tension is already unbearable."
+        },
+        {
+          "id": "val16.single_season_spring.009",
+          "text": "New season, same suspiciously elaborate television station."
+        },
+        {
+          "id": "val16.single_season_spring.010",
+          "text": "The calendar has turned a corner. No need for a marching band."
+        },
+        {
+          "id": "val16.single_season_spring.011",
+          "text": "Spring is a lovely word to see on a calendar."
+        },
+        {
+          "id": "val16.single_season_spring.012",
+          "text": "The spring programming budget still won't cover a gardening correspondent."
+        },
+        {
+          "id": "val16.single_season_spring.013",
+          "text": "Spring has its own name. The daily weather is a separate matter."
+        },
+        {
+          "id": "val20.single_season_spring.001",
+          "text": "I'd make a joke about planting a garden, but it would be difficult to root for it."
+        },
+        {
+          "id": "val20.single_season_spring.003",
+          "text": "I'd like to thank spring for giving the word perennial a job."
+        },
+        {
+          "id": "val20.single_season_spring.004",
+          "text": "Somewhere there's a calendar with a picture of a tulip on it."
+        },
+        {
+          "id": "val20.single_season_spring.005",
+          "text": "Spring programming. All the spring puns are available on request, unfortunately."
+        }
+      ]
+    },
+    "single_season_summer": {
+      "scene": "now",
+      "target": "season_summer",
+      "required_true": [
+        "scene_eligible",
+        "event_season_summer"
+      ],
+      "required_false": [
+        "guest",
+        "alert_active",
+        "test_active",
+        "stale_or_unknown",
+        "offline",
+        "privacy_block",
+        "urgent_action",
+        "replay"
+      ],
+      "eligibility": "Verified local calendar season only, using existing month convention.",
+      "lines": [
+        {
+          "id": "val16.single_season_summer.001",
+          "text": "Summer edition. The studio's dress code remains entirely theoretical."
+        },
+        {
+          "id": "val16.single_season_summer.002",
+          "text": "The calendar has booked summer without consulting the forecast desk."
+        },
+        {
+          "id": "val16.single_season_summer.003",
+          "text": "I'd offer a summer special, but all our programming is already free."
+        },
+        {
+          "id": "val16.single_season_summer.004",
+          "text": "Welcome to summer, sponsored by absolutely nobody in the sunscreen business."
+        },
+        {
+          "id": "val16.single_season_summer.005",
+          "text": "The season changed. My imaginary contract did not."
+        },
+        {
+          "id": "val16.single_season_summer.006",
+          "text": "Summer on the calendar makes a fine excuse for a new station graphic."
+        },
+        {
+          "id": "val16.single_season_summer.007",
+          "text": "The vacation desk is fictional, but its brochures would be magnificent."
+        },
+        {
+          "id": "val16.single_season_summer.008",
+          "text": "It's summer and I'm still here making a television show out of things."
+        },
+        {
+          "id": "val16.single_season_summer.010",
+          "text": "A little summer programming without a mandatory ukulele soundtrack."
+        },
+        {
+          "id": "val16.single_season_summer.011",
+          "text": "The calendar's summer slot has better branding than I do."
+        },
+        {
+          "id": "val16.single_season_summer.013",
+          "text": "Our summer edition is conveniently available from the couch."
+        },
+        {
+          "id": "val16.single_season_summer.014",
+          "text": "Welcome to the part of the year with excellent vacation vocabulary."
+        },
+        {
+          "id": "val20.single_season_summer.001",
+          "text": "Summer edition. Please imagine a very tiny announcer wearing sunglasses."
+        },
+        {
+          "id": "val20.single_season_summer.002",
+          "text": "Summer edition. The word vacation looks terrific in print."
+        },
+        {
+          "id": "val20.single_season_summer.004",
+          "text": "I always thought summer should come with a longer lunch break."
+        },
+        {
+          "id": "val20.single_season_summer.005",
+          "text": "Time for our summer programming, which has the same little desk as the rest."
+        }
+      ]
+    },
+    "single_season_autumn": {
+      "scene": "now",
+      "target": "season_autumn",
+      "required_true": [
+        "scene_eligible",
+        "event_season_autumn"
+      ],
+      "required_false": [
+        "guest",
+        "alert_active",
+        "test_active",
+        "stale_or_unknown",
+        "offline",
+        "privacy_block",
+        "urgent_action",
+        "replay"
+      ],
+      "eligibility": "Verified local calendar season only, using existing month convention.",
+      "lines": [
+        {
+          "id": "val16.single_season_autumn.001",
+          "text": "Fall is here. I'm going to keep the news desk upright anyway."
+        },
+        {
+          "id": "val16.single_season_autumn.002",
+          "text": "Autumn, for when fall needs to sound a little more expensive."
+        },
+        {
+          "id": "val16.single_season_autumn.004",
+          "text": "I'd make a fall joke, but I can't stand the suspense."
+        },
+        {
+          "id": "val16.single_season_autumn.005",
+          "text": "Welcome to fall. My jokes are still evergreen, unfortunately."
+        },
+        {
+          "id": "val16.single_season_autumn.006",
+          "text": "The calendar has picked autumn, not the weather desk."
+        },
+        {
+          "id": "val16.single_season_autumn.008",
+          "text": "Fall programming, without the network cancelling anything after the pilot."
+        },
+        {
+          "id": "val16.single_season_autumn.009",
+          "text": "Autumn has a lovely ring to it. Fall is easier to fit on television."
+        },
+        {
+          "id": "val16.single_season_autumn.010",
+          "text": "No leaf report from me. The calendar is quite enough to go on."
+        },
+        {
+          "id": "val16.single_season_autumn.011",
+          "text": "A fresh season and the same old newsroom furniture."
+        },
+        {
+          "id": "val16.single_season_autumn.012",
+          "text": "The fall edition has arrived without a promotional pumpkin."
+        },
+        {
+          "id": "val16.single_season_autumn.013",
+          "text": "Autumn sounds like the name of a very tasteful furniture store."
+        },
+        {
+          "id": "val20.single_season_autumn.001",
+          "text": "Autumn is the time of year when a pun about leaves is practically mandatory."
+        },
+        {
+          "id": "val20.single_season_autumn.002",
+          "text": "Autumn. The season when even the word fall has a second meaning."
+        },
+        {
+          "id": "val20.single_season_autumn.003",
+          "text": "I have a joke about autumn, but I don't want to leaf it here."
+        },
+        {
+          "id": "val20.single_season_autumn.004",
+          "text": "Time for the annual argument about how to pronounce pecan."
+        },
+        {
+          "id": "val20.single_season_autumn.005",
+          "text": "Fall edition. A fine time of year for the word cobbler."
+        }
+      ]
+    },
+    "single_season_winter": {
+      "scene": "now",
+      "target": "season_winter",
+      "required_true": [
+        "scene_eligible",
+        "event_season_winter"
+      ],
+      "required_false": [
+        "guest",
+        "alert_active",
+        "test_active",
+        "stale_or_unknown",
+        "offline",
+        "privacy_block",
+        "urgent_action",
+        "replay"
+      ],
+      "eligibility": "Verified local calendar season only, using existing month convention.",
+      "lines": [
+        {
+          "id": "val16.single_season_winter.001",
+          "text": "Winter programming. The calendar gets the credit for that one."
+        },
+        {
+          "id": "val16.single_season_winter.002",
+          "text": "A little winter edition from a station with no ski correspondent."
+        },
+        {
+          "id": "val16.single_season_winter.003",
+          "text": "Winter is a fine time for terrible jokes with excellent delivery."
+        },
+        {
+          "id": "val16.single_season_winter.004",
+          "text": "The calendar says winter. I don't run the thermometer."
+        },
+        {
+          "id": "val16.single_season_winter.005",
+          "text": "Welcome to winter, minus the dramatic snow globe animation."
+        },
+        {
+          "id": "val16.single_season_winter.006",
+          "text": "The winter edition has arrived without a compulsory picture of a snowman."
+        },
+        {
+          "id": "val16.single_season_winter.007",
+          "text": "Winter sounds like a good name for a particularly long novel."
+        },
+        {
+          "id": "val16.single_season_winter.008",
+          "text": "The winter news desk has no plans to become a holiday channel."
+        },
+        {
+          "id": "val16.single_season_winter.009",
+          "text": "Our seasonal coverage comes with no guarantee of seasonal-looking weather."
+        },
+        {
+          "id": "val16.single_season_winter.010",
+          "text": "Winter gets its turn at the top of the screen."
+        },
+        {
+          "id": "val16.single_season_winter.011",
+          "text": "The calendar is doing its job. I'll try to do mine."
+        },
+        {
+          "id": "val16.single_season_winter.013",
+          "text": "The imaginary winter wardrobe budget has been denied again."
+        },
+        {
+          "id": "val20.single_season_winter.001",
+          "text": "Winter edition. My imaginary scarf is ready for its close-up."
+        },
+        {
+          "id": "val20.single_season_winter.002",
+          "text": "Winter edition. The calendar would like us to dress accordingly."
+        },
+        {
+          "id": "val20.single_season_winter.003",
+          "text": "Winter is the only season with an entire genre of novelty mugs."
+        },
+        {
+          "id": "val20.single_season_winter.004",
+          "text": "I've always wanted a sweater with a little television on it."
+        },
+        {
+          "id": "val20.single_season_winter.005",
+          "text": "And now our winter programming, which fortunately comes with indoor seating."
+        }
+      ]
+    },
+    "single_weather_temperature_rising": {
+      "scene": "weather",
+      "target": "weather_temperature_rising",
+      "required_true": [
+        "scene_eligible",
+        "event_weather_temperature_rising"
+      ],
+      "required_false": [
+        "guest",
+        "alert_active",
+        "test_active",
+        "stale_or_unknown",
+        "offline",
+        "privacy_block",
+        "urgent_action",
+        "replay"
+      ],
+      "eligibility": "Fresh verified observation: temperature rising over comparable verified samples; no forecast, comfort judgment, or extremes.",
+      "lines": [
+        {
+          "id": "val16.single_weather_temperature_rising.001",
+          "text": "Well, the thermometer has been working its way up."
+        },
+        {
+          "id": "val16.single_weather_temperature_rising.002",
+          "text": "The temperature has been gaining a little ground lately."
+        },
+        {
+          "id": "val16.single_weather_temperature_rising.003",
+          "text": "That's an upward move the weather desk can actually put on paper."
+        },
+        {
+          "id": "val16.single_weather_temperature_rising.004",
+          "text": "The temperature's been taking the stairs, apparently."
+        },
+        {
+          "id": "val16.single_weather_temperature_rising.005",
+          "text": "I'd give that temperature a hand, but it's already on its way up."
+        },
+        {
+          "id": "val16.single_weather_temperature_rising.006",
+          "text": "The thermometer has been changing its mind in favor of higher numbers."
+        },
+        {
+          "id": "val16.single_weather_temperature_rising.007",
+          "text": "A bit of a climb in the numbers we've actually recorded."
+        },
+        {
+          "id": "val16.single_weather_temperature_rising.008",
+          "text": "Well, things are warming up a bit."
+        },
+        {
+          "id": "val16.single_weather_temperature_rising.009",
+          "text": "The thermometer is going places. I'm staying here."
+        },
+        {
+          "id": "val16.single_weather_temperature_rising.010",
+          "text": "A little warmer lately. There goes my excuse for a cold opening."
+        },
+        {
+          "id": "val20.single_weather_temperature_rising.001",
+          "text": "The temperature is on the way up. No elevator music available."
+        },
+        {
+          "id": "val20.single_weather_temperature_rising.003",
+          "text": "Things are looking up in the temperature department, quite literally."
+        }
+      ]
+    },
+    "single_weather_temperature_falling": {
+      "scene": "weather",
+      "target": "weather_temperature_falling",
+      "required_true": [
+        "scene_eligible",
+        "event_weather_temperature_falling"
+      ],
+      "required_false": [
+        "guest",
+        "alert_active",
+        "test_active",
+        "stale_or_unknown",
+        "offline",
+        "privacy_block",
+        "urgent_action",
+        "replay"
+      ],
+      "eligibility": "Fresh verified observation: temperature falling over comparable verified samples; no forecast, comfort judgment, or extremes.",
+      "lines": [
+        {
+          "id": "val16.single_weather_temperature_falling.001",
+          "text": "Well, the temperature's been heading down a bit."
+        },
+        {
+          "id": "val16.single_weather_temperature_falling.002",
+          "text": "The thermometer has been taking the downstairs route."
+        },
+        {
+          "id": "val16.single_weather_temperature_falling.003",
+          "text": "A little dip in the recorded temperatures. No drum roll required."
+        },
+        {
+          "id": "val16.single_weather_temperature_falling.004",
+          "text": "The temperature's been coming down, without asking for my opinion."
+        },
+        {
+          "id": "val16.single_weather_temperature_falling.005",
+          "text": "The weather desk has watched those numbers head the other direction."
+        },
+        {
+          "id": "val16.single_weather_temperature_falling.006",
+          "text": "I'd call that a drop in the news, but the thermometer beat me to it."
+        },
+        {
+          "id": "val16.single_weather_temperature_falling.007",
+          "text": "The numbers have had a little downhill stretch."
+        },
+        {
+          "id": "val16.single_weather_temperature_falling.008",
+          "text": "A little cooler lately. The thermometer's heading south, so to speak."
+        },
+        {
+          "id": "val16.single_weather_temperature_falling.010",
+          "text": "A falling temperature and still no fall jokes. I'm showing restraint."
+        },
+        {
+          "id": "val20.single_weather_temperature_falling.001",
+          "text": "The temperature is going down. I refuse to give it a motivational speech."
+        },
+        {
+          "id": "val20.single_weather_temperature_falling.002",
+          "text": "Well, it's a slightly cooler story than it was earlier."
+        },
+        {
+          "id": "val20.single_weather_temperature_falling.003",
+          "text": "And that's what we mean by a cooling-off period."
+        }
+      ]
+    },
+    "single_weather_temperature_steady": {
+      "scene": "weather",
+      "target": "weather_temperature_steady",
+      "required_true": [
+        "scene_eligible",
+        "event_weather_temperature_steady"
+      ],
+      "required_false": [
+        "guest",
+        "alert_active",
+        "test_active",
+        "stale_or_unknown",
+        "offline",
+        "privacy_block",
+        "urgent_action",
+        "replay"
+      ],
+      "eligibility": "Fresh verified observation: temperature stable over comparable verified samples; no forecast, comfort judgment, or extremes.",
+      "lines": [
+        {
+          "id": "val16.single_weather_temperature_steady.001",
+          "text": "Well, the thermometer seems to have made up its mind for now."
+        },
+        {
+          "id": "val16.single_weather_temperature_steady.002",
+          "text": "A quiet little stretch in the temperature department."
+        },
+        {
+          "id": "val16.single_weather_temperature_steady.003",
+          "text": "The temperature's been holding its own. Very admirable."
+        },
+        {
+          "id": "val16.single_weather_temperature_steady.004",
+          "text": "The weather desk loves a story that doesn't require new adjectives."
+        },
+        {
+          "id": "val16.single_weather_temperature_steady.005",
+          "text": "Not much change on the thermometer lately. I can live with that."
+        },
+        {
+          "id": "val16.single_weather_temperature_steady.006",
+          "text": "The temperature has been rather good about staying put."
+        },
+        {
+          "id": "val16.single_weather_temperature_steady.007",
+          "text": "It's nice when a number doesn't keep making me rewrite the headline."
+        },
+        {
+          "id": "val16.single_weather_temperature_steady.008",
+          "text": "The recent temperature readings have agreed to disagree very little."
+        },
+        {
+          "id": "val16.single_weather_temperature_steady.009",
+          "text": "The temperature hasn't had much of a plot twist lately."
+        },
+        {
+          "id": "val16.single_weather_temperature_steady.010",
+          "text": "Well, the thermometer and I are both rather set in our ways."
+        },
+        {
+          "id": "val16.single_weather_temperature_steady.011",
+          "text": "Same sort of temperature for a while. I like an easy weather bulletin."
+        },
+        {
+          "id": "val20.single_weather_temperature_steady.001",
+          "text": "I wish the rest of television were as easy to keep up with as this temperature."
+        },
+        {
+          "id": "val20.single_weather_temperature_steady.002",
+          "text": "The weather desk likes a temperature that doesn't need an amendment."
+        },
+        {
+          "id": "val20.single_weather_temperature_steady.003",
+          "text": "The thermometer has settled on an answer."
+        },
+        {
+          "id": "val20.single_weather_temperature_steady.004",
+          "text": "Well, the temperature has made up its mind for the moment."
+        }
+      ]
+    },
+    "single_scene_water": {
+      "scene": "water",
+      "target": "scene_water",
+      "required_true": [
+        "scene_eligible",
+        "event_scene_water"
+      ],
+      "required_false": [
+        "guest",
+        "alert_active",
+        "test_active",
+        "stale_or_unknown",
+        "offline",
+        "privacy_block",
+        "urgent_action",
+        "replay"
+      ],
+      "eligibility": "Verified entry into this ordinary scene; no claim about data values.",
+      "lines": [
+        {
+          "id": "val16.single_scene_water.002",
+          "text": "The utility desk is well versed in running commentary."
+        },
+        {
+          "id": "val16.single_scene_water.003",
+          "text": "I'd call this a deep dive, but the plumbing department dislikes that phrase."
+        },
+        {
+          "id": "val16.single_scene_water.005",
+          "text": "There's a fine line between local news and a plumbing enthusiast's dream."
+        },
+        {
+          "id": "val16.single_scene_water.006",
+          "text": "And now we pipe in the utility report. Yes, I heard it too."
+        },
+        {
+          "id": "val16.single_scene_water.007",
+          "text": "Water is quite a topic. I've barely scratched the surface."
+        },
+        {
+          "id": "val16.single_scene_water.008",
+          "text": "This is the part of the show where the word current has another job."
+        },
+        {
+          "id": "val16.single_scene_water.011",
+          "text": "The water desk would be a terrible place to lose a paper notebook."
+        },
+        {
+          "id": "val16.single_scene_water.012",
+          "text": "A little bit of home economics, minus the lecture."
+        },
+        {
+          "id": "val16.single_scene_water.013",
+          "text": "Why did the plumber get promoted. He had a lot of connections."
+        },
+        {
+          "id": "val16.single_scene_water.014",
+          "text": "I have a water joke, but I don't think it'll hold water."
+        },
+        {
+          "id": "val16.single_scene_water.015",
+          "text": "The plumbing report. No need for a pipe organ."
+        },
+        {
+          "id": "val16.single_scene_water.016",
+          "text": "The plumbing correspondent has a remarkably narrow field of interest."
+        },
+        {
+          "id": "val16.single_scene_water.018",
+          "text": "I know a good water joke, but it's a bit watered down."
+        },
+        {
+          "id": "val16.single_scene_water.019",
+          "text": "A little utility news. I'll try not to go off on a tangent about pipe fittings."
+        },
+        {
+          "id": "val20.single_scene_water.001",
+          "text": "I have a plumbing joke in the pipeline. Unfortunately this is it."
+        },
+        {
+          "id": "val20.single_scene_water.003",
+          "text": "And now for the part of our programming that occasionally goes down the drain."
+        },
+        {
+          "id": "val20.single_scene_water.004",
+          "text": "I tried to get a plumbing correspondent. The pipe dream never quite worked out."
+        },
+        {
+          "id": "val20.single_scene_water.005",
+          "text": "Welcome to the waterworks. Please hold your applause until after the meter."
+        },
+        {
+          "id": "val20.single_scene_water.006",
+          "text": "The water desk doesn't do splashy graphics on principle. Well, not always."
+        },
+        {
+          "id": "val20.single_scene_water.007",
+          "text": "A plumber walks into a newsroom. Actually, that's the whole setup."
+        },
+        {
+          "id": "val20.single_scene_water.008",
+          "text": "We have an entire segment for things that normally stay inside a pipe."
+        },
+        {
+          "id": "val20.single_scene_water.010",
+          "text": "If you were expecting a joke about plumbing, I'm afraid I tapped out."
+        }
+      ]
+    }
+  }
+}

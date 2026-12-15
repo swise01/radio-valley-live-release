@@ -2,19 +2,17 @@
 
 A customizable wall calendar and dashboard. Works on its own, with optional Home Assistant integration.
 
-[Try the browser demo](https://swise01.github.io/radio-valley-live-release/) · [Download 1.1](https://github.com/swise01/radio-valley-live-release/releases/tag/v1.1.0) · [Screenshot gallery](https://swise01.github.io/radio-valley-live-release/gallery.html) · [Linux standalone](#linux-standalone) · [Home Assistant OS](#home-assistant-os)
+[Try the browser demo](https://swise01.github.io/radio-valley-live-release/) · [Download 1.2](https://github.com/swise01/radio-valley-live-release/releases/tag/v1.2.0) · [Screenshot gallery](https://swise01.github.io/radio-valley-live-release/gallery.html) · [Linux standalone](#linux-standalone) · [Home Assistant OS](#home-assistant-os)
 
 [![Home Assistant optional](docs/badges/home-assistant-optional.svg)](#home-assistant-os)
-
-**Release candidate:** [1.2.0-rc.1 downloads](https://github.com/swise01/radio-valley-live-release/releases/tag/v1.2.0-rc.1) include a separate Home Assistant RC app and an offline demo with fictional Val examples. The stable download and normal `#haos` installation channel remain at 1.1.0.
 
 Created by **Steven Wise**. Radio Valley Live rotates through weather, energy, comfort, calendars, and other selected scenes.
 
 ## Val captions
 
-Val adds optional offline text to the ordinary Now, Power & Energy, Comfort, and Weather pages. The master switch and each page switch are in Admin → Val captions. All five switches default on for a new or upgraded installation, and saved choices persist across restarts. Turning off one page does not affect the others. Val is independent of the alert and rehearsal controls. It disappears during official alerts, rehearsals, outages, or a lost viewer connection. Warning commentary is not included.
+Val adds optional offline captions to Now, Power & Energy, Comfort and Weather without requiring any Home Assistant entity mapping. Backup Power captions are available only on the fictional sample page because the starter cannot establish normal UPS operation. The master and individual page switches are in Admin → Val captions. Choices persist across restarts. A page visit keeps its first eligible caption; alerts, tests, outages, disconnections and disabling captions clear it for that visit. If official weather is configured, unknown or active alerts inhibit all captions and an unavailable forecast inhibits Weather captions. Generic page introductions do not assert actual readings or device state.
 
-The 1.2 release candidate contains 40 reviewed page introductions: eight unchanged from the Val v1.5 ordinary runtime bank and 32 unchanged from the v1.6 and v2 editorial banks. They refer to the page topic without inferring a device or weather state. The server offers them only when the page has a fresh validated starter reading or clearly labeled sample data. When official weather is configured, its alert inventory must be live and empty; Weather also needs a live forecast. Missing or stale source data stays quiet. The broader authoring archive, candidates, warning material, and unmapped events are not runtime inputs. Other pages do not have a Val switch because this public app has no verified caption mapping for them. The static demo shows fictional examples labeled as such. Val requires no account, network generation service, or usage credits while running.
+The public bank combines reviewed Val v1.5, v1.6 and v2 lines. The separate **Advanced Val** download is optional, includes typed cue contracts and a local wiring guide, and is never loaded by default. No runtime AI, account or credits are required. The browser demo uses fictional examples only.
 
 The wallboard runs as a web page. A small Python service sends readings, calendar entries, and settings. The browser draws the cards and clock and rotates the scenes. Normal viewing requires no server-composed video stream or encoder. Standalone and Home Assistant OS use the same renderer and settings model.
 
@@ -28,7 +26,7 @@ The [What You Can Build showcase](docs/gallery.html#what-you-can-build) has sepa
 
 [Open Radio Valley Live in your browser](https://swise01.github.io/radio-valley-live-release/). It uses the real viewer with fictional readings. The demo needs no server, account, sensors, or Home Assistant. Use the arrows or **Scene** to switch pages, **Hold** to pause, and **Scenario** to try a labeled watch, warning, outage, or recovery.
 
-Prefer offline? Download the **Offline Demo** ZIP from [release 1.1](https://github.com/swise01/radio-valley-live-release/releases/tag/v1.1.0), unzip it, and open **index.html**. Check out the [screenshot gallery](https://swise01.github.io/radio-valley-live-release/gallery.html) for example layouts.
+Prefer offline? Download the **Offline Demo** ZIP from [release 1.2](https://github.com/swise01/radio-valley-live-release/releases/tag/v1.2.0), unzip it, and open **index.html**. Check out the [screenshot gallery](https://swise01.github.io/radio-valley-live-release/gallery.html) for example layouts.
 
 ## Creator’s Note
 
@@ -36,9 +34,9 @@ Created by Steven Wise, with development assistance from OpenAI Codex.
 
 I built most of my own wallboard by editing the code. For this release, I tried to make setup something you can do in one sitting with the built-in editor. You can still edit the source and configuration directly if that’s how you like to work. If something feels harder than it needs to be, open an issue and tell me where you got stuck. We can make it better together.
 
-## Download version 1.1
+## Download version 1.2
 
-Get the Linux standalone, Home Assistant OS, or offline demo ZIP and its SHA-256 checksum from the [version 1.1 release](https://github.com/swise01/radio-valley-live-release/releases/tag/v1.1.0). In the setup editor, **Display time format** switches between 24-hour time (the default) and 12-hour time with AM/PM. With a saved weather pin and a known timezone, Now and Weather show today’s estimated sunrise and sunset.
+Get the Linux standalone, Home Assistant OS, or offline demo ZIP and its SHA-256 checksum from the [version 1.2 release](https://github.com/swise01/radio-valley-live-release/releases/tag/v1.2.0). In the setup editor, **Display time format** switches between 24-hour time (the default) and 12-hour time with AM/PM. With a saved weather pin and a known timezone, Now and Weather show today’s estimated sunrise and sunset.
 
 ## Linux standalone
 

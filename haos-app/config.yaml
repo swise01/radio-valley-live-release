@@ -1,6 +1,6 @@
-name: Radio Valley Live RC
-version: "1.2.0-rc.1"
-slug: radio_valley_live_rc
+name: Radio Valley Live
+version: "1.2.0"
+slug: radio_valley_live
 description: Customizable TV wallboard and card editor
 arch:
   - amd64
@@ -10,7 +10,7 @@ boot: auto
 init: false
 ingress: true
 ingress_port: 8099
-panel_title: Radio Valley Live RC
+panel_title: Radio Valley Live
 panel_icon: mdi:television
 panel_admin: true
 ports:

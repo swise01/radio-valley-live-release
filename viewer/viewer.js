@@ -19,7 +19,7 @@ const demoQuery=new URLSearchParams(location.search);
 const dateFormat=new Intl.DateTimeFormat(undefined,{weekday:'short',month:'short',day:'numeric'});
 const weekHeading=new Intl.DateTimeFormat(undefined,{weekday:'short',day:'numeric'});
 const scenario=get('scenario');
-let state=null,active=null,held=false,deadline=0,rehearsalUntil=0,loadId=0,mediaKey=null,stale=false,lastKind=null,workWeek=0,cardPage=0,valPin=null;
+let state=null,active=null,held=false,deadline=0,rehearsalUntil=0,loadId=0,mediaKey=null,stale=false,lastKind=null,workWeek=0,cardPage=0,valVisit=newValVisit();
 const household=location.pathname==='/household/';
 guest.checked=!household;
 const conditions=sampleConditions;
@@ -27,8 +27,9 @@ const fixture=new Map(exampleScenes.map(scene=>[scene.id,scene]));
 function scene(){
   return state?.scenes.find(row=>row.id===active);
 }
-function select(id){
-  if(active!==id){workWeek=0;cardPage=0;valPin=null;}
+function select(id,newVisit=false){
+  if(active!==id||newVisit){workWeek=0;cardPage=0;valVisit=newValVisit();
+    if(demo&&state?.valPools?.[id]){const pool=state.valPools[id];const i=state.valVisits[id]??0;state.val[id]=pool[i%pool.length];state.valVisits[id]=i+1;}}
   active=id;
   deadline=performance.now()+(scene()?.seconds??15)*1000;
   selector.value=id??'';
@@ -38,7 +39,7 @@ function step(offset){
   const list=state?.scenes;
   if(!list?.length)return;
   const index=list.findIndex(row=>row.id===active);
-  select(list[(index+offset+list.length)%list.length].id);
+  select(list[(index+offset+list.length)%list.length].id,true);
 }
 function card(data){
   const entry=Array.isArray(data)?{label:data[0],value:data[1],source:data[2]}:data;
@@ -259,10 +260,10 @@ function render(){
   else if(!outage&&weatherView&&weather?.enabled)get('scene-summary').textContent=pointForecast.length?
     'Official NWS point forecast':'NWS forecast '+(weather.forecast.status==='stale'?'stale':'unavailable');
   const val=get('val-caption'),line=kind==='normal'&&!stale&&!official.length&&!test&&row?state?.val?.[row.id]:null;
-  if(!line)valPin=null;
-  else if(!valPin)valPin={scene:row.id,...line};
-  val.hidden=!line;
-  val.textContent=line?'Val · '+valPin.text+(demo?' · Fictional demo':valPin.sample?' · Sample data':''):'';
+  const pin=row?visitCaption(valVisit,line,Boolean(line)):null;
+  const copy=pin?'Val · '+pin.text+(demo?' · Fictional demo':pin.sample?' · Sample data':''):'';
+  if(val.textContent!==copy)val.textContent=copy;
+  val.hidden=!pin;
   get('notice').hidden=!test&&!primary;
   get('notice-title').textContent=primary?.event??test?.title??'';
   get('notice-text').textContent=primary?
@@ -355,7 +356,7 @@ function tick(){
 }
 if(demo){
   state={brand:'Radio Valley Live',theme:'slate',sampleReadings:true,timeFormat:demoQuery.get('time')==='12'?'12h':'24h',
-    val:{now:{text:'Some stations have a helicopter. We have a very good screen.'},power:{text:"And now for current affairs. Sorry, I couldn't resist."},comfort:{text:'And now, the indoor weather report. Yes, we have one of those too.'},weather:{text:'I tried to start a weather fan club. It was mostly people interested in wind.'}},
+    val:{},valPools:exampleValPools,valVisits:{},
     welcomeText:exampleScenes[0].summary,scenes:exampleScenes.filter(item=>item.demoEnabled!==false||(['work','cameras'].includes(item.id)&&demoQuery.get(item.id)==='1')),
     cards:{},calendars:{},video:'',workLayout:'travel',familyLayout:demoQuery.get('family')==='month'?'month':'week',
     customCards:demoQuery.get('cards')==='1'?exampleAddedCards:{},

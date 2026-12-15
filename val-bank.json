@@ -41,6 +41,30 @@
       {
         "id": "val20.single_scene_now.012",
         "text": "Some stations have a helicopter. We have a very good screen."
+      },
+      {
+        "id": "val20.single_scene_now.001",
+        "text": "Coming to you from the smallest possible major metropolitan news desk."
+      },
+      {
+        "id": "val20.single_scene_now.002",
+        "text": "If this were any more local, you'd have to put a stamp on me."
+      },
+      {
+        "id": "val20.single_scene_now.006",
+        "text": "We bring you the news from the other side of the living room."
+      },
+      {
+        "id": "val20.single_scene_now.008",
+        "text": "You know you've made it when your local news is this local."
+      },
+      {
+        "id": "val20.single_scene_now.010",
+        "text": "The remote has a lot of buttons. I'm rather pleased you found this one."
+      },
+      {
+        "id": "val20.single_scene_now.011",
+        "text": "I'd do a big introduction, but you and I know where we are."
       }
     ],
     "scene_power": [
@@ -83,6 +107,30 @@
       {
         "id": "val20.single_scene_power.011",
         "text": "An electrical pun is only good if you get a charge out of it."
+      },
+      {
+        "id": "val20.single_scene_power.002",
+        "text": "What's an electrician's favorite kind of news? Current events. I'll go now."
+      },
+      {
+        "id": "val20.single_scene_power.004",
+        "text": "The power report. A shocking amount of interest in something we can't see."
+      },
+      {
+        "id": "val20.single_scene_power.006",
+        "text": "I used to think a kilowatt was a particularly heavy light bulb."
+      },
+      {
+        "id": "val20.single_scene_power.007",
+        "text": "Welcome to the department where every little thing adds up."
+      },
+      {
+        "id": "val20.single_scene_power.009",
+        "text": "I have a shocking number of jokes for this page."
+      },
+      {
+        "id": "val20.single_scene_power.010",
+        "text": "I was asked to be less negative. I told them to talk to the other terminal."
       }
     ],
     "scene_climate": [
@@ -125,6 +173,26 @@
       {
         "id": "val20.single_scene_climate.007",
         "text": "I always thought climate reporting would involve a lot more travel."
+      },
+      {
+        "id": "val20.single_scene_climate.002",
+        "text": "If you can't control the weather, at least you can negotiate with a thermostat."
+      },
+      {
+        "id": "val20.single_scene_climate.003",
+        "text": "Indoor weather. My favorite kind of forecast territory."
+      },
+      {
+        "id": "val20.single_scene_climate.006",
+        "text": "And now the department dedicated to the other side of the walls."
+      },
+      {
+        "id": "val20.single_scene_climate.008",
+        "text": "Indoor climate. My favorite subject in the entire field of geography."
+      },
+      {
+        "id": "val20.single_scene_climate.009",
+        "text": "There's a reason this station's climate correspondent doesn't get travel expenses."
       }
     ],
     "scene_weather": [
@@ -167,6 +235,40 @@
       {
         "id": "val20.single_scene_weather.007",
         "text": "You can talk about the weather without ever running out of material."
+      },
+      {
+        "id": "val20.single_scene_weather.003",
+        "text": "And now the part of the program with the most unpredictable subject."
+      },
+      {
+        "id": "val20.single_scene_weather.005",
+        "text": "I went into weather reporting because the subject is always around."
+      },
+      {
+        "id": "val20.single_scene_weather.006",
+        "text": "A look at the local weather, from a perfectly respectable indoor distance."
+      }
+    ],
+    "scene_ups": [
+      {
+        "id": "val20.single_scene_ups.001",
+        "text": "Welcome to the department of just-in-case."
+      },
+      {
+        "id": "val20.single_scene_ups.002",
+        "text": "I like a hobby with a backup plan that has its own backup plan."
+      },
+      {
+        "id": "val20.single_scene_ups.004",
+        "text": "And now for the part of the station that takes the word standby seriously."
+      },
+      {
+        "id": "val20.single_scene_ups.005",
+        "text": "There is a whole page devoted to plan B. I rather like that."
+      },
+      {
+        "id": "val20.single_scene_ups.006",
+        "text": "The backup department is named after the best plan to have and never need."
       }
     ]
   }
