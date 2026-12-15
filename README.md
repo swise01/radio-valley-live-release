@@ -8,19 +8,7 @@ A customizable wall calendar and dashboard. Works on its own, with optional Home
 
 Created by **Steven Wise**. Radio Valley Live rotates through weather, energy, comfort, calendars, and other selected scenes.
 
-## Val captions
-
-Val adds optional offline captions to Now, Power & Energy, Comfort and Weather without requiring any Home Assistant entity mapping. Backup Power captions are available only on the fictional sample page because the starter cannot establish normal UPS operation. The master and individual page switches are in Admin → Val captions. Choices persist across restarts. A page visit keeps its first eligible caption; alerts, tests, outages, disconnections and disabling captions clear it for that visit. If official weather is configured, unknown or active alerts inhibit all captions and an unavailable forecast inhibits Weather captions. Generic page introductions do not assert actual readings or device state.
-
-The public bank combines reviewed Val v1.5, v1.6 and v2 lines. For more optional examples, browse or download [option-Val content](https://github.com/swise01/radio-valley-live-release/tree/main/extras/val), a separate 5,080-caption reference pack disabled by default. The separate **Advanced Val** download is optional, includes typed cue contracts and a local wiring guide, and is never loaded by default. No runtime AI, account or credits are required. The browser demo uses fictional examples only.
-
 The wallboard runs as a web page. A small Python service sends readings, calendar entries, and settings. The browser draws the cards and clock and rotates the scenes. Normal viewing requires no server-composed video stream or encoder. Standalone and Home Assistant OS use the same renderer and settings model.
-
-Cameras are optional and private. In the tested setup, a separate go2rtc companion repackaged compatible H.264 from RTSP into fragmented MP4 without re-encoding. The relay still carries the video traffic, and the browser decodes it. Other codecs may require changing the camera’s settings or enabling optional transcoding. WebRTC remains unverified, and the offline demo contains no real camera feeds.
-
-![Family Calendar in the offline starter](docs/screenshots/13-family-calendar.jpg)
-
-The [What You Can Build showcase](docs/gallery.html#what-you-can-build) has separate fictional examples for Family Calendar, Work Calendar, and Power & Comfort. These are custom design examples.
 
 ## Try the demo
 
@@ -28,11 +16,9 @@ The [What You Can Build showcase](docs/gallery.html#what-you-can-build) has sepa
 
 Prefer offline? Download the **Offline Demo** ZIP from [release 1.2](https://github.com/swise01/radio-valley-live-release/releases/tag/v1.2.0), unzip it, and open **index.html**. Check out the [screenshot gallery](https://swise01.github.io/radio-valley-live-release/gallery.html) for example layouts.
 
-## Creator’s Note
+![Family Calendar in the offline starter](docs/screenshots/13-family-calendar.jpg)
 
-Created by Steven Wise, with development assistance from OpenAI Codex.
-
-I built most of my own wallboard by editing the code. For this release, I tried to make setup something you can do in one sitting with the built-in editor. You can still edit the source and configuration directly if that’s how you like to work. If something feels harder than it needs to be, open an issue and tell me where you got stuck. We can make it better together.
+The [What You Can Build showcase](docs/gallery.html#what-you-can-build) has separate fictional examples for Family Calendar, Work Calendar, and Power & Comfort. These are custom design examples.
 
 ## Download version 1.2
 
@@ -95,8 +81,26 @@ Built-in readings still work. Custom cards keep stable IDs and flow below the bu
 
 - [Home Assistant entity guide and optional dashboard](docs/HOME_ASSISTANT.md)
 - [Customize with Codex](docs/CUSTOMIZE_WITH_CODEX.md)
-- [Optional go2rtc camera relay](relay/README.md) — fragmented MP4 verified with synthetic RTSP. WebRTC output is not implemented.
 - [Release scope, verification and build steps](docs/RELEASE.md)
+
+## Optional camera feeds
+
+Cameras are optional and private. In the tested setup, a separate go2rtc companion repackaged compatible H.264 from RTSP into fragmented MP4 without re-encoding. The relay still carries the video traffic, and the browser decodes it. Other codecs may require changing the camera’s settings or enabling optional transcoding. WebRTC remains unverified, and the offline demo contains no real camera feeds.
+
+
+See the [optional go2rtc camera relay guide](relay/README.md).
+
+## Val captions
+
+Val adds optional offline captions to Now, Power & Energy, Comfort and Weather without requiring any Home Assistant entity mapping. Backup Power captions are available only on the fictional sample page because the starter cannot establish normal UPS operation. The master and individual page switches are in Admin → Val captions. Choices persist across restarts. A page visit keeps its first eligible caption; alerts, tests, outages, disconnections and disabling captions clear it for that visit. If official weather is configured, unknown or active alerts inhibit all captions and an unavailable forecast inhibits Weather captions. Generic page introductions do not assert actual readings or device state.
+
+The public bank combines reviewed Val v1.5, v1.6 and v2 lines. For more optional examples, browse or download [option-Val content](https://github.com/swise01/radio-valley-live-release/tree/main/extras/val), a separate 5,080-caption reference pack disabled by default. The separate **Advanced Val** download is optional, includes typed cue contracts and a local wiring guide, and is never loaded by default. No runtime AI, account or credits are required. The browser demo uses fictional examples only.
+
+## Creator’s Note
+
+Created by Steven Wise, with development assistance from OpenAI Codex.
+
+I built most of my own wallboard by editing the code. For this release, I tried to make setup something you can do in one sitting with the built-in editor. You can still edit the source and configuration directly if that’s how you like to work. If something feels harder than it needs to be, open an issue and tell me where you got stuck. We can make it better together.
 
 Radio Valley Live is a household display. Use established official weather and emergency channels.
 
