@@ -1,5 +1,7 @@
 /* No clock, title, or example in this file comes from a real calendar or alert. */
 const sampleConditions = {
+  test:{title:'National Weather Service test example',detail:'TEST ONLY · No action required. Silent screen rehearsal.'},
+  civil:{title:'Sample public safety alert',detail:'TEST ONLY · Fictional civil alert. No action required.'},
   advisory:{title:'Sample dense fog advisory',detail:'TEST ONLY · Rotation continues.'},
   watch:{title:'Sample severe thunderstorm watch',detail:'TEST ONLY · Fictional watch. Rotation continues.'},
   warning:{title:'Sample severe thunderstorm warning',detail:'TEST ONLY · This fictional notice holds rotation.',

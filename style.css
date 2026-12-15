@@ -87,3 +87,17 @@ body[data-scenario="restored"] .crt{border-color:#80c7e1;box-shadow:0 0 38px #83
 
 .demo-links{margin:.25rem 0;font-size:.8rem}.demo-links a{color:inherit;text-decoration:underline}
 .val-caption{max-width:70ch;margin:.7rem 0 0;padding:.65em .9em;border-left:3px solid var(--accent);border-radius:0 10px 10px 0;background:rgba(8,28,47,.78);color:#e5f5ff;font-size:clamp(.9rem,1.3vw,1.15rem);line-height:1.4}
+/* Installed alert treatment: official text stays still and independent of ordinary rotation. */
+body:has(#installed-alert-strip:not([hidden])){grid-template-rows:auto auto 1fr auto}
+#installed-alert-strip{padding:.55rem var(--space);background:#28394f;color:#fff;border-block:1px solid #cbd9ee;display:grid;gap:.25em;font-size:clamp(.8rem,1.7vw,1.15rem);overflow-wrap:anywhere}
+#installed-alert-strip[data-tier="watch"]{background:#634016;border-color:#ffc977}
+#installed-strip-title{font-size:clamp(1rem,2.5vw,1.6rem)}
+#installed-strip-details details{margin:.3rem 0}
+#installed-alert-screen{position:fixed;inset:0;z-index:100;overflow:auto;padding:clamp(1rem,4vw,4rem);background:radial-gradient(ellipse at 5% 15%,#5a1220,#090e18 75%);color:#fff;--alert-accent:#ffb0aa}
+#installed-alert-screen[data-tier="civil"]{background:radial-gradient(ellipse at 5% 15%,#10395c,#080e19 75%);--alert-accent:#a4dfff}
+#installed-alert-screen[data-tier="test"]{background:radial-gradient(ellipse at 5% 15%,#0f3549,#080e19 75%);--alert-accent:#a3dfef}
+.installed-alert-body{max-width:80rem;margin:0 auto;border-inline-start:.3rem solid var(--alert-accent);padding-inline-start:clamp(.8rem,2vw,2rem);overflow-wrap:anywhere}
+#installed-alert-label{font-size:clamp(1rem,2vw,1.5rem);font-weight:800;text-transform:uppercase;color:var(--alert-accent)}
+#installed-alert-title{font-size:clamp(2rem,5vw,5rem);line-height:1.05;margin:.3em 0;color:#fff}
+#installed-alert-meta,#installed-alert-copy{font-size:clamp(.95rem,2vw,1.4rem);line-height:1.5}
+#installed-alert-copy details{border:1px solid var(--alert-accent);padding:.6rem;margin:.5rem 0}
