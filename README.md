@@ -2,7 +2,7 @@
 
 A customizable wall calendar and dashboard. Works on its own, with optional Home Assistant integration.
 
-[Try the browser demo](https://swise01.github.io/radio-valley-live-release/) · [Download 1.0](https://github.com/swise01/radio-valley-live-release/releases/tag/v1.0) · [Screenshot gallery](https://swise01.github.io/radio-valley-live-release/gallery.html) · [Linux standalone](#linux-standalone) · [Home Assistant OS](#home-assistant-os)
+[Try the browser demo](https://swise01.github.io/radio-valley-live-release/) · [Download the latest release](https://github.com/swise01/radio-valley-live-release/releases/latest) · [Screenshot gallery](https://swise01.github.io/radio-valley-live-release/gallery.html) · [Linux standalone](#linux-standalone) · [Home Assistant OS](#home-assistant-os)
 
 [![Home Assistant optional](docs/badges/home-assistant-optional.svg)](#home-assistant-os)
 
@@ -14,15 +14,15 @@ The wallboard runs as a web page. A small Python service sends readings, calenda
 
 [Open Radio Valley Live in your browser](https://swise01.github.io/radio-valley-live-release/). Starter uses the installed viewer’s design with fictional readings; What’s Possible illustrates the author’s expanded home build with fictional data. The demo needs no server, account, sensors, or Home Assistant. Choose **Starter** for included page types or **What’s Possible** for expanded fictional custom layouts. Use the arrows or **Scene** to switch pages, **Hold** to pause, and **Alert Example** to preview advisory and watch headers, full-screen warnings, public safety, the silent NWS test, or a service outage and recovery. Optional gentle display motion shifts the normal header and background slightly on larger screens, honors reduced motion, and rests during alerts. It is not a burn-in prevention guarantee. The fictional weather warning previews can play the live Alabama Weather Network feed. It starts muted; use the on-screen switch to hear it. The demo never issues real alerts.
 
-Prefer offline? Download the **Offline Demo** ZIP from [release 1.0](https://github.com/swise01/radio-valley-live-release/releases/tag/v1.0), unzip it, and open **index.html**. Check out the [screenshot gallery](https://swise01.github.io/radio-valley-live-release/gallery.html) for example layouts.
+Prefer offline? Download the **Offline Demo** ZIP from [the latest release](https://github.com/swise01/radio-valley-live-release/releases/latest), unzip it, and open **index.html**. Check out the [screenshot gallery](https://swise01.github.io/radio-valley-live-release/gallery.html) for example layouts.
 
 ![Weather in the updated hosted What’s Possible demo](docs/screenshots/visual-possible-weather.jpg)
 
 The [updated screenshot gallery](docs/gallery.html) separates Starter page types from What’s Possible, the expanded fictional scene examples. The expanded home-build gallery uses original layouts with fictional data; it is not a list of integrations included out of the box.
 
-## Download version 1.0
+## Download the latest release
 
-Get the Linux standalone, Home Assistant OS, or offline demo ZIP and its SHA-256 checksum from the [version 1.0 release](https://github.com/swise01/radio-valley-live-release/releases/tag/v1.0). In the setup editor, **Display time format** switches between 24-hour time (the default) and 12-hour time with AM/PM. With a saved weather pin and a known timezone, Now and Weather show today’s estimated sunrise and sunset.
+Get the Linux standalone, Home Assistant OS, or offline demo ZIP and its SHA-256 checksum from the [latest release](https://github.com/swise01/radio-valley-live-release/releases/latest). In the setup editor, **Display time format** switches between 24-hour time (the default) and 12-hour time with AM/PM. With a saved weather pin and a known timezone, Now and Weather show today’s estimated sunrise and sunset.
 
 ## Weather and alerts
 
