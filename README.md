@@ -1,5 +1,7 @@
 # Radio Valley Live 1.0
 
+<img src="assets/radio-valley-live-icon.svg" width="96" height="96" alt="Radio Valley Live station icon">
+
 A customizable wall calendar and dashboard. Works on its own, with optional Home Assistant integration.
 
 [Try the browser demo](https://swise01.github.io/radio-valley-live-release/) · [Download the latest release](https://github.com/swise01/radio-valley-live-release/releases/latest) · [Screenshot gallery](https://swise01.github.io/radio-valley-live-release/gallery.html) · [Linux standalone](#linux-standalone) · [Home Assistant OS](#home-assistant-os)
