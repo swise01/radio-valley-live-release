@@ -12,7 +12,7 @@ The wallboard runs as a web page. A small Python service sends readings, calenda
 
 ## Try the demo
 
-[Open Radio Valley Live in your browser](https://swise01.github.io/radio-valley-live-release/). It uses the real viewer with fictional readings. The demo needs no server, account, sensors, or Home Assistant. Use the arrows or **Scene** to switch pages, **Hold** to pause, and **Scenario** to try a labeled watch, warning, outage, or recovery.
+[Open Radio Valley Live in your browser](https://swise01.github.io/radio-valley-live-release/). It uses the real viewer with fictional readings. The demo needs no server, account, sensors, or Home Assistant. Choose **Starter** for included page types or **What’s Possible** for expanded fictional custom layouts. Use the arrows or **Scene** to switch pages, **Hold** to pause, and **Scenario** to preview advisory and watch headers, full-screen warnings, public safety, the silent NWS test, or a service outage and recovery. Optional gentle display motion shifts the normal header and background slightly on larger screens, honors reduced motion, and rests during alerts. It is not a burn-in prevention guarantee. The fictional weather warning previews can play the live Alabama Weather Network feed. It starts muted; use the on-screen switch to hear it. The demo never issues real alerts.
 
 Prefer offline? Download the **Offline Demo** ZIP from [release 1.2](https://github.com/swise01/radio-valley-live-release/releases/tag/v1.2.0), unzip it, and open **index.html**. Check out the [screenshot gallery](https://swise01.github.io/radio-valley-live-release/gallery.html) for example layouts.
 
