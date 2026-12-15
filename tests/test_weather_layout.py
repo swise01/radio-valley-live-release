@@ -70,6 +70,18 @@ class WeatherLayout(unittest.TestCase):
   with patch('weather.api',side_effect=ValueError('unsupported location')):
    with self.assertRaises(ValueError):PointWeather.fetch('point',unsupported,None)
   self.assertEqual(daily_forecast([],None,now),[])
+ def test_warning_video_is_separate_and_opt_in(self):
+  with TemporaryDirectory() as td:
+   store=Store(Path(td));d=store.snapshot()
+   self.assertEqual(d['settings']['warningVideo'],'')
+   d['settings']['video']='fictional11'
+   self.assertTrue(store.update(d['revision'],d['settings'],{}))
+   self.assertEqual(store.snapshot()['settings']['warningVideo'],'')
+   d=store.snapshot();d['settings']['warningVideo']='https://www.youtube.com/watch?v=fictional11'
+   self.assertTrue(store.update(d['revision'],d['settings'],{}))
+   self.assertEqual(store.snapshot()['settings']['warningVideo'],'fictional11')
+   d=store.snapshot();d['settings']['warningVideo']='https://fixture.invalid/video'
+   with self.assertRaises(ValueError):store.update(d['revision'],d['settings'],{})
  def test_manual_mapping(self):
   now=datetime.now(timezone.utc)
   settings=json.loads(json.dumps(DEFAULT['settings']));settings.update(useHomeAssistant=True,ha_url='https://fixture.invalid')

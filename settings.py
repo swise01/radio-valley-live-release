@@ -64,7 +64,7 @@ DEFAULT = {
     'settings': {
         'brand': 'Radio Valley Live', 'welcomeText': 'Your local station for weather and household updates.',
         'useHomeAssistant': False, 'customCards':[], 'workLayout':'standard', 'familyLayout':'week', 'timeFormat':'24h',
-        'pageCopy': {name:{'name':LABELS[name], 'headline':''} for name in SCENES}, 'theme': 'slate', 'artwork': '', 'video': '',
+        'pageCopy': {name:{'name':LABELS[name], 'headline':''} for name in SCENES}, 'theme': 'slate', 'artwork': '', 'video': '', 'warningVideo': '',
         'scenes': [{'id': name, 'enabled': name not in ('work','cameras'), 'seconds': 15} for name in SCENES],
         'mapping': {key: '' for key in METRICS},
         'cameraAliases': dict.fromkeys(CAMERAS, ''),
@@ -161,6 +161,7 @@ def cleaned(settings, secrets):
     if not settings['brand'] or settings['theme'] not in ('slate','navy','amber'):
         raise ValueError('Choose a brand name and palette')
     settings['video']=video_id(settings['video'])
+    settings['warningVideo']=video_id(settings['warningVideo'])
     artwork=text(settings['artwork'],72)
     if artwork and not ASSET.fullmatch(artwork):
         raise ValueError('Invalid artwork')

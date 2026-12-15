@@ -207,6 +207,19 @@ function renderInstalledAlert(official,primary,test,kind,feedStatus){
   const banner=Boolean(!full&&(primary||test||feedStatus==='unknown'||feedStatus==='stale'));
   strip.hidden=!banner;screen.hidden=!full;
   get('notice').hidden=true;
+  const header=document.querySelector('body > header'),headerAlert=get('installed-header-alert');
+  const headerTier=banner&&(primary?.tier==='advisory'||primary?.tier==='watch'||(!primary&&test&&['advisory','watch'].includes(kind)))?(primary?.tier??kind):'';
+  header.dataset.alertTier=headerTier;
+  headerAlert.hidden=!headerTier;
+  if(headerTier){
+    get('installed-header-label').textContent=primary?(feedStatus==='live'?'OFFICIAL NWS POINT ALERT':'LAST RECEIVED · LIVE STATUS UNAVAILABLE'):'TEST ONLY · NO ACTION REQUIRED';
+    get('installed-header-title').textContent=primary?.event??test.title;
+  }
+  const tier=primary?.presentation??(kind==='civil'?'civil':kind==='test'?'test':'warning');
+  const weatherWarnings=new Set(['Severe Thunderstorm Warning','Tornado Warning','Flash Flood Warning','Flood Warning','Winter Storm Warning','Blizzard Warning','Ice Storm Warning','Snow Squall Warning','High Wind Warning','Extreme Wind Warning','Hurricane Warning','Tropical Storm Warning','Typhoon Warning','Dust Storm Warning','Tsunami Warning']);
+  const eligible=full&&['warning','life'].includes(tier)&&(primary?feedStatus==='live'&&weatherWarnings.has(primary.event):kind==='warning');
+  const playerKey=eligible?(primary?[primary.event,primary.sent,primary.area,tier].join('|'):'rehearsal|'+(state?.rehearsal?.id??kind)):'';
+  if(typeof installedWarningPlayer!=='undefined')installedWarningPlayer.sync(eligible?state?.warningVideo:'',playerKey);
   for(const node of document.querySelectorAll('body > header, body > main, body > footer, #installed-alert-strip'))node.inert=full;
   const status=feedStatus==='live'?'Official NWS point alert':'Last received · live status unavailable';
   const timeText=value=>value?new Date(value).toLocaleString():'';
@@ -219,7 +232,7 @@ function renderInstalledAlert(official,primary,test,kind,feedStatus){
     }host.append(item);
   }
   // Keep expanded secondary details and scroll position stable across identical polls.
-  const key=JSON.stringify([official,primary,test,kind,feedStatus]);
+  const key=JSON.stringify([official,primary,test,kind,feedStatus,state?.rehearsal?.id]);
   if(screen.dataset.alertKey===key)return;
   screen.dataset.alertKey=key;
   if(banner){
@@ -230,17 +243,21 @@ function renderInstalledAlert(official,primary,test,kind,feedStatus){
     for(const alert of official)details(alert,host,false);
   }
   if(full){
-    screen.dataset.tier=primary?.presentation??(kind==='civil'?'civil':kind==='test'?'test':'warning');
-    get('installed-alert-label').textContent=primary?status:'TEST ONLY · No action required';
-    get('installed-alert-title').textContent=primary?.event??test?.title??'Sample warning';
-    get('installed-alert-meta').textContent=primary?meta(primary):'Fictional screen rehearsal · Silent · Ends automatically or from Admin';
+    screen.dataset.tier=tier;
+    screen.dataset.hazard=/thunderstorm/i.test(primary?.event??test?.title??'')?'thunderstorm':'generic';
+    get('installed-alert-label').textContent=primary?status:kind==='warning'?'TEST ONLY — NO ACTIVE WARNING':'TEST ONLY · No action required';
+    const displayTitle=primary?.event??(kind==='warning'?'Severe Thunderstorm Warning':test?.title??'Sample warning');
+    get('installed-alert-title').textContent=displayTitle;
+    get('installed-alert-meta').textContent=primary?meta(primary):['Fictional screen rehearsal · No action required',state?.rehearsal?.expires?'Ends '+timeText(state.rehearsal.expires):'Ends automatically or from Admin'].join(' · ');
+    get('installed-alert-strip-event').textContent=displayTitle;
+    get('installed-alert-source').textContent=primary?'NWS · POINT ALERT':'FICTIONAL TEST';
     const host=get('installed-alert-copy');host.replaceChildren();
     if(primary){
       for(const [label,value] of [['Area',primary.area],['Headline',primary.headline],['Instructions',primary.instruction],['Details',primary.description]]){
-        if(!value)continue;const p=document.createElement('p');p.textContent=label+': '+value;host.append(p);
+        if(!value)continue;const p=document.createElement('p');p.className='installed-alert-'+label.toLowerCase();p.textContent=label+': '+value;host.append(p);
       }
       for(const alert of official.slice(1))details(alert,host,false);
-    }else{const p=document.createElement('p');p.textContent=test?.detail??'TEST ONLY · No action required.';host.append(p);}
+    }else{if(kind==='warning'){const area=document.createElement('p');area.className='installed-alert-area';area.textContent='Affected area: Fictional sample region';host.append(area);}const p=document.createElement('p');p.className='installed-alert-instructions';p.textContent=test?.detail??'TEST ONLY · No action required.';host.append(p);}
   }
 }
 

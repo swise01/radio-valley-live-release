@@ -189,6 +189,7 @@ function draw(){
   const {settings}=model;
   for(const key of ['brand','welcomeText','theme','artwork','ha_url'])get(key).value=settings[key];
   get('video').value=settings.video?'https://www.youtube.com/watch?v='+settings.video:'';
+  get('warningVideo').value=settings.warningVideo?'https://www.youtube.com/watch?v='+settings.warningVideo:'';
   get('weather-address-find').disabled=false;
   get('flags').replaceChildren(...Object.entries(flagLabels).map(([key,title])=>label(title,checked(key,settings.flags[key]))));
   get('val-switches').replaceChildren(label('Enable Val captions',checked('val-enabled',settings.val.enabled)),
@@ -272,7 +273,7 @@ async function saveSettings(){
   get('ha-save').disabled=true;
   get('status').textContent='Saving settings…';
   const settings=structuredClone(model.settings),secrets={};
-  for(const key of ['brand','welcomeText','theme','artwork','video','ha_url'])settings[key]=get(key).value;
+  for(const key of ['brand','welcomeText','theme','artwork','video','warningVideo','ha_url'])settings[key]=get(key).value;
   for(const key of Object.keys(flagLabels))settings.flags[key]=get(key).checked;
   settings.val.enabled=get('val-enabled').checked;
   for(const key of Object.keys(valScenes))settings.val.scenes[key]=get('val-'+key).checked;

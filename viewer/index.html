@@ -6,11 +6,12 @@
 <link rel="stylesheet" href="/style.css">
 <link rel="stylesheet" href="/family-month.css">
 <link rel="stylesheet" href="/identity.css">
-<script defer src="/example-cards.js"></script><script defer src="/fixtures.js"></script><script defer src="/family-month.js"></script><script defer src="/val-visit.js"></script><script defer src="/identity.js"></script><script defer src="/viewer.js"></script>
+<link rel="stylesheet" href="/installed-alerts.css">
+<script defer src="/example-cards.js"></script><script defer src="/fixtures.js"></script><script defer src="/family-month.js"></script><script defer src="/val-visit.js"></script><script defer src="/identity.js"></script><script defer src="/installed-warning.js"></script><script defer src="/viewer.js"></script>
 </head><body>
 <header class="masthead">
   <div class="brand"><span class="mark" aria-hidden="true">◈</span><div><strong id="station">Radio Valley Live</strong><small>Valley station</small></div></div>
-  <div id="possible-rail"></div><div class="time"><time id="clock" aria-label="Local time"></time><small id="date"></small></div>
+  <div id="possible-rail"></div><div id="installed-header-alert" hidden><span id="installed-header-label"></span><strong id="installed-header-title"></strong></div><div class="time"><time id="clock" aria-label="Local time"></time><small id="date"></small></div>
 </header>
 <aside id="installed-alert-strip" aria-live="polite" hidden><strong id="installed-strip-title"></strong><span id="installed-strip-meta"></span><div id="installed-strip-details"></div></aside>
 <main class="broadcast">
@@ -47,5 +48,9 @@
   <div class="options"><span id="connection" class="fixture-label" role="status">Connecting</span>
     <label><input id="guest" type="checkbox" checked> Guest view</label></div>
 </footer>
-<section id="installed-alert-screen" role="region" aria-label="Priority alert" hidden><div class="installed-alert-body"><p id="installed-alert-label"></p><h2 id="installed-alert-title"></h2><p id="installed-alert-meta"></p><div id="installed-alert-copy"></div></div></section>
+<section id="installed-alert-screen" role="region" aria-labelledby="installed-alert-title" hidden>
+  <header class="installed-warning-masthead"><div class="installed-warning-brand">◈ RADIO VALLEY LIVE</div><div class="installed-warning-headline"><p id="installed-alert-label"></p><h2 id="installed-alert-title"></h2></div><div class="installed-warning-source" id="installed-alert-source"></div></header>
+  <div class="installed-warning-strip"><strong id="installed-alert-strip-event"></strong><span id="installed-alert-meta"></span></div>
+  <div class="installed-alert-body"><div id="installed-alert-copy"></div><aside id="installed-warning-video" hidden aria-label="Optional independent weather video"><h3>Independent weather video</h3><p>Video may cover unrelated conditions. The official alert text is authoritative.</p><div id="installed-warning-player"></div><div class="installed-warning-controls"><button id="installed-warning-mute" type="button" aria-pressed="false" disabled>Unmute video</button><a id="installed-warning-link" target="_blank" rel="noopener noreferrer">Open on YouTube</a></div><p id="installed-warning-status" role="status"></p></aside></div>
+</section>
 </body></html>

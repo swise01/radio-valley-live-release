@@ -1,0 +1,40 @@
+/* Original broadcast danger mastheads and ticker geometry adapted to the public alert contract. */
+#installed-header-alert{grid-column:2;grid-row:1;text-align:center;display:grid;gap:4px;min-width:0;line-height:1.06}
+#installed-header-label{font-size:clamp(10px,.85vw,17px);letter-spacing:.16em;font-weight:900}
+#installed-header-title{font-size:clamp(22px,3vw,59px);font-weight:950;letter-spacing:-.045em;color:#fffaf2;overflow-wrap:anywhere}
+.masthead[data-alert-tier="advisory"]{background:linear-gradient(90deg,#14191f,#293039,#14191f);border-bottom:3px solid #b8c4ce}
+.masthead[data-alert-tier="watch"]{background:linear-gradient(90deg,#161b26,#62401e,#161b26);border-bottom:3px solid #f6bd72}
+.masthead:is([data-alert-tier="advisory"],[data-alert-tier="watch"]) #possible-rail{grid-column:2;grid-row:1;visibility:hidden}
+.masthead:is([data-alert-tier="advisory"],[data-alert-tier="watch"]) .time{grid-column:3;grid-row:1}
+#installed-alert-strip{padding:8px var(--pad);background:#283b49;color:#eef2f6}
+#installed-alert-strip[data-tier="watch"]{background:#6a3f21;color:#fff2d9;border-color:#f6bd72}
+#installed-alert-screen{padding:0;display:flex;flex-direction:column;overflow:auto;background:linear-gradient(105deg,#03121edb,#08294055),url("art/weather.webp") center/cover no-repeat #061828;--alert-accent:#ffd175}
+#installed-alert-screen[data-hazard="thunderstorm"]:is([data-tier="warning"],[data-tier="life"]){background:linear-gradient(105deg,#03121ed9,#08294040),url("art/thunderstorm.svg") center/cover no-repeat #061828}
+#installed-alert-screen[data-tier="civil"]{background:linear-gradient(110deg,#061a32,#123954);--alert-accent:#a4dfff}
+#installed-alert-screen[data-tier="test"]{background:linear-gradient(110deg,#092739,#0c3149);--alert-accent:#a3dfef}
+.installed-warning-masthead{display:grid;grid-template-columns:minmax(120px,1fr) minmax(0,3fr) minmax(110px,1fr);align-items:center;text-align:center;gap:12px;padding:clamp(10px,1.6vh,20px) var(--pad);min-height:clamp(100px,12vh,155px);background:linear-gradient(90deg,#190d1c,#481c2a,#190d1c);border-bottom:3px solid #ff7770}
+.installed-warning-headline{min-width:0}
+.installed-warning-brand,.installed-warning-source{font-size:clamp(10px,1vw,18px);letter-spacing:.12em;font-weight:850;color:#d6e8f2}
+#installed-alert-label{color:#ffd2c7;font-weight:950;letter-spacing:.15em;font-size:clamp(11px,.9vw,20px);margin:0 0 3px}
+#installed-alert-title{font-weight:950;font-size:clamp(30px,3.4vw,68px);line-height:1.02;letter-spacing:-.045em;color:#fffaf2;text-shadow:0 3px 14px #230e15;overflow-wrap:anywhere;margin:0}
+.installed-warning-strip{display:grid;gap:4px;text-align:center;padding:9px var(--pad);background:#8e2630;color:#fff5ef;border-bottom:2px solid #ff9388;letter-spacing:.055em;font-size:clamp(13px,1.2vw,24px)}
+#installed-alert-meta{font-size:clamp(11px,.85vw,16px)}
+#installed-alert-screen[data-tier="civil"] .installed-warning-masthead{background:linear-gradient(90deg,#092137,#164e7a,#092137);border-bottom-color:#84dfff}
+#installed-alert-screen[data-tier="civil"] .installed-warning-strip{background:#1e527d;border-color:#9ddfff}
+#installed-alert-screen[data-tier="civil"] #installed-alert-label{color:#b6eaff}
+#installed-alert-screen[data-tier="test"] .installed-warning-masthead{background:#10394b;border-bottom-color:#9ad9f8}
+#installed-alert-screen[data-tier="test"] .installed-warning-strip{background:#24556b;border-color:#9ddfff}
+#installed-alert-screen .installed-alert-body{display:grid;grid-template-columns:minmax(0,1fr);align-items:center;flex:1;gap:3vw;max-width:none;width:100%;padding:clamp(16px,3vw,58px) var(--pad);margin:0;border:0}
+#installed-alert-screen .installed-alert-body:has(#installed-warning-video:not([hidden])){grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr)}
+#installed-alert-copy{min-width:0;overflow-wrap:anywhere}
+#installed-alert-copy p{margin:0 0 18px;color:#e9f1f6;font-size:clamp(16px,1.5vw,29px);line-height:1.35}
+#installed-alert-copy .installed-alert-area,#installed-alert-copy .installed-alert-headline{font-weight:750}
+#installed-alert-copy .installed-alert-instructions{padding:clamp(12px,2vw,30px);border:1px solid var(--alert-accent);border-left:7px solid var(--alert-accent);background:#251e25d9;color:#fff}
+#installed-alert-screen[data-tier="civil"] .installed-alert-instructions,#installed-alert-screen[data-tier="test"] .installed-alert-instructions{background:#082d46}
+#installed-warning-video{padding:12px;border:1px solid #82b9d8;background:#071b2b;min-width:0}
+#installed-warning-video h3{margin:0 0 6px;font-size:clamp(16px,1.35vw,25px)}
+#installed-warning-video p{color:#d0e1ef;font-size:clamp(12px,1vw,18px);margin:8px 0}
+#installed-warning-player iframe{display:block;width:100%;aspect-ratio:16/9;border:0;background:#081524}
+.installed-warning-controls{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:10px 0}
+.installed-warning-controls a{color:#a9e3ff}
+@media(max-width:740px){#installed-header-alert{grid-column:1/-1;grid-row:2}.masthead:is([data-alert-tier="advisory"],[data-alert-tier="watch"]) .time{grid-column:2;grid-row:1}.masthead:is([data-alert-tier="advisory"],[data-alert-tier="watch"]) #possible-rail{display:none!important}.installed-warning-masthead{grid-template-columns:1fr;gap:5px;padding:12px;min-height:0}.installed-warning-brand,.installed-warning-source{font-size:10px}.installed-warning-headline #installed-alert-title{font-size:34px}.installed-warning-strip{padding:8px 12px}#installed-alert-screen .installed-alert-body,#installed-alert-screen .installed-alert-body:has(#installed-warning-video:not([hidden])){grid-template-columns:1fr;align-content:start;padding:16px}.installed-warning-controls button{min-height:44px}}

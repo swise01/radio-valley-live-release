@@ -9,7 +9,7 @@ from tempfile import TemporaryDirectory
 from zipfile import ZIP_DEFLATED, ZipFile
 
 ROOT = Path(__file__).resolve().parents[1]
-ART = tuple('art/'+name for name in ('now.webp','weather.webp','power.webp','climate.webp','systems.webp','family.webp','water.svg','safety.svg'))
+ART = tuple('art/'+name for name in ('now.webp','weather.webp','power.webp','climate.webp','systems.webp','family.webp','water.svg','safety.svg','thunderstorm.svg'))
 SHARED = (
     'server.py', 'settings.py', 'sources.py', 'weather.py', 'cards.py', 'val.py', 'val-bank.json',
     'relay_client.py', 'ha_signin.py', 'lan_setup.py', 'geocode.py', 'family_month.py', 'daylight.py', 'calendar-requirements.txt',
@@ -17,7 +17,7 @@ SHARED = (
     'admin/admin.js', 'admin/index.html', 'admin/style.css', 'admin/world.svg',
     'viewer/index.html', 'viewer/demo.html', 'viewer/demo-alerts.js', 'viewer/demo-alerts.css', 'viewer/style.css', 'viewer/viewer.js', 'viewer/val-visit.js',
     'viewer/fixtures.js', 'viewer/example-cards.js', 'viewer/family-month.js',
-    'viewer/family-month.css', 'viewer/identity.css', 'viewer/identity.js', 'viewer/possible.css', 'viewer/possible.js', *(f'viewer/{name}' for name in ART),
+    'viewer/family-month.css', 'viewer/identity.css', 'viewer/identity.js', 'viewer/installed-warning.js', 'viewer/installed-alerts.css', 'viewer/possible.css', 'viewer/possible.js', *(f'viewer/{name}' for name in ART),
 )
 DEMO = (*ART, 'identity.css', 'identity.js', 'possible.css', 'possible.js', 'demo-alerts.css', 'demo-alerts.js', 'style.css', 'viewer.js', 'val-visit.js', 'fixtures.js', 'example-cards.js', 'family-month.js', 'family-month.css')
 GALLERY = ('gallery.html', 'gallery.css', 'showcase.html', 'showcase.js', 'showcase.css')
