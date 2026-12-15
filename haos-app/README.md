@@ -8,4 +8,6 @@ For a LAN read-only TV, open **http://HA-HOST:8780/**. The app defaults to the r
 
 Home Assistant’s private **/data/radio-valley/** holds settings and write-only secrets. It survives app restarts and upgrades. The app-specific config mount is read-only in the container. Put validated PNG/JPG/WebP artwork in **app_config/artwork/**. Optionally put a layout export in **app_config/layout.json** to seed an empty profile. Existing profiles keep their saved cards; import a layout through admin to update one. Layout exports contain design configuration and entity IDs, not credentials, private URLs, or coordinates.
 
+You can use Weather without a token: confirm a supported U.S. point in Setup for the seven-day outlook and nearby station observations. A public YouTube warning video is optional, off until a link is configured, and starts muted. It can appear on Guest TV, so only configure a publicly viewable source. Civil and silent NWS test screens do not show video.
+
 Sources: [Home Assistant ingress](https://developers.home-assistant.io/docs/apps/presentation/) and [app configuration](https://developers.home-assistant.io/docs/apps/configuration/).

@@ -12,21 +12,23 @@ The wallboard runs as a web page. A small Python service sends readings, calenda
 
 ## Try the demo
 
-[Open Radio Valley Live in your browser](https://swise01.github.io/radio-valley-live-release/). It uses the real viewer with fictional readings. The demo needs no server, account, sensors, or Home Assistant. Choose **Starter** for included page types or **What’s Possible** for expanded fictional custom layouts. Use the arrows or **Scene** to switch pages, **Hold** to pause, and **Scenario** to preview advisory and watch headers, full-screen warnings, public safety, the silent NWS test, or a service outage and recovery. Optional gentle display motion shifts the normal header and background slightly on larger screens, honors reduced motion, and rests during alerts. It is not a burn-in prevention guarantee. The fictional weather warning previews can play the live Alabama Weather Network feed. It starts muted; use the on-screen switch to hear it. The demo never issues real alerts.
+[Open Radio Valley Live in your browser](https://swise01.github.io/radio-valley-live-release/). Starter uses the installed viewer’s design with fictional readings; What’s Possible illustrates the author’s expanded home build with fictional data. The demo needs no server, account, sensors, or Home Assistant. Choose **Starter** for included page types or **What’s Possible** for expanded fictional custom layouts. Use the arrows or **Scene** to switch pages, **Hold** to pause, and **Alert Example** to preview advisory and watch headers, full-screen warnings, public safety, the silent NWS test, or a service outage and recovery. Optional gentle display motion shifts the normal header and background slightly on larger screens, honors reduced motion, and rests during alerts. It is not a burn-in prevention guarantee. The fictional weather warning previews can play the live Alabama Weather Network feed. It starts muted; use the on-screen switch to hear it. The demo never issues real alerts.
 
 Prefer offline? Download the **Offline Demo** ZIP from [release 1.0](https://github.com/swise01/radio-valley-live-release/releases/tag/v1.0), unzip it, and open **index.html**. Check out the [screenshot gallery](https://swise01.github.io/radio-valley-live-release/gallery.html) for example layouts.
 
 ![Weather in the updated hosted What’s Possible demo](docs/screenshots/visual-possible-weather.jpg)
 
-The [updated screenshot gallery](docs/gallery.html) separates Starter page types from What’s Possible, the expanded fictional scene examples. The official 1.0 candidate combines the visual identity and standard starter features.
+The [updated screenshot gallery](docs/gallery.html) separates Starter page types from What’s Possible, the expanded fictional scene examples. The expanded home-build gallery uses original layouts with fictional data; it is not a list of integrations included out of the box.
 
 ## Download version 1.0
 
 Get the Linux standalone, Home Assistant OS, or offline demo ZIP and its SHA-256 checksum from the [version 1.0 release](https://github.com/swise01/radio-valley-live-release/releases/tag/v1.0). In the setup editor, **Display time format** switches between 24-hour time (the default) and 12-hour time with AM/PM. With a saved weather pin and a known timezone, Now and Weather show today’s estimated sunrise and sunset.
 
-## NWS alert presentation
+## Weather and alerts
 
-When an NWS point is configured, official watches and advisories display in a persistent header while ordinary pages rotate. Official warnings and verified urgent civil messages use an interrupting full-screen view with the official title, instructions and timing. Stale or unknown status is labeled. Admin rehearsals are fictional, silent and expire automatically. Installed warning video/audio is not included in this release; the optional live warning feed belongs to the hosted demo only. See [NWS Alerts Web Service](https://www.weather.gov/documentation/services-web-alerts).
+Confirm your U.S. location in Setup for a seven-day NWS forecast and nearby station readings. No personal weather station or Home Assistant connection is required. Optional Home Assistant readings can fill in or override mapped fields.
+
+With a saved NWS location, advisories and watches use the header while ordinary pages keep rotating. Warnings use a red full-screen masthead; verified urgent public-safety alerts use a blue full-screen layout. Read the official headline, affected area, instructions and times. Stale or unavailable status is labeled. In **Admin → Setup → Weather**, set **Public warning video URL** to an optional public YouTube link or video ID. It can appear on supported weather warnings (including Guest TV) and starts muted. Use **Unmute video** or the player controls when you want sound. Ending or replacing the warning clears audio and removes the player. Admin rehearsals are fictional and do not trigger devices or alarm sounds. The dedicated NWS test and public-safety screens do not load the warning video. See [weather and alert setup](docs/WEATHER_LAYOUT.md).
 
 ## Linux standalone
 

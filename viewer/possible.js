@@ -25,11 +25,17 @@ const possibleLayouts={
  cameras:()=>'<div class="p-camera-grid">'+['Sample view A','Sample view B','Sample view C','Sample view D','Sample view E','Sample view F'].map((label,i)=>pCamera(i,label)).join('')+'</div><p class="p-disclaimer">Illustrated sample views only · no property images, recording, or camera connection.</p>',
  work:()=>'<div class="p-shift"><div><small>UP NEXT · FICTIONAL SCHEDULE</small><h3>Tomorrow</h3><p>Day shift · sample role</p></div>'+pRead('Starts','08:00','Local example time')+pRead('Ends','16:00','8 hours scheduled')+'</div>'+pGrid(pPanel('Shift overview',pList([['Assignment','General duties'],['Break','12:00–12:30'],['Scheduled duration','8 hours'],['Paid duration','7.5 hours']]))+pPanel('Upcoming shifts',pList([['Tomorrow','08:00–16:00'],['Following day','Off'],['In 3 days','10:00–18:00'],['In 4 days','08:00–16:00']])),'two')
 };
+const expandedSceneKeys={now:'now',weather:'weather',power:'power',comfort:'climate',storage:'systems',calendar:'family',water:'water',safety:'safety',backup:'ups',laundry:'laundry',cameras:'cameras',work:'work'};
 function renderPossible(row,blocked){
  const host=document.getElementById('possible-content');
  if(!host)return;
  const show=document.body.dataset.demoMode==='possible'&&!blocked&&row&&possibleLayouts[row.id];
- host.hidden=!show;
+ const frame=document.getElementById('expanded-review-frame');
+ host.hidden=!show||Boolean(frame);
  document.body.dataset.possibleVisible=show?'yes':'no';
+ if(frame){
+   frame.hidden=!show;
+   if(show){const message={type:'rvl-expanded-scene',scene:expandedSceneKeys[row.id],scenario:document.getElementById('scenario').value,motion:document.getElementById('demo-motion').checked};const key=JSON.stringify(message);const send=()=>frame.contentWindow?.postMessage(message,'*');if(frame.dataset.sceneKey!==key){frame.dataset.sceneKey=key;frame.onload=send;send();}}
+ }
  if(show&&host.dataset.scene!==row.id){host.innerHTML=possibleLayouts[row.id]();host.dataset.scene=row.id;}
 }

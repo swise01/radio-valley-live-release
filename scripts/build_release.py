@@ -17,9 +17,10 @@ SHARED = (
     'admin/admin.js', 'admin/index.html', 'admin/style.css', 'admin/world.svg',
     'viewer/index.html', 'viewer/demo.html', 'viewer/demo-alerts.js', 'viewer/demo-alerts.css', 'viewer/style.css', 'viewer/viewer.js', 'viewer/val-visit.js',
     'viewer/fixtures.js', 'viewer/example-cards.js', 'viewer/family-month.js',
-    'viewer/family-month.css', 'viewer/identity.css', 'viewer/identity.js', 'viewer/installed-warning.js', 'viewer/installed-alerts.css', 'viewer/possible.css', 'viewer/possible.js', *(f'viewer/{name}' for name in ART),
+    'viewer/family-month.css', 'viewer/identity.css', 'viewer/identity.js', 'viewer/installed-warning.js', 'viewer/installed-alerts.css', 'viewer/possible.css', 'viewer/possible.js', *(f'viewer/{name}' for name in ART), *(f'viewer/home-build/{name}' for name in ('index.html','original.css','review.css','review.js')),
 )
-DEMO = (*ART, 'identity.css', 'identity.js', 'possible.css', 'possible.js', 'demo-alerts.css', 'demo-alerts.js', 'style.css', 'viewer.js', 'val-visit.js', 'fixtures.js', 'example-cards.js', 'family-month.js', 'family-month.css')
+HOME_BUILD = ('home-build/index.html','home-build/original.css','home-build/review.css','home-build/review.js')
+DEMO = (*ART,*HOME_BUILD, 'identity.css', 'identity.js', 'possible.css', 'possible.js', 'demo-alerts.css', 'demo-alerts.js', 'style.css', 'viewer.js', 'val-visit.js', 'fixtures.js', 'example-cards.js', 'family-month.js', 'family-month.css')
 GALLERY = ('gallery.html', 'gallery.css', 'showcase.html', 'showcase.js', 'showcase.css')
 GUIDES = ('CONNECTED_SETUP.md', 'CUSTOMIZE_WITH_CODEX.md', 'HOME_ASSISTANT.md', 'RELEASE.md', 'DEMO_UPDATE.md', 'IDENTITY.md', 'WEATHER_LAYOUT.md')
 COMPANIONS = (

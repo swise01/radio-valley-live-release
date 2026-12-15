@@ -2,7 +2,7 @@
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file: https://www.youtube.com https://s.ytimg.com; style-src 'self' file:; connect-src 'none'; img-src 'self' file:; media-src 'none'; frame-src https://www.youtube-nocookie.com; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file: https://www.youtube.com https://s.ytimg.com; style-src 'self' file:; connect-src 'none'; img-src 'self' file:; media-src 'none'; frame-src 'self' file: https://www.youtube-nocookie.com; base-uri 'none'; form-action 'none'">
 <title>Radio Valley Live · Interactive demo</title>
 <link rel="stylesheet" href="style.css">
 <link rel="stylesheet" href="family-month.css">
@@ -22,6 +22,7 @@
   <span id="demo-strip-tier"></span><strong id="demo-strip-title"></strong><span id="demo-strip-text"></span>
 </aside>
 <main class="broadcast">
+  <iframe id="expanded-review-frame" title="Fictional original home-build scene" src="home-build/index.html?capture=1" hidden></iframe>
   <div class="landscape" aria-hidden="true"><i></i><i></i><i></i></div>
   <img id="artwork" alt="" hidden>
   <aside id="notice" class="notice" hidden><strong id="notice-title"></strong><span id="notice-text"></span></aside>

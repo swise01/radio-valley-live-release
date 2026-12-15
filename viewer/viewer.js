@@ -437,7 +437,7 @@ if(demo){
   const modeControl=get('demo-mode');
   const motionControl=get('demo-motion');
   motionControl.checked=demoQuery.get('motion')==='1';
-  const updateMotion=()=>document.body.dataset.demoMotion=motionControl.checked?'on':'off';
+  const updateMotion=()=>{document.body.dataset.demoMotion=motionControl.checked?'on':'off';if(active&&document.body.dataset.demoMode==='possible')render();};
   motionControl.onchange=updateMotion;updateMotion();
   function applyDemoMode(mode,initial=false){
     modeControl.value=mode;
