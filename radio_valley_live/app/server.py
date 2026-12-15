@@ -25,7 +25,7 @@ from lan_setup import Ownership, SETUP_HTML, SETUP_JS, private_address
 from settings import CAMERAS, LABELS, METRICS, SCENES, Store, import_layout, layout_document, video_id
 from geocode import lookup as lookup_address
 from cards import render_card, validate_card
-from val import captions as val_captions
+from val import captions as val_captions, evidence as val_evidence
 from sources import CachedSources, entity_picker, entity_state, upstream
 from relay_client import video_from_alias
 from weather import PointWeather, choose_outside
@@ -33,7 +33,7 @@ from ha_signin import SignIn, HOST as SIGN_IN_HOST, CALLBACK as SIGN_IN_CALLBACK
 
 ROOT = Path(__file__).resolve().parent
 STATIC = {
-    'viewer': {'/':'index.html','/style.css':'style.css','/fixtures.js':'fixtures.js','/example-cards.js':'example-cards.js','/viewer.js':'viewer.js','/family-month.js':'family-month.js','/family-month.css':'family-month.css'},
+    'viewer': {'/':'index.html','/style.css':'style.css','/fixtures.js':'fixtures.js','/example-cards.js':'example-cards.js','/viewer.js':'viewer.js','/val-visit.js':'val-visit.js','/family-month.js':'family-month.js','/family-month.css':'family-month.css'},
     'admin': {'/':'index.html','/style.css':'style.css','/admin.js':'admin.js','/world.svg':'world.svg'},
 }
 SESSION_SECONDS = 8 * 60 * 60
@@ -155,6 +155,8 @@ class App:
             rehearsal = self.rehearsal
             if rehearsal and rehearsal['expires'] <= int(time()*1000):
                 self.rehearsal = rehearsal = None
+        val_ready = {} if rehearsal and settings['flags']['rehearsals'] and not sample else val_evidence(
+            settings, data, weather, outside=outside, sample=sample)
         artwork = settings['artwork']
         return {
             'revision': document['revision'], 'privateAllowed':settings['flags']['allowPrivate'] and bool(self.viewer_password),
@@ -162,7 +164,7 @@ class App:
             'welcomeText':settings['welcomeText'], 'linkedHA':settings['useHomeAssistant'] and not sample, 'theme':settings['theme'], 'timeFormat':settings['timeFormat'],
             'artwork': ('artwork' if preview else '/artwork') if self.artwork(artwork) else None,
             'scenes':scenes, 'sampleReadings':sample or settings['flags']['sampleReadings'], 'customCards':selected_cards,
-            'val':val_captions(settings, published_scenes),
+            'val':val_captions(settings, published_scenes, val_ready),
             'video':settings['video'] if settings['flags']['weatherVideo'] and not guest else '',
             'cards':{key:value for key,value in data.items() if key in published_scenes and key not in ('work','calendar')},
             'calendars':calendar_data, 'familyLayout':settings['familyLayout'], 'familyToday':date.today().isoformat(), 'weather':weather, 'outside':outside,

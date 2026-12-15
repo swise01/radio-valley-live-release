@@ -1,5 +1,5 @@
 {
-  "source": "Val v1.5 ordinary runtime bank; reviewed public page entry captions",
+  "source": "Reviewed public scene introductions from Val v1.5, v1.6, and v2.0",
   "events": {
     "scene_now": [
       {
@@ -7,40 +7,64 @@
         "text": "The front page of a particularly local paper."
       },
       {
-        "id": "scene_now-003",
-        "text": "The station's general assignment desk gets the opening page."
-      },
-      {
         "id": "scene_now-006",
         "text": "This is the home edition, without the subscription card."
       },
       {
-        "id": "scene_now-008",
-        "text": "A useful view without the four-page editorial."
+        "id": "val16.single_scene_now.002",
+        "text": "And now the news from a very short commute away."
       },
       {
-        "id": "scene_now-010",
-        "text": "A household digest without the glossy insert."
+        "id": "val16.single_scene_now.004",
+        "text": "This is the station with absolutely no traffic helicopter budget."
       },
       {
-        "id": "scene_now-011",
-        "text": "A survey of the ordinary, in television form."
+        "id": "val16.single_scene_now.009",
+        "text": "I'd say stay tuned, but the television does that part for us."
       },
       {
-        "id": "scene_now-014",
-        "text": "The short-form edition of a very local subject."
+        "id": "val16.single_scene_now.010",
+        "text": "There's something nice about knowing what's going on close to home."
       },
       {
-        "id": "scene_now-015",
-        "text": "A little orientation before the next page of the broadcast."
+        "id": "val20.single_scene_now.005",
+        "text": "Well, hello there. You've found the station with a very small coverage area."
       },
       {
-        "id": "scene_now-021",
-        "text": "The big picture, viewed at a wonderfully domestic scale."
+        "id": "val20.single_scene_now.007",
+        "text": "I got into broadcasting for the glamour. This is a fascinating development."
       },
       {
-        "id": "scene_now-026",
-        "text": "The rectangle has ambitions beyond merely telling the time."
+        "id": "val20.single_scene_now.009",
+        "text": "Welcome in. You're just in time for a bit of Radio Valley."
+      },
+      {
+        "id": "val20.single_scene_now.012",
+        "text": "Some stations have a helicopter. We have a very good screen."
+      },
+      {
+        "id": "val20.single_scene_now.001",
+        "text": "Coming to you from the smallest possible major metropolitan news desk."
+      },
+      {
+        "id": "val20.single_scene_now.002",
+        "text": "If this were any more local, you'd have to put a stamp on me."
+      },
+      {
+        "id": "val20.single_scene_now.006",
+        "text": "We bring you the news from the other side of the living room."
+      },
+      {
+        "id": "val20.single_scene_now.008",
+        "text": "You know you've made it when your local news is this local."
+      },
+      {
+        "id": "val20.single_scene_now.010",
+        "text": "The remote has a lot of buttons. I'm rather pleased you found this one."
+      },
+      {
+        "id": "val20.single_scene_now.011",
+        "text": "I'd do a big introduction, but you and I know where we are."
       }
     ],
     "scene_power": [
@@ -49,48 +73,64 @@
         "text": "Electricity, a subject with an unusually invisible cast."
       },
       {
-        "id": "scene_power-002",
-        "text": "The numbers department has a rather conductive specialty."
-      },
-      {
-        "id": "scene_power-004",
-        "text": "The interesting part of electricity is rarely visible to the eye."
-      },
-      {
         "id": "scene_power-005",
         "text": "Current affairs, in the most literal sense available."
       },
       {
-        "id": "scene_power-007",
-        "text": "The science of sockets deserves a page of its own."
+        "id": "val16.single_scene_power.001",
+        "text": "And now for current affairs. Sorry, I couldn't resist."
       },
       {
-        "id": "scene_power-008",
-        "text": "The electrical story comes with its own vocabulary lesson."
+        "id": "val16.single_scene_power.002",
+        "text": "Watt's happening at home? I know, I know."
       },
       {
-        "id": "scene_power-011",
-        "text": "The current department is not the same as current events."
+        "id": "val16.single_scene_power.015",
+        "text": "I tried to resist an electrical pun. Turns out I have very little resistance."
       },
       {
-        "id": "scene_power-012",
-        "text": "A view of the subject behind a great many buttons."
+        "id": "val16.single_scene_power.020",
+        "text": "Here's our current affairs report, with no debates and a lot more wiring."
       },
       {
-        "id": "scene_power-013",
-        "text": "The power desk is in a rather technical line of business."
+        "id": "val20.single_scene_power.001",
+        "text": "I applied for a job with the power company. They said I lacked potential."
       },
       {
-        "id": "scene_power-016",
-        "text": "Ohm sweet ohm."
+        "id": "val20.single_scene_power.003",
+        "text": "I considered a career in electrical engineering, but I couldn't find an outlet."
       },
       {
-        "id": "scene_power-018",
-        "text": "Current events, with the emphasis on current."
+        "id": "val20.single_scene_power.005",
+        "text": "Let's see what the invisible stuff is up to."
       },
       {
-        "id": "scene_power-019",
-        "text": "Electricity is the reason the screen can discuss electricity."
+        "id": "val20.single_scene_power.011",
+        "text": "An electrical pun is only good if you get a charge out of it."
+      },
+      {
+        "id": "val20.single_scene_power.002",
+        "text": "What's an electrician's favorite kind of news? Current events. I'll go now."
+      },
+      {
+        "id": "val20.single_scene_power.004",
+        "text": "The power report. A shocking amount of interest in something we can't see."
+      },
+      {
+        "id": "val20.single_scene_power.006",
+        "text": "I used to think a kilowatt was a particularly heavy light bulb."
+      },
+      {
+        "id": "val20.single_scene_power.007",
+        "text": "Welcome to the department where every little thing adds up."
+      },
+      {
+        "id": "val20.single_scene_power.009",
+        "text": "I have a shocking number of jokes for this page."
+      },
+      {
+        "id": "val20.single_scene_power.010",
+        "text": "I was asked to be less negative. I told them to talk to the other terminal."
       }
     ],
     "scene_climate": [
@@ -99,55 +139,63 @@
         "text": "The indoor edition of the atmosphere story."
       },
       {
-        "id": "scene_climate-003",
-        "text": "The house has its own chapter of meteorology."
-      },
-      {
-        "id": "scene_climate-004",
-        "text": "Air has a rather interesting professional life indoors."
-      },
-      {
-        "id": "scene_climate-006",
-        "text": "A little atmospheric science without having to go outside."
-      },
-      {
-        "id": "scene_climate-008",
-        "text": "The station has a desk for the weather that lives indoors."
-      },
-      {
-        "id": "scene_climate-009",
-        "text": "A climate feature on the scale of a building."
-      },
-      {
-        "id": "scene_climate-012",
-        "text": "The comfort beat is one of the quiet sciences."
-      },
-      {
-        "id": "scene_climate-014",
-        "text": "A page that takes the atmosphere down to household scale."
-      },
-      {
-        "id": "scene_climate-015",
-        "text": "A little physics in the domestic section of the paper."
-      },
-      {
-        "id": "scene_climate-017",
-        "text": "The house-sized chapter of applied thermodynamics."
-      },
-      {
         "id": "scene_climate-022",
         "text": "The great indoors has its own science department."
       },
       {
-        "id": "scene_climate-023",
-        "text": "Indoor weather, now with a considerably smaller geographical area."
+        "id": "val16.single_scene_climate.001",
+        "text": "And now, the indoor weather report. Yes, we have one of those too."
+      },
+      {
+        "id": "val16.single_scene_climate.003",
+        "text": "Here's the comfort report, without me settling any thermostat debates."
+      },
+      {
+        "id": "val16.single_scene_climate.004",
+        "text": "A little look at life on this side of the walls."
+      },
+      {
+        "id": "val16.single_scene_climate.009",
+        "text": "We take the temperature seriously. The commentary considerably less so."
+      },
+      {
+        "id": "val20.single_scene_climate.001",
+        "text": "An entire page devoted to why we invented indoors."
+      },
+      {
+        "id": "val20.single_scene_climate.004",
+        "text": "The climate desk has the shortest walk to its reporting area."
+      },
+      {
+        "id": "val20.single_scene_climate.005",
+        "text": "Let's see what the inside has to say for itself."
+      },
+      {
+        "id": "val20.single_scene_climate.007",
+        "text": "I always thought climate reporting would involve a lot more travel."
+      },
+      {
+        "id": "val20.single_scene_climate.002",
+        "text": "If you can't control the weather, at least you can negotiate with a thermostat."
+      },
+      {
+        "id": "val20.single_scene_climate.003",
+        "text": "Indoor weather. My favorite kind of forecast territory."
+      },
+      {
+        "id": "val20.single_scene_climate.006",
+        "text": "And now the department dedicated to the other side of the walls."
+      },
+      {
+        "id": "val20.single_scene_climate.008",
+        "text": "Indoor climate. My favorite subject in the entire field of geography."
+      },
+      {
+        "id": "val20.single_scene_climate.009",
+        "text": "There's a reason this station's climate correspondent doesn't get travel expenses."
       }
     ],
     "scene_weather": [
-      {
-        "id": "scene_weather-001",
-        "text": "A feature presentation from the department of looking up."
-      },
       {
         "id": "scene_weather-002",
         "text": "The atmosphere has quite a collection of measurable habits."
@@ -157,40 +205,70 @@
         "text": "Meteorology makes a good case for keeping a notebook."
       },
       {
-        "id": "scene_weather-004",
-        "text": "A whole branch of science devoted to the view outside."
+        "id": "val16.single_scene_weather.001",
+        "text": "And now the weather, because looking outside wasn't elaborate enough."
       },
       {
-        "id": "scene_weather-005",
-        "text": "The sky has been making news longer than newspapers."
+        "id": "val16.single_scene_weather.005",
+        "text": "I would ask the sky for an interview, but it has terrible manners."
       },
       {
-        "id": "scene_weather-007",
-        "text": "Weather has a larger studio than the rest of the station."
+        "id": "val16.single_scene_weather.010",
+        "text": "Here's the part of the broadcast where looking up becomes a profession."
       },
       {
-        "id": "scene_weather-009",
-        "text": "A little meteorology, presented without a whiteboard lecture."
+        "id": "val16.single_scene_weather.012",
+        "text": "I went into weather reporting for the atmosphere."
       },
       {
-        "id": "scene_weather-010",
-        "text": "The sky is a rather ambitious subject for a small screen."
+        "id": "val20.single_scene_weather.001",
+        "text": "I tried to start a weather fan club. It was mostly people interested in wind."
       },
       {
-        "id": "scene_weather-011",
-        "text": "An atmosphere is a fairly substantial beat for any reporter."
+        "id": "val20.single_scene_weather.002",
+        "text": "I believe it is time for our most outdoor-minded department."
       },
       {
-        "id": "scene_weather-013",
-        "text": "A local chapter in the science of the atmosphere."
+        "id": "val20.single_scene_weather.004",
+        "text": "Weather time. The sky has never agreed to an interview."
       },
       {
-        "id": "scene_weather-014",
-        "text": "Meteorology has a rather good view from its office."
+        "id": "val20.single_scene_weather.007",
+        "text": "You can talk about the weather without ever running out of material."
       },
       {
-        "id": "scene_weather-015",
-        "text": "The weather desk covers a subject bigger than its desk."
+        "id": "val20.single_scene_weather.003",
+        "text": "And now the part of the program with the most unpredictable subject."
+      },
+      {
+        "id": "val20.single_scene_weather.005",
+        "text": "I went into weather reporting because the subject is always around."
+      },
+      {
+        "id": "val20.single_scene_weather.006",
+        "text": "A look at the local weather, from a perfectly respectable indoor distance."
+      }
+    ],
+    "scene_ups": [
+      {
+        "id": "val20.single_scene_ups.001",
+        "text": "Welcome to the department of just-in-case."
+      },
+      {
+        "id": "val20.single_scene_ups.002",
+        "text": "I like a hobby with a backup plan that has its own backup plan."
+      },
+      {
+        "id": "val20.single_scene_ups.004",
+        "text": "And now for the part of the station that takes the word standby seriously."
+      },
+      {
+        "id": "val20.single_scene_ups.005",
+        "text": "There is a whole page devoted to plan B. I rather like that."
+      },
+      {
+        "id": "val20.single_scene_ups.006",
+        "text": "The backup department is named after the best plan to have and never need."
       }
     ]
   }

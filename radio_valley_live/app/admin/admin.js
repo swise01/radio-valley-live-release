@@ -6,7 +6,7 @@ const flagLabels={
   rehearsals:'Allow shared screen rehearsals',
   allowPrivate:'Show private scenes on trusted household viewers',
 };
-const valScenes={now:'Now',power:'Power & Energy',comfort:'Comfort',weather:'Weather'};
+const valScenes={now:'Now',power:'Power & Energy',comfort:'Comfort',weather:'Weather',backup:'Backup Power (sample only)'};
 let model, confirmedPoint=null, haMethod=null;
 const signInResult=new URL(location.href).searchParams.get('ha_sign_in');
 if(signInResult)history.replaceState(null,'',location.pathname);

@@ -59,3 +59,86 @@ const exampleAddedCards = {now:[
   {id:'sample-pump',label:'Pump mode',value:'On',layout:'normal',status:'Device state',source:'Sample data'},
   {id:'sample-energy',label:'Energy today',value:'8.4',unit:'kWh',layout:'normal',status:'Daily total',source:'Sample data'},
 ]};
+
+const exampleValPools = {
+  "now": [
+    {
+      "id": "val20.single_scene_now.012",
+      "text": "Some stations have a helicopter. We have a very good screen."
+    },
+    {
+      "id": "val20.single_scene_now.007",
+      "text": "I got into broadcasting for the glamour. This is a fascinating development."
+    },
+    {
+      "id": "val20.single_scene_now.002",
+      "text": "If this were any more local, you'd have to put a stamp on me."
+    }
+  ],
+  "power": [
+    {
+      "id": "val20.single_scene_power.001",
+      "text": "I applied for a job with the power company. They said I lacked potential."
+    },
+    {
+      "id": "val20.single_scene_power.003",
+      "text": "I considered a career in electrical engineering, but I couldn't find an outlet."
+    },
+    {
+      "id": "val16.single_scene_power.001",
+      "text": "And now for current affairs. Sorry, I couldn't resist."
+    }
+  ],
+  "comfort": [
+    {
+      "id": "val16.single_scene_climate.001",
+      "text": "And now, the indoor weather report. Yes, we have one of those too."
+    },
+    {
+      "id": "val20.single_scene_climate.001",
+      "text": "An entire page devoted to why we invented indoors."
+    },
+    {
+      "id": "val20.single_scene_climate.007",
+      "text": "I always thought climate reporting would involve a lot more travel."
+    }
+  ],
+  "weather": [
+    {
+      "id": "val20.single_scene_weather.001",
+      "text": "I tried to start a weather fan club. It was mostly people interested in wind."
+    },
+    {
+      "id": "val16.single_scene_weather.012",
+      "text": "I went into weather reporting for the atmosphere."
+    },
+    {
+      "id": "val20.single_scene_weather.004",
+      "text": "Weather time. The sky has never agreed to an interview."
+    }
+  ],
+  "backup": [
+    {
+      "id": "val20.single_scene_ups.001",
+      "text": "Welcome to the department of just-in-case."
+    },
+    {
+      "id": "val20.single_scene_ups.005",
+      "text": "There is a whole page devoted to plan B. I rather like that."
+    },
+    {
+      "id": "val20.single_scene_ups.006",
+      "text": "The backup department is named after the best plan to have and never need."
+    }
+  ],
+  "storage": [
+    {
+      "id": "val20.single_scene_systems.002",
+      "text": "I have a joke about UDP, but you might not get it."
+    },
+    {
+      "id": "val20.single_scene_systems.011",
+      "text": "I have a joke about recursion, but first I have a joke about recursion."
+    }
+  ]
+};

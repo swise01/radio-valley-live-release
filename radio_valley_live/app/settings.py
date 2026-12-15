@@ -18,7 +18,7 @@ METRICS = {
     'runtime': ('backup', 'Estimated runtime'), 'charge': ('backup', 'Battery charge'),
 }
 FLAGS = ('sampleReadings', 'weatherVideo', 'rehearsals', 'allowPrivate')
-VAL_SCENES = ('now', 'power', 'comfort', 'weather')
+VAL_SCENES = ('now', 'power', 'comfort', 'weather', 'backup')
 CAMERAS = ('camera_1','camera_2','camera_3','camera_4')
 SECRETS = ('ha_token','family_ical','work_ical',*CAMERAS)
 ASSET = re.compile(r'[A-Za-z0-9][A-Za-z0-9_.-]{0,63}\.(?:png|jpg|webp)')
@@ -218,6 +218,9 @@ class Store:
             with self.path.open(encoding='utf-8') as handle:
                 document = json.load(handle)
             stored_settings = DEFAULT['settings'] | document['settings']
+            val = stored_settings.get('val')
+            if isinstance(val, dict) and isinstance(val.get('scenes'), dict) and 'backup' not in val['scenes']:
+                val['scenes']['backup'] = True
             if 'useHomeAssistant' not in document['settings'] and stored_settings['ha_url']:
                 stored_settings['useHomeAssistant']=True
             settings, secrets = cleaned(stored_settings, DEFAULT['secrets'] | document['secrets'])
