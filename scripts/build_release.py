@@ -21,7 +21,7 @@ SHARED = (
 )
 DEMO = (*ART, 'identity.css', 'identity.js', 'possible.css', 'possible.js', 'demo-alerts.css', 'demo-alerts.js', 'style.css', 'viewer.js', 'val-visit.js', 'fixtures.js', 'example-cards.js', 'family-month.js', 'family-month.css')
 GALLERY = ('gallery.html', 'gallery.css', 'showcase.html', 'showcase.js', 'showcase.css')
-GUIDES = ('CONNECTED_SETUP.md', 'CUSTOMIZE_WITH_CODEX.md', 'HOME_ASSISTANT.md', 'RELEASE.md', 'DEMO_UPDATE.md', 'IDENTITY.md')
+GUIDES = ('CONNECTED_SETUP.md', 'CUSTOMIZE_WITH_CODEX.md', 'HOME_ASSISTANT.md', 'RELEASE.md', 'DEMO_UPDATE.md', 'IDENTITY.md', 'WEATHER_LAYOUT.md')
 COMPANIONS = (
     'examples/home-assistant-dashboard.yaml', 'relay/LICENSE-go2rtc', 'relay/NOTICE.md',
     'relay/README.md', 'relay/compose.yaml', 'relay/go2rtc.example.yaml',

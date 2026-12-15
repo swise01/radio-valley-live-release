@@ -12,10 +12,22 @@ from cards import CARD_LIMIT, SCENE_LIMIT, validate_card
 
 SCENES = ('now', 'weather', 'comfort', 'power', 'backup', 'calendar', 'work', 'cameras')
 LABELS = dict(zip(SCENES, ('Now', 'Weather', 'Comfort', 'Power & Energy', 'Backup Power', 'Calendar', 'Work', 'Cameras')))
+WEATHER_METRICS = {
+    'weather_humidity': ('Humidity', ('%',), 0, 100),
+    'weather_wind': ('Wind', ('mph','km/h','m/s','kn'), 0, 500),
+    'weather_gust': ('Gust', ('mph','km/h','m/s','kn'), 0, 500),
+    'weather_direction': ('Direction', ('°','deg'), 0, 360),
+    'weather_pressure': ('Pressure', ('hPa','mbar','inHg','Pa'), 15, 120000),
+    'weather_dew': ('Dew point', ('°F','°C'), -150, 150),
+    'weather_feels': ('Feels like', ('°F','°C'), -150, 180),
+    'weather_uv': ('UV index', ('','UV index'), 0, 30),
+    'weather_rain': ('Rain today', ('in','mm'), 0, 2000),
+}
 METRICS = {
     'outside': ('weather', 'Outside'), 'indoor': ('comfort', 'Indoor'),
     'demand': ('power', 'Demand'), 'energy': ('power', 'Energy today'),
     'runtime': ('backup', 'Estimated runtime'), 'charge': ('backup', 'Battery charge'),
+    **{key:('weather',label) for key,(label,*_) in WEATHER_METRICS.items()},
 }
 FLAGS = ('sampleReadings', 'weatherVideo', 'rehearsals', 'allowPrivate')
 VAL_SCENES = ('now', 'power', 'comfort', 'weather', 'backup')
@@ -61,7 +73,7 @@ DEFAULT = {
         'val': {'enabled': True, 'scenes': {name: True for name in VAL_SCENES}},
         'ha_url': '',
         'weather': {'enabled':False, 'latitude':None, 'longitude':None, 'identification':'',
-                    'temperatureSource':'ha', 'fallback':False},
+                    'temperatureSource':'nws', 'fallback':True},
     },
     'secrets': {key: '' for key in SECRETS},
 }
@@ -218,6 +230,8 @@ class Store:
             with self.path.open(encoding='utf-8') as handle:
                 document = json.load(handle)
             stored_settings = DEFAULT['settings'] | document['settings']
+            if isinstance(stored_settings.get('mapping'),dict):
+                stored_settings['mapping']={**{key:'' for key in WEATHER_METRICS},**stored_settings['mapping']}
             val = stored_settings.get('val')
             if isinstance(val, dict) and isinstance(val.get('scenes'), dict) and 'backup' not in val['scenes']:
                 val['scenes']['backup'] = True

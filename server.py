@@ -28,7 +28,7 @@ from cards import render_card, validate_card
 from val import captions as val_captions, evidence as val_evidence
 from sources import CachedSources, entity_picker, entity_state, upstream
 from relay_client import video_from_alias
-from weather import PointWeather, choose_outside
+from weather import PointWeather, choose_outside, current_weather
 from ha_signin import SignIn, HOST as SIGN_IN_HOST, CALLBACK as SIGN_IN_CALLBACK, SESSION as SIGN_IN_SESSION, LIFETIME as SIGN_IN_LIFETIME
 
 ROOT = Path(__file__).resolve().parent
@@ -129,6 +129,7 @@ class App:
         data = {} if sample else self.sources.read(self.ha_source(document))
         weather = {'enabled':False} if sample else self.weather.poll(settings['weather'])
         outside = choose_outside(settings['weather'],weather,data)
+        weather['current']=current_weather(weather,data,outside)
         weather.pop('observation',None)
         selected_cards={}
         for row in settings['customCards']:
@@ -293,10 +294,14 @@ class Handler(BaseHTTPRequestHandler):
                 return self.send(200, SETUP_JS, 'text/javascript; charset=utf-8')
             if path=='/style.css':
                 return self.send(200,(ROOT/'admin/style.css').read_bytes(),'text/css; charset=utf-8')
+            if path=='/setup-art.webp':
+                return self.send(200,(ROOT/'viewer/art/now.webp').read_bytes(),'image/webp')
         if role=='viewer' and path=='/admin' and getattr(self.server,'admin_url',None):
             return self.send(303,extra={'Location':self.server.admin_url})
         if admin and not self.authorized():
             return
+        if admin and path=='/setup-art.webp':
+            return self.send(200,(ROOT/'viewer/art/now.webp').read_bytes(),'image/webp')
         static_role='admin' if admin else 'viewer'
         if path in STATIC[static_role]:
             local = ROOT/static_role/STATIC[static_role][path]

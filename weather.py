@@ -3,7 +3,7 @@ import json
 import math
 import re
 from concurrent.futures import ThreadPoolExecutor
-from datetime import datetime, timezone
+from datetime import datetime, timezone, timedelta
 from functools import lru_cache
 import os
 from threading import Lock
@@ -129,16 +129,78 @@ def active_alerts(data, now):
 
 def forecast(data, now):
     periods=[]
-    for item in data['properties']['periods'][:12]:
-        end=stamp(item['endTime'])
-        if end<=now or item.get('temperatureUnit') not in ('F','C') or not finite(item.get('temperature')):
+    for item in data['properties']['periods'][:16]:
+        try:
+            start,end=stamp(item['startTime']),stamp(item['endTime'])
+            unit=item.get('temperatureUnit')
+            day=item.get('isDaytime')
+            raw=item.get('temperature')
+            if end<=now or start>=end or unit not in ('F','C') or not finite(raw) or type(day) is not bool:
+                continue
+            value=raw if unit=='F' else raw*9/5+32
+            if not -150<=value<=180:
+                continue
+            rain=(item.get('probabilityOfPrecipitation') or {}).get('value')
+            periods.append({'label':short(item.get('name'),35),'value':round(value),'unit':'°F',
+                            'source':'NWS point forecast','status':short(item.get('shortForecast'),100),
+                            'start':start.isoformat(),'end':end.isoformat(),'day':day,
+                            'rain':round(rain) if finite(rain) and 0<=rain<=100 else None})
+        except (KeyError,ValueError,TypeError,AttributeError):
             continue
-        periods.append({'label':short(item.get('name'),35),'value':item['temperature'],
-                        'unit':'°'+item['temperatureUnit'],'source':'NWS point forecast',
-                        'status':short(item.get('shortForecast'),100)})
-        if len(periods)>=4:
-            break
     return periods
+
+
+def daily_forecast(periods, zone, now):
+    tz=solar_zone(zone) if zone else None
+    if tz is None:
+        return []
+    today=now.astimezone(tz).date()
+    days={}
+    for item in periods:
+        try:
+            start,end=stamp(item['start']).astimezone(tz),stamp(item['end']).astimezone(tz)
+            if end<=now or start.date() < today or (start.date()-today).days>=7:
+                continue
+            date=start.date()
+            # A night period beginning after midnight belongs to the calendar date it starts.
+            row=days.setdefault(date,{'date':date.isoformat(),'label':date.strftime('%a'),'high':None,'low':None,
+                                       'dayText':'','nightText':'','rain':None})
+            key='high' if item['day'] else 'low'
+            row[key]=item['value']
+            row['dayText' if item['day'] else 'nightText']=item['status']
+            if item['rain'] is not None:
+                row['rain']=max(row['rain'] or 0,item['rain'])
+        except (KeyError,ValueError,TypeError,AttributeError):
+            continue
+    return [days[date] for date in sorted(days)]
+
+
+def observation_metrics(properties, observed, code):
+    result={}
+    source=f'Nearby NWS station {code}'
+    def add(key,label,field,converters,low,high):
+        row=properties.get(field)
+        if not isinstance(row,dict) or not finite(row.get('value')) or row.get('qualityControl') in ('X','Q','B'):
+            return
+        unit=row.get('unitCode','').removeprefix('wmoUnit:')
+        if unit not in converters:
+            return
+        factor,offset,target=converters[unit]
+        value=row['value']*factor+offset
+        if low<=value<=high:
+            result[key]={'label':label,'value':round(value,1),'unit':target,'source':source,'at':observed.isoformat()}
+    temps={'degC':(1.8,32,'°F'),'degF':(1,0,'°F')}
+    speed={'km_h-1':(.621371,0,'mph'),'m_s-1':(2.236936,0,'mph'),'mi_h-1':(1,0,'mph'),'kn':(1.15078,0,'mph')}
+    add('weather_humidity','Humidity','relativeHumidity',{'percent':(1,0,'%')},0,100)
+    add('weather_wind','Wind','windSpeed',speed,0,300)
+    add('weather_gust','Gust','windGust',speed,0,300)
+    add('weather_direction','Direction','windDirection',{'degree_(angle)':(1,0,'°'),'degree':(1,0,'°')},0,360)
+    add('weather_pressure','Pressure','barometricPressure',{'Pa':(.01,0,'hPa'),'hPa':(1,0,'hPa')},700,1100)
+    add('weather_dew','Dew point','dewpoint',temps,-150,150)
+    add('weather_feels','Feels like','heatIndex',temps,-150,180)
+    if 'weather_feels' not in result:
+        add('weather_feels','Feels like','windChill',temps,-150,180)
+    return result
 
 
 def distance_km(point, coordinates):
@@ -172,20 +234,21 @@ def nearby_observation(point, metadata, read, now):
             observed=stamp(row['timestamp'])
             temp=row['temperature']
             value,unit=temp['value'],temp['unitCode']
-            if (not finite(value) or unit not in ('wmoUnit:degC','wmoUnit:degF') or
+            if (not finite(value) or temp.get('qualityControl') in ('X','Q','B') or unit not in ('wmoUnit:degC','wmoUnit:degF') or
                     not -30 <= (now-observed).total_seconds() <= 5400):
                 continue
             if unit.endswith('degF'):
                 value=(value-32)*5/9
             if not -100<=value<=65:
                 continue
-            valid.append((observed,-distance,code,round(value*9/5+32,1)))
+            valid.append((observed,-distance,code,round(value*9/5+32,1),row))
         except (OSError,ValueError,KeyError,TypeError,AttributeError):
             continue
     if not valid:
         return None
-    at,_,code,value=max(valid)
-    return {'value':value,'unit':'°F','source':f'Nearby NWS station {code}', 'at':at.isoformat()}
+    at,_,code,value,properties=max(valid,key=lambda x:x[:3])
+    return {'value':value,'unit':'°F','source':f'Nearby NWS station {code}', 'at':at.isoformat(),
+            'condition':short(properties.get('textDescription'),100),'metrics':observation_metrics(properties,at,code)}
 
 
 @lru_cache(maxsize=8)
@@ -274,6 +337,7 @@ class PointWeather:
         zone=(report['point']['value'] or {}).get('timeZone')
         return {'enabled':True,'coverage':'verified' if covered else 'unknown','alerts':alerts,
                 'forecast':report['forecast'],'observation':report['observation'],
+                'daily':daily_forecast(report['forecast']['value'] or [],zone,logical_now) if report['forecast']['status']=='live' else [],
                 'daylight':daylight_at_pin(point,zone,now=logical_now)}
 
     def value(self,name,now,limit):
@@ -315,3 +379,18 @@ def choose_outside(config,nws,data):
     if ha_reading or not config['fallback'] or not nws_reading:
         return ha_reading
     return {**nws_reading,'source':nws_reading['source']+' · fallback'}
+
+
+def current_weather(nws, data, outside):
+    observation=nws.get('observation') or {}
+    at=datetime.now(timezone.utc)
+    row=observation.get('value') if observation.get('status')=='live' else None
+    if row and not 0<=(at-stamp(row['at'])).total_seconds()<=5400:
+        row=None
+    metrics=dict((row or {}).get('metrics',{}))
+    for key,item in (data.get('weather_readings') or {}).items():
+        if 0<=(at-stamp(item['at'])).total_seconds()<=900:
+            metrics[key]=item
+    return {'temperature':outside,'condition':(row or {}).get('condition',''),
+            'conditionSource':(row or {}).get('source',''),'conditionAt':(row or {}).get('at',''),
+            'metrics':list(metrics.values()),'observationStatus':observation.get('status','unknown'),'nwsEnabled':bool(nws.get('enabled'))}

@@ -10,7 +10,7 @@ from urllib.parse import quote
 from urllib.request import HTTPRedirectHandler, Request, build_opener
 from zoneinfo import ZoneInfo
 
-from settings import METRICS, text
+from settings import METRICS, WEATHER_METRICS, text
 from cards import ENTITY_ID, render_card
 from family_month import expanded_month, project
 
@@ -87,14 +87,20 @@ def metrics(settings, token):
             raw = float(row['state'])
             if not math.isfinite(raw):
                 continue
-            unit = row.get('attributes',{}).get('unit_of_measurement')
-            if unit not in ('°F','°C','W','kW','Wh','kWh','s','min','h','%'):
-                unit = ''
+            unit = row.get('attributes',{}).get('unit_of_measurement') or ''
             stamp = datetime.fromisoformat(row['last_reported'] if 'last_reported' in row else row['last_updated'])
             if not 0 <= (datetime.now(timezone.utc)-stamp).total_seconds() <= 900:
                 continue
         except (OSError, ValueError, KeyError, TypeError, AttributeError):
             continue
+        if key in WEATHER_METRICS:
+            label,units,low,high=WEATHER_METRICS[key]
+            pressure_ok=key!='weather_pressure' or ((700<=raw<=1100 if unit in ('hPa','mbar') else 70000<=raw<=110000 if unit=='Pa' else 20<=raw<=33 if unit=='inHg' else False))
+            if unit in units and low<=raw<=high and pressure_ok:
+                cards.setdefault('weather_readings',{})[key]={'label':label,'value':raw,'unit':unit,'source':'Home Assistant sensor','at':stamp.isoformat()}
+            continue
+        if unit not in ('°F','°C','W','kW','Wh','kWh','s','min','h','%'):
+            unit=''
         if key=='outside':
             if unit in ('°F','°C'):
                 cards['outside_reading']={'value':raw,'unit':unit,'source':'Home Assistant outside sensor',

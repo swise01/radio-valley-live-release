@@ -52,6 +52,7 @@ function pointMarker(){
 }
 function confirmPoint(){
   confirmedPoint=pointValues();
+  if(confirmedPoint&&model?.revision===0&&model.settings.weather.latitude===null&&model.settings.weather.longitude===null)get('nwsEnabled').checked=true;
   pointMarker();
   get('point-status').textContent=confirmedPoint?
     'Point confirmed. Save settings to apply it.':'Enter a valid latitude and longitude first.';

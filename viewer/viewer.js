@@ -306,7 +306,7 @@ function render(){
     (cards?'Connected readings':samples?samples.summary:row?.id==='cameras'?'':'Awaiting source');
   if(!outage&&primary?.tier==='warning')get('scene-summary').textContent=primary.headline||'National Weather Service';
   else if(!outage&&row?.id==='now'&&state?.welcomeText)get('scene-summary').textContent=state.welcomeText;
-  else if(!outage&&weatherView&&weather?.enabled)get('scene-summary').textContent=pointForecast.length?
+  else if(!outage&&weatherView&&weather?.enabled)get('scene-summary').textContent=(weather.daily?.length||pointForecast.length)?
     'Official NWS point forecast':'NWS forecast '+(weather.forecast.status==='stale'?'stale':'unavailable');
   const val=get('val-caption'),line=kind==='normal'&&!stale&&!official.length&&!test&&row?state?.val?.[row.id]:null;
   const pin=row?visitCaption(valVisit,line,Boolean(line)):null;
