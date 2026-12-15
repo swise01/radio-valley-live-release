@@ -18,7 +18,7 @@ SETUP_HTML = b"""<!doctype html><html lang="en"><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Radio Valley Live | Create your admin password</title>
 <link rel="stylesheet" href="/style.css"><script defer src="/setup.js"></script>
-<header><h1>Set up Radio Valley Live</h1><p>Your username is <strong>admin</strong>. Choose a four-digit PIN or a longer unique password. The TV viewer does not require a sign-in.</p></header>
+<header class="admin-masthead claim-masthead"><span class="admin-mark" aria-hidden="true">&#9672;</span><h1>Set up Radio Valley Live</h1><p>Your username is <strong>admin</strong>. Choose a four-digit PIN or a longer unique password. The TV viewer does not require a sign-in.</p></header>
 <main><form id="claim"><fieldset><legend>Set your password</legend>
 <p>Set up this server only on a trusted network. The first person to finish setup becomes its administrator.</p>
 <label>Password (4 characters minimum; longer is recommended)<input type="password" id="password" autocomplete="new-password" minlength="4" maxlength="128" required></label>

@@ -12,10 +12,22 @@ from cards import CARD_LIMIT, SCENE_LIMIT, validate_card
 
 SCENES = ('now', 'weather', 'comfort', 'power', 'backup', 'calendar', 'work', 'cameras')
 LABELS = dict(zip(SCENES, ('Now', 'Weather', 'Comfort', 'Power & Energy', 'Backup Power', 'Calendar', 'Work', 'Cameras')))
+WEATHER_METRICS = {
+    'weather_humidity': ('Humidity', ('%',), 0, 100),
+    'weather_wind': ('Wind', ('mph','km/h','m/s','kn'), 0, 500),
+    'weather_gust': ('Gust', ('mph','km/h','m/s','kn'), 0, 500),
+    'weather_direction': ('Direction', ('°','deg'), 0, 360),
+    'weather_pressure': ('Pressure', ('hPa','mbar','inHg','Pa'), 15, 120000),
+    'weather_dew': ('Dew point', ('°F','°C'), -150, 150),
+    'weather_feels': ('Feels like', ('°F','°C'), -150, 180),
+    'weather_uv': ('UV index', ('','UV index'), 0, 30),
+    'weather_rain': ('Rain today', ('in','mm'), 0, 2000),
+}
 METRICS = {
     'outside': ('weather', 'Outside'), 'indoor': ('comfort', 'Indoor'),
     'demand': ('power', 'Demand'), 'energy': ('power', 'Energy today'),
     'runtime': ('backup', 'Estimated runtime'), 'charge': ('backup', 'Battery charge'),
+    **{key:('weather',label) for key,(label,*_) in WEATHER_METRICS.items()},
 }
 FLAGS = ('sampleReadings', 'weatherVideo', 'rehearsals', 'allowPrivate')
 VAL_SCENES = ('now', 'power', 'comfort', 'weather', 'backup')
@@ -52,7 +64,7 @@ DEFAULT = {
     'settings': {
         'brand': 'Radio Valley Live', 'welcomeText': 'Your local station for weather and household updates.',
         'useHomeAssistant': False, 'customCards':[], 'workLayout':'standard', 'familyLayout':'week', 'timeFormat':'24h',
-        'pageCopy': {name:{'name':LABELS[name], 'headline':''} for name in SCENES}, 'theme': 'slate', 'artwork': '', 'video': '',
+        'pageCopy': {name:{'name':LABELS[name], 'headline':''} for name in SCENES}, 'theme': 'slate', 'artwork': '', 'video': '', 'warningVideo': '',
         'scenes': [{'id': name, 'enabled': name not in ('work','cameras'), 'seconds': 15} for name in SCENES],
         'mapping': {key: '' for key in METRICS},
         'cameraAliases': dict.fromkeys(CAMERAS, ''),
@@ -60,8 +72,8 @@ DEFAULT = {
         'flags': {'sampleReadings': True, 'weatherVideo': False, 'rehearsals': True, 'allowPrivate': False},
         'val': {'enabled': True, 'scenes': {name: True for name in VAL_SCENES}},
         'ha_url': '',
-        'weather': {'enabled':False, 'latitude':None, 'longitude':None, 'identification':'',
-                    'temperatureSource':'ha', 'fallback':False},
+        'weather': {'enabled':False, 'latitude':None, 'longitude':None, 'identification':'', 'firstPointAutoEnable':True,
+                    'temperatureSource':'nws', 'fallback':True},
     },
     'secrets': {key: '' for key in SECRETS},
 }
@@ -149,6 +161,7 @@ def cleaned(settings, secrets):
     if not settings['brand'] or settings['theme'] not in ('slate','navy','amber'):
         raise ValueError('Choose a brand name and palette')
     settings['video']=video_id(settings['video'])
+    settings['warningVideo']=video_id(settings['warningVideo'])
     artwork=text(settings['artwork'],72)
     if artwork and not ASSET.fullmatch(artwork):
         raise ValueError('Invalid artwork')
@@ -157,6 +170,7 @@ def cleaned(settings, secrets):
     weather=settings['weather']
     exact(weather,DEFAULT['settings']['weather'])
     if (type(weather['enabled']) is not bool or type(weather['fallback']) is not bool or
+            type(weather['firstPointAutoEnable']) is not bool or
             weather['temperatureSource'] not in ('ha','nws')):
         raise ValueError('Invalid weather settings')
     for key,limit in (('latitude',90),('longitude',180)):
@@ -218,6 +232,11 @@ class Store:
             with self.path.open(encoding='utf-8') as handle:
                 document = json.load(handle)
             stored_settings = DEFAULT['settings'] | document['settings']
+            prior_weather=stored_settings.get('weather')
+            if isinstance(prior_weather,dict) and 'firstPointAutoEnable' not in prior_weather:
+                stored_settings['weather']={**prior_weather,'firstPointAutoEnable':prior_weather.get('latitude') is None and prior_weather.get('longitude') is None}
+            if isinstance(stored_settings.get('mapping'),dict):
+                stored_settings['mapping']={**{key:'' for key in WEATHER_METRICS},**stored_settings['mapping']}
             val = stored_settings.get('val')
             if isinstance(val, dict) and isinstance(val.get('scenes'), dict) and 'backup' not in val['scenes']:
                 val['scenes']['backup'] = True

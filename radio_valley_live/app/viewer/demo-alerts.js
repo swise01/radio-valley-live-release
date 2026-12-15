@@ -150,3 +150,5 @@
   if (document.readyState !== 'complete') document.addEventListener('DOMContentLoaded',sync,{once:true});
   else sync();
 })();
+
+new MutationObserver(()=>{const title=document.getElementById("demo-screen-title")?.textContent||"Weather warning";document.getElementById("reviewStarterWarningTitle").textContent=title;document.getElementById("reviewStarterWarningStrip").textContent=title.toUpperCase()+" · FICTIONAL EXAMPLE · NO ACTION REQUIRED";}).observe(document.getElementById("demo-screen-title"),{childList:true,subtree:true,characterData:true});

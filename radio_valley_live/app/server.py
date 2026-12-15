@@ -28,12 +28,12 @@ from cards import render_card, validate_card
 from val import captions as val_captions, evidence as val_evidence
 from sources import CachedSources, entity_picker, entity_state, upstream
 from relay_client import video_from_alias
-from weather import PointWeather, choose_outside
+from weather import PointWeather, choose_outside, current_weather
 from ha_signin import SignIn, HOST as SIGN_IN_HOST, CALLBACK as SIGN_IN_CALLBACK, SESSION as SIGN_IN_SESSION, LIFETIME as SIGN_IN_LIFETIME
 
 ROOT = Path(__file__).resolve().parent
 STATIC = {
-    'viewer': {'/':'index.html','/style.css':'style.css','/fixtures.js':'fixtures.js','/example-cards.js':'example-cards.js','/viewer.js':'viewer.js','/val-visit.js':'val-visit.js','/family-month.js':'family-month.js','/family-month.css':'family-month.css'},
+    'viewer': {'/':'index.html','/style.css':'style.css','/identity.css':'identity.css','/identity.js':'identity.js','/installed-warning.js':'installed-warning.js','/installed-alerts.css':'installed-alerts.css','/art/thunderstorm.svg':'art/thunderstorm.svg','/art/now.webp':'art/now.webp','/art/weather.webp':'art/weather.webp','/art/power.webp':'art/power.webp','/art/climate.webp':'art/climate.webp','/art/systems.webp':'art/systems.webp','/art/family.webp':'art/family.webp','/art/water.svg':'art/water.svg','/art/safety.svg':'art/safety.svg','/fixtures.js':'fixtures.js','/example-cards.js':'example-cards.js','/viewer.js':'viewer.js','/val-visit.js':'val-visit.js','/family-month.js':'family-month.js','/family-month.css':'family-month.css'},
     'admin': {'/':'index.html','/style.css':'style.css','/admin.js':'admin.js','/world.svg':'world.svg'},
 }
 SESSION_SECONDS = 8 * 60 * 60
@@ -129,6 +129,7 @@ class App:
         data = {} if sample else self.sources.read(self.ha_source(document))
         weather = {'enabled':False} if sample else self.weather.poll(settings['weather'])
         outside = choose_outside(settings['weather'],weather,data)
+        weather['current']=current_weather(weather,data,outside)
         weather.pop('observation',None)
         selected_cards={}
         for row in settings['customCards']:
@@ -166,6 +167,7 @@ class App:
             'scenes':scenes, 'sampleReadings':sample or settings['flags']['sampleReadings'], 'customCards':selected_cards,
             'val':val_captions(settings, published_scenes, val_ready),
             'video':settings['video'] if settings['flags']['weatherVideo'] and not guest else '',
+            'warningVideo':settings['warningVideo'] if not sample else '',
             'cards':{key:value for key,value in data.items() if key in published_scenes and key not in ('work','calendar')},
             'calendars':calendar_data, 'familyLayout':settings['familyLayout'], 'familyToday':date.today().isoformat(), 'weather':weather, 'outside':outside,
             'workLayout':settings['workLayout'] if 'work' in published_scenes else None,
@@ -202,9 +204,10 @@ class Handler(BaseHTTPRequestHandler):
         self.send_header('Content-Type',content_type)
         self.send_header('Content-Length',str(len(body)))
         policy = BASE_POLICY
-        if self.server.role == 'viewer':
+        if self.server.role == 'viewer' or (self.server.role=='ingress' and self.route_path().startswith('/preview/')):
+            policy=policy.replace("script-src 'self'","script-src 'self' https://www.youtube.com https://s.ytimg.com")
             policy += "; img-src 'self'; media-src 'self'; frame-src https://www.youtube-nocookie.com"
-        if self.server.role in ('admin','ingress'):
+        elif self.server.role in ('admin','ingress'):
             policy += "; img-src 'self'"
         if self.server.role=='ingress':
             policy=policy.replace("frame-ancestors 'none'","frame-ancestors 'self'")
@@ -293,10 +296,14 @@ class Handler(BaseHTTPRequestHandler):
                 return self.send(200, SETUP_JS, 'text/javascript; charset=utf-8')
             if path=='/style.css':
                 return self.send(200,(ROOT/'admin/style.css').read_bytes(),'text/css; charset=utf-8')
+            if path=='/setup-art.webp':
+                return self.send(200,(ROOT/'viewer/art/now.webp').read_bytes(),'image/webp')
         if role=='viewer' and path=='/admin' and getattr(self.server,'admin_url',None):
             return self.send(303,extra={'Location':self.server.admin_url})
         if admin and not self.authorized():
             return
+        if admin and path=='/setup-art.webp':
+            return self.send(200,(ROOT/'viewer/art/now.webp').read_bytes(),'image/webp')
         static_role='admin' if admin else 'viewer'
         if path in STATIC[static_role]:
             local = ROOT/static_role/STATIC[static_role][path]
@@ -504,6 +511,7 @@ class Handler(BaseHTTPRequestHandler):
             if path == '/api/settings':
                 try:
                     data['settings']['video']=video_id(data['settings'].get('video',''))
+                    data['settings']['warningVideo']=video_id(data['settings'].get('warningVideo',''))
                 except (ValueError,TypeError,AttributeError):
                     return self.json_response(400,{'error':'Paste a direct YouTube video URL, or enter its 11-character ID.'})
                 if not app.store.update(data['revision'],data['settings'],data['secrets']):

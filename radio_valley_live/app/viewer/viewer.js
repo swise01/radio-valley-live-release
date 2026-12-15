@@ -207,6 +207,19 @@ function renderInstalledAlert(official,primary,test,kind,feedStatus){
   const banner=Boolean(!full&&(primary||test||feedStatus==='unknown'||feedStatus==='stale'));
   strip.hidden=!banner;screen.hidden=!full;
   get('notice').hidden=true;
+  const header=document.querySelector('body > header'),headerAlert=get('installed-header-alert');
+  const headerTier=banner&&(primary?.tier==='advisory'||primary?.tier==='watch'||(!primary&&test&&['advisory','watch'].includes(kind)))?(primary?.tier??kind):'';
+  header.dataset.alertTier=headerTier;
+  headerAlert.hidden=!headerTier;
+  if(headerTier){
+    get('installed-header-label').textContent=primary?(feedStatus==='live'?'OFFICIAL NWS POINT ALERT':'LAST RECEIVED · LIVE STATUS UNAVAILABLE'):'TEST ONLY · NO ACTION REQUIRED';
+    get('installed-header-title').textContent=primary?.event??test.title;
+  }
+  const tier=primary?.presentation??(kind==='civil'?'civil':kind==='test'?'test':'warning');
+  const weatherWarnings=new Set(['Severe Thunderstorm Warning','Tornado Warning','Flash Flood Warning','Flood Warning','Winter Storm Warning','Blizzard Warning','Ice Storm Warning','Snow Squall Warning','High Wind Warning','Extreme Wind Warning','Hurricane Warning','Tropical Storm Warning','Typhoon Warning','Dust Storm Warning','Tsunami Warning']);
+  const eligible=full&&['warning','life'].includes(tier)&&(primary?feedStatus==='live'&&weatherWarnings.has(primary.event):kind==='warning');
+  const playerKey=eligible?(primary?[primary.event,primary.sent,primary.area,tier].join('|'):'rehearsal|'+(state?.rehearsal?.id??kind)):'';
+  if(typeof installedWarningPlayer!=='undefined')installedWarningPlayer.sync(eligible?state?.warningVideo:'',playerKey);
   for(const node of document.querySelectorAll('body > header, body > main, body > footer, #installed-alert-strip'))node.inert=full;
   const status=feedStatus==='live'?'Official NWS point alert':'Last received · live status unavailable';
   const timeText=value=>value?new Date(value).toLocaleString():'';
@@ -219,7 +232,7 @@ function renderInstalledAlert(official,primary,test,kind,feedStatus){
     }host.append(item);
   }
   // Keep expanded secondary details and scroll position stable across identical polls.
-  const key=JSON.stringify([official,primary,test,kind,feedStatus]);
+  const key=JSON.stringify([official,primary,test,kind,feedStatus,state?.rehearsal?.id]);
   if(screen.dataset.alertKey===key)return;
   screen.dataset.alertKey=key;
   if(banner){
@@ -230,17 +243,21 @@ function renderInstalledAlert(official,primary,test,kind,feedStatus){
     for(const alert of official)details(alert,host,false);
   }
   if(full){
-    screen.dataset.tier=primary?.presentation??(kind==='civil'?'civil':kind==='test'?'test':'warning');
-    get('installed-alert-label').textContent=primary?status:'TEST ONLY · No action required';
-    get('installed-alert-title').textContent=primary?.event??test?.title??'Sample warning';
-    get('installed-alert-meta').textContent=primary?meta(primary):'Fictional screen rehearsal · Silent · Ends automatically or from Admin';
+    screen.dataset.tier=tier;
+    screen.dataset.hazard=/thunderstorm/i.test(primary?.event??test?.title??'')?'thunderstorm':'generic';
+    get('installed-alert-label').textContent=primary?status:kind==='warning'?'TEST ONLY — NO ACTIVE WARNING':'TEST ONLY · No action required';
+    const displayTitle=primary?.event??(kind==='warning'?'Severe Thunderstorm Warning':test?.title??'Sample warning');
+    get('installed-alert-title').textContent=displayTitle;
+    get('installed-alert-meta').textContent=primary?meta(primary):['Fictional screen rehearsal · No action required',state?.rehearsal?.expires?'Ends '+timeText(state.rehearsal.expires):'Ends automatically or from Admin'].join(' · ');
+    get('installed-alert-strip-event').textContent=displayTitle;
+    get('installed-alert-source').textContent=primary?'NWS · POINT ALERT':'FICTIONAL TEST';
     const host=get('installed-alert-copy');host.replaceChildren();
     if(primary){
       for(const [label,value] of [['Area',primary.area],['Headline',primary.headline],['Instructions',primary.instruction],['Details',primary.description]]){
-        if(!value)continue;const p=document.createElement('p');p.textContent=label+': '+value;host.append(p);
+        if(!value)continue;const p=document.createElement('p');p.className='installed-alert-'+label.toLowerCase();p.textContent=label+': '+value;host.append(p);
       }
       for(const alert of official.slice(1))details(alert,host,false);
-    }else{const p=document.createElement('p');p.textContent=test?.detail??'TEST ONLY · No action required.';host.append(p);}
+    }else{if(kind==='warning'){const area=document.createElement('p');area.className='installed-alert-area';area.textContent='Affected area: Fictional sample region';host.append(area);}const p=document.createElement('p');p.className='installed-alert-instructions';p.textContent=test?.detail??'TEST ONLY · No action required.';host.append(p);}
   }
 }
 
@@ -306,12 +323,14 @@ function render(){
     (cards?'Connected readings':samples?samples.summary:row?.id==='cameras'?'':'Awaiting source');
   if(!outage&&primary?.tier==='warning')get('scene-summary').textContent=primary.headline||'National Weather Service';
   else if(!outage&&row?.id==='now'&&state?.welcomeText)get('scene-summary').textContent=state.welcomeText;
-  else if(!outage&&weatherView&&weather?.enabled)get('scene-summary').textContent=pointForecast.length?
+  else if(!outage&&weatherView&&weather?.enabled)get('scene-summary').textContent=(weather.daily?.length||pointForecast.length)?
     'Official NWS point forecast':'NWS forecast '+(weather.forecast.status==='stale'?'stale':'unavailable');
   const val=get('val-caption'),line=kind==='normal'&&!stale&&!official.length&&!test&&row?state?.val?.[row.id]:null;
   const pin=row?visitCaption(valVisit,line,Boolean(line)):null;
   const copy=pin?'Val · '+pin.text+(demo?' · Fictional demo':pin.sample?' · Sample data':''):'';
   if(val.textContent!==copy)val.textContent=copy;
+  const rail=get('possible-rail');if(rail&&val.parentElement!==rail)rail.append(val);
+  document.body.dataset.artwork=get('artwork').hidden?'default':'custom';
   val.hidden=!pin;
   get('notice').hidden=!test&&!primary;
   get('notice-title').textContent=primary?.event??test?.title??'';
@@ -334,6 +353,8 @@ function render(){
   const cardsHost=get('cards');
   cardsHost.hidden=outage||!shown.length;
   cardsHost.replaceChildren(...shown.map(card));
+  if(typeof identityReadingGrid==="function")identityReadingGrid(row,shown,cardsHost,blocked);
+  document.body.dataset.identityLayout=!blocked&&row&&["weather","power"].includes(row.id)?row.id:"";
   const alertStatus=weatherView&&weather?.enabled&&!primary&&kind!=='watch'?
     (weather.alerts.status==='live'?'No active NWS alerts at the saved point':'NWS alert status unavailable'):null;
   const customReadings=row?state?.customCards?.[row.id]??[]:[];
@@ -347,6 +368,7 @@ function render(){
   get('pause').setAttribute('aria-pressed',String(held));
   renderCustom(row,blocked);
   renderMedia(row,kind);
+  if(demo&&typeof renderPossible==="function")renderPossible(row,blocked);
 }
 async function refresh(){
   const id=++loadId;
@@ -415,14 +437,19 @@ if(demo){
   const modeControl=get('demo-mode');
   const motionControl=get('demo-motion');
   motionControl.checked=demoQuery.get('motion')==='1';
-  const updateMotion=()=>document.body.dataset.demoMotion=motionControl.checked?'on':'off';
+  const updateMotion=()=>{document.body.dataset.demoMotion=motionControl.checked?'on':'off';if(active&&document.body.dataset.demoMode==='possible')render();};
   motionControl.onchange=updateMotion;updateMotion();
   function applyDemoMode(mode,initial=false){
     modeControl.value=mode;
+    document.body.dataset.demoMode=mode;
+    if(typeof possiblePools!=="undefined"){state.valPools=mode==="possible"?possiblePools:exampleValPools;const val=get("val-caption");get("possible-rail").append(val);state.val={};}
     get('demo-starter').setAttribute('aria-pressed',String(mode==='starter'));
     get('demo-possible').setAttribute('aria-pressed',String(mode==='possible'));
     get('demo-mode-note').textContent=mode==='possible'?'Fictional expanded layouts · custom integration required':'Included page types · live sources and custom cards need setup';
-    state.scenes=demoScenes(mode);selector.replaceChildren(...state.scenes.map(item=>new Option(item.title,item.id)));
+    state.scenes=demoScenes(mode);
+    if(mode==='starter')state.scenes=state.scenes.map(row=>row.id==='work'?{...row,title:'Work Calendar'}:row);
+    if(mode==="possible"&&typeof possibleTitles!=="undefined")state.scenes=state.scenes.map(row=>({...row,title:possibleTitles[row.id],eyebrow:"Expanded broadcast · fictional data",summary:"Sample integration · illustrative readings only"}));
+    selector.replaceChildren(...state.scenes.map(item=>new Option(item.title,item.id)));
     if(!initial){const next=state.scenes.some(item=>item.id===active)?active:state.scenes[0].id;select(next,true);}
   }
   applyDemoMode(demoQuery.get('mode')==='possible'?'possible':'starter',true);

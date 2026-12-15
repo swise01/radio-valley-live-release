@@ -7,7 +7,7 @@ const flagLabels={
   allowPrivate:'Show private scenes on trusted household viewers',
 };
 const valScenes={now:'Now',power:'Power & Energy',comfort:'Comfort',weather:'Weather',backup:'Backup Power (sample only)'};
-let model, confirmedPoint=null, haMethod=null;
+let model, confirmedPoint=null, haMethod=null, firstPointAutoEnable=true;
 const signInResult=new URL(location.href).searchParams.get('ha_sign_in');
 if(signInResult)history.replaceState(null,'',location.pathname);
 if(signInResult)haMethod='sign-in';
@@ -52,6 +52,7 @@ function pointMarker(){
 }
 function confirmPoint(){
   confirmedPoint=pointValues();
+  if(confirmedPoint&&firstPointAutoEnable&&model?.settings.weather.latitude===null&&model.settings.weather.longitude===null)get('nwsEnabled').checked=true;
   pointMarker();
   get('point-status').textContent=confirmedPoint?
     'Point confirmed. Save settings to apply it.':'Enter a valid latitude and longitude first.';
@@ -59,6 +60,7 @@ function confirmPoint(){
 function drawWeather(weather){
   for(const key of ['latitude','longitude'])get(key).value=weather[key]??'';
   get('nwsEnabled').checked=weather.enabled;
+  firstPointAutoEnable=weather.firstPointAutoEnable;
   get('nwsContact').value=weather.identification;
   get('tempSource').value=weather.temperatureSource;
   get('tempFallback').checked=weather.fallback;
@@ -101,6 +103,7 @@ get('map').onclick=event=>{
   get('point-status').textContent='Confirm this point before saving.';
 };
 get('confirm-point').onclick=confirmPoint;
+get('nwsEnabled').onchange=()=>{firstPointAutoEnable=false;};
 for(const id of ['latitude','longitude'])get(id).oninput=()=>{
   pointMarker();get('point-status').textContent='Confirm this point before saving.';
 };
@@ -186,6 +189,7 @@ function draw(){
   const {settings}=model;
   for(const key of ['brand','welcomeText','theme','artwork','ha_url'])get(key).value=settings[key];
   get('video').value=settings.video?'https://www.youtube.com/watch?v='+settings.video:'';
+  get('warningVideo').value=settings.warningVideo?'https://www.youtube.com/watch?v='+settings.warningVideo:'';
   get('weather-address-find').disabled=false;
   get('flags').replaceChildren(...Object.entries(flagLabels).map(([key,title])=>label(title,checked(key,settings.flags[key]))));
   get('val-switches').replaceChildren(label('Enable Val captions',checked('val-enabled',settings.val.enabled)),
@@ -244,8 +248,6 @@ async function findWeatherAddress(){
         get('latitude').value=match.latitude;
         get('longitude').value=match.longitude;
         pointMarker();confirmPoint();
-        get('nwsEnabled').checked=true;
-        if(get('integration').value==='standalone')get('tempSource').value='nws';
         field.value='';list.replaceChildren();
         status.textContent='Forecast location selected. Save changes to start using it.';
         button.focus();
@@ -271,7 +273,7 @@ async function saveSettings(){
   get('ha-save').disabled=true;
   get('status').textContent='Saving settings…';
   const settings=structuredClone(model.settings),secrets={};
-  for(const key of ['brand','welcomeText','theme','artwork','video','ha_url'])settings[key]=get(key).value;
+  for(const key of ['brand','welcomeText','theme','artwork','video','warningVideo','ha_url'])settings[key]=get(key).value;
   for(const key of Object.keys(flagLabels))settings.flags[key]=get(key).checked;
   settings.val.enabled=get('val-enabled').checked;
   for(const key of Object.keys(valScenes))settings.val.scenes[key]=get('val-'+key).checked;
@@ -297,7 +299,7 @@ async function saveSettings(){
   settings.familyLayout=get('family-layout').value;
   settings.timeFormat=get('display-time-format').value;
   settings.weather={
-    enabled:get('nwsEnabled').checked, latitude:confirmedPoint?.latitude??null, longitude:confirmedPoint?.longitude??null,
+    enabled:get('nwsEnabled').checked, firstPointAutoEnable:firstPointAutoEnable&&!confirmedPoint, latitude:confirmedPoint?.latitude??null, longitude:confirmedPoint?.longitude??null,
     identification:get('nwsContact').value, temperatureSource:get('tempSource').value,
     fallback:get('tempFallback').checked,
   };
