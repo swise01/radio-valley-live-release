@@ -7,7 +7,7 @@ const flagLabels={
   allowPrivate:'Show private scenes on trusted household viewers',
 };
 const valScenes={now:'Now',power:'Power & Energy',comfort:'Comfort',weather:'Weather',backup:'Backup Power (sample only)'};
-let model, confirmedPoint=null, haMethod=null;
+let model, confirmedPoint=null, haMethod=null, firstPointAutoEnable=true;
 const signInResult=new URL(location.href).searchParams.get('ha_sign_in');
 if(signInResult)history.replaceState(null,'',location.pathname);
 if(signInResult)haMethod='sign-in';
@@ -52,7 +52,7 @@ function pointMarker(){
 }
 function confirmPoint(){
   confirmedPoint=pointValues();
-  if(confirmedPoint&&model?.revision===0&&model.settings.weather.latitude===null&&model.settings.weather.longitude===null)get('nwsEnabled').checked=true;
+  if(confirmedPoint&&firstPointAutoEnable&&model?.settings.weather.latitude===null&&model.settings.weather.longitude===null)get('nwsEnabled').checked=true;
   pointMarker();
   get('point-status').textContent=confirmedPoint?
     'Point confirmed. Save settings to apply it.':'Enter a valid latitude and longitude first.';
@@ -60,6 +60,7 @@ function confirmPoint(){
 function drawWeather(weather){
   for(const key of ['latitude','longitude'])get(key).value=weather[key]??'';
   get('nwsEnabled').checked=weather.enabled;
+  firstPointAutoEnable=weather.firstPointAutoEnable;
   get('nwsContact').value=weather.identification;
   get('tempSource').value=weather.temperatureSource;
   get('tempFallback').checked=weather.fallback;
@@ -102,6 +103,7 @@ get('map').onclick=event=>{
   get('point-status').textContent='Confirm this point before saving.';
 };
 get('confirm-point').onclick=confirmPoint;
+get('nwsEnabled').onchange=()=>{firstPointAutoEnable=false;};
 for(const id of ['latitude','longitude'])get(id).oninput=()=>{
   pointMarker();get('point-status').textContent='Confirm this point before saving.';
 };
@@ -245,8 +247,6 @@ async function findWeatherAddress(){
         get('latitude').value=match.latitude;
         get('longitude').value=match.longitude;
         pointMarker();confirmPoint();
-        get('nwsEnabled').checked=true;
-        if(get('integration').value==='standalone')get('tempSource').value='nws';
         field.value='';list.replaceChildren();
         status.textContent='Forecast location selected. Save changes to start using it.';
         button.focus();
@@ -298,7 +298,7 @@ async function saveSettings(){
   settings.familyLayout=get('family-layout').value;
   settings.timeFormat=get('display-time-format').value;
   settings.weather={
-    enabled:get('nwsEnabled').checked, latitude:confirmedPoint?.latitude??null, longitude:confirmedPoint?.longitude??null,
+    enabled:get('nwsEnabled').checked, firstPointAutoEnable:firstPointAutoEnable&&!confirmedPoint, latitude:confirmedPoint?.latitude??null, longitude:confirmedPoint?.longitude??null,
     identification:get('nwsContact').value, temperatureSource:get('tempSource').value,
     fallback:get('tempFallback').checked,
   };

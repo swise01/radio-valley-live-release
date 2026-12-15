@@ -43,6 +43,19 @@ class WeatherLayout(unittest.TestCase):
    self.assertTrue(store.update(new['revision'],new['settings'],{}));self.assertEqual(Store(root).snapshot()['settings'],new['settings'])
   with patch.object(PointWeather,'fetch',side_effect=AssertionError('network')):
    self.assertFalse(PointWeather().poll(DEFAULT['settings']['weather'])['enabled'])
+ def test_prior_saved_weather_preference_migration(self):
+  for location in ((None,None),(39.0,-90.0)):
+   with self.subTest(location=location), TemporaryDirectory() as td:
+    root=Path(td);old=json.loads(json.dumps(DEFAULT))
+    weather=old['settings']['weather'];weather.pop('firstPointAutoEnable')
+    weather.update(enabled=False,latitude=location[0],longitude=location[1],temperatureSource='ha',fallback=False)
+    file=root/'settings.json';file.write_text(json.dumps(old));os.chmod(file,0o600)
+    store=Store(root);d=store.snapshot()
+    self.assertEqual(d['settings']['weather'],{**weather,'firstPointAutoEnable':location[0] is None})
+    self.assertEqual(json.loads(file.read_text()),old)
+    d['settings']['weather']['firstPointAutoEnable']=False
+    self.assertTrue(store.update(d['revision'],d['settings'],{}))
+    self.assertFalse(Store(root).snapshot()['settings']['weather']['firstPointAutoEnable'])
  def test_nearby_station_and_unsupported_point(self):
   now=datetime.now(timezone.utc)
   point={'latitude':39.0,'longitude':-90.0,'identification':'','enabled':True}

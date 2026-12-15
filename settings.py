@@ -72,7 +72,7 @@ DEFAULT = {
         'flags': {'sampleReadings': True, 'weatherVideo': False, 'rehearsals': True, 'allowPrivate': False},
         'val': {'enabled': True, 'scenes': {name: True for name in VAL_SCENES}},
         'ha_url': '',
-        'weather': {'enabled':False, 'latitude':None, 'longitude':None, 'identification':'',
+        'weather': {'enabled':False, 'latitude':None, 'longitude':None, 'identification':'', 'firstPointAutoEnable':True,
                     'temperatureSource':'nws', 'fallback':True},
     },
     'secrets': {key: '' for key in SECRETS},
@@ -169,6 +169,7 @@ def cleaned(settings, secrets):
     weather=settings['weather']
     exact(weather,DEFAULT['settings']['weather'])
     if (type(weather['enabled']) is not bool or type(weather['fallback']) is not bool or
+            type(weather['firstPointAutoEnable']) is not bool or
             weather['temperatureSource'] not in ('ha','nws')):
         raise ValueError('Invalid weather settings')
     for key,limit in (('latitude',90),('longitude',180)):
@@ -230,6 +231,9 @@ class Store:
             with self.path.open(encoding='utf-8') as handle:
                 document = json.load(handle)
             stored_settings = DEFAULT['settings'] | document['settings']
+            prior_weather=stored_settings.get('weather')
+            if isinstance(prior_weather,dict) and 'firstPointAutoEnable' not in prior_weather:
+                stored_settings['weather']={**prior_weather,'firstPointAutoEnable':prior_weather.get('latitude') is None and prior_weather.get('longitude') is None}
             if isinstance(stored_settings.get('mapping'),dict):
                 stored_settings['mapping']={**{key:'' for key in WEATHER_METRICS},**stored_settings['mapping']}
             val = stored_settings.get('val')
