@@ -1,6 +1,14 @@
-# 1.2.0 release
+# 1.3 release
 
-Use the stable standalone/HAOS ZIPs, offline demo, or separate optional Advanced Val ZIP. Back up the settings file and installed app before upgrade; restore both for rollback to 1.1.0. The normal HAOS app slug is `radio_valley_live`.
+Use the stable standalone ZIP, offline demo, or separate optional Advanced Val ZIP. The 1.3 HAOS ZIP is a manual testing preview; the automatic app repository stays on 1.2.0 pending a real isolated Supervisor upgrade. The app slug remains `radio_valley_live` and options/data paths stay the same.
+
+## Update without losing settings
+
+**Standalone:** stop the service and record its current command and working directory. Back up the entire existing private data directory (including settings, artwork, saved admin/authorization files) with owner-only permissions, plus the current app folder. The ordinary LAN launcher defaults to `./private-data`, the Mac review launcher to `./private-review-data`, and the systemd installer uses `${XDG_STATE_HOME:-$HOME/.local/state}/radio-valley-live`. Extract 1.3 into a separate app folder; point the new server or updated launcher/service to the *same absolute data directory* using `--data` (for LAN launcher, pass it as the second argument after the address). Do not unzip onto that directory, delete it, or create a new empty profile. Start, verify your pages/settings and save only after review. Rollback: stop 1.3, restore the backed-up 1.2 app and private data directory and original launch command, then start 1.2.
+
+**HAOS:** keep the normal 1.2.0 app repository installed. For an isolated test only, create an app-specific backup including its data volume, retain the original app, and restore if needed. The unchanged slug and `/data/radio-valley` path are preserved in 1.3; actual Supervisor upgrade and restore have not been verified. Do not remove the app or volume to test the preview.
+
+**Verified upgrade:** extracted 1.2 and 1.3 standalone and shared HAOS app in simulated ingress used the same fictional data directory. Exact settings, mappings/cards, Val choices, secret records, saved admin credential and authorization file, and artwork persisted through startup and a subsequent save/restart. No production systems or actual Supervisor upgrade were exercised.
 
 # Build and verify
 

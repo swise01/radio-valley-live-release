@@ -20,7 +20,7 @@ SHARED = (
 )
 DEMO = ('demo-alerts.css', 'demo-alerts.js', 'style.css', 'viewer.js', 'val-visit.js', 'fixtures.js', 'example-cards.js', 'family-month.js', 'family-month.css')
 GALLERY = ('gallery.html', 'gallery.css', 'showcase.html', 'showcase.js', 'showcase.css')
-GUIDES = ('CONNECTED_SETUP.md', 'CUSTOMIZE_WITH_CODEX.md', 'HOME_ASSISTANT.md', 'RELEASE.md')
+GUIDES = ('CONNECTED_SETUP.md', 'CUSTOMIZE_WITH_CODEX.md', 'HOME_ASSISTANT.md', 'RELEASE.md', 'DEMO_UPDATE.md')
 COMPANIONS = (
     'examples/home-assistant-dashboard.yaml', 'relay/LICENSE-go2rtc', 'relay/NOTICE.md',
     'relay/README.md', 'relay/compose.yaml', 'relay/go2rtc.example.yaml',
@@ -99,10 +99,10 @@ def build(output):
         advanced = scratch/'advanced-val'
         copy_list(('README.md','bank.json','config.example.json','selector.py','test_selector.py','fixture.example.json'), advanced, ROOT/'advanced-val')
         archives = []
-        for label, folder in (('Radio Valley Live 1.2.0 - Standalone', standalone.parent),
-                              ('Radio Valley Live 1.2.0 - HAOS', app.parent),
-                              ('Radio Valley Live 1.2.0 - Offline Demo', static),
-                              ('Radio Valley Live 1.2.0 - Advanced Val', advanced)):
+        for label, folder in (('Radio Valley Live 1.3 - Standalone', standalone.parent),
+                              ('Radio Valley Live 1.3 - HAOS Preview', app.parent),
+                              ('Radio Valley Live 1.3 - Offline Demo', static),
+                              ('Radio Valley Live 1.3 - Advanced Val', advanced)):
             archive = scratch/(label+'.zip')
             with ZipFile(archive, 'w', compression=ZIP_DEFLATED) as bundle:
                 for file in sorted(folder.rglob('*')):

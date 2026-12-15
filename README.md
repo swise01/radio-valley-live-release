@@ -2,7 +2,7 @@
 
 A customizable wall calendar and dashboard. Works on its own, with optional Home Assistant integration.
 
-[Try the browser demo](https://swise01.github.io/radio-valley-live-release/) · [Download 1.2](https://github.com/swise01/radio-valley-live-release/releases/tag/v1.2.0) · [Screenshot gallery](https://swise01.github.io/radio-valley-live-release/gallery.html) · [Linux standalone](#linux-standalone) · [Home Assistant OS](#home-assistant-os)
+[Try the browser demo](https://swise01.github.io/radio-valley-live-release/) · [Download 1.3](https://github.com/swise01/radio-valley-live-release/releases/tag/v1.3) · [Screenshot gallery](https://swise01.github.io/radio-valley-live-release/gallery.html) · [Linux standalone](#linux-standalone) · [Home Assistant OS](#home-assistant-os)
 
 [![Home Assistant optional](docs/badges/home-assistant-optional.svg)](#home-assistant-os)
 
@@ -14,15 +14,19 @@ The wallboard runs as a web page. A small Python service sends readings, calenda
 
 [Open Radio Valley Live in your browser](https://swise01.github.io/radio-valley-live-release/). It uses the real viewer with fictional readings. The demo needs no server, account, sensors, or Home Assistant. Choose **Starter** for included page types or **What’s Possible** for expanded fictional custom layouts. Use the arrows or **Scene** to switch pages, **Hold** to pause, and **Scenario** to preview advisory and watch headers, full-screen warnings, public safety, the silent NWS test, or a service outage and recovery. Optional gentle display motion shifts the normal header and background slightly on larger screens, honors reduced motion, and rests during alerts. It is not a burn-in prevention guarantee. The fictional weather warning previews can play the live Alabama Weather Network feed. It starts muted; use the on-screen switch to hear it. The demo never issues real alerts.
 
-Prefer offline? Download the **Offline Demo** ZIP from [release 1.2](https://github.com/swise01/radio-valley-live-release/releases/tag/v1.2.0), unzip it, and open **index.html**. Check out the [screenshot gallery](https://swise01.github.io/radio-valley-live-release/gallery.html) for example layouts.
+Prefer offline? Download the **Offline Demo** ZIP from [release 1.3](https://github.com/swise01/radio-valley-live-release/releases/tag/v1.3), unzip it, and open **index.html**. Check out the [screenshot gallery](https://swise01.github.io/radio-valley-live-release/gallery.html) for example layouts.
 
 ![Family Calendar in the offline starter](docs/screenshots/13-family-calendar.jpg)
 
 The [What You Can Build showcase](docs/gallery.html#what-you-can-build) has separate fictional examples for Family Calendar, Work Calendar, and Power & Comfort. These are custom design examples.
 
-## Download version 1.2
+## Download version 1.3
 
-Get the Linux standalone, Home Assistant OS, or offline demo ZIP and its SHA-256 checksum from the [version 1.2 release](https://github.com/swise01/radio-valley-live-release/releases/tag/v1.2.0). In the setup editor, **Display time format** switches between 24-hour time (the default) and 12-hour time with AM/PM. With a saved weather pin and a known timezone, Now and Weather show today’s estimated sunrise and sunset.
+Get the Linux standalone, manual Home Assistant OS preview, or offline demo ZIP and its SHA-256 checksum from the [version 1.3 release](https://github.com/swise01/radio-valley-live-release/releases/tag/v1.3). In the setup editor, **Display time format** switches between 24-hour time (the default) and 12-hour time with AM/PM. With a saved weather pin and a known timezone, Now and Weather show today’s estimated sunrise and sunset.
+
+## NWS alert presentation
+
+When an NWS point is configured, official watches and advisories display in a persistent header while ordinary pages rotate. Official warnings and verified urgent civil messages use an interrupting full-screen view with the official title, instructions and timing. Stale or unknown status is labeled. Admin rehearsals are fictional, silent and expire automatically. Installed warning video/audio is not included in this release; the optional live warning feed belongs to the hosted demo only. See [NWS Alerts Web Service](https://www.weather.gov/documentation/services-web-alerts).
 
 ## Linux standalone
 
@@ -46,6 +50,8 @@ Optional HTTPS: add `--lan-https` with `--lan-address` when running `server.py`.
 For loopback-only review, set `RVL_ADMIN_PASSWORD` interactively and use `python3 server.py --data ./private-data` with an SSH tunnel. That mode retains the existing optional Home Assistant sign-in preview on `http://127.0.0.1:8781/`. LAN admin uses a manually entered Home Assistant token; no OAuth redirect or household viewer is enabled by LAN quick start.
 
 ## Home Assistant OS
+
+The normal Home Assistant app repository continues to serve 1.2.0 until a real isolated Supervisor upgrade is verified. The 1.3 HAOS ZIP is a manual testing preview; do not install it over a production app just to test the upgrade.
 
 In Home Assistant OS, open **Settings → Apps → App store → Repositories** and add:
 

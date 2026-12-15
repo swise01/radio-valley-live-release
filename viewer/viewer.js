@@ -200,6 +200,50 @@ function officialPanel(alerts,primary,status){
   }));
 }
 
+function renderInstalledAlert(official,primary,test,kind,feedStatus){
+  if(demo)return;
+  const strip=get('installed-alert-strip'),screen=get('installed-alert-screen');
+  const full=Boolean((primary?.tier==='warning')||(!primary&&['warning','civil','test'].includes(kind)));
+  const banner=Boolean(!full&&(primary||test||feedStatus==='unknown'||feedStatus==='stale'));
+  strip.hidden=!banner;screen.hidden=!full;
+  get('notice').hidden=true;
+  for(const node of document.querySelectorAll('body > header, body > main, body > footer, #installed-alert-strip'))node.inert=full;
+  const status=feedStatus==='live'?'Official NWS point alert':'Last received · live status unavailable';
+  const timeText=value=>value?new Date(value).toLocaleString():'';
+  const meta=alert=>[status,alert.sent?'Issued '+timeText(alert.sent):'',alert.expires?'Expires '+timeText(alert.expires):''].filter(Boolean).join(' · ');
+  function details(alert,host,open){
+    const item=document.createElement('details');item.open=open;
+    const title=document.createElement('summary');title.textContent=alert.event+' · '+meta(alert);item.append(title);
+    for(const [label,value] of [['Area',alert.area],['Headline',alert.headline],['Instructions',alert.instruction],['Details',alert.description]]){
+      if(!value)continue;const p=document.createElement('p');p.textContent=label+': '+value;item.append(p);
+    }host.append(item);
+  }
+  // Keep expanded secondary details and scroll position stable across identical polls.
+  const key=JSON.stringify([official,primary,test,kind,feedStatus]);
+  if(screen.dataset.alertKey===key)return;
+  screen.dataset.alertKey=key;
+  if(banner){
+    strip.dataset.tier=primary?.tier??(test?kind:'unknown');
+    get('installed-strip-title').textContent=primary?.event??(test?'TEST ONLY · '+test.title:'NWS alert status unavailable');
+    get('installed-strip-meta').textContent=primary?meta(primary):test?.detail??'Current alert status is unknown. Check official sources.';
+    const host=get('installed-strip-details');host.replaceChildren();
+    for(const alert of official)details(alert,host,false);
+  }
+  if(full){
+    screen.dataset.tier=primary?.presentation??(kind==='civil'?'civil':kind==='test'?'test':'warning');
+    get('installed-alert-label').textContent=primary?status:'TEST ONLY · No action required';
+    get('installed-alert-title').textContent=primary?.event??test?.title??'Sample warning';
+    get('installed-alert-meta').textContent=primary?meta(primary):'Fictional screen rehearsal · Silent · Ends automatically or from Admin';
+    const host=get('installed-alert-copy');host.replaceChildren();
+    if(primary){
+      for(const [label,value] of [['Area',primary.area],['Headline',primary.headline],['Instructions',primary.instruction],['Details',primary.description]]){
+        if(!value)continue;const p=document.createElement('p');p.textContent=label+': '+value;host.append(p);
+      }
+      for(const alert of official.slice(1))details(alert,host,false);
+    }else{const p=document.createElement('p');p.textContent=test?.detail??'TEST ONLY · No action required.';host.append(p);}
+  }
+}
+
 function renderCustom(row, hidden){
   const section=get('custom-reading');
   const cards=!hidden&&row?state?.customCards?.[row.id]??[]:[];
@@ -223,15 +267,16 @@ get('card-next').onclick=()=>{cardPage++;render();};
 function render(){
   const row=scene();
   const weather=state?.weather;
-  const official=stale?[]:weather?.alerts?.value??[];
+  const official=(weather?.alerts?.value??[]).filter(alert=>!stale||Date.parse(alert.expires)>Date.now());
+  const feedStatus=stale?'stale':weather?.enabled?weather?.alerts?.status??'unknown':'disabled';
   const primary=official[0];
-  const kind=demo?(typeof window.rvlDemoTier === 'function'?window.rvlDemoTier(scenario.value):scenario.value):stale?'disconnected':primary?.tier??
-    (performance.now()<rehearsalUntil?state?.rehearsal?.kind??'normal':'normal');
+  const kind=demo?(typeof window.rvlDemoTier === 'function'?window.rvlDemoTier(scenario.value):scenario.value):primary?.tier??(stale?'disconnected':
+    (performance.now()<rehearsalUntil?state?.rehearsal?.kind??'normal':'normal'));
   lastKind=kind;
   const test=primary?null:conditions[kind];
   const restored=demo&&kind==='restored';
   const outage=kind==='offline'||kind==='disconnected'||restored;
-  const blocked=outage||kind==='warning';
+  const blocked=outage||['warning','civil','test'].includes(kind);
   const samples=state?.sampleReadings&&row?(demo?row:fixture.get(row.id)):null;
   const cards=row&&state.cards[row.id]?.length?state.cards[row.id]:null;
   const weatherView=row?.id==='weather';
@@ -273,7 +318,9 @@ function render(){
   get('notice-text').textContent=primary?
     (weather.alerts.status==='live'?'Official NWS':'Last received · feed status unavailable')+' · Expires '+clockText(new Date(primary.expires)):
     test?.detail??'';
-  officialPanel(official,primary,weather?.alerts?.status);
+  if(demo)officialPanel(official,primary,feedStatus);
+  else get('official-alerts').hidden=true;
+  renderInstalledAlert(official,primary,test,kind,feedStatus);
   get('standby').hidden=!outage;
   const daylight=get('daylight'),sun=demo?{riseClock:'06:18',setClock:'17:42'}:weather?.daylight;
   const sunriseVisible=!blocked&&['now','weather'].includes(row?.id)&&sun&&
@@ -355,7 +402,7 @@ function tick(){
   if(lastKind!=='normal'&&rehearsalUntil&&performance.now()>=rehearsalUntil){
     rehearsalUntil=0;render();
   }
-  if(!stale&&!held&&!document.hidden&&!['warning','offline','restored'].includes(lastKind)&&
+  if(!stale&&!held&&!document.hidden&&!['warning','civil','test','offline','restored'].includes(lastKind)&&
     state&&performance.now()>=deadline)step(1);
 }
 if(demo){
