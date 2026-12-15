@@ -51,7 +51,7 @@ For loopback-only review, set `RVL_ADMIN_PASSWORD` interactively and use `python
 
 ## Home Assistant OS
 
-The normal Home Assistant app repository continues to serve 1.2.0 until a real isolated Supervisor upgrade is verified. The 1.3 HAOS ZIP is a manual testing preview; do not install it over a production app just to test the upgrade.
+The normal Home Assistant app repository now serves 1.3. Existing installations can update in place after backing up the app and its data; keep the existing repository, app identity, and data volume. See [update and rollback guidance](docs/RELEASE.md). The existing release HAOS Preview ZIP is the same app package.
 
 In Home Assistant OS, open **Settings → Apps → App store → Repositories** and add:
 
@@ -66,7 +66,7 @@ Install **Radio Valley Live**, select **Start**, and choose **Open Web UI**. You
 | Admin and TV preview | **Open Web UI** in Home Assistant | Supervisor-authenticated Ingress on internal port **8099**, with no admin host port. |
 | LAN TV | **http://HA-HOST:8780/** | Read-only Guest viewer. Change the host port for **8780/tcp** in the app’s Network section, or switch off **lan_tv** to disable it. |
 
-Both packages use the same renderer and setup editor. Clean installs, Ingress access, and the read-only LAN viewer were tested on an amd64 Home Assistant OS instance during release review. Upgrades and aarch64 have not been independently tested.
+Both packages use the same renderer and setup editor. Clean installs, Ingress access, and the read-only LAN viewer were tested on an amd64 Home Assistant OS instance during release review. A populated 1.2.0 → 1.3.0 in-place update also passed on a disposable amd64 Supervisor app, including a save and restart. aarch64 and backup restoration have not been tested.
 
 ## Mac review
 
