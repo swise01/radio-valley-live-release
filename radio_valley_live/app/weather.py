@@ -59,6 +59,28 @@ def features(data):
     return values
 
 
+CIVIL_EVENTS = {'Civil Danger Warning','Civil Emergency Message','Evacuation Immediate',
+                'Shelter In Place Warning','Law Enforcement Warning','Local Area Emergency',
+                'Public Safety Alert','Emergency Message'}
+LIFE_EVENTS = {'Tornado Warning','Flash Flood Warning','Tsunami Warning','Extreme Wind Warning',
+               'Hurricane Warning','Typhoon Warning','Dust Storm Warning'}
+
+
+def alert_treatment(event, properties):
+    urgent = (properties.get('urgency') in ('Immediate','Expected') and
+              properties.get('severity') in ('Extreme','Severe') and
+              properties.get('certainty') in ('Observed','Likely'))
+    if event in CIVIL_EVENTS and urgent:
+        return 'warning','civil'
+    if event.endswith(' Warning'):
+        return 'warning','life' if event in LIFE_EVENTS else 'warning'
+    if event.endswith(' Watch'):
+        return 'watch','watch'
+    if event.endswith(' Advisory'):
+        return 'advisory','advisory'
+    return ('warning','warning') if urgent else ('advisory','advisory')
+
+
 def active_alerts(data, now):
     """Use the official point-filtered active listing, not a local polygon substitute."""
     record=[]
@@ -93,11 +115,11 @@ def active_alerts(data, now):
         event=short(properties.get('event'),90)
         if not event:
             raise ValueError('Alert without event name')
-        tier='warning' if event.endswith(' Warning') else 'watch' if event.endswith(' Watch') else 'advisory'
+        tier,presentation=alert_treatment(event,properties)
         level={'Extreme':4,'Severe':3,'Moderate':2,'Minor':1}.get(properties.get('severity'),0)
-        alert=dict(event=event, tier=tier, area=short(properties.get('areaDesc'),420),
+        alert=dict(event=event, tier=tier, presentation=presentation, sent=sent.isoformat(), area=short(properties.get('areaDesc'),420),
                    headline=short(properties.get('headline'),340),
-                   instruction=short(properties.get('instruction'),4000), expires=end.isoformat(),
+                   instruction=short(properties.get('instruction'),4000), description=short(properties.get('description'),6000), expires=end.isoformat(),
                    level=level)
         accepted.update(dict.fromkeys(ids,alert))
     priority={'warning':3,'watch':2,'advisory':1}

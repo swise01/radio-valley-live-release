@@ -142,3 +142,24 @@ const exampleValPools = {
     }
   ]
 };
+
+// Expanded demo-only pages; these do not register installed scenes or use live data.
+const possibleExtraScenes = [
+  {id:'water',title:'Water & Utilities',eyebrow:'Sample utility desk',seconds:16,summary:'Example custom integration · requires local meter mappings.',cards:[{label:'Water today',value:'48',unit:'gal',source:'Fictional meter'},{label:'Current water flow',value:'0.4',unit:'gpm',source:'Fictional meter'},{label:'Energy for water heat',value:'3.1',unit:'kWh',source:'Fictional energy reading'}]},
+  {id:'safety',title:'House Watch',eyebrow:'Sample household status',seconds:16,summary:'Example private custom page · fictional sensors; not a safety guarantee.',cards:[{label:'Sample contact A',value:'Closed',source:'Fictional contact'},{label:'Sample contact B',value:'Open',source:'Fictional contact'},{label:'Sample system',value:'Available',source:'Fictional status'}]},
+  {id:'laundry',title:'Laundry',eyebrow:'Sample appliance desk',seconds:16,summary:'Example custom integration · verified local cycle states required.',cards:[{label:'Washer',value:'Running',source:'Fictional appliance state'},{label:'Dryer',value:'Idle',source:'Fictional appliance state'},{label:'Energy today',value:'1.6',unit:'kWh',source:'Fictional meter'}]},
+];
+const possibleCards = {
+ now:[{label:'Next update',value:'On schedule',source:'Fictional station'}],
+ power:[{label:'Sample circuit A',value:'620',unit:'W',source:'Fictional circuit'},{label:'Sample circuit B',value:'210',unit:'W',source:'Fictional circuit'}],
+ comfort:[{label:'Outdoor temperature',value:'63',unit:'°F',source:'Fictional sensor'},{label:'Air humidity',value:'44',unit:'%',source:'Fictional sensor'}],
+ backup:[{label:'Network link',value:'Available',source:'Fictional health check'},{label:'Sample UPS 2',value:'98',unit:'%',source:'Fictional UPS'}]
+};
+const demoStarterOrder=['now','weather','power','comfort','backup','calendar','work','cameras'];
+const demoPossibleOrder=['now','weather','power','comfort','storage','calendar','water','safety','backup','laundry','cameras','work'];
+function demoScenes(mode){
+ const possible=mode==='possible'; const all=[...exampleScenes,...possibleExtraScenes];
+ return (possible?demoPossibleOrder:demoStarterOrder).map(id=>{
+   const row=all.find(x=>x.id===id);return {...row,cards:[...row.cards,...(possible?possibleCards[id]??[]:[])]};
+ });
+}
