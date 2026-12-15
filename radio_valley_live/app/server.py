@@ -513,7 +513,7 @@ class Handler(BaseHTTPRequestHandler):
                 return self.json_response(200, {'saved':True})
             if path == '/api/rehearsal':
                 kind = data.get('kind')
-                if kind not in ('normal','advisory','watch','warning','offline'):
+                if kind not in ('normal','advisory','watch','warning','civil','test','offline'):
                     raise ValueError
                 if kind != 'normal' and not app.store.snapshot()['settings']['flags']['rehearsals']:
                     return self.json_response(409, {'error':'Enable synthetic rehearsals first.'})
