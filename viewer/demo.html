@@ -7,11 +7,13 @@
 <link rel="stylesheet" href="style.css">
 <link rel="stylesheet" href="family-month.css">
 <link rel="stylesheet" href="demo-alerts.css">
-<script defer src="example-cards.js"></script><script defer src="fixtures.js"></script><script defer src="family-month.js"></script><script defer src="val-visit.js"></script><script defer src="demo-alerts.js"></script><script defer src="viewer.js"></script>
+<link rel="stylesheet" href="possible.css">
+<script defer src="example-cards.js"></script><script defer src="fixtures.js"></script><script defer src="family-month.js"></script><script defer src="val-visit.js"></script><script defer src="demo-alerts.js"></script><script defer src="possible.js"></script><script defer src="viewer.js"></script>
   <meta name="description" content="A customizable wall calendar and dashboard. Works on its own, with optional Home Assistant integration.">
 </head><body data-mode="demo">
 <header class="masthead">
   <div class="brand"><span class="mark" aria-hidden="true">◈</span><div><h1 id="station">Radio Valley Live</h1><p class="station-description">A customizable wall calendar and dashboard. Works on its own, with optional Home Assistant integration.</p></div></div>
+  <div id="possible-rail"></div>
   <div class="time"><time id="clock" aria-label="Local time"></time><small id="date"></small></div>
 
 </header>
@@ -28,6 +30,7 @@
     </div>
     <header class="scene-heading"><p id="eyebrow"></p><h2 id="scene-title"></h2><p id="scene-summary"></p><p id="val-caption" class="val-caption" hidden></p></header>
     <p id="daylight" class="daylight" aria-label="Today’s sunrise and sunset" hidden></p>
+    <section id="possible-content" aria-label="Fictional expanded readouts" hidden></section>
     <div id="cards" class="cards"></div>
     <section id="custom-reading" aria-label="Additional readings" hidden>
       <div id="custom-grid" class="cards custom-grid"></div>
