@@ -1,3 +1,7 @@
+# 1.2.0-rc.1 preview
+
+Use the RC release ZIPs for this preview. The Home Assistant RC folder is `radio_valley_live_rc` and installs as a separate local app; the normal `#haos` repository remains on stable 1.1.0. The candidate demo and screenshots use fictional data. This RC was exercised through a simulated ingress and local LAN viewer; a physical Home Assistant installation and TV display have not been tested. The verified scope below describes earlier starter checks.
+
 # Build and verify
 
 Run **python3 scripts/build_release.py ./review-output**. The builder creates a standalone ZIP, a HAOS ZIP and a no-backend pages-demo folder. The HAOS package contains the full local app directory and sources compiled from the same files as standalone, along with the optional loopback ingress preview. It does not install or start anything. Each ZIP is created in a clean temporary directory from explicitly listed files and the gallery’s referenced images. Pre-existing preview profiles and Python caches are excluded. Use a fresh output directory if an older static demo contains extra files.

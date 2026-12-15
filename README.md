@@ -6,13 +6,15 @@ A customizable wall calendar and dashboard. Works on its own, with optional Home
 
 [![Home Assistant optional](docs/badges/home-assistant-optional.svg)](#home-assistant-os)
 
+**Release candidate:** [1.2.0-rc.1 downloads](https://github.com/swise01/radio-valley-live-release/releases/tag/v1.2.0-rc.1) include a separate Home Assistant RC app and an offline demo with fictional Val examples. The stable download and normal `#haos` installation channel remain at 1.1.0.
+
 Created by **Steven Wise**. Radio Valley Live rotates through weather, energy, comfort, calendars, and other selected scenes.
 
-# Val captions in 1.1
+## Val captions
 
 Val adds optional offline text to the ordinary Now, Power & Energy, Comfort, and Weather pages. The master switch and each page switch are in Admin → Val captions. All five switches default on for a new or upgraded installation, and saved choices persist across restarts. Turning off one page does not affect the others. Val is independent of the alert and rehearsal controls. It disappears during official alerts, rehearsals, outages, or a lost viewer connection. Warning commentary is not included.
 
-The release contains 46 reviewed, unchanged caption IDs and texts from the Val v1.5 ordinary runtime bank. These lines refer only to the page topic, so they do not infer a device state or weather condition. The broader authoring archive, candidate lines, warning material, and unmapped events are not runtime inputs. Other pages do not have a Val switch because this public app has no verified caption mapping for them. The static demo shows fictional examples labeled as such. Val requires no account, network generation service, or usage credits while running.
+The 1.2 release candidate contains 40 reviewed page introductions: eight unchanged from the Val v1.5 ordinary runtime bank and 32 unchanged from the v1.6 and v2 editorial banks. They refer to the page topic without inferring a device or weather state. The server offers them only when the page has a fresh validated starter reading or clearly labeled sample data. When official weather is configured, its alert inventory must be live and empty; Weather also needs a live forecast. Missing or stale source data stays quiet. The broader authoring archive, candidates, warning material, and unmapped events are not runtime inputs. Other pages do not have a Val switch because this public app has no verified caption mapping for them. The static demo shows fictional examples labeled as such. Val requires no account, network generation service, or usage credits while running.
 
 The wallboard runs as a web page. A small Python service sends readings, calendar entries, and settings. The browser draws the cards and clock and rotates the scenes. Normal viewing requires no server-composed video stream or encoder. Standalone and Home Assistant OS use the same renderer and settings model.
 

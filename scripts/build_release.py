@@ -91,13 +91,15 @@ def build(output):
         (static/'.nojekyll').touch()
         approved_copy(ROOT/'LICENSE', static/'LICENSE')
         standalone = scratch/'standalone'/'Radio Valley Live'
-        app = scratch/'haos'/'radio_valley_live'
+        app = scratch/'haos'/'radio_valley_live_rc'
         copy_list(('README.md', 'docs/badges/home-assistant-optional.svg', 'Start Radio Valley.command', 'Start Radio Valley LAN.sh', 'Install Radio Valley LAN Service.sh', *SHARED, *documents, *COMPANIONS), standalone)
         copy_list(HAOS, app, ROOT/'haos-app')
         copy_list(SHARED, app/'app')
         copy_list(('Preview HAOS Ingress.command', 'preview_gateway.py', 'START HERE.md', *documents, *COMPANIONS), app.parent)
         archives = []
-        for label, folder in (('Radio Valley Live - Standalone', standalone.parent), ('Radio Valley Live - HAOS Preview', app.parent), ('Radio Valley Live - Offline Demo', static)):
+        for label, folder in (('Radio Valley Live 1.2.0-rc.1 - Standalone', standalone.parent),
+                              ('Radio Valley Live 1.2.0-rc.1 - HAOS RC', app.parent),
+                              ('Radio Valley Live 1.2.0-rc.1 - Offline Demo', static)):
             archive = scratch/(label+'.zip')
             with ZipFile(archive, 'w', compression=ZIP_DEFLATED) as bundle:
                 for file in sorted(folder.rglob('*')):
