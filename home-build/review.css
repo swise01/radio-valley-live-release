@@ -71,3 +71,8 @@ body[data-review-scene="warning"] .topbar .brand,body[data-review-scene="warning
  .embedded-preview[data-motion="on"] .brand,.embedded-preview[data-motion="on"] .clock-wrap{animation:home-header-shift 600s alternate infinite ease-in-out!important}
  @keyframes home-header-shift{0%{transform:translate(0,0)}100%{transform:translate(2px,1px)}}
 }
+
+/* Let touch scrolling continue from an embedded scene to the demo controls. */
+@media (max-width:1100px) and (max-height:660px){
+ .embedded-preview .scene{overscroll-behavior-y:auto}
+}
