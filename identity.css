@@ -68,12 +68,12 @@ body .scene{padding:clamp(12px,2vh,24px) var(--pad);gap:clamp(9px,1.4vh,18px)}
 .big-number{font-size:clamp(36px,4.3vw,82px);line-height:.98;letter-spacing:-.07em;font-weight:850;margin:12px 0 5px}.subline{color:#a8cbdc;font-size:clamp(11px,.9vw,16px);margin:0}.pair{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}.pair>div{border-top:1px solid var(--line);padding-top:5px;color:#a8cbdc;font-size:clamp(11px,.9vw,16px)}.pair b{display:block;font-size:clamp(18px,1.75vw,33px);color:#eff7ff}.metric-row{display:flex;justify-content:space-between;align-items:baseline;gap:8px;border-bottom:1px solid var(--line);padding:.44em 0;color:#b4d5e3;font-size:clamp(13px,1.05vw,20px)}.metric-row strong{font-size:clamp(19px,1.8vw,34px);color:#eff7ff;white-space:nowrap}.detail-list{margin:0}
 .weather-trend{padding:8px 12px;border-left:2px solid #65cce9}.weather-trend-head{display:flex;justify-content:space-between;gap:10px;color:#d8f2fc;font-weight:850}.weather-trend .p-chart svg,.power-grid .p-chart svg{height:clamp(24px,4.3vh,46px)}
 body[data-identity-layout="weather"] #cards{display:grid;grid-template-columns:.82fr 1.18fr;gap:12px}
-body[data-identity-layout="weather"] #cards article{padding:16px}body[data-identity-layout="weather"] #cards article:first-child{grid-row:span 2;background:transparent;border:0}body[data-identity-layout="weather"] #cards article:first-child strong{font-size:clamp(58px,9vw,160px);line-height:1}
-body[data-identity-layout="power"] #cards{display:grid;grid-template-columns:1.32fr .72fr .69fr;gap:12px}body[data-identity-layout="power"] #cards article:first-child strong{font-size:clamp(36px,4.3vw,82px)}
-body[data-identity-layout="power"] #cards article{border-top:2px solid #74d4ed}
+body[data-identity-layout="weather"] #cards > article{padding:16px}body[data-identity-layout="weather"] #cards > article:first-child{grid-row:span 2;background:transparent;border:0}body[data-identity-layout="weather"] #cards > article:first-child strong{font-size:clamp(58px,9vw,160px);line-height:1}
+body[data-identity-layout="power"] #cards{display:grid;grid-template-columns:1.32fr .72fr .69fr;gap:12px}body[data-identity-layout="power"] #cards > article:first-child strong{font-size:clamp(36px,4.3vw,82px)}
+body[data-identity-layout="power"] #cards > article{border-top:2px solid #74d4ed}
 body[data-artwork="custom"] .broadcast{background:#0a2237!important}
 body[data-artwork="custom"] #artwork{z-index:-2;opacity:.69;object-fit:cover}
-@media(max-width:740px){body .masthead{grid-template-columns:1fr auto;min-height:0;padding:8px var(--pad)}#possible-rail{grid-row:2;grid-column:1/-1}.masthead .time{grid-column:2;grid-row:1}.rvl-weather-current,.power-grid,body[data-identity-layout="weather"] #cards,body[data-identity-layout="power"] #cards{grid-template-columns:1fr}.rvl-weather-metrics,.rvl-power-service{grid-template-columns:repeat(2,minmax(0,1fr))}.rvl-forecast-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.rvl-weather-hero .weather-reading{font-size:85px}.rvl-forecast-heading{align-items:start;gap:8px;flex-direction:column}.metric-row strong{white-space:normal}.scene-heading #scene-title{font-size:40px}body[data-identity-layout="weather"] #cards article:first-child{grid-row:auto}}
+@media(max-width:740px){body .masthead{grid-template-columns:1fr auto;min-height:0;padding:8px var(--pad)}#possible-rail{grid-row:2;grid-column:1/-1}.masthead .time{grid-column:2;grid-row:1}.rvl-weather-current,.power-grid,body[data-identity-layout="weather"] #cards,body[data-identity-layout="power"] #cards{grid-template-columns:1fr}.rvl-weather-metrics,.rvl-power-service{grid-template-columns:repeat(2,minmax(0,1fr))}.rvl-forecast-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.rvl-weather-hero .weather-reading{font-size:85px}.rvl-forecast-heading{align-items:start;gap:8px;flex-direction:column}.metric-row strong{white-space:normal}.scene-heading #scene-title{font-size:40px}body[data-identity-layout="weather"] #cards > article:first-child{grid-row:auto}}
 body[data-identity-layout="weather"] #cards,body[data-identity-layout="power"] #cards{display:block}
 #cards .identity-weather-layout .rvl-weather-hero{background:none;border:0;padding:0}
 #cards .identity-weather-layout .rvl-weather-hero strong{display:block;font-size:clamp(64px,10vw,180px);line-height:.9}
@@ -92,3 +92,20 @@ body[data-possible-visible="yes"][data-scene="weather"] .scene-heading #scene-ti
 @media(max-width:740px){body[data-demo-mode="possible"] .masthead{grid-template-columns:1fr auto}.rvl-forecast-heading{flex-direction:column}}
 @media(min-width:741px){body[data-possible-visible="yes"][data-scene="cameras"] .p-camera svg{max-height:23.5vh}}
 @media(min-width:741px){.rvl-family-month .rvl-month-title{font-size:clamp(28px,4vh,55px)}.rvl-family-month .rvl-month-day{height:clamp(42px,7.1vh,96px);padding:clamp(4px,.5vw,9px)}.rvl-family-month .rvl-month-day time{font-size:clamp(18px,2.9vh,40px)}.rvl-month-agenda{padding:clamp(8px,1vw,19px);gap:8px;border-radius:0}.rvl-family-month .rvl-month-next{padding:clamp(7px,.8vw,15px);border-radius:0}.rvl-family-month .rvl-month-day{border-radius:0}}
+.identity-weather-content{display:grid;gap:clamp(10px,1.5vh,20px)}
+.identity-weather-content .weather-reading{font-size:clamp(40px,min(8vw,15vh),155px);overflow-wrap:anywhere}
+.identity-weather-content .rvl-weather-metric strong{font-size:clamp(18px,1.65vw,31px)}
+.identity-weather-content .rvl-weather-metric small{overflow-wrap:anywhere;line-height:1.2}
+.identity-weather-content .rvl-forecast-card p{line-height:1.2;overflow-wrap:anywhere}
+.identity-weather-content .rvl-forecast-card{padding:clamp(7px,.7vw,14px)}
+@media(max-width:740px){.identity-weather-content .weather-reading{font-size:clamp(40px,15vw,85px)}}
+
+body[data-identity-layout="weather"] .scene-heading #scene-title{font-size:clamp(24px,2.6vw,49px)}
+body[data-identity-layout="weather"] #daylight{display:none!important}
+.identity-weather-content .rvl-weather-hero .weather-note{margin:.25em 0}
+@media(min-width:741px){
+ body:is([data-scenario="advisory"],[data-scenario="watch"]) .identity-weather-content{gap:8px}
+ body:is([data-scenario="advisory"],[data-scenario="watch"]) .identity-weather-content .rvl-weather-metric{padding:7px 10px;min-height:0}
+ body:is([data-scenario="advisory"],[data-scenario="watch"]) .identity-weather-content .rvl-forecast-card{padding:6px 10px;gap:4px}
+ body:is([data-scenario="advisory"],[data-scenario="watch"]) .identity-weather-content .weather-reading{font-size:clamp(40px,min(7.4vw,13vh),140px)}
+}

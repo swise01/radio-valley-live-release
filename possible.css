@@ -40,3 +40,10 @@ body[data-possible-visible="yes"] #scene-title{font-size:clamp(28px,5.3vh,66px)}
  body[data-possible-visible="yes"][data-scene="cameras"] .p-camera svg{max-height:24.5vh}
  body[data-possible-visible="yes"][data-scene="weather"] .p-panel{padding:clamp(9px,1.2vh,17px)}
 }
+/* Approved original home-build fixture fills the display; public bottom controls remain outside it. */
+#expanded-review-frame{border:0;width:100%;height:100%;display:block;min-height:0;background:#071321}
+body[data-possible-visible="yes"]{grid-template-rows:minmax(0,1fr) auto;height:100svh}
+body[data-possible-visible="yes"]>.masthead,body[data-possible-visible="yes"]>#demo-alert-strip{display:none!important}
+body[data-possible-visible="yes"]>.broadcast{display:block;min-height:0;overflow:hidden}
+body[data-possible-visible="yes"]>.broadcast>.scene{display:none}
+@media(max-width:740px){body[data-possible-visible="yes"]{height:auto;min-height:100svh;grid-template-rows:minmax(70svh,1fr) auto}body[data-possible-visible="yes"] #expanded-review-frame{min-height:70svh}}

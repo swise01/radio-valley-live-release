@@ -2,7 +2,7 @@
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file: https://www.youtube.com https://s.ytimg.com; style-src 'self' file:; connect-src 'none'; img-src 'self' file:; media-src 'none'; frame-src https://www.youtube-nocookie.com; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file: https://www.youtube.com https://s.ytimg.com; style-src 'self' file:; connect-src 'none'; img-src 'self' file:; media-src 'none'; frame-src 'self' file: https://www.youtube-nocookie.com; base-uri 'none'; form-action 'none'">
 <title>Radio Valley Live · Interactive demo</title>
 <link rel="stylesheet" href="style.css">
 <link rel="stylesheet" href="family-month.css">
@@ -22,6 +22,7 @@
   <span id="demo-strip-tier"></span><strong id="demo-strip-title"></strong><span id="demo-strip-text"></span>
 </aside>
 <main class="broadcast">
+  <iframe id="expanded-review-frame" title="Fictional original home-build scene" src="home-build/index.html?capture=1" hidden></iframe>
   <div class="landscape" aria-hidden="true"><i></i><i></i><i></i></div>
   <img id="artwork" alt="" hidden>
   <aside id="notice" class="notice" hidden><strong id="notice-title"></strong><span id="notice-text"></span></aside>
@@ -52,7 +53,7 @@
     <div class="demo-audio-option"><span class="demo-control-label">Warning video audio</span><button id="demo-audio" type="button" aria-pressed="false">Audio off · muted</button><small id="demo-audio-note">Optional · warning feed only</small></div>
     <label class="demo-motion-option"><input type="checkbox" id="demo-motion"> Gentle display motion (optional)</label>
   </div>
-  <p class="demo-links">Interactive demo · fictional readings · <a href="gallery.html">Screenshot gallery</a> · <a href="https://github.com/swise01/radio-valley-live-release/releases/tag/v1.3">Get Radio Valley Live</a></p>
+  <p class="demo-links">Interactive demo · fictional readings · <a href="gallery.html">Screenshot gallery</a> · <a href="https://github.com/swise01/radio-valley-live-release/releases/tag/v1.0">Get Radio Valley Live</a></p>
   <div class="transport">
     <button id="previous" type="button" aria-label="Previous scene">←</button>
     <button id="pause" type="button" aria-label="Hold rotation" aria-pressed="false">Hold</button>
@@ -75,6 +76,7 @@
     </select></label></div>
 </footer>
 <section id="demo-alert-screen" role="dialog" aria-modal="true" aria-labelledby="demo-screen-title" aria-describedby="demo-screen-copy" hidden>
+  <div class="review-storm-head"><div class="review-storm-brand">◈ RADIO VALLEY LIVE</div><div><span>TEST ONLY — NO ACTIVE WARNING</span><strong id="reviewStarterWarningTitle"></strong><small>No action required</small></div><div class="review-storm-clock">FICTIONAL DEMO</div></div><div class="review-storm-strip" id="reviewStarterWarningStrip"></div>
   <div class="demo-desk">
     <div class="demo-desk-copy">
       <span class="demo-test-label">Demo · Test only · No action required</span>
