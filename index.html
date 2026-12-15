@@ -1,18 +1,23 @@
 <!doctype html>
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file:; connect-src 'none'; img-src 'none'; media-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file: https://www.youtube.com https://s.ytimg.com; style-src 'self' file:; connect-src 'none'; img-src 'none'; media-src 'none'; frame-src https://www.youtube-nocookie.com; base-uri 'none'; form-action 'none'">
 <title>Radio Valley Live · Interactive demo</title>
 <link rel="stylesheet" href="style.css">
 <link rel="stylesheet" href="family-month.css">
-<script defer src="example-cards.js"></script><script defer src="fixtures.js"></script><script defer src="family-month.js"></script><script defer src="val-visit.js"></script><script defer src="viewer.js"></script>
+<link rel="stylesheet" href="demo-alerts.css">
+<script defer src="example-cards.js"></script><script defer src="fixtures.js"></script><script defer src="family-month.js"></script><script defer src="val-visit.js"></script><script defer src="demo-alerts.js"></script><script defer src="viewer.js"></script>
   <meta name="description" content="A customizable wall calendar and dashboard. Works on its own, with optional Home Assistant integration.">
 </head><body data-mode="demo">
 <header class="masthead">
   <div class="brand"><span class="mark" aria-hidden="true">◈</span><div><h1 id="station">Radio Valley Live</h1><p class="station-description">A customizable wall calendar and dashboard. Works on its own, with optional Home Assistant integration.</p></div></div>
   <div class="time"><time id="clock" aria-label="Local time"></time><small id="date"></small></div>
+
 </header>
+<aside id="demo-alert-strip" aria-label="Sample weather bulletin" aria-live="polite" hidden>
+  <span id="demo-strip-tier"></span><strong id="demo-strip-title"></strong><span id="demo-strip-text"></span>
+</aside>
 <main class="broadcast">
   <div class="landscape" aria-hidden="true"><i></i><i></i><i></i></div>
   <img id="artwork" alt="" hidden>
@@ -38,6 +43,11 @@
   </section>
 </main>
 <footer>
+  <div class="demo-bottom-controls" aria-label="Demo settings">
+    <div class="demo-mode"><span class="demo-control-label">Demo mode</span><div class="demo-mode-buttons" role="group" aria-label="Demo mode"><button type="button" id="demo-starter" aria-pressed="true">Starter</button><button type="button" id="demo-possible" aria-pressed="false">What’s Possible</button></div><select id="demo-mode" aria-label="Demo mode" hidden><option value="starter">Starter</option><option value="possible">What’s Possible</option></select><small id="demo-mode-note"></small></div>
+    <div class="demo-audio-option"><span class="demo-control-label">Warning video audio</span><button id="demo-audio" type="button" aria-pressed="false">Audio off · muted</button><small id="demo-audio-note">Optional · warning feed only</small></div>
+    <label class="demo-motion-option"><input type="checkbox" id="demo-motion"> Gentle display motion (optional)</label>
+  </div>
   <p class="demo-links">Interactive demo · fictional readings · <a href="gallery.html">Screenshot gallery</a> · <a href="https://github.com/swise01/radio-valley-live-release/releases/tag/v1.2.0">Get Radio Valley Live</a></p>
   <div class="transport">
     <button id="previous" type="button" aria-label="Previous scene">←</button>
@@ -47,8 +57,39 @@
   </div>
   <div class="options"><span id="connection" class="fixture-label" role="status">Connecting</span>
     <label><input id="guest" type="checkbox" checked> Guest view</label>
-    <label>Scenario <select id="scenario"><option value="normal">Normal</option><option value="advisory">Test advisory</option>
-      <option value="watch">Test watch</option><option value="warning">Test warning</option><option value="offline">Test outage</option><option value="restored">Test restored</option>
+    <label class="demo-alert-choice"><strong>Alert Example</strong> <select id="scenario" aria-label="Alert Example"><option value="normal">Normal</option>
+      <optgroup label="Header alerts">
+        <option value="advisory">Dense Fog Advisory</option><option value="heat">Heat Advisory</option>
+        <option value="watch">Severe Thunderstorm Watch</option><option value="tornado_watch">Tornado Watch</option><option value="flood_watch">Flood Watch</option>
+      </optgroup>
+      <optgroup label="Full-screen alerts">
+        <option value="warning">Severe Thunderstorm Warning</option><option value="tornado">Tornado Warning</option>
+        <option value="flash_flood">Flash Flood Warning</option><option value="other_warning">Winter Storm Warning</option>
+        <option value="public_safety">Public Safety Alert</option><option value="nws_test">National Weather Service Test</option>
+      </optgroup>
+      <optgroup label="Service status"><option value="offline">Test outage</option><option value="restored">Test restored</option></optgroup>
     </select></label></div>
 </footer>
+<section id="demo-alert-screen" role="dialog" aria-modal="true" aria-labelledby="demo-screen-title" aria-describedby="demo-screen-copy" hidden>
+  <div class="demo-desk">
+    <div class="demo-desk-copy">
+      <span class="demo-test-label">Demo · Test only · No action required</span>
+      <p id="demo-screen-tier"></p>
+      <h2 id="demo-screen-title"></h2>
+      <p id="demo-screen-copy"></p>
+      <button type="button" id="demo-exit">End demo alert</button>
+    </div>
+    <div id="demo-feed" hidden>
+      <h3>Alabama Weather Network · Live feed</h3>
+      <p>The on-screen warning is fictional. The independent video is live and may cover unrelated weather.</p>
+      <div id="demo-player"></div>
+      <div class="demo-player-controls">
+        <button type="button" id="demo-mute" aria-pressed="false" disabled>Unmute weather feed</button>
+        <a href="https://www.youtube.com/watch?v=ejbYGCblQWY" target="_blank" rel="noopener noreferrer">Open on YouTube</a>
+      </div>
+      <p>Audio starts muted. You can switch it to unmuted or mute it again. Some browsers require pressing Play in the video first.</p>
+      <p id="demo-player-status" role="status"></p>
+    </div>
+  </div>
+</section>
 </body></html>
