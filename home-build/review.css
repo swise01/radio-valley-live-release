@@ -76,3 +76,11 @@ body[data-review-scene="warning"] .topbar .brand,body[data-review-scene="warning
 @media (max-width:1100px) and (max-height:660px){
  .embedded-preview .scene{overscroll-behavior-y:auto}
 }
+
+/* The embedding page sizes the frame to the active scene, not its viewport. */
+html.expanded-single-scroll, html.expanded-single-scroll body{height:auto;min-height:0;overflow:hidden}
+html.expanded-single-scroll #app{height:auto;min-height:0}
+html.expanded-single-scroll .stage{display:block;flex:0 0 auto;min-height:0}
+html.expanded-single-scroll .stage .scene{display:none;position:relative;inset:auto;min-height:0;height:auto;overflow:visible;padding-block:14px}
+html.expanded-single-scroll .stage .scene.active{display:flex}
+html.expanded-single-scroll .stage .scene-inner{min-height:0}
