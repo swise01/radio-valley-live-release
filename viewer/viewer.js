@@ -312,6 +312,8 @@ function render(){
   const pin=row?visitCaption(valVisit,line,Boolean(line)):null;
   const copy=pin?'Val · '+pin.text+(demo?' · Fictional demo':pin.sample?' · Sample data':''):'';
   if(val.textContent!==copy)val.textContent=copy;
+  const rail=get('possible-rail');if(rail&&val.parentElement!==rail)rail.append(val);
+  document.body.dataset.artwork=get('artwork').hidden?'default':'custom';
   val.hidden=!pin;
   get('notice').hidden=!test&&!primary;
   get('notice-title').textContent=primary?.event??test?.title??'';
@@ -334,6 +336,8 @@ function render(){
   const cardsHost=get('cards');
   cardsHost.hidden=outage||!shown.length;
   cardsHost.replaceChildren(...shown.map(card));
+  if(typeof identityReadingGrid==="function")identityReadingGrid(row,shown,cardsHost,blocked);
+  document.body.dataset.identityLayout=!blocked&&row&&["weather","power"].includes(row.id)?row.id:"";
   const alertStatus=weatherView&&weather?.enabled&&!primary&&kind!=='watch'?
     (weather.alerts.status==='live'?'No active NWS alerts at the saved point':'NWS alert status unavailable'):null;
   const customReadings=row?state?.customCards?.[row.id]??[]:[];
@@ -421,11 +425,12 @@ if(demo){
   function applyDemoMode(mode,initial=false){
     modeControl.value=mode;
     document.body.dataset.demoMode=mode;
-    if(typeof possiblePools!=="undefined"){state.valPools=mode==="possible"?possiblePools:exampleValPools;const val=get("val-caption");(mode==="possible"?get("possible-rail"):get("scene-summary").parentElement).append(val);state.val={};}
+    if(typeof possiblePools!=="undefined"){state.valPools=mode==="possible"?possiblePools:exampleValPools;const val=get("val-caption");get("possible-rail").append(val);state.val={};}
     get('demo-starter').setAttribute('aria-pressed',String(mode==='starter'));
     get('demo-possible').setAttribute('aria-pressed',String(mode==='possible'));
     get('demo-mode-note').textContent=mode==='possible'?'Fictional expanded layouts · custom integration required':'Included page types · live sources and custom cards need setup';
     state.scenes=demoScenes(mode);
+    if(mode==='starter')state.scenes=state.scenes.map(row=>row.id==='work'?{...row,title:'Work Calendar'}:row);
     if(mode==="possible"&&typeof possibleTitles!=="undefined")state.scenes=state.scenes.map(row=>({...row,title:possibleTitles[row.id],eyebrow:"Expanded broadcast · fictional data",summary:"Sample integration · illustrative readings only"}));
     selector.replaceChildren(...state.scenes.map(item=>new Option(item.title,item.id)));
     if(!initial){const next=state.scenes.some(item=>item.id===active)?active:state.scenes[0].id;select(next,true);}

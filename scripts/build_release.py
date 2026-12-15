@@ -9,6 +9,7 @@ from tempfile import TemporaryDirectory
 from zipfile import ZIP_DEFLATED, ZipFile
 
 ROOT = Path(__file__).resolve().parents[1]
+ART = tuple('art/'+name for name in ('now.webp','weather.webp','power.webp','climate.webp','systems.webp','family.webp','water.svg','safety.svg'))
 SHARED = (
     'server.py', 'settings.py', 'sources.py', 'weather.py', 'cards.py', 'val.py', 'val-bank.json',
     'relay_client.py', 'ha_signin.py', 'lan_setup.py', 'geocode.py', 'family_month.py', 'daylight.py', 'calendar-requirements.txt',
@@ -16,11 +17,11 @@ SHARED = (
     'admin/admin.js', 'admin/index.html', 'admin/style.css', 'admin/world.svg',
     'viewer/index.html', 'viewer/demo.html', 'viewer/demo-alerts.js', 'viewer/demo-alerts.css', 'viewer/style.css', 'viewer/viewer.js', 'viewer/val-visit.js',
     'viewer/fixtures.js', 'viewer/example-cards.js', 'viewer/family-month.js',
-    'viewer/family-month.css',
+    'viewer/family-month.css', 'viewer/identity.css', 'viewer/identity.js', 'viewer/possible.css', 'viewer/possible.js', *(f'viewer/{name}' for name in ART),
 )
-DEMO = ('possible.css', 'possible.js', 'demo-alerts.css', 'demo-alerts.js', 'style.css', 'viewer.js', 'val-visit.js', 'fixtures.js', 'example-cards.js', 'family-month.js', 'family-month.css')
+DEMO = (*ART, 'identity.css', 'identity.js', 'possible.css', 'possible.js', 'demo-alerts.css', 'demo-alerts.js', 'style.css', 'viewer.js', 'val-visit.js', 'fixtures.js', 'example-cards.js', 'family-month.js', 'family-month.css')
 GALLERY = ('gallery.html', 'gallery.css', 'showcase.html', 'showcase.js', 'showcase.css')
-GUIDES = ('CONNECTED_SETUP.md', 'CUSTOMIZE_WITH_CODEX.md', 'HOME_ASSISTANT.md', 'RELEASE.md', 'DEMO_UPDATE.md')
+GUIDES = ('CONNECTED_SETUP.md', 'CUSTOMIZE_WITH_CODEX.md', 'HOME_ASSISTANT.md', 'RELEASE.md', 'DEMO_UPDATE.md', 'IDENTITY.md')
 COMPANIONS = (
     'examples/home-assistant-dashboard.yaml', 'relay/LICENSE-go2rtc', 'relay/NOTICE.md',
     'relay/README.md', 'relay/compose.yaml', 'relay/go2rtc.example.yaml',
@@ -99,10 +100,10 @@ def build(output):
         advanced = scratch/'advanced-val'
         copy_list(('README.md','bank.json','config.example.json','selector.py','test_selector.py','fixture.example.json'), advanced, ROOT/'advanced-val')
         archives = []
-        for label, folder in (('Radio Valley Live 1.3 - Standalone', standalone.parent),
-                              ('Radio Valley Live 1.3 - HAOS Preview', app.parent),
-                              ('Radio Valley Live 1.3 - Offline Demo', static),
-                              ('Radio Valley Live 1.3 - Advanced Val', advanced)):
+        for label, folder in (('Radio Valley Live 1.4 - Standalone', standalone.parent),
+                              ('Radio Valley Live 1.4 - HAOS Preview', app.parent),
+                              ('Radio Valley Live 1.4 - Offline Demo', static),
+                              ('Radio Valley Live 1.4 - Advanced Val', advanced)):
             archive = scratch/(label+'.zip')
             with ZipFile(archive, 'w', compression=ZIP_DEFLATED) as bundle:
                 for file in sorted(folder.rglob('*')):

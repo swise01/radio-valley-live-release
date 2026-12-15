@@ -16,9 +16,9 @@ The wallboard runs as a web page. A small Python service sends readings, calenda
 
 Prefer offline? Download the **Offline Demo** ZIP from [release 1.3](https://github.com/swise01/radio-valley-live-release/releases/tag/v1.3), unzip it, and open **index.html**. Check out the [screenshot gallery](https://swise01.github.io/radio-valley-live-release/gallery.html) for example layouts.
 
-![Family Calendar in the offline starter](docs/screenshots/13-family-calendar.jpg)
+![Weather in the updated hosted What’s Possible demo](docs/screenshots/visual-possible-weather.jpg)
 
-The [What You Can Build showcase](docs/gallery.html#what-you-can-build) has separate fictional examples for Family Calendar, Work Calendar, and Power & Comfort. These are custom design examples.
+The [updated screenshot gallery](docs/gallery.html) separates Starter page types from What’s Possible, the expanded fictional scene examples. The hosted demo previews the new broadcast style; the 1.3 releases remain the current installer downloads.
 
 ## Download version 1.3
 
