@@ -8,9 +8,9 @@ This update keeps the Radio Valley Live look and focuses on an easier install an
 - Fixed **Open Wallboard TV** from local Admin without removing the Admin login or opening Admin to the TV network.
 - The default Work Calendar is for ordinary hourly shifts, not a trucking dispatch schedule.
 
-**Windows Setup:** The small online installer checks the official GitHub repository for the latest compatible stable Windows x64 app archive and verifies the download before installing. It needs Internet access and does not bundle the application inside the EXE.
+**Windows Setup:** [Download Windows x64 Offline Setup](https://github.com/swise01/radio-valley-live-release/releases/download/v1.1.0/Radio-Valley-Live-1.1.0-Windows-x64-Offline-Setup.exe). This rebuilt EXE embeds the exact public Windows application ZIP; there is no GitHub fetch during installation. The online installer is paused.
 
-**Platform notes:** Windows uses a separate online downloader and application ZIP. Linux x64 uses a native installer. Raspberry Pi targets a 64-bit OS on Pi 4/5, with headless and optional Chromium HDMI instructions; Pi cameras are available as an experimental opt-in, with playback not tested on a Pi. HAOS is packaged as a local add-on. macOS is deferred. Use the install guide and published SHA-256 checksums for the exact assets once released.
+**Other platforms:** [Download Linux x64](https://github.com/swise01/radio-valley-live-release/releases/download/v1.1.0/Radio-Valley-Live-1.1.0-Linux-x64.run) · [Download Raspberry Pi ARM64](https://github.com/swise01/radio-valley-live-release/releases/download/v1.1.0/Radio-Valley-Live-1.1.0-Pi-ARM64.run) · [Download Home Assistant OS add-on](https://github.com/swise01/radio-valley-live-release/releases/download/v1.1.0/Radio-Valley-Live-1.1.0-HAOS-Local-Addon.zip) · [Download Python starter kit](https://github.com/swise01/radio-valley-live-release/releases/download/v1.1.0/Radio-Valley-Live-DIY-Starter-Kit.zip). Pi camera playback remains experimental. The Mac uses the Python starter, not a native installer.
 
 **Demo:** [Try Standalone, Home Assistant, and Wise HQ](https://swise01.github.io/radio-valley-live-release/). Its weather controls are silent rehearsals, and Wise HQ does not connect to the live house.
 
@@ -18,7 +18,7 @@ This update keeps the Radio Valley Live look and focuses on an easier install an
 
 Microsoft Defender flagged an earlier private prototype, which stayed quarantined. I submitted the replacement **R7** installer to Microsoft Security Intelligence as a precaution. Its cloud and client scans both reported **No malware detected**; its formal determination was still pending when checked. Submission ID: `2c172e1b-8502-4147-99a0-ca6ae2b794b2`.
 
-R7 was a private embedded prototype, not the public download installer. This result applies only to R7 with SHA-256 `b3615523b33131a511bdd1bef1e0496ef4ed2b56ae669a006c22621cfca1f886`. It does not cover a different or rebuilt EXE. Keep antivirus protection on; if you get a detection, do not run or restore the file.
+R7 was the previous prototype, not the rebuilt offline installer. This result applies only to R7 with SHA-256 `b3615523b33131a511bdd1bef1e0496ef4ed2b56ae669a006c22621cfca1f886`. It does not cover a different or rebuilt EXE. Keep antivirus protection on; if you get a detection, do not run or restore the file.
 
 ### A note from Steven
 

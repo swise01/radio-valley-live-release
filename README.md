@@ -12,12 +12,13 @@ Radio Valley Live is a customizable TV wallboard and wall calendar inspired by l
 2. Open **Admin → Guided setup (Experimental)**. Choose **No, start without it** for a standalone board, or **Yes, connect it** to add Home Assistant devices. Choose the pages you want and leave the rest off.
 3. Open **Wallboard TV**. Admin and the Wallboard are separate. The read-only Wallboard does not require a viewer login. Keep it local, or share it only with devices on a private network you trust. Never forward its port to the internet.
 
-| Package | Setup |
-| --- | --- |
-| Windows x64 | The small Setup EXE needs Internet access. It fetches the newest compatible stable Windows x64 app archive from the official GitHub release and verifies it before installing. It does not contain an embedded app payload. See the Windows instructions for the published checksums. Keep Admin local unless you need remote administration; TV sharing is separate. |
-| Linux x64 / Raspberry Pi | Use a package explicitly labeled for your CPU and the included headless or local-display instructions. Don’t use an x64 download on an ARM64 Pi. |
-| Home Assistant OS | Follow the release’s add-on instructions. **Open Web UI** uses your existing Home Assistant login. A healthy built-in connection goes straight to page selection without a pasted token. |
-| Mac | The Mac installer and Mac Home Assistant server work are not included in this release pass. |
+| Platform | Download | Instructions |
+| --- | --- | --- |
+| Windows x64 | [Download Windows x64 Offline Setup](https://github.com/swise01/radio-valley-live-release/releases/download/v1.1.0/Radio-Valley-Live-1.1.0-Windows-x64-Offline-Setup.exe) | Includes the current app and runtime. It does not fetch them during setup. The online installer is paused. [Windows setup](INSTALL.md#windows-x64) |
+| Linux x64 | [Download Linux x64](https://github.com/swise01/radio-valley-live-release/releases/download/v1.1.0/Radio-Valley-Live-1.1.0-Linux-x64.run) | [Linux setup](INSTALL.md#linux-x64) |
+| Raspberry Pi ARM64 | [Download Raspberry Pi ARM64](https://github.com/swise01/radio-valley-live-release/releases/download/v1.1.0/Radio-Valley-Live-1.1.0-Pi-ARM64.run) | [Pi setup](INSTALL.md#raspberry-pi-arm64) |
+| Home Assistant OS | [Download Home Assistant OS add-on](https://github.com/swise01/radio-valley-live-release/releases/download/v1.1.0/Radio-Valley-Live-1.1.0-HAOS-Local-Addon.zip) | [Local add-on setup](INSTALL.md#home-assistant-os) |
+| macOS / DIY | [Download Python starter kit](https://github.com/swise01/radio-valley-live-release/releases/download/v1.1.0/Radio-Valley-Live-DIY-Starter-Kit.zip) | Uses Python; no native Mac installer in this release. [Starter setup](starter-kit/README.md) |
 
 ## What you can put on the board
 
@@ -40,9 +41,7 @@ The [DIY Examples ZIP](https://github.com/swise01/radio-valley-live-release/rele
 
 ## Windows installer scan note
 
-Defender flagged an earlier private Windows prototype, so I kept it quarantined and submitted the R7 replacement to Microsoft Security Intelligence as a precaution. Its cloud and client scans both reported **No malware detected** for the exact submitted R7 file. The formal determination was still pending when checked. Submission ID: `2c172e1b-8502-4147-99a0-ca6ae2b794b2`.
-
-R7 was a private embedded prototype and is not the public download installer. That report applies only to the submitted R7 file (SHA-256 `b3615523b33131a511bdd1bef1e0496ef4ed2b56ae669a006c22621cfca1f886`), not to an earlier prototype or a rebuilt installer. Check the notes and checksum for the file you are actually downloading. Keep your protection on. If Defender flags a download, don’t allow or restore it; report the detection, package version, and checksum.
+An earlier private build was flagged and stayed quarantined. Microsoft reported **No malware detected** on the separately submitted R7 prototype in its cloud and client scans, with formal determination still pending when checked (submission ID: `2c172e1b-8502-4147-99a0-ca6ae2b794b2`). That does **not** apply to the rebuilt Offline Setup. See the [release notes](https://github.com/swise01/radio-valley-live-release/releases/tag/v1.1.0) for exact-file checks. Keep Windows protections on. If your file is blocked or flagged, don't override the warning.
 
 ## Bugs and feedback
 
