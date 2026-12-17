@@ -1,5 +1,7 @@
 # Optional private RTSP companion
 
+This older Docker example is separate from the [managed relay in 1.1.0](../components/relay/README.md). Use the packaged relay for current installations.
+
 Radio Valley Live is a web page. The server sends readings and calendar entries, and the browser draws and rotates the cards. The regular dashboard requires no server-side video composition or encoding.
 
 The optional go2rtc companion repackages compatible H.264 RTSP into **fragmented MP4 over authenticated, same-origin HTTP**. The tested setup passed H.264 through without re-encoding. The relay still carries the video traffic, and the browser decodes it. For an incompatible codec, try a compatible H.264 substream or configure optional transcoding. WebRTC playback remains unverified for this starter.

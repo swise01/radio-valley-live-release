@@ -1,5 +1,7 @@
 # Radio Valley Live 1.0 — installation and legacy migration
 
+For a new installation see [current setup](../INSTALL.md). This archived guide covers 1.0 only.
+
 These are archived 1.0 migration notes. For the supported release and download links, use the [current install guide](../INSTALL.md).
 
 The official 1.0 package is intended for a new installation. It uses the same application slug and data schema as the earlier numbered public tests. No automatic HAOS update from a numerically higher version is implied.

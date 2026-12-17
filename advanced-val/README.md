@@ -1,6 +1,6 @@
 # Advanced Val v2 — voluntary wiring pack
 
-This separate pack is not imported by Radio Valley Live 1.2. It contains a curated set of v1.6/v2 captions and neutralized typed cue contracts rooted in verified scene/event families. No household configuration, private identity, or sensor mapping is supplied. The public default uses only scene-neutral lines and needs no HA entity mapping.
+This is a separate, archived development example. [Current Val code and Standby Desk examples](../components/val/README.md) are indexed separately. It contains a curated set of v1.6/v2 captions and neutralized typed cue contracts rooted in verified scene/event families. No household configuration, private identity, or sensor mapping is supplied. The public default uses only scene-neutral lines and needs no HA entity mapping.
 
 ## Local integration
 

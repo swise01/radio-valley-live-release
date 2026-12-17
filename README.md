@@ -1,15 +1,17 @@
 # Radio Valley Live
 
-Radio Valley Live is a customizable TV wallboard and wall calendar inspired by local weather broadcasts. It works on its own, with Home Assistant as an optional source for connected devices. A small service supplies the data; the TV browser draws the board. There’s no video encoder or Home Assistant dashboard to set up.
+Radio Valley Live is a customizable TV wallboard and wall calendar inspired by local weather broadcasts. It works on its own, with Home Assistant as an optional source for connected devices. A small service supplies the data and the TV browser draws the board. There’s no video encoder or Home Assistant dashboard to set up.
 
 [Download the latest release](https://github.com/swise01/radio-valley-live-release/releases/latest) · [Try the browser demo](https://swise01.github.io/radio-valley-live-release/) · [Screenshot gallery](https://swise01.github.io/radio-valley-live-release/gallery.html) · [Report a bug](https://github.com/swise01/radio-valley-live-release/issues/new)
 
 [![Buy Me a Coffee](https://img.shields.io/badge/Buy_me_a_coffee-FFDD00?logo=buymeacoffee&logoColor=black)](https://buymeacoffee.com/swise01)
 
+**Install the app** using the table below. **Build 1.1.0** from the [source and build guide](BUILD.md). **Use one part** from the [component downloads and repository map](components/README.md).
+
 ## Start here
 
-1. Download the package for your platform and read the instructions attached to that release. The release lists which packages are available and what was tested.
-2. Open **Admin → Guided setup (Experimental)**. Choose **No, start without it** for a standalone board, or **Yes, connect it** to add Home Assistant devices. Choose the pages you want and leave the rest off.
+1. Download the package for your platform and follow the [install guide](INSTALL.md). The DIY starter has its own instructions.
+2. In the app, open **Admin → Guided setup (Experimental)**. HAOS uses its own connection through Ingress. On Windows, Linux and Pi, choose **No, start without it** for a standalone board, or **Yes, connect it** to add Home Assistant devices. Choose the pages you want and leave the rest off.
 3. Open **Wallboard TV**. Admin and the Wallboard are separate. The read-only Wallboard does not require a viewer login. Keep it local, or share it only with devices on a private network you trust. Never forward its port to the internet.
 
 | Platform | Download | Instructions |
@@ -17,8 +19,8 @@ Radio Valley Live is a customizable TV wallboard and wall calendar inspired by l
 | Windows x64 | [Download Windows x64 Offline Setup](https://github.com/swise01/radio-valley-live-release/releases/download/v1.1.0/Radio-Valley-Live-1.1.0-Windows-x64-Offline-Setup.exe) | Includes the current app and runtime. It does not fetch them during setup. The online installer is paused. [Windows setup](INSTALL.md#windows-x64) |
 | Linux x64 | [Download Linux x64](https://github.com/swise01/radio-valley-live-release/releases/download/v1.1.0/Radio-Valley-Live-1.1.0-Linux-x64.run) | [Linux setup](INSTALL.md#linux-x64) |
 | Raspberry Pi ARM64 | [Download Raspberry Pi ARM64](https://github.com/swise01/radio-valley-live-release/releases/download/v1.1.0/Radio-Valley-Live-1.1.0-Pi-ARM64.run) | [Pi setup](INSTALL.md#raspberry-pi-arm64) |
-| Home Assistant OS | [Download Home Assistant OS add-on](https://github.com/swise01/radio-valley-live-release/releases/download/v1.1.0/Radio-Valley-Live-1.1.0-HAOS-Local-Addon.zip) | [Local add-on setup](INSTALL.md#home-assistant-os) |
-| macOS / DIY | [Download Python starter kit](https://github.com/swise01/radio-valley-live-release/releases/download/v1.1.0/Radio-Valley-Live-DIY-Starter-Kit.zip) | Uses Python; no native Mac installer in this release. [Starter setup](starter-kit/README.md) |
+| Home Assistant OS | [Download Home Assistant OS add-on](https://github.com/swise01/radio-valley-live-release/releases/download/v1.1.0/Radio-Valley-Live-1.1.0-HAOS-Local-Addon.zip) | Local ZIP, installed manually outside the store. [Local add-on setup](INSTALL.md#home-assistant-os) |
+| macOS / DIY | [Download Python starter kit](https://github.com/swise01/radio-valley-live-release/releases/download/v1.1.0/Radio-Valley-Live-DIY-Starter-Kit.zip) | Python project. No native Mac installer in this release. [Starter setup](starter-kit/README.md) |
 
 ## What you can put on the board
 

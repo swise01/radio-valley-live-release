@@ -1,0 +1,52 @@
+{
+  "go2rtc": [
+    "LICENSE"
+  ],
+  "go-standard-library": [
+    "LICENSE",
+    "PATENTS"
+  ],
+  "third-party/github.com/gorilla/websocket/v1.5.3": [
+    "LICENSE"
+  ],
+  "third-party/github.com/mattn/go-colorable/v0.1.16": [
+    "LICENSE"
+  ],
+  "third-party/github.com/mattn/go-isatty/v0.0.24": [
+    "LICENSE"
+  ],
+  "third-party/github.com/pion/randutil/v0.1.0": [
+    "LICENSE"
+  ],
+  "third-party/github.com/pion/rtcp/v1.2.20": [
+    "LICENSE",
+    "LICENSES/CC0-1.0.txt",
+    "LICENSES/MIT.txt"
+  ],
+  "third-party/github.com/pion/rtp/v1.10.6": [
+    "LICENSE",
+    "LICENSES/MIT.txt"
+  ],
+  "third-party/github.com/pion/sdp/v3/v3.0.20": [
+    "LICENSE",
+    "LICENSES/MIT.txt"
+  ],
+  "third-party/github.com/rs/zerolog/v1.35.1": [
+    "LICENSE",
+    "hlog/internal/mutil/LICENSE"
+  ],
+  "third-party/github.com/sigurn/crc16/v0.0.0-20240131213347-83fcde1e29d1": [
+    "LICENSE"
+  ],
+  "third-party/github.com/sigurn/crc8/v0.0.0-20220107193325-2243fe600f9f": [
+    "LICENSE.md"
+  ],
+  "third-party/go.yaml.in/yaml/v3/v3.0.6": [
+    "LICENSE",
+    "NOTICE"
+  ],
+  "third-party/golang.org/x/sys/v0.50.0": [
+    "LICENSE",
+    "PATENTS"
+  ]
+}

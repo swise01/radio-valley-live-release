@@ -1,6 +1,12 @@
-# Developer preview: try HAOS ingress without installing it
+# Start here
 
-For the public release, start with the [install guide](INSTALL.md). The preview below is for development only.
+[Install the app](INSTALL.md) · [Build the release](BUILD.md) · [Download individual components](components/README.md)
+
+For Home Assistant OS use the local add-on ZIP in the install guide. For a Python project on macOS, use the [DIY starter](starter-kit/README.md).
+
+## Archived developer preview
+
+The following instructions cover only the older Ingress simulator.
 
 On Mac, open **Preview HAOS Ingress.command** or run it with Bash. Open
 **http://127.0.0.1:8791/** in a browser. This launches the shared app behind

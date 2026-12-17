@@ -1,4 +1,7 @@
 # Connect Home Assistant
+
+For **1.1.0**, follow the [installation guide](../INSTALL.md) and [optional card guide](LOCAL_CARD_ADDONS.md). The older connected starter instructions below use different setup screens.
+
 Start with the fictional dashboard and get the rotation working before adding sources. The connected starter has its own browser admin on a separate, local port; you do not have to build an HA dashboard.
 
 1. In Home Assistant, find your sensor under **Developer Tools → States** or **Settings → Devices & services → Entities**. Copy its **entity ID**, not its friendly name. Verify its state is numeric and check its unit.
