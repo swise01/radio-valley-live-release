@@ -1,0 +1,32 @@
+{
+  "schema": 1,
+  "cards": [
+    {
+      "key": "battery",
+      "scene": "backup",
+      "title": "UPS battery charge",
+      "entity": "sensor.rvl_example_ups_battery_charge",
+      "mode": "number",
+      "width": "normal",
+      "enabled": false
+    },
+    {
+      "key": "runtime",
+      "scene": "backup",
+      "title": "UPS estimated runtime",
+      "entity": "sensor.rvl_example_ups_estimated_runtime",
+      "mode": "number",
+      "width": "normal",
+      "enabled": false
+    },
+    {
+      "key": "on-battery",
+      "scene": "backup",
+      "title": "UPS operating on battery",
+      "entity": "binary_sensor.rvl_example_ups_on_battery",
+      "mode": "status",
+      "width": "normal",
+      "enabled": false
+    }
+  ]
+}

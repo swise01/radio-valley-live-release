@@ -1,0 +1,827 @@
+{
+  "source": "Reviewed v1.5, v1.6 and v2.0 introductions plus hand-reviewed legacy humor from the sanitized reference.",
+  "events": {
+    "scene_now": [
+      {
+        "id": "scene_now-001",
+        "text": "The front page of a particularly local paper."
+      },
+      {
+        "id": "scene_now-006",
+        "text": "This is the home edition, without the subscription card."
+      },
+      {
+        "id": "val16.single_scene_now.002",
+        "text": "And now the news from a very short commute away."
+      },
+      {
+        "id": "val16.single_scene_now.004",
+        "text": "This is the station with absolutely no traffic helicopter budget."
+      },
+      {
+        "id": "val16.single_scene_now.009",
+        "text": "I'd say stay tuned, but the television does that part for us."
+      },
+      {
+        "id": "val16.single_scene_now.010",
+        "text": "There's something nice about knowing what's going on close to home."
+      },
+      {
+        "id": "val20.single_scene_now.005",
+        "text": "Well, hello there. You've found the station with a very small coverage area."
+      },
+      {
+        "id": "val20.single_scene_now.007",
+        "text": "I got into broadcasting for the glamour. This is a fascinating development."
+      },
+      {
+        "id": "val20.single_scene_now.009",
+        "text": "Welcome in. You're just in time for a bit of Radio Valley."
+      },
+      {
+        "id": "val20.single_scene_now.012",
+        "text": "Some stations have a helicopter. We have a very good screen."
+      },
+      {
+        "id": "val20.single_scene_now.001",
+        "text": "Coming to you from the smallest possible major metropolitan news desk."
+      },
+      {
+        "id": "val20.single_scene_now.002",
+        "text": "If this were any more local, you'd have to put a stamp on me."
+      },
+      {
+        "id": "val20.single_scene_now.006",
+        "text": "We bring you the news from the other side of the living room."
+      },
+      {
+        "id": "val20.single_scene_now.008",
+        "text": "You know you've made it when your local news is this local."
+      },
+      {
+        "id": "val20.single_scene_now.010",
+        "text": "The remote has a lot of buttons. I'm rather pleased you found this one."
+      },
+      {
+        "id": "val20.single_scene_now.011",
+        "text": "I'd do a big introduction, but you and I know where we are."
+      },
+      {
+        "id": "val16.single_scene_now.001",
+        "text": "Good to have you with us, wherever the couch happens to be."
+      },
+      {
+        "id": "val16.single_scene_now.003",
+        "text": "Our coverage area is best measured in extension cords."
+      },
+      {
+        "id": "val16.single_scene_now.005",
+        "text": "All the news that fits between the kitchen and the recliner."
+      },
+      {
+        "id": "val16.single_scene_now.006",
+        "text": "Welcome to the network that grew out of a perfectly innocent project."
+      },
+      {
+        "id": "val16.single_scene_now.007",
+        "text": "No commercials. Management has made a rare sensible decision."
+      },
+      {
+        "id": "val16.single_scene_now.008",
+        "text": "Coming up, more things that probably didn't need their own television station."
+      },
+      {
+        "id": "val16.single_scene_now.011",
+        "text": "Broadcasting to a remarkably exclusive audience, by design."
+      },
+      {
+        "id": "val16.single_scene_now.012",
+        "text": "Some stations cover the whole county. We got a little carried away at home."
+      },
+      {
+        "id": "val16.single_scene_now.013",
+        "text": "The national desk declined to cover the thermostat, so here we are."
+      },
+      {
+        "id": "val20.single_scene_now.003",
+        "text": "We're a little station with a big enthusiasm for knowing what time it is."
+      },
+      {
+        "id": "val20.single_scene_now.004",
+        "text": "You can change the channel, but I rather hope you'll stick around."
+      },
+      {
+        "id": "scene_now-019",
+        "text": "A little collection of facts with the ambitions of a broadcast network."
+      },
+      {
+        "id": "scene_now-020",
+        "text": "All the fun of having a noticeboard with an engineering problem."
+      },
+      {
+        "id": "scene_now-024",
+        "text": "The local channel is approaching the theoretical limit of local."
+      },
+      {
+        "id": "scene_now-025",
+        "text": "There is a whole station devoted to looking at things. Seems reasonable."
+      },
+      {
+        "id": "scene_now-026",
+        "text": "The rectangle has ambitions beyond merely telling the time."
+      },
+      {
+        "id": "scene_now-030",
+        "text": "The information age, condensed to something a wall can handle."
+      },
+      {
+        "id": "scene_now-031",
+        "text": "This is what happens when a refrigerator note gets a graphics department."
+      },
+      {
+        "id": "scene_now-032",
+        "text": "The front desk of an extremely local news empire."
+      },
+      {
+        "id": "scene_now-040",
+        "text": "A wall that has developed a rather academic interest in its surroundings."
+      },
+      {
+        "id": "scene_now-042",
+        "text": "A little homegrown programming for the terminally curious."
+      },
+      {
+        "id": "scene_now-044",
+        "text": "A home page that has taken the home part quite literally."
+      },
+      {
+        "id": "scene_now-046",
+        "text": "A bulletin board with a remarkably elaborate idea of itself."
+      },
+      {
+        "id": "scene_now-049",
+        "text": "This is a particularly compact definition of current affairs."
+      },
+      {
+        "id": "scene_now-050",
+        "text": "The front page has no crossword, but plenty of numbers."
+      },
+      {
+        "id": "scene_now-054",
+        "text": "The local bureau has skipped the part where it needs a parking lot."
+      },
+      {
+        "id": "scene_now-055",
+        "text": "This is the news network where local coverage really means local coverage."
+      }
+    ],
+    "scene_power": [
+      {
+        "id": "scene_power-001",
+        "text": "Electricity, a subject with an unusually invisible cast."
+      },
+      {
+        "id": "scene_power-005",
+        "text": "Current affairs, in the most literal sense available."
+      },
+      {
+        "id": "val16.single_scene_power.001",
+        "text": "And now for current affairs. Sorry, I couldn't resist."
+      },
+      {
+        "id": "val16.single_scene_power.002",
+        "text": "Watt's happening at home? I know, I know."
+      },
+      {
+        "id": "val16.single_scene_power.015",
+        "text": "I tried to resist an electrical pun. Turns out I have very little resistance."
+      },
+      {
+        "id": "val16.single_scene_power.020",
+        "text": "Here's our current affairs report, with no debates and a lot more wiring."
+      },
+      {
+        "id": "val20.single_scene_power.001",
+        "text": "I applied for a job with the power company. They said I lacked potential."
+      },
+      {
+        "id": "val20.single_scene_power.003",
+        "text": "I considered a career in electrical engineering, but I couldn't find an outlet."
+      },
+      {
+        "id": "val20.single_scene_power.005",
+        "text": "Let's see what the invisible stuff is up to."
+      },
+      {
+        "id": "val20.single_scene_power.011",
+        "text": "An electrical pun is only good if you get a charge out of it."
+      },
+      {
+        "id": "val20.single_scene_power.002",
+        "text": "What's an electrician's favorite kind of news? Current events. I'll go now."
+      },
+      {
+        "id": "val20.single_scene_power.004",
+        "text": "The power report. A shocking amount of interest in something we can't see."
+      },
+      {
+        "id": "val20.single_scene_power.006",
+        "text": "I used to think a kilowatt was a particularly heavy light bulb."
+      },
+      {
+        "id": "val20.single_scene_power.007",
+        "text": "Welcome to the department where every little thing adds up."
+      },
+      {
+        "id": "val20.single_scene_power.009",
+        "text": "I have a shocking number of jokes for this page."
+      },
+      {
+        "id": "val20.single_scene_power.010",
+        "text": "I was asked to be less negative. I told them to talk to the other terminal."
+      },
+      {
+        "id": "val16.single_scene_power.003",
+        "text": "The power desk has a shocking amount of material."
+      },
+      {
+        "id": "val16.single_scene_power.004",
+        "text": "There's a reason electricians have such a bright outlook. I'll see myself out."
+      },
+      {
+        "id": "val16.single_scene_power.005",
+        "text": "Time for the electricity report, which has considerably more outlets than viewers."
+      },
+      {
+        "id": "val16.single_scene_power.006",
+        "text": "The electricity page is my favorite place to resist making a pun."
+      },
+      {
+        "id": "val16.single_scene_power.007",
+        "text": "A little home power coverage without the national grid documentary."
+      },
+      {
+        "id": "val16.single_scene_power.008",
+        "text": "Some people have a power meter. Naturally, we needed a television show about it."
+      },
+      {
+        "id": "val16.single_scene_power.009",
+        "text": "Electricity gets a whole news segment and I don't even get a parking space."
+      },
+      {
+        "id": "val16.single_scene_power.010",
+        "text": "The power desk has a very literal circuit of correspondents."
+      },
+      {
+        "id": "val16.single_scene_power.011",
+        "text": "What do you call an electrician's favorite novel? A current bestseller."
+      },
+      {
+        "id": "val16.single_scene_power.012",
+        "text": "The electricity report is brought to you by electricity. Remarkable sponsorship deal."
+      },
+      {
+        "id": "val16.single_scene_power.013",
+        "text": "Watt a fascinating little television station we've become."
+      },
+      {
+        "id": "val16.single_scene_power.014",
+        "text": "And now for current events. I have been waiting all day to say that."
+      },
+      {
+        "id": "val16.single_scene_power.016",
+        "text": "The power desk is where a bad joke gets a little extra voltage."
+      },
+      {
+        "id": "val16.single_scene_power.017",
+        "text": "I'm an outstanding electrical correspondent. Well, at least I'm grounded."
+      },
+      {
+        "id": "val16.single_scene_power.018",
+        "text": "My favorite electrical pun has quite a lot of resistance."
+      },
+      {
+        "id": "val16.single_scene_power.019",
+        "text": "A good electrician always knows how to conduct himself. Good grief."
+      },
+      {
+        "id": "val20.single_scene_power.008",
+        "text": "You can't spell power without owing. Actually you can, but it doesn't feel like it."
+      },
+      {
+        "id": "scene_power-002",
+        "text": "The numbers department has a rather conductive specialty."
+      },
+      {
+        "id": "scene_power-003",
+        "text": "The power desk specializes in the things a light switch cannot explain."
+      },
+      {
+        "id": "scene_power-016",
+        "text": "Ohm sweet ohm."
+      },
+      {
+        "id": "scene_power-020",
+        "text": "The outlet has a more interesting family tree than the picture suggests."
+      },
+      {
+        "id": "scene_power-024",
+        "text": "Somewhere between a light switch and a physics degree is this segment."
+      },
+      {
+        "id": "scene_power-027",
+        "text": "A wall switch has the most deceptively simple user interface in engineering."
+      },
+      {
+        "id": "scene_power-030",
+        "text": "Electrons are terrible interview subjects, but excellent graph material."
+      },
+      {
+        "id": "scene_power-031",
+        "text": "The station's power desk is brought to you by its subject."
+      },
+      {
+        "id": "scene_power-034",
+        "text": "The invisible workforce has finally received some screen time."
+      },
+      {
+        "id": "scene_power-037",
+        "text": "The electrons have a graphics department now."
+      },
+      {
+        "id": "scene_power-042",
+        "text": "A power graph gives electrons a sort of public relations representative."
+      },
+      {
+        "id": "scene_power-045",
+        "text": "Electricity, because simply having lights was never interesting enough."
+      },
+      {
+        "id": "scene_power-052",
+        "text": "Ohm is a perfectly reasonable thing to become curious about."
+      },
+      {
+        "id": "scene_power-053",
+        "text": "The electrical panel has become television material. We live in interesting times."
+      },
+      {
+        "id": "scene_power-057",
+        "text": "Electricity is remarkably camera shy for a leading actor."
+      },
+      {
+        "id": "scene_power-058",
+        "text": "The ampersand is not a unit of electrical current."
+      },
+      {
+        "id": "scene_power-060",
+        "text": "The graphics department cannot improve upon Kirchhoff with a gradient."
+      },
+      {
+        "id": "scene_power-061",
+        "text": "The meter is the straight man in this comedy duo."
+      },
+      {
+        "id": "scene_power-062",
+        "text": "This segment is brought to you by the concept of potential."
+      },
+      {
+        "id": "scene_power-064",
+        "text": "The studio considers a decimal point a perfectly respectable prop."
+      },
+      {
+        "id": "scene_power-066",
+        "text": "The circuit diagram could use an agent."
+      },
+      {
+        "id": "scene_power-067",
+        "text": "Our electrical correspondent works in the field, conceptually."
+      },
+      {
+        "id": "scene_power-068",
+        "text": "A volt and an ampere walk into a rather educational television segment."
+      },
+      {
+        "id": "scene_power-070",
+        "text": "A breaker panel is not what the newsroom means by breaking news."
+      },
+      {
+        "id": "scene_power-071",
+        "text": "The meter is fluent in a language the extension cord merely speaks."
+      },
+      {
+        "id": "scene_power-073",
+        "text": "The electrical beat is what happens when physics gets a news desk."
+      },
+      {
+        "id": "scene_power-075",
+        "text": "Alternating current is a particularly committed form of indecision."
+      },
+      {
+        "id": "scene_power-076",
+        "text": "An electrical schematic is a map with no interesting places to stop for lunch."
+      },
+      {
+        "id": "scene_power-077",
+        "text": "The station does not measure the quality of a pun in ohms."
+      }
+    ],
+    "scene_climate": [
+      {
+        "id": "scene_climate-001",
+        "text": "The indoor edition of the atmosphere story."
+      },
+      {
+        "id": "scene_climate-022",
+        "text": "The great indoors has its own science department."
+      },
+      {
+        "id": "val16.single_scene_climate.001",
+        "text": "And now, the indoor weather report. Yes, we have one of those too."
+      },
+      {
+        "id": "val16.single_scene_climate.003",
+        "text": "Here's the comfort report, without me settling any thermostat debates."
+      },
+      {
+        "id": "val16.single_scene_climate.004",
+        "text": "A little look at life on this side of the walls."
+      },
+      {
+        "id": "val16.single_scene_climate.009",
+        "text": "We take the temperature seriously. The commentary considerably less so."
+      },
+      {
+        "id": "val20.single_scene_climate.001",
+        "text": "An entire page devoted to why we invented indoors."
+      },
+      {
+        "id": "val20.single_scene_climate.004",
+        "text": "The climate desk has the shortest walk to its reporting area."
+      },
+      {
+        "id": "val20.single_scene_climate.005",
+        "text": "Let's see what the inside has to say for itself."
+      },
+      {
+        "id": "val20.single_scene_climate.007",
+        "text": "I always thought climate reporting would involve a lot more travel."
+      },
+      {
+        "id": "val20.single_scene_climate.002",
+        "text": "If you can't control the weather, at least you can negotiate with a thermostat."
+      },
+      {
+        "id": "val20.single_scene_climate.003",
+        "text": "Indoor weather. My favorite kind of forecast territory."
+      },
+      {
+        "id": "val20.single_scene_climate.006",
+        "text": "And now the department dedicated to the other side of the walls."
+      },
+      {
+        "id": "val20.single_scene_climate.008",
+        "text": "Indoor climate. My favorite subject in the entire field of geography."
+      },
+      {
+        "id": "val20.single_scene_climate.009",
+        "text": "There's a reason this station's climate correspondent doesn't get travel expenses."
+      },
+      {
+        "id": "val16.single_scene_climate.002",
+        "text": "The thermostat is a very small device with a very important opinion."
+      },
+      {
+        "id": "val16.single_scene_climate.005",
+        "text": "If the weather desk covers outside, I suppose this is its indoor cousin."
+      },
+      {
+        "id": "val16.single_scene_climate.006",
+        "text": "The comfort page has excellent taste in subject matter."
+      },
+      {
+        "id": "val16.single_scene_climate.007",
+        "text": "Some people check a thermostat. Some people build an entire television segment."
+      },
+      {
+        "id": "val16.single_scene_climate.008",
+        "text": "The indoor climate desk is mercifully free of field reporters."
+      },
+      {
+        "id": "val16.single_scene_climate.010",
+        "text": "I'm a big fan of climate control. I'll see myself out."
+      },
+      {
+        "id": "val16.single_scene_climate.011",
+        "text": "The comfort desk. Where the degrees are real and the jokes are questionable."
+      },
+      {
+        "id": "val16.single_scene_climate.012",
+        "text": "I told the thermostat a joke. It didn't warm up to me."
+      },
+      {
+        "id": "val16.single_scene_climate.013",
+        "text": "Climate control. The home version of negotiating with nature."
+      },
+      {
+        "id": "val16.single_scene_climate.014",
+        "text": "The indoor weather desk has the distinct advantage of being indoors."
+      },
+      {
+        "id": "val16.single_scene_climate.015",
+        "text": "We have a whole page for comfort. That's civilization, folks."
+      },
+      {
+        "id": "scene_climate-002",
+        "text": "The thermostat is a tiny editor with a large beat."
+      },
+      {
+        "id": "scene_climate-004",
+        "text": "Air has a rather interesting professional life indoors."
+      },
+      {
+        "id": "scene_climate-010",
+        "text": "Temperature and humidity are quite a pair of correspondents."
+      },
+      {
+        "id": "scene_climate-016",
+        "text": "Somewhere between a couch and a physics textbook is this segment."
+      },
+      {
+        "id": "scene_climate-020",
+        "text": "A little homage to the physics of not living outdoors."
+      },
+      {
+        "id": "scene_climate-023",
+        "text": "Indoor weather, now with a considerably smaller geographical area."
+      },
+      {
+        "id": "scene_climate-029",
+        "text": "Here is the weather report for the concept of being indoors."
+      },
+      {
+        "id": "scene_climate-035",
+        "text": "An indoor weather report with no need for a satellite photograph."
+      },
+      {
+        "id": "scene_climate-037",
+        "text": "The climate desk covers the meteorology of having a roof."
+      },
+      {
+        "id": "scene_climate-038",
+        "text": "The thermostat is a tiny doorway into a very large rabbit hole."
+      },
+      {
+        "id": "scene_climate-040",
+        "text": "The climate desk is a rather literal interpretation of the phrase inside story."
+      },
+      {
+        "id": "scene_climate-046",
+        "text": "A thermostat is an editor with a very limited vocabulary of verbs."
+      },
+      {
+        "id": "scene_climate-048",
+        "text": "The thermostat has its own corner of the television industry."
+      }
+    ],
+    "scene_weather": [
+      {
+        "id": "scene_weather-002",
+        "text": "The atmosphere has quite a collection of measurable habits."
+      },
+      {
+        "id": "scene_weather-003",
+        "text": "Meteorology makes a good case for keeping a notebook."
+      },
+      {
+        "id": "val16.single_scene_weather.001",
+        "text": "And now the weather, because looking outside wasn't elaborate enough."
+      },
+      {
+        "id": "val16.single_scene_weather.005",
+        "text": "I would ask the sky for an interview, but it has terrible manners."
+      },
+      {
+        "id": "val16.single_scene_weather.010",
+        "text": "Here's the part of the broadcast where looking up becomes a profession."
+      },
+      {
+        "id": "val16.single_scene_weather.012",
+        "text": "I went into weather reporting for the atmosphere."
+      },
+      {
+        "id": "val20.single_scene_weather.001",
+        "text": "I tried to start a weather fan club. It was mostly people interested in wind."
+      },
+      {
+        "id": "val20.single_scene_weather.002",
+        "text": "I believe it is time for our most outdoor-minded department."
+      },
+      {
+        "id": "val20.single_scene_weather.004",
+        "text": "Weather time. The sky has never agreed to an interview."
+      },
+      {
+        "id": "val20.single_scene_weather.007",
+        "text": "You can talk about the weather without ever running out of material."
+      },
+      {
+        "id": "val20.single_scene_weather.003",
+        "text": "And now the part of the program with the most unpredictable subject."
+      },
+      {
+        "id": "val20.single_scene_weather.005",
+        "text": "I went into weather reporting because the subject is always around."
+      },
+      {
+        "id": "val20.single_scene_weather.006",
+        "text": "A look at the local weather, from a perfectly respectable indoor distance."
+      },
+      {
+        "id": "val16.single_scene_weather.002",
+        "text": "Let's see what the largest member of our viewing area is doing."
+      },
+      {
+        "id": "val16.single_scene_weather.003",
+        "text": "The weather desk has a window and an unreasonable number of instruments."
+      },
+      {
+        "id": "val16.single_scene_weather.004",
+        "text": "Now for the bit of the show I can't fix with a reboot."
+      },
+      {
+        "id": "val16.single_scene_weather.006",
+        "text": "No green screen required. Just good old numbers from the weather desk."
+      },
+      {
+        "id": "val16.single_scene_weather.007",
+        "text": "And now, the report from somewhere considerably larger than the house."
+      },
+      {
+        "id": "val16.single_scene_weather.008",
+        "text": "Weather is a wonderful hobby for a station that likes numbers."
+      },
+      {
+        "id": "val16.single_scene_weather.009",
+        "text": "I was told to cover the outdoors without leaving my desk. Perfect."
+      },
+      {
+        "id": "val16.single_scene_weather.011",
+        "text": "The weather desk has the largest office and absolutely no walls."
+      },
+      {
+        "id": "val16.single_scene_weather.013",
+        "text": "The forecast desk has a real climate of uncertainty. I'll see myself out."
+      },
+      {
+        "id": "val16.single_scene_weather.014",
+        "text": "Weather is free entertainment with a rather large production budget."
+      },
+      {
+        "id": "scene_weather-001",
+        "text": "A feature presentation from the department of looking up."
+      },
+      {
+        "id": "scene_weather-005",
+        "text": "The sky has been making news longer than newspapers."
+      },
+      {
+        "id": "scene_weather-007",
+        "text": "Weather has a larger studio than the rest of the station."
+      },
+      {
+        "id": "scene_weather-016",
+        "text": "The sky does not have a command-line interface."
+      },
+      {
+        "id": "scene_weather-018",
+        "text": "The atmosphere is not known for publishing source code."
+      },
+      {
+        "id": "scene_weather-023",
+        "text": "The sky refuses to read the manual. Meteorology persists."
+      },
+      {
+        "id": "scene_weather-026",
+        "text": "The atmosphere is the original public cloud, in a manner of speaking."
+      },
+      {
+        "id": "scene_weather-029",
+        "text": "The atmosphere did not come with a troubleshooting guide."
+      },
+      {
+        "id": "scene_weather-032",
+        "text": "Meteorology is what happens when looking out a window becomes a career."
+      },
+      {
+        "id": "scene_weather-034",
+        "text": "The atmosphere has never signed a service-level agreement."
+      },
+      {
+        "id": "scene_weather-035",
+        "text": "There is no such thing as a factory reset for the sky."
+      },
+      {
+        "id": "scene_weather-038",
+        "text": "The sky is not taking questions, but the instruments have their own opinions."
+      },
+      {
+        "id": "scene_weather-039",
+        "text": "Now to the department with the largest possible office ceiling."
+      },
+      {
+        "id": "scene_weather-043",
+        "text": "The most expansive beat at the smallest television station."
+      },
+      {
+        "id": "scene_weather-045",
+        "text": "The weather desk covers a subject that refuses to stay in its office."
+      },
+      {
+        "id": "scene_weather-052",
+        "text": "The outdoors is under editorial consideration, not editorial control."
+      },
+      {
+        "id": "scene_weather-056",
+        "text": "The sky has a whole page without needing a press secretary."
+      },
+      {
+        "id": "scene_weather-059",
+        "text": "The atmosphere is not contractually obligated to follow the graphics."
+      },
+      {
+        "id": "scene_weather-063",
+        "text": "The sky is not required to submit its own press release."
+      },
+      {
+        "id": "scene_weather-064",
+        "text": "The atmosphere does not need to sign a release for its measurements."
+      }
+    ],
+    "scene_ups": [
+      {
+        "id": "val20.single_scene_ups.001",
+        "text": "Welcome to the department of just-in-case."
+      },
+      {
+        "id": "val20.single_scene_ups.002",
+        "text": "I like a hobby with a backup plan that has its own backup plan."
+      },
+      {
+        "id": "val20.single_scene_ups.004",
+        "text": "And now for the part of the station that takes the word standby seriously."
+      },
+      {
+        "id": "val20.single_scene_ups.005",
+        "text": "There is a whole page devoted to plan B. I rather like that."
+      },
+      {
+        "id": "val20.single_scene_ups.006",
+        "text": "The backup department is named after the best plan to have and never need."
+      },
+      {
+        "id": "val16.single_scene_ups.001",
+        "text": "And now the part of the house that believes in having a plan B."
+      },
+      {
+        "id": "val16.single_scene_ups.002",
+        "text": "Backup power. Because apparently the news must go on."
+      },
+      {
+        "id": "val16.single_scene_ups.003",
+        "text": "The electrical understudies have their own television segment."
+      },
+      {
+        "id": "val16.single_scene_ups.004",
+        "text": "Somebody took the phrase spare battery rather seriously."
+      },
+      {
+        "id": "val16.single_scene_ups.005",
+        "text": "The wall has an understudy. This station has an understudy for the understudy."
+      },
+      {
+        "id": "val16.single_scene_ups.006",
+        "text": "And now, the electrical equivalent of a spare tire."
+      },
+      {
+        "id": "val16.single_scene_ups.007",
+        "text": "A little report from the department of just in case."
+      },
+      {
+        "id": "val16.single_scene_ups.008",
+        "text": "The backup desk. It would rather not be the lead story."
+      },
+      {
+        "id": "val16.single_scene_ups.009",
+        "text": "Our backup power segment has the most literal backup singers on television."
+      },
+      {
+        "id": "val16.single_scene_ups.010",
+        "text": "Who said a little peace of mind couldn't have its own page."
+      },
+      {
+        "id": "val20.single_scene_ups.003",
+        "text": "If preparedness had a furniture aisle, this would be in it."
+      }
+    ]
+  }
+}

@@ -1,0 +1,8 @@
+#!/bin/sh
+set -eu
+umask 077
+PATH=/usr/bin:/bin
+export PATH
+cd -P -- "$(dirname -- "$0")"
+[ -x /usr/bin/python3 ] || { echo 'Requires distro Python 3.11–3.13.' >&2; exit 2; }
+exec /usr/bin/python3 -I -B -S ./pi_main.py kiosk "$@"

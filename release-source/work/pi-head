@@ -1,0 +1,108 @@
+#!/bin/sh
+set -eu
+PATH=/usr/bin:/bin
+export PATH
+umask 077
+[ -x /usr/bin/python3 ] || { echo "Requires distro Python 3.11–3.13." >&2; exit 2; }
+/usr/bin/python3 -I -B -S - "$0" "$@" <<'RVL_INSTALLER'
+import fcntl,hashlib,io,os,platform,shutil,stat,subprocess,sys,tempfile,zipfile
+from pathlib import Path,PurePosixPath
+
+def check(value,message):
+    if not value:raise ValueError(message)
+
+def digest(data):return hashlib.sha256(data).hexdigest()
+
+def read_payload(path):
+    body=path.read_bytes().partition(b'\n__RVL_PI_PAYLOAD__\n')[2]
+    check(digest(body)=='PAYLOAD_SHA','Payload digest failed. Use an intact installer.')
+    members={}
+    with zipfile.ZipFile(io.BytesIO(body)) as archive:
+        check(sum(i.file_size for i in archive.infolist())<48000000,'Unexpected payload size.')
+        for i in archive.infolist():
+            n=i.filename
+            p=PurePosixPath(n)
+            mode=i.external_attr>>16
+            check(n==str(p) and not p.is_absolute() and '..' not in p.parts and n not in members
+                  and stat.S_ISREG(mode) and (mode&0o7777)==(0o755 if n in ('start','kiosk','runtime/go2rtc/go2rtc') else 0o644),'Unexpected member.')
+            members[n]=archive.read(i)
+    manifest=''.join(digest(members[n])+'  '+n+'\n' for n in sorted(members) if n!='SHA256SUMS.txt')
+    check(members['SHA256SUMS.txt']==manifest.encode(),'File inventory failed.')
+    return members
+
+def require_target():
+    check(sys.platform=='linux' and platform.machine().lower() in ('aarch64','arm64') and sys.maxsize>2**32
+          and 'microsoft' not in platform.release().lower() and os.confstr('CS_GNU_LIBC_VERSION').startswith('glibc '),
+          'Requires native 64-bit ARM Linux with glibc. No changes made.')
+    check(0!=os.geteuid(),'Run as your regular user, without sudo.')
+    check((3,11)<=sys.version_info[:2]<=(3,13),'Use distro Python 3.11 through 3.13.')
+
+def verify(root,members):
+    expected={root/name for name in members}
+    folders={p for path in expected for p in path.parents if root in p.parents}
+    check(set(root.rglob('*'))==expected|folders,'Program contents changed. Keep this folder and inspect it separately.')
+    for path in folders|expected:
+        st=path.lstat()
+        check(st.st_uid==os.geteuid() and not path.is_symlink(),'Unexpected file owner or link.')
+        if path in folders:check(path.is_dir(),'Unexpected folder.')
+        else:
+            name=str(path.relative_to(root))
+            check(path.is_file() and st.st_size==len(members[name]) and path.read_bytes()==members[name]
+                  and stat.S_IMODE(st.st_mode)==(0o755 if name in ('start','kiosk','runtime/go2rtc/go2rtc') else 0o644),'Program changed. Preserving files.')
+
+def apply(root,members,remove):
+    parent=root.parent
+    if not remove:parent.mkdir(mode=0o700,parents=True,exist_ok=True)
+    for d in (Path.home(),parent.parent,parent):
+        check(not d.is_symlink() and d.is_dir() and d.stat().st_uid==os.geteuid() and not d.stat().st_mode&0o022,
+              'Use owner-controlled home, .local and opt directories without links or shared write access.')
+    lock=os.open(parent,os.O_RDONLY|os.O_DIRECTORY|os.O_NOFOLLOW)
+    try:
+        fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
+        check(not root.is_symlink(),'A link occupies the program location.')
+        if remove:
+            check(root.is_dir() and root.stat().st_uid==os.geteuid(),'No owned Pi installation found.')
+            active=os.open(root,os.O_RDONLY|os.O_DIRECTORY|os.O_NOFOLLOW)
+            try:
+                try:fcntl.flock(active,fcntl.LOCK_EX|fcntl.LOCK_NB)
+                except BlockingIOError:raise ValueError('Exit kiosk and stop the host before uninstalling.')
+                verify(root,members)
+                with tempfile.TemporaryDirectory(dir=parent,prefix='.rvl-remove-') as tmp:
+                    root.rename(Path(tmp)/'program')
+            finally:os.close(active)
+            print('Removed the Pi program. Private state retained in ~/.local/state/radio-valley-live-pi.')
+            return
+        check(not root.exists(),'Program already exists. Stop it and uninstall with its own installer first. State will be retained.')
+        check(shutil.disk_usage(parent).free>=64*1024**2,'Allow at least 64 MiB free for staging.')
+        with tempfile.TemporaryDirectory(dir=parent,prefix='.rvl-stage-') as tmp:
+            stage=Path(tmp)/'program'
+            stage.mkdir(mode=0o700)
+            for n,data in members.items():
+                p=stage/n
+                p.parent.mkdir(parents=True,exist_ok=True)
+                with p.open('xb') as out:out.write(data)
+                p.chmod(0o755 if n in ('start','kiosk','runtime/go2rtc/go2rtc') else 0o644)
+            verify(stage,members)
+            result=subprocess.run([sys.executable,'-I','-B','-S','pi_main.py','start','--loopback','--check'],cwd=stage,timeout=45)
+            check(result.returncode==0,'Preflight failed. Program was not activated.')
+            check(not root.exists() and not root.is_symlink(),'Destination changed while staging.')
+            stage.rename(root)
+        print('Installed Radio Valley Live for Pi. No services started. Run',root/'start')
+    finally:os.close(lock)
+
+def main():
+    args=sys.argv[2:]
+    check(args in ([],['--verify'],['--uninstall']),'Usage: sh installer.run [--verify|--uninstall]')
+    if args!=['--verify']:require_target()
+    members=read_payload(Path(sys.argv[1]))
+    print('Radio Valley Live 1.1.0 • ARM64 • experimental cameras • verified',len(members),'files',flush=True)
+    if args!=['--verify']:apply(Path.home()/'.local/opt/radio-valley-live-pi-1.1.0',members,bool(args))
+
+if __name__=='__main__':
+    try:main()
+    except (OSError,ValueError,subprocess.TimeoutExpired,zipfile.BadZipFile) as error:
+        print('Stopped:',error,file=sys.stderr)
+        sys.exit(2)
+RVL_INSTALLER
+exit 0
+__RVL_PI_PAYLOAD__

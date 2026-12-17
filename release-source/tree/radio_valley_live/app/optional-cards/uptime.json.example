@@ -1,0 +1,6 @@
+{
+  "schema": 1,
+  "cards": [
+    {"key":"uptime","scene":"now","title":"Device uptime","entity":"sensor.rvl_example_device_uptime","mode":"number","width":"normal","enabled":false}
+  ]
+}

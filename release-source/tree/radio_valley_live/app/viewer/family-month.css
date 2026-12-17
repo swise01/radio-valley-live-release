@@ -1,0 +1,21 @@
+.rvl-family-month{--fm-accent:#a4f0da;--fm-ink:#f0f7fc;--fm-muted:#bed1de;--fm-line:#456879;--fm-panel:#142d3c;display:grid;grid-template-columns:minmax(0,2.8fr) minmax(0,1fr);gap:clamp(12px,1.8vw,34px);color:var(--fm-ink);min-width:0;text-transform:none;text-shadow:none;letter-spacing:normal}
+.rvl-family-month[hidden]{display:none!important}
+.rvl-month-calendar,.rvl-month-agenda{min-width:0}
+.rvl-family-month .rvl-month-title{font:800 clamp(29px,5.1vh,72px)/1.04 system-ui,sans-serif;letter-spacing:-.045em;margin:0 0 .18em}
+.rvl-month-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:clamp(3px,.55vw,10px)}
+.rvl-month-weekday{font-size:clamp(10px,1.65vh,21px);font-weight:700;color:var(--fm-muted);padding:.08em .36em}
+.rvl-family-month .rvl-month-day{height:clamp(42px,7.8vh,105px);padding:clamp(4px,.64vw,12px);border:1px solid var(--fm-line);background:var(--fm-panel);border-radius:clamp(4px,.6vw,12px);min-height:0;position:relative;min-width:0}
+.rvl-family-month .rvl-month-day[data-past]{background:#102535;color:#b8ccd7}
+.rvl-family-month .rvl-month-day[data-adjacent]{background:#0e2232;color:#8eabbc}
+.rvl-family-month .rvl-month-day[aria-current]{color:#f6fffc;background:#24534f;border:2px solid var(--fm-accent)}
+.rvl-family-month .rvl-month-day time{display:block;font:780 clamp(18px,3.25vh,46px)/1 system-ui,sans-serif;font-variant-numeric:tabular-nums;color:inherit}
+.rvl-family-month .rvl-month-day[aria-current] time{color:#f6fffc}
+.rvl-month-today{position:absolute;right:clamp(3px,.5vw,10px);top:clamp(3px,.6vw,11px);font-size:clamp(8px,1.32vh,16px);line-height:1.2;color:#0f322b;background:var(--fm-accent);font-weight:800;border-radius:4px;padding:.13em .35em}
+.rvl-family-month .rvl-month-summary{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin:.18em 0 0;color:inherit;font-size:clamp(10px,1.65vh,22px);letter-spacing:normal;line-height:1.15}
+.rvl-month-agenda{align-self:start;padding:clamp(9px,1.35vw,26px);border-radius:clamp(8px,1vw,18px);border:1px solid var(--fm-line);background:#102736;display:grid;gap:clamp(5px,1.2vh,14px)}
+.rvl-family-month .rvl-month-agenda h2{margin:0;font:800 clamp(23px,4.35vh,55px)/1.05 system-ui,sans-serif;letter-spacing:-.04em}
+.rvl-family-month .rvl-month-next{background:#193544;border:1px solid var(--fm-line);border-radius:.58rem;padding:clamp(7px,1vw,19px);min-width:0;min-height:0}
+.rvl-family-month .rvl-month-next:first-of-type{background:#21504d;border-color:#71c4b1}
+.rvl-family-month .rvl-month-next p,.rvl-family-month .rvl-month-agenda small{font-size:clamp(10px,1.8vh,23px);margin:0;color:var(--fm-muted)}
+.rvl-family-month .rvl-month-next strong{display:block;font:800 clamp(24px,4.25vh,54px)/1.07 system-ui,sans-serif;font-variant-numeric:tabular-nums;color:var(--fm-accent)}
+.rvl-family-month .rvl-month-next h3{margin:.12em 0 0;font:750 clamp(15px,2.8vh,36px)/1.1 system-ui,sans-serif;overflow-wrap:anywhere;max-height:2.25em;overflow:hidden}

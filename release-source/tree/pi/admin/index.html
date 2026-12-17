@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Radio Valley Live 1.1.0 Admin</title><link rel="stylesheet" href="style.css"><script defer src="admin.js"></script>
+</head><body><main>
+<header class="admin-masthead"><span class="admin-mark" aria-hidden="true">◈</span><h1>Radio Valley Live Admin</h1><p>Choose what goes on your wallboard. Only configured sources show real readings.</p>
+<div class="actions"><a id="open-viewer-top" target="_blank" rel="noopener" hidden>Open Wallboard TV</a><button type="button" id="open-wizard" disabled>Guided setup</button></div></header>
+<nav aria-label="Jump to setup section"><a href="#setup">Getting started</a><a href="#weather-settings">Weather</a><a href="#ha-settings">Home Assistant</a><a href="#scenes">Pages</a><a href="#cards-config">Cards</a><a href="#preview">Review</a></nav>
+<form id="settings">
+ <section id="quick-setup" class="quick-setup" hidden aria-labelledby="wizard-title">
+  <div class="wizard-progress" id="wizard-progress"></div>
+  <h2 id="wizard-title" tabindex="-1">Set up your wallboard</h2>
+  <p id="wizard-copy"></p>
+  <div id="wizard-content"></div><div id="wizard-slot"></div>
+  <p id="wizard-message" role="status"></p>
+  <div class="actions" id="wizard-actions">
+   <button type="button" id="wizard-back">Back</button>
+   <button type="button" id="wizard-skip">Skip</button>
+   <button type="button" id="wizard-next">Continue</button>
+   <button type="button" id="wizard-close">Use full settings</button>
+  </div>
+ </section>
+  <fieldset id="setup"><legend>Getting started</legend>
+    <div id="ha-settings"><div class="actions"><button type="button" id="guided-add-ha" disabled>Add Home Assistant with guided setup (Experimental)</button><button type="button" id="manual-map-ha" disabled>Map Home Assistant devices manually</button></div><label>Data source <select id="integration"><option value="standalone">No Home Assistant connection</option><option value="ha">Connect to Home Assistant</option></select></label></div>
+    <label>Display time format <select id="display-time-format"><option value="24h">24-hour</option><option value="12h">12-hour (AM/PM)</option></select></label>
+    <p>Use guided setup or configure sources below. An installed board does not substitute fictional readings. Home Assistant and calendars are optional. Cameras are disabled on Pi.</p>
+  </fieldset>
+  <fieldset id="weather-settings"><legend>Local weather</legend>
+    <p>For U.S. forecasts and nearby station readings, confirm your location and enable NWS. No personal weather station required. Then save your changes.</p>
+    <label><input id="nwsEnabled" type="checkbox"> Show local forecasts and alerts from the National Weather Service (U.S.)</label>
+    <div id="weather-address-basics"><label>U.S. street address <input id="weather-address" type="text" maxlength="200" autocomplete="off" placeholder="Street, city, state or ZIP"></label>
+    <button id="weather-address-find" type="button" disabled>Look up address</button>
+    <small>Lookup sends this address to the U.S. Census Geocoder. Radio Valley Live does not save the street address. It saves the coordinates you confirm and any forecast headline you choose.</small>
+    <p id="weather-address-status" role="status"></p>
+    <div id="weather-address-results"></div></div>
+    <details id="weather-manual"><summary>Choose on the offline map or enter coordinates</summary>
+    <p>The offline map doesn’t contact a map provider. If forecasts are enabled, the server sends only the selected coordinates to the National Weather Service.</p>
+    <div class="actions" aria-label="Map controls">
+      <button type="button" id="map-out" aria-label="Zoom out">−</button>
+      <button type="button" id="map-in" aria-label="Zoom in">+</button>
+      <button type="button" id="map-us">Zoom to continental U.S.</button>
+      <button type="button" id="map-reset">Reset map view</button>
+      <span id="map-level" aria-live="polite">100%</span>
+    </div>
+    <p id="map-instructions">Zoom, then drag on a touchscreen or use the scrollbar or arrow keys to pan. Tap the map to place a pin. You can still enter coordinates for an exact point.</p>
+    <div id="map-window" role="region" tabindex="0" aria-label="Scrollable weather map" aria-describedby="map-instructions">
+      <button id="map" type="button" aria-label="Choose point on world map"><img src="world.svg" alt="World map" draggable="false"><span id="marker" hidden aria-hidden="true"></span></button>
+    </div>
+    <div class="actions">
+      <label>Latitude <input id="latitude" type="number" min="-90" max="90" step="0.0001"></label>
+      <label>Longitude <input id="longitude" type="number" min="-180" max="180" step="0.0001"></label>
+      <button id="confirm-point" type="button">Confirm point</button>
+    </div>
+    </details>
+    <p id="point-status" role="status"></p>
+    <div id="weather-title-basics"><label>Forecast headline <input id="forecast-headline" maxlength="75" placeholder="Local Futurecast"></label>
+    <small id="forecast-headline-hint">Shown on the Weather page. Picking an address suggests a city headline. You can rename it here.</small>
+    <button id="forecast-use-city" type="button" hidden>Use suggested headline</button></div>
+    <details class="settings-panel"><summary>Optional video and advanced weather settings</summary>
+    <p>Sound is not configured here. Warning video is initially muted and never loaded in a rehearsal.</p>
+    <label>Public watch video URL <input id="watchVideo" maxlength="300" placeholder="Optional public YouTube link or video ID" autocapitalize="none" spellcheck="false"></label>
+    <small>Enable watch video under Feature options as well. It plays muted only on the regular Weather page during a live official watch. It never interrupts the rotation.</small>
+    <label>Weather video URL <input id="video" maxlength="300" placeholder="https://www.youtube.com/watch?v=…" autocapitalize="none" spellcheck="false"></label>
+    <small>Optional. Paste a YouTube link or video ID for muted video on the Weather page. Clear the link to turn video off.</small>
+    <div id="warning-video-basics"><label>Public warning video URL <input id="warningVideo" maxlength="300" placeholder="Optional public YouTube link or video ID" autocapitalize="none" spellcheck="false"></label>
+    <small>Optional. The configured public video may play on weather-warning screens including Guest TV, initially muted. Audio requires a viewer action. Civil alerts and the dedicated silent NWS Test never load this video. Clear it to choose no warning video.</small></div>
+        <label>Weather service contact (optional) <input id="nwsContact" maxlength="150"></label>
+    <small>You can leave this blank. If filled in, it is sent to the NWS with forecast requests.</small>
+    <label>Outside temperature <select id="tempSource"><option value="ha">Home Assistant outside sensor</option><option value="nws">Nearby NWS station</option><option value="tempest" hidden>Direct Tempest (selected)</option></select></label>
+    <label><input id="tempFallback" type="checkbox"> Use the other temperature source if the selected source is unavailable</label>
+    <section id="tempest-controls" hidden aria-labelledby="tempest-heading">
+      <h3 id="tempest-heading">Direct Tempest station (preview)</h3>
+      <p>Choose a station heard on this server’s approved LAN. This changes current readings on protected displays only. Forecast and alerts still use the saved NWS point.</p>
+      <p>Listen uses the current physical home network for up to 100 seconds. No packets are sent and no firewall rules change.</p>
+      <label id="tempest-home-route" hidden>Home network with your Hub
+        <select id="tempest-adapter-options"></select>
+      </label>
+      <button type="button" id="tempest-listen">Listen for stations</button>
+      <button type="button" id="tempest-refresh">Refresh heard stations</button>
+      <label>Station <select id="tempest-station"></select></label>
+      <button type="button" id="tempest-choose">Use this Tempest station</button>
+      <button type="button" id="tempest-disable">Disconnect Tempest</button>
+      <p id="tempest-status" role="status"></p>
+    </section>
+    </details>
+  </fieldset>
+  <fieldset id="ha" hidden><legend>Home Assistant connection</legend>
+    <label>Home Assistant address <input id="ha_url" type="url" maxlength="2048" placeholder="http://homeassistant.local:8123"></label>
+    <small>This connects your sensor data. Opening setup inside Home Assistant does not automatically give the wallboard access to your entities.</small>
+    <div id="ha-methods" role="group" aria-label="Home Assistant connection method" hidden>
+      <label><input type="radio" name="ha-method" id="ha-method-token" value="token" checked> Enter a Home Assistant token</label>
+      <label><input type="radio" name="ha-method" id="ha-method-sign-in" value="sign-in"> Sign in with Home Assistant</label>
+    </div>
+    <div id="ha-token-panel">
+      <button id="ha-use-browser" type="button" hidden>Use Home Assistant browser sign-in</button>
+      <small>Use HTTPS when available. With a private LAN HTTP address, the token travels unencrypted on that network. Never use a public HTTP address.</small>
+      <div id="ha-secret"></div>
+      <small>In Home Assistant, open your profile → Security → Long-lived access tokens. Create one for this install and paste it here. Keep it private.</small>
+      <button type="submit" id="ha-save">Save Home Assistant settings</button>
+    </div>
+    <div id="ha-sign-in" hidden>
+      <p>Sign in on your own Home Assistant page using an account with only the access this board needs. Then return here to continue.</p>
+      <button id="ha-sign-in-start" type="button">Open Home Assistant sign-in</button>
+      <button id="ha-add-token-manually" type="button">Add token manually</button>
+    </div>
+    <div id="ha-sign-in-account" hidden>
+      <button id="ha-sign-in-end" type="button">Disconnect Home Assistant sign-in</button>
+    </div>
+    <p id="ha-sign-in-state" role="status"></p>
+    <h2 id="ha-mapping-title" tabindex="-1">Manual device and entity mapping</h2><div id="mapping"></div>
+  </fieldset>
+  <fieldset><legend>Branding</legend>
+    <label>Station name <input id="brand" maxlength="60" required></label>
+    <label>Welcome wording <input id="welcomeText" maxlength="140"></label>
+    <label>Palette <select id="theme"><option value="slate">Slate</option><option value="navy">Navy</option><option value="amber">Amber</option></select></label>
+    <label>Artwork filename <input id="artwork" list="artwork-files" maxlength="72" aria-describedby="art-help"></label>
+    <datalist id="artwork-files"></datalist><small id="art-help">Choose a PNG, JPG or WebP in the installer's artwork folder. Leave blank for the standard backdrop.</small>
+  </fieldset>
+  <fieldset><legend>Pages shown on the TV</legend><p>Turn pages on or off, set how many seconds they show, and use the arrows to change their order.</p><ol id="scenes"></ol></fieldset>
+  <fieldset><legend>Val captions</legend><p>Optional, offline text on ordinary pages. Val never changes official alerts or tests.</p><div id="val-switches"></div></fieldset>
+  <details class="settings-panel"><summary>Optional features</summary><div id="flags"></div></details>
+  <fieldset id="schedule-sources"><legend>Calendars</legend>
+    <p>Enable the scene and private content to show it on the trusted viewer. Set separate private Family and Work iCalendar feeds. Work starts disabled.</p>
+    <div id="family-settings"><label>Family Calendar view <select id="family-layout"><option value="week">Week</option><option value="month">Month</option></select></label><div id="family-secret"></div></div><div id="work-secret"></div>
+    <p id="no-private-sources" hidden>Enable Family Calendar or Shift Calendar to see its source settings.</p>
+  </fieldset>
+  <fieldset hidden id="camera-settings"><legend>Home Security Cameras</legend>
+    <p>No Home Assistant needed. Guest Mode hides all cameras on the Wallboard.</p>
+    <div id="cameras"></div>
+  </fieldset>
+  <fieldset id="cards-config"><legend>Cards by scene</legend>
+    <details id="local-addons"><summary>Local card add-ons</summary><p>Drop an owner-only JSON file into the app's data folder and restart Radio Valley Live. File cards are separate from the cards edited below and appear only on the signed-in Household viewer.</p><p id="local-addon-folder"></p><ul id="local-addon-list"></ul><pre>{"schema":1,"cards":[{"key":"total","scene":"power","title":"Total power","entity":"sensor.total_power","mode":"number","width":"normal"}]}</pre></details>
+    <p>Cards are placed below the built-in readings. Preview a fictional example or read the selected entity from your saved Home Assistant connection.</p>
+    <details>
+      <summary>Start from a device template</summary>
+      <p>Roborock uses the built-in Home Assistant integration. Choose a robot to add read-only cards to the selected scene. Cards start private.</p>
+      <div class="actions"><button type="button" id="find-roborock">Find Roborock vacuums</button>
+        <label>Roborock vacuum <select id="roborock-device" disabled></select></label>
+        <button type="button" id="apply-roborock" disabled>Add selected robot cards</button></div>
+      <p id="roborock-status" role="status"></p>
+    </details>
+    <div class="actions"><label>Card scene <select id="card-scene"></select></label>
+      <button type="button" id="add-card">Add card</button></div>
+    <p id="card-count" role="status"></p><div id="custom-cards"></div>
+  </fieldset>
+  <details class="settings-panel"><summary>Import or export a design</summary><p>Export saved design settings. Connection addresses, weather coordinates, feed URLs, and access tokens are excluded.</p>
+    <div class="actions"><button id="export-layout" type="button">Export saved layout</button>
+      <label>Import layout into draft <input id="import-layout" type="file" accept="application/json,.json"></label></div>
+    <p id="layout-status" role="status"></p>
+  </details>
+  <fieldset id="preview"><legend>Review and open the TV</legend>
+    <p id="preview-station"></p><ol id="preview-pages"></ol>
+    <div class="actions"><button id="refresh-preview" type="button">Preview page order</button>
+      <a id="open-viewer" target="_blank" rel="noopener">Open Wallboard TV</a></div>
+    <details><summary>Private display links</summary>
+      <p>Use only for a TV you trust. Keep the link private; the ordinary TV link does not show private pages.</p>
+      <div class="actions"><button id="create-display-link" type="button">Create private TV link</button><button id="revoke-display-link" type="button">Revoke private TV links</button></div>
+      <label id="display-link-row" hidden>Private TV link <input id="display-link" type="url" readonly></label><p id="display-link-status" role="status"></p>
+    </details>
+  </fieldset>
+  <div class="save-bar"><div class="actions"><button id="save" type="submit" disabled>Save changes</button><button id="reload" type="button">Discard unsaved changes</button></div>
+  <p id="status" role="status" aria-live="polite"></p></div>
+</form>
+<section aria-labelledby="test-title">
+  <h2 id="test-title">Screen rehearsals</h2>
+  <p>These samples only change the connected viewer. They expire in 20 seconds.</p>
+  <div class="actions" id="tests">
+    <button data-kind="advisory">Test advisory</button><button data-kind="watch">Test watch</button>
+    <button data-kind="warning">Test warning</button><button data-kind="civil">Test civil alert</button><button data-kind="test">Silent NWS test example</button><button data-kind="offline">Test outage</button>
+    <button data-kind="normal">Stop test</button>
+  </div>
+  <p id="test-status" role="status" aria-live="polite"></p>
+</section>
+</main></body></html>

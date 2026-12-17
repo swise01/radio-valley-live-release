@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Radio Valley Live</title>
+<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/family-month.css">
+<link rel="stylesheet" href="/identity.css">
+<link rel="stylesheet" href="/installed-alerts.css">
+<script defer src="/scene-data.js"></script><script defer src="/family-month.js"></script><script defer src="/val-visit.js"></script><script defer src="/identity.js"></script><script defer src="/installed-warning.js"></script><script defer src="/viewer.js"></script>
+</head><body>
+<header class="masthead">
+  <div class="brand"><span class="mark" aria-hidden="true">◈</span><div><strong id="station">Radio Valley Live</strong><small>Valley station</small></div></div>
+  <div id="possible-rail"></div><div id="weatherMasthead" aria-label="Current outside temperature" hidden></div><div id="installed-header-alert" hidden><span id="installed-header-label"></span><strong id="installed-header-title"></strong></div><div class="time"><time id="clock" aria-label="Local time"></time><small id="date"></small></div>
+</header>
+<aside id="installed-alert-strip" aria-live="polite" hidden><strong id="installed-strip-title"></strong><span id="installed-strip-meta"></span><div id="installed-strip-details"></div></aside>
+<main class="broadcast">
+  <div class="landscape" aria-hidden="true"><i></i><i></i><i></i></div>
+  <img id="artwork" alt="" hidden>
+  <aside id="notice" class="notice" hidden><strong id="notice-title"></strong><span id="notice-text"></span></aside>
+  <section class="scene" aria-labelledby="scene-title">
+    <header class="scene-heading"><p id="eyebrow"></p><h1 id="scene-title"></h1><p id="scene-summary"></p><p id="val-caption" class="val-caption" hidden></p></header>
+    <p id="daylight" class="daylight" aria-label="Today’s sunrise and sunset" hidden></p>
+    <div id="scene-readings"><div id="cards" class="cards"></div>
+      <figure id="robot-map" hidden><img id="robot-map-image" alt="Last floor map reported by Home Assistant"><figcaption>Last map reported by Home Assistant</figcaption></figure>
+    </div>
+    <section id="custom-reading" aria-label="Additional readings" hidden>
+      <div id="custom-grid" class="cards custom-grid"></div>
+      <div id="card-navigation" hidden>
+        <button id="card-previous" type="button">Previous cards</button>
+        <span id="card-page" aria-live="polite"></span>
+        <button id="card-next" type="button">More cards</button>
+      </div>
+    </section>
+    <div id="calendar" class="calendar" hidden></div>
+    <div id="official-alerts" hidden></div>
+    <div id="media" hidden></div>
+  </section>
+</main>
+<footer>
+  <div class="transport">
+    <button id="previous" type="button" aria-label="Previous scene">←</button>
+    <button id="pause" type="button" aria-label="Hold rotation" aria-pressed="false">Hold</button>
+    <button id="next" type="button" aria-label="Next scene">→</button>
+    <label>Scene <select id="scene" aria-label="Scene"></select></label>
+  </div>
+  <div class="options"><span id="connection" class="fixture-label" role="status">Connecting</span>
+    <label><input id="guest" type="checkbox" checked> Guest view</label></div>
+</footer>
+<section id="installed-alert-screen" role="region" aria-labelledby="installed-alert-title" hidden>
+  <header class="installed-warning-masthead"><div class="installed-warning-brand">◈ RADIO VALLEY LIVE</div><div class="installed-warning-headline"><p id="installed-alert-label"></p><h2 id="installed-alert-title"></h2></div><div class="installed-warning-source" id="installed-alert-source"></div></header>
+  <div class="installed-warning-strip"><strong id="installed-alert-strip-event"></strong><span id="installed-alert-meta"></span></div>
+  <div class="installed-alert-body"><div id="installed-alert-copy"></div><aside id="installed-warning-video" hidden aria-label="Optional independent weather video"><h3>Independent weather video</h3><p>Video may cover unrelated conditions. The official alert text is authoritative.</p><div id="installed-warning-player"></div><div class="installed-warning-controls"><button id="installed-warning-mute" type="button" aria-pressed="false" disabled>Unmute video</button><a id="installed-warning-link" target="_blank" rel="noopener noreferrer">Open on YouTube</a></div><p id="installed-warning-status" role="status"></p></aside></div>
+</section>
+<div id="standby" class="signal-loss" role="alert" hidden>
+  <img class="standby-plate" src="/art/offline-full-preview.png" alt="Please stand by" loading="eager">
+  <div class="standby-art" aria-hidden="true"></div>
+  <div class="standby-copy"><small>RADIO VALLEY LIVE</small><h2 id="signalTitle">Technical difficulties</h2><p id="signalCaption">Radio Valley Live will resume automatically.</p><div class="standby-line"><span class="standby-rule"></span><span class="standby-pill"><span class="standby-signal" aria-hidden="true">◉</span><b id="offlineStatus">OFFLINE</b><time id="offlineElapsed">00:00</time></span><span class="standby-rule"></span></div><div class="last" id="lastKnown">Last verified status retained</div><div class="standby-status" id="standbyStatus">Checking connection</div></div>
+</div>
+</body></html>

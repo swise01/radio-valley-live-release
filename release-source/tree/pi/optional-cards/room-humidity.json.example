@@ -1,0 +1,6 @@
+{
+  "schema": 1,
+  "cards": [
+    {"key":"humidity","scene":"comfort","title":"Room humidity","entity":"sensor.rvl_example_room_humidity","mode":"number","width":"normal","enabled":false}
+  ]
+}

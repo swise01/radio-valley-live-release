@@ -1,0 +1,713 @@
+diff --git a/internal/mp4/managed.go b/internal/mp4/managed.go
+new file mode 100644
+index 0000000..4051a25
+--- /dev/null
++++ b/internal/mp4/managed.go
+@@ -0,0 +1,33 @@
++package mp4
++
++import (
++	"context"
++	"github.com/AlexxIT/go2rtc/internal/streams"
++	"github.com/AlexxIT/go2rtc/pkg/core"
++	"github.com/AlexxIT/go2rtc/pkg/mp4"
++	"net/http"
++	"time"
++)
++
++func ManagedHandler() func(http.ResponseWriter, *http.Request, string) {
++	return func(w http.ResponseWriter, r *http.Request, alias string) {
++		stream := streams.Get(alias)
++		if stream == nil {
++			http.NotFound(w, r)
++			return
++		}
++		cons := mp4.NewConsumer([]*core.Media{{Kind: core.KindVideo, Direction: core.DirectionSendonly, Codecs: []*core.Codec{{Name: core.CodecH264}}}})
++		cons.FormatName = "mp4"
++		cons.Protocol = "http"
++		if stream.AddConsumer(cons) != nil {
++			http.Error(w, "camera stream unavailable", http.StatusBadGateway)
++			return
++		}
++		ctx, cancel := context.WithTimeout(r.Context(), 4*time.Minute)
++		defer cancel()
++		defer stream.RemoveConsumer(cons)
++		go func() { <-ctx.Done(); _ = cons.Stop() }()
++		w.Header().Set("Content-Type", "video/mp4")
++		_, _ = cons.WriteTo(w)
++	}
++}
+diff --git a/internal/rtsp/managed.go b/internal/rtsp/managed.go
+new file mode 100644
+index 0000000..a409edc
+--- /dev/null
++++ b/internal/rtsp/managed.go
+@@ -0,0 +1,30 @@
++package rtsp
++
++import (
++	"errors"
++	"github.com/AlexxIT/go2rtc/internal/streams"
++	"github.com/AlexxIT/go2rtc/pkg/core"
++	"github.com/AlexxIT/go2rtc/pkg/rtsp"
++)
++
++func InitManaged() {
++	streams.HandleFunc("rtsp", func(raw string) (core.Producer, error) {
++		if !rtsp.ManagedSourceAllowed(raw) {
++			return nil, errors.New("unsupported managed camera source")
++		}
++		conn := rtsp.NewManagedClient(raw)
++		conn.UserAgent = "RadioValleyRelay/1"
++		conn.Backchannel = false
++		conn.Media = "video"
++		conn.Transport = "tcp"
++		conn.Timeout = 5
++		if err := conn.Dial(); err != nil {
++			return nil, errors.New("camera connection failed")
++		}
++		if err := conn.Describe(); err != nil {
++			_ = conn.Stop()
++			return nil, errors.New("camera description unavailable")
++		}
++		return conn, nil
++	})
++}
+diff --git a/internal/streams/managed.go b/internal/streams/managed.go
+new file mode 100644
+index 0000000..72da334
+--- /dev/null
++++ b/internal/streams/managed.go
+@@ -0,0 +1,10 @@
++package streams
++
++import "github.com/rs/zerolog"
++
++func InitManaged(config map[string]string) {
++	log = zerolog.Nop()
++	for alias, src := range config {
++		streams[alias] = NewStream(src)
++	}
++}
+diff --git a/main.go b/main.go
+index 8e915ae..bf8fbfb 100644
+--- a/main.go
++++ b/main.go
+@@ -1,125 +1,158 @@
++// The Radio Valley managed relay intentionally initializes no upstream generic
++// command runner, config templater, WebUI, RTSP server, or additional modules.
+ package main
+ 
+ import (
+-	"slices"
++	"crypto/sha256"
++	"crypto/subtle"
++	"encoding/base64"
++	"encoding/json"
++	"errors"
++	"fmt"
++	"io"
++	"net"
++	"net/http"
++	"os"
++	"regexp"
++	"strconv"
++	"time"
+ 
+-	"github.com/AlexxIT/go2rtc/internal/alsa"
+-	"github.com/AlexxIT/go2rtc/internal/api"
+-	"github.com/AlexxIT/go2rtc/internal/api/ws"
+ 	"github.com/AlexxIT/go2rtc/internal/app"
+-	"github.com/AlexxIT/go2rtc/internal/bubble"
+-	"github.com/AlexxIT/go2rtc/internal/debug"
+-	"github.com/AlexxIT/go2rtc/internal/doorbird"
+-	"github.com/AlexxIT/go2rtc/internal/dvrip"
+-	"github.com/AlexxIT/go2rtc/internal/echo"
+-	"github.com/AlexxIT/go2rtc/internal/eseecloud"
+-	"github.com/AlexxIT/go2rtc/internal/exec"
+-	"github.com/AlexxIT/go2rtc/internal/expr"
+-	"github.com/AlexxIT/go2rtc/internal/ffmpeg"
+-	"github.com/AlexxIT/go2rtc/internal/flussonic"
+-	"github.com/AlexxIT/go2rtc/internal/gopro"
+-	"github.com/AlexxIT/go2rtc/internal/hass"
+-	"github.com/AlexxIT/go2rtc/internal/hls"
+-	"github.com/AlexxIT/go2rtc/internal/homekit"
+-	"github.com/AlexxIT/go2rtc/internal/http"
+-	"github.com/AlexxIT/go2rtc/internal/isapi"
+-	"github.com/AlexxIT/go2rtc/internal/ivideon"
+-	"github.com/AlexxIT/go2rtc/internal/kasa"
+-	"github.com/AlexxIT/go2rtc/internal/mjpeg"
+ 	"github.com/AlexxIT/go2rtc/internal/mp4"
+-	"github.com/AlexxIT/go2rtc/internal/mpeg"
+-	"github.com/AlexxIT/go2rtc/internal/multitrans"
+-	"github.com/AlexxIT/go2rtc/internal/nest"
+-	"github.com/AlexxIT/go2rtc/internal/ngrok"
+-	"github.com/AlexxIT/go2rtc/internal/onvif"
+-	"github.com/AlexxIT/go2rtc/internal/pinggy"
+-	"github.com/AlexxIT/go2rtc/internal/ring"
+-	"github.com/AlexxIT/go2rtc/internal/roborock"
+-	"github.com/AlexxIT/go2rtc/internal/rtmp"
+-	"github.com/AlexxIT/go2rtc/internal/rtsp"
+-	"github.com/AlexxIT/go2rtc/internal/srtp"
++	source "github.com/AlexxIT/go2rtc/internal/rtsp"
+ 	"github.com/AlexxIT/go2rtc/internal/streams"
+-	"github.com/AlexxIT/go2rtc/internal/tapo"
+-	"github.com/AlexxIT/go2rtc/internal/tuya"
+-	"github.com/AlexxIT/go2rtc/internal/v4l2"
+-	"github.com/AlexxIT/go2rtc/internal/webrtc"
+-	"github.com/AlexxIT/go2rtc/internal/webtorrent"
+-	"github.com/AlexxIT/go2rtc/internal/wyoming"
+-	"github.com/AlexxIT/go2rtc/internal/wyze"
+-	"github.com/AlexxIT/go2rtc/internal/xiaomi"
+-	"github.com/AlexxIT/go2rtc/internal/yandex"
+-	"github.com/AlexxIT/go2rtc/pkg/shell"
++	"github.com/AlexxIT/go2rtc/pkg/rtsp"
++	"github.com/rs/zerolog"
+ )
+ 
+-func main() {
+-	// version will be set later from -buildvcs info, this used only as fallback
+-	app.Version = "1.10.0"
++const buildVersion = "1.10.0-rvl.1"
+ 
+-	type module struct {
+-		name string
+-		init func()
+-	}
++var token = regexp.MustCompile("^[A-Za-z0-9_-]{20,128}$")
++var user = regexp.MustCompile("^[A-Za-z0-9_-]{1,32}$")
++var alias = regexp.MustCompile("^rvl_camera_([1-9]|1[0-8])$")
++
++type config struct {
++	API struct {
++		Listen     string   `json:"listen"`
++		Username   string   `json:"username"`
++		Password   string   `json:"password"`
++		LocalAuth  bool     `json:"local_auth"`
++		AllowPaths []string `json:"allow_paths"`
++	} `json:"api"`
++	Streams map[string]string `json:"streams"`
++}
+ 
+-	modules := []module{
+-		{"", app.Init},    // init config and logs
+-		{"api", api.Init}, // init API before all others
+-		{"ws", ws.Init},   // init WS API endpoint
+-		{"", streams.Init},
+-		// Main sources and servers
+-		{"http", http.Init},     // rtsp source, HTTP server
+-		{"rtsp", rtsp.Init},     // rtsp source, RTSP server
+-		{"webrtc", webrtc.Init}, // webrtc source, WebRTC server
+-		// Main API
+-		{"mp4", mp4.Init},     // MP4 API
+-		{"hls", hls.Init},     // HLS API
+-		{"mjpeg", mjpeg.Init}, // MJPEG API
+-		// Other sources and servers
+-		{"hass", hass.Init},             // hass source, Hass API server
+-		{"homekit", homekit.Init},       // homekit source, HomeKit server
+-		{"onvif", onvif.Init},           // onvif source, ONVIF API server
+-		{"rtmp", rtmp.Init},             // rtmp source, RTMP server
+-		{"webtorrent", webtorrent.Init}, // webtorrent source, WebTorrent module
+-		{"wyoming", wyoming.Init},
+-		// Exec and script sources
+-		{"echo", echo.Init},
+-		{"exec", exec.Init},
+-		{"expr", expr.Init},
+-		{"ffmpeg", ffmpeg.Init},
+-		// Hardware sources
+-		{"alsa", alsa.Init},
+-		{"v4l2", v4l2.Init},
+-		// Other sources
+-		{"bubble", bubble.Init},
+-		{"doorbird", doorbird.Init},
+-		{"dvrip", dvrip.Init},
+-		{"eseecloud", eseecloud.Init},
+-		{"flussonic", flussonic.Init},
+-		{"gopro", gopro.Init},
+-		{"isapi", isapi.Init},
+-		{"ivideon", ivideon.Init},
+-		{"kasa", kasa.Init},
+-		{"mpegts", mpeg.Init},
+-		{"multitrans", multitrans.Init},
+-		{"nest", nest.Init},
+-		{"ring", ring.Init},
+-		{"roborock", roborock.Init},
+-		{"tapo", tapo.Init},
+-		{"tuya", tuya.Init},
+-		{"wyze", wyze.Init},
+-		{"xiaomi", xiaomi.Init},
+-		{"yandex", yandex.Init},
+-		// Helper modules
+-		{"debug", debug.Init},
+-		{"ngrok", ngrok.Init},
+-		{"pinggy", pinggy.Init},
+-		{"srtp", srtp.Init},
++func readConfig(r io.Reader) (config, error) {
++	var c config
++	p, err := io.ReadAll(io.LimitReader(r, 65537))
++	if err != nil || len(p) > 65536 || json.Unmarshal(p, &c) != nil {
++		return c, errors.New("invalid managed relay config")
++	}
++	host, port, err := net.SplitHostPort(c.API.Listen)
++	n, portErr := strconv.Atoi(port)
++	if err != nil || portErr != nil || host != "127.0.0.1" || n < 1024 || n > 65535 || port != strconv.Itoa(n) ||
++		!c.API.LocalAuth || !user.MatchString(c.API.Username) || !token.MatchString(c.API.Password) {
++		return c, errors.New("managed relay requires authenticated IPv4 loopback")
++	}
++	// Never register paths from configuration; it can only narrow the fixed contract.
++	if len(c.API.AllowPaths) != 2 ||
++		!((c.API.AllowPaths[0] == "/api" && c.API.AllowPaths[1] == "/api/stream.mp4") ||
++			(c.API.AllowPaths[1] == "/api" && c.API.AllowPaths[0] == "/api/stream.mp4")) {
++		return c, errors.New("invalid managed relay routes")
+ 	}
++	if len(c.Streams) > 18 {
++		return c, errors.New("too many managed cameras")
++	}
++	for name, value := range c.Streams {
++		if !alias.MatchString(name) || !rtsp.ManagedSourceAllowed(value) {
++			return c, errors.New("invalid managed camera source")
++		}
++	}
++	return c, nil
++}
+ 
+-	for _, m := range modules {
+-		if app.Modules == nil || m.name == "" || slices.Contains(app.Modules, m.name) {
+-			m.init()
++func managedHTTP(c config) http.Handler {
++	want := sha256.Sum256([]byte("Basic " + base64.StdEncoding.EncodeToString([]byte(c.API.Username+":"+c.API.Password))))
++	media := mp4.ManagedHandler()
++	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
++		w.Header().Set("Cache-Control", "no-store")
++		w.Header().Set("X-Content-Type-Options", "nosniff")
++		got := sha256.Sum256([]byte(r.Header.Get("Authorization")))
++		if subtle.ConstantTimeCompare(got[:], want[:]) != 1 {
++			w.Header().Set("WWW-Authenticate", `Basic realm="Radio Valley managed relay"`)
++			http.Error(w, "Unauthorized", http.StatusUnauthorized)
++			return
++		}
++		if r.Method != "GET" {
++			http.Error(w, "Method not allowed", http.StatusMethodNotAllowed)
++			return
++		}
++		switch r.URL.EscapedPath() {
++		case "/api":
++			if r.URL.RawQuery != "" {
++				http.NotFound(w, r)
++				return
++			}
++			w.Header().Set("Content-Type", "application/json")
++			_ = json.NewEncoder(w).Encode(map[string]string{"version": buildVersion})
++		case "/api/stream.mp4":
++			q, err := urlQuery(r)
++			if err != nil || !alias.MatchString(q) || c.Streams[q] == "" {
++				http.NotFound(w, r)
++				return
++			}
++			media(w, r, q)
++		default:
++			http.NotFound(w, r)
+ 		}
++	})
++}
++
++func urlQuery(r *http.Request) (string, error) {
++	q := r.URL.Query()
++	// Match a canonical selector only. Never pass a URL or caller-supplied
++	// upstream options to the managed media handler.
++	if len(q) != 1 || len(q["src"]) != 1 || r.URL.RawQuery != "src="+q["src"][0] {
++		return "", errors.New("invalid alias query")
+ 	}
++	return q["src"][0], nil
++}
+ 
+-	shell.RunUntilSignal()
++func run(args []string) error {
++	if len(args) == 1 && (args[0] == "--version" || args[0] == "-v") {
++		fmt.Println("go2rtc version " + buildVersion)
++		return nil
++	}
++	if len(args) != 2 || (args[0] != "--config" && args[0] != "-config" && args[0] != "-c") {
++		return errors.New("use --config FILE")
++	}
++	f, err := os.Open(args[1])
++	if err != nil {
++		return errors.New("managed relay config could not be opened")
++	}
++	c, err := readConfig(f)
++	f.Close()
++	if err != nil {
++		return err
++	}
++	// Never log camera URLs, requests or credentials from lower-level packages.
++	app.Logger = zerolog.Nop()
++	source.InitManaged()
++	streams.InitManaged(c.Streams)
++	listener, err := net.Listen("tcp4", c.API.Listen)
++	if err != nil {
++		return errors.New("managed relay port unavailable")
++	}
++	server := &http.Server{Handler: managedHTTP(c), ReadHeaderTimeout: 3 * time.Second,
++		IdleTimeout: 15 * time.Second, WriteTimeout: 5 * time.Minute, MaxHeaderBytes: 8192}
++	if err := server.Serve(listener); err != nil {
++		return errors.New("managed relay stopped")
++	}
++	return nil
++}
++func main() {
++	if err := run(os.Args[1:]); err != nil {
++		fmt.Fprintln(os.Stderr, err)
++		os.Exit(2)
++	}
+ }
+diff --git a/pkg/rtsp/client.go b/pkg/rtsp/client.go
+index 92adaaa..1cbdc19 100644
+--- a/pkg/rtsp/client.go
++++ b/pkg/rtsp/client.go
+@@ -18,10 +18,6 @@ import (
+ 	"github.com/AlexxIT/go2rtc/pkg/tcp"
+ )
+ 
+-// maxRedirects is the number of 301/302 redirects followed in a row,
+-// the same limit as net/http uses
+-const maxRedirects = 10
+-
+ func NewClient(uri string) *Conn {
+ 	return &Conn{
+ 		Connection: core.Connection{
+@@ -37,6 +33,10 @@ func (c *Conn) Dial() (err error) {
+ 		return
+ 	}
+ 
++	if c.managed && (!ManagedSourceAllowed(c.uri) || c.Transport != "tcp") {
++		return errors.New("rtsp: invalid managed dial destination")
++	}
++
+ 	var conn net.Conn
+ 
+ 	switch c.Transport {
+@@ -93,47 +93,21 @@ func (c *Conn) Do(req *tcp.Request) (*tcp.Response, error) {
+ 		return nil, err
+ 	}
+ 
++	// No camera response may change the dial target or credentials.
++	if res.StatusCode >= 300 && res.StatusCode < 400 {
++		return nil, errors.New("rtsp: redirects disabled")
++	}
++
+ 	c.Fire(res)
+ 
+ 	switch res.StatusCode {
+ 	case http.StatusOK:
+-		c.redirects = 0
+ 		return res, nil
+ 
+-	case http.StatusMovedPermanently, http.StatusFound:
+-		if c.redirects >= maxRedirects {
+-			c.redirects = 0
+-			return nil, errors.New("rtsp: too many redirects")
+-		}
+-		c.redirects++
+-
+-		rawURL := res.Header.Get("Location")
+-
+-		var u *url.URL
+-		if u, err = url.Parse(rawURL); err != nil {
+-			return nil, err
+-		}
+-
+-		if u.User == nil {
+-			u.User = c.auth.UserInfo() // restore auth if we don't have it in the new URL
+-		}
+-
+-		c.uri = u.String() // so auth will be saved on reconnect
+-
+-		_ = c.conn.Close()
+-
+-		if err = c.Dial(); err != nil {
+-			return nil, err
+-		}
+-
+-		req.URL = c.URL // because path was changed
+-
+-		return c.Do(req)
+-
+ 	case http.StatusUnauthorized:
+ 		switch c.auth.Method {
+ 		case tcp.AuthNone:
+-			if c.auth.ReadNone(res) {
++			if !c.managed && c.auth.ReadNone(res) {
+ 				return c.Do(req)
+ 			}
+ 			return nil, errors.New("user/pass not provided")
+diff --git a/pkg/rtsp/conn.go b/pkg/rtsp/conn.go
+index dac9e84..8fe0989 100644
+--- a/pkg/rtsp/conn.go
++++ b/pkg/rtsp/conn.go
+@@ -1,6 +1,8 @@
+ package rtsp
+ 
+ import (
++	"errors"
++
+ 	"bufio"
+ 	"context"
+ 	"encoding/binary"
+@@ -46,7 +48,7 @@ type Conn struct {
+ 	playOK      atomic.Bool
+ 	playErr     error
+ 	reader      *bufio.Reader
+-	redirects   int
++	managed     bool
+ 	sequence    int
+ 	session     string
+ 	uri         string
+@@ -351,6 +353,10 @@ func (c *Conn) handleRawPacket(channel byte, buf []byte) error {
+ }
+ 
+ func (c *Conn) WriteRequest(req *tcp.Request) error {
++	if c.managed && !c.allowsManagedURL(req.URL) {
++		return errors.New("rtsp: alternate control destination disabled")
++	}
++
+ 	if req.Proto == "" {
+ 		req.Proto = ProtoRTSP
+ 	}
+diff --git a/pkg/rtsp/keyframe_test.go b/pkg/rtsp/keyframe_test.go
+index 0dcb736..e5ec814 100644
+--- a/pkg/rtsp/keyframe_test.go
++++ b/pkg/rtsp/keyframe_test.go
+@@ -216,23 +216,3 @@ func TestRequestKeyframeTimeout(t *testing.T) {
+ 
+ 	require.Eventually(t, func() bool { return conn.keyframeNext.Load() != math.MaxInt64 }, 2*time.Second, 5*time.Millisecond)
+ }
+-
+-// the main session followed a redirect, the helper uses the final location
+-func TestRequestKeyframeAfterRedirect(t *testing.T) {
+-
+-	target := newKeyframeCamera(t)
+-	camera := newKeyframeCamera(t)
+-	camera.redirect = target.uri
+-
+-	conn := NewClient(camera.uri)
+-	conn.Keyframe = KeyframeReSETUP
+-	require.Nil(t, conn.Dial())
+-	require.Nil(t, conn.Describe()) // redirected to target
+-	t.Cleanup(func() { _ = conn.conn.Close() })
+-
+-	conn.RequestKeyframe()
+-
+-	target.waitClosed(t)
+-	require.Equal(t, []string{MethodDescribe, MethodDescribe, MethodSetup, MethodTeardown}, target.sessions())
+-	require.Equal(t, []string{MethodDescribe}, camera.sessions())
+-}
+diff --git a/pkg/rtsp/managed.go b/pkg/rtsp/managed.go
+new file mode 100644
+index 0000000..d58c3d7
+--- /dev/null
++++ b/pkg/rtsp/managed.go
+@@ -0,0 +1,57 @@
++package rtsp
++
++import (
++	"net/netip"
++	"net/url"
++	"strings"
++)
++
++// ManagedSourceAllowed uses numeric IPv4 only: no DNS, proxy transport,
++// alternate protocol or unrelated TCP port can be selected by configuration.
++func ManagedSourceAllowed(raw string) bool {
++	if len(raw) > 2048 || strings.ContainsAny(raw, "#\\\r\n\t ") || strings.Contains(raw, "{input}") {
++		return false
++	}
++	u, err := url.Parse(raw)
++	if err != nil || managedEndpoint(u) == "" {
++		return false
++	}
++	if u.User != nil {
++		pass, _ := u.User.Password()
++		if strings.ContainsAny(u.User.Username(), "\r\n\t\x00\"\\") || strings.ContainsAny(pass, "\r\n\t\x00") {
++			return false
++		}
++	}
++	return true
++}
++func managedEndpoint(u *url.URL) string {
++	if u == nil || u.Scheme != "rtsp" || u.Opaque != "" || u.Fragment != "" {
++		return ""
++	}
++	ip, err := netip.ParseAddr(u.Hostname())
++	if err != nil || !ip.Is4() || !ip.IsPrivate() {
++		return ""
++	}
++	p := u.Port()
++	if p == "" {
++		if u.Host != ip.String() {
++			return ""
++		}
++		p = "554"
++	} else if u.Host != ip.String()+":"+p {
++		return ""
++	}
++	if p != "554" && p != "8554" {
++		return ""
++	}
++	return ip.String() + ":" + p
++}
++func NewManagedClient(uri string) *Conn {
++	c := NewClient(uri)
++	c.managed = true
++	return c
++}
++func (c *Conn) allowsManagedURL(target *url.URL) bool {
++	initial, err := url.Parse(c.uri)
++	return err == nil && target != nil && target.User == nil && managedEndpoint(initial) != "" && managedEndpoint(initial) == managedEndpoint(target)
++}
+diff --git a/pkg/rtsp/managed_test.go b/pkg/rtsp/managed_test.go
+new file mode 100644
+index 0000000..1deed06
+--- /dev/null
++++ b/pkg/rtsp/managed_test.go
+@@ -0,0 +1,38 @@
++package rtsp
++
++import (
++	"net/url"
++	"testing"
++)
++
++func TestManagedLiteralSourceContract(t *testing.T) {
++	for _, source := range []string{"rtsp://192.168.10.20/channel", "rtsp://10.10.0.2:8554/track?stream=2", "rtsp://172.16.1.5:554/live"} {
++		if !ManagedSourceAllowed(source) {
++			t.Fatal("valid source not accepted")
++		}
++	}
++	for _, source := range []string{"rtsp://camera.local/live", "rtsp://127.0.0.1:554/live", "rtsp://8.8.8.8:554/live",
++		"rtsp://10.10.0.2:9000/live", "rtsps://10.10.0.2:554/live", "rtsp://10.10.0.2/#option", "rtsp://192.168.10.20:/channel", "rtsp://bad%0Auser:pass@192.168.10.20/channel", "rtsp://[::1]:554/live"} {
++		if ManagedSourceAllowed(source) {
++			t.Fatal("unexpected source accepted")
++		}
++	}
++}
++
++func TestManagedControlPathStaysOnCamera(t *testing.T) {
++	source := NewManagedClient("rtsp://192.168.10.20/example")
++	for _, fixture := range []struct {
++		value   string
++		allowed bool
++	}{
++		{"rtsp://192.168.10.20:554/track/1", true},
++		{"rtsp://192.168.10.20/example2", true},
++		{"rtsp://192.168.10.20:8554/track/1", false},
++		{"rtsp://192.168.10.21/track/1", false},
++	} {
++		target, _ := url.Parse(fixture.value)
++		if got := source.allowsManagedURL(target); got != fixture.allowed {
++			t.Fatal("control origin did not match policy")
++		}
++	}
++}
+diff --git a/pkg/rtsp/redirect_test.go b/pkg/rtsp/redirect_test.go
+deleted file mode 100644
+index 3df5acf..0000000
+--- a/pkg/rtsp/redirect_test.go
++++ /dev/null
+@@ -1,97 +0,0 @@
+-package rtsp
+-
+-import (
+-	"bufio"
+-	"net"
+-	"strconv"
+-	"sync/atomic"
+-	"testing"
+-	"time"
+-
+-	"github.com/AlexxIT/go2rtc/pkg/tcp"
+-	"github.com/stretchr/testify/require"
+-)
+-
+-const redirectSDP = "v=0\r\n" +
+-	"o=- 1 1 IN IP4 0.0.0.0\r\n" +
+-	"s=-\r\n" +
+-	"t=0 0\r\n" +
+-	"m=video 0 RTP/AVP 96\r\n" +
+-	"a=rtpmap:96 H264/90000\r\n"
+-
+-// redirectServer answers every request with the response from reply and
+-// counts accepted connections.
+-func redirectServer(t *testing.T, reply func(addr, cseq string) string) (addr string, conns *atomic.Int32) {
+-	t.Helper()
+-
+-	ln, err := net.Listen("tcp", "localhost:0")
+-	require.NoError(t, err)
+-	t.Cleanup(func() { _ = ln.Close() })
+-
+-	addr = ln.Addr().String()
+-	conns = new(atomic.Int32)
+-
+-	go func() {
+-		for {
+-			conn, err := ln.Accept()
+-			if err != nil {
+-				return
+-			}
+-			conns.Add(1)
+-			go func() {
+-				defer conn.Close()
+-				r := bufio.NewReader(conn)
+-				for {
+-					req, err := tcp.ReadRequest(r)
+-					if err != nil {
+-						return
+-					}
+-					res := reply(addr, req.Header.Get("CSeq"))
+-					if _, err = conn.Write([]byte(res)); err != nil {
+-						return
+-					}
+-				}
+-			}()
+-		}
+-	}()
+-
+-	return
+-}
+-
+-func TestRedirectLoop(t *testing.T) {
+-	addr, conns := redirectServer(t, func(addr, cseq string) string {
+-		return "RTSP/1.0 302 Found\r\nCSeq: " + cseq + "\r\nLocation: rtsp://" + addr + "/stream\r\n\r\n"
+-	})
+-
+-	client := NewClient("rtsp://" + addr + "/stream")
+-	require.NoError(t, client.Dial())
+-
+-	ch := make(chan error, 1)
+-	go func() { ch <- client.Describe() }()
+-
+-	select {
+-	case err := <-ch:
+-		require.ErrorContains(t, err, "too many redirects")
+-	case <-time.After(5 * time.Second):
+-		t.Fatal("redirect loop is not limited")
+-	}
+-
+-	// the first connection plus maxRedirects followed redirects
+-	require.Equal(t, int32(maxRedirects+1), conns.Load())
+-}
+-
+-func TestRedirectOnce(t *testing.T) {
+-	target, _ := redirectServer(t, func(_, cseq string) string {
+-		return "RTSP/1.0 200 OK\r\nCSeq: " + cseq + "\r\nContent-Type: application/sdp\r\nContent-Length: " +
+-			strconv.Itoa(len(redirectSDP)) + "\r\n\r\n" + redirectSDP
+-	})
+-	source, _ := redirectServer(t, func(_, cseq string) string {
+-		return "RTSP/1.0 302 Found\r\nCSeq: " + cseq + "\r\nLocation: rtsp://" + target + "/other\r\n\r\n"
+-	})
+-
+-	client := NewClient("rtsp://" + source + "/stream")
+-	require.NoError(t, client.Dial())
+-	require.NoError(t, client.Describe())
+-	require.Len(t, client.Medias, 1)
+-	require.Equal(t, target, client.URL.Host)
+-}

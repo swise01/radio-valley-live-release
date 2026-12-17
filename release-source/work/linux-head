@@ -1,0 +1,21 @@
+#!/usr/bin/env bash
+set -euo pipefail
+umask 077
+[[ $(uname -s) == Linux && $(uname -m) == x86_64 && $EUID != 0 ]] || { echo "Use a regular user on native Linux x86-64."; exit 2; }
+dest=${1:-"$HOME/.local/opt/radio-valley-live-1.1.0"}
+[[ "$dest" = /* && ! -e "$dest" && ! -L "$dest" ]] || { echo "Choose a new absolute installation directory."; exit 2; }
+mkdir -p -- "$(dirname -- "$dest")"
+work=$(mktemp -d "$(dirname -- "$dest")/.rvl.XXXXXXXX")
+trap 'rm -rf -- "$work"' EXIT
+line=$(awk '/^__RVL_FILES__$/ {print NR+1;exit}' "$0")
+tail -n +"$line" "$0" > "$work/bundle.tgz"
+cd "$work"
+printf '%s  bundle.tgz\n' 'BUNDLE_SHA' | sha256sum -c -
+mkdir app
+tar -xzf bundle.tgz --no-same-owner -C app
+(cd app && sha256sum -c --quiet SHA256SUMS.txt && ./start --loopback --check)
+mv -Tn -- app "$dest"
+[[ ! -d app ]] || exit 1
+printf 'Installed. Run "%s/start" to choose local or trusted home TV viewing.\n' "$dest"
+exit 0
+__RVL_FILES__

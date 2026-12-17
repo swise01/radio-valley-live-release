@@ -1,0 +1,6 @@
+{
+  "schema": 1,
+  "cards": [
+    {"key":"plug-power","scene":"power","title":"Smart plug power","entity":"sensor.rvl_example_plug_power","mode":"number","width":"normal","enabled":false,"powerCircuit":true}
+  ]
+}

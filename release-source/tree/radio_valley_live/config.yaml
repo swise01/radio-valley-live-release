@@ -1,0 +1,31 @@
+name: Radio Valley Live
+version: "1.1.0"
+slug: radio_valley_live
+description: Customizable TV wallboard and card editor
+arch:
+  - amd64
+  - aarch64
+startup: application
+boot: auto
+init: false
+homeassistant_api: true
+ingress: true
+ingress_port: 8099
+panel_title: Radio Valley Live
+panel_icon: mdi:television
+panel_admin: true
+ports:
+  8780/tcp: 8780
+ports_description:
+  8780/tcp: Read-only HTTP TV for the trusted LAN only. Match tv_port or disable.
+map:
+  - type: app_config
+    read_only: true
+    path: /config
+options:
+  lan_tv: true
+  tv_port: 8780
+schema:
+  lan_tv: bool
+  tv_port: "int(1024,65535)"
+  tv_subnet: "str?"
