@@ -1,6 +1,6 @@
 # Radio Valley Live Connected Starter
 
-AGPLv3 private review candidate. The connected viewer starts with a labeled fictional broadcast. Neither Home Assistant nor Docker is needed for first launch.
+This guide describes an earlier developer preview and does not apply to the current installers. For a regular setup, see the [current install guide](../INSTALL.md).
 
 ## Start and stop
 

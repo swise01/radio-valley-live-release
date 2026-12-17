@@ -1,4 +1,6 @@
-# Try the HAOS app without installing it
+# Developer preview: try HAOS ingress without installing it
+
+For the public release, start with the [install guide](INSTALL.md). The preview below is for development only.
 
 On Mac, open **Preview HAOS Ingress.command** or run it with Bash. Open
 **http://127.0.0.1:8791/** in a browser. This launches the shared app behind
