@@ -39,9 +39,9 @@ For all the geeks out there like me who want the assembly kit and want to make i
 
 The [DIY Examples ZIP](https://github.com/swise01/radio-valley-live-release/releases/download/v1.1.0/Radio-Valley-Live-DIY-Examples.zip) includes the optional [Val v5.2 caption bank and synthetic connector](starter-kit/examples/val-standby/) and [how the Python backend uses the NWS API](starter-kit/examples/nws/). The basic kit still works offline on its own.
 
-## Windows installer scan note
+## Windows download verification
 
-An earlier private build was flagged and stayed quarantined. Microsoft reported **No malware detected** on the separately submitted R7 prototype in its cloud and client scans, with formal determination still pending when checked (submission ID: `2c172e1b-8502-4147-99a0-ca6ae2b794b2`). That does **not** apply to the rebuilt Offline Setup. See the [release notes](https://github.com/swise01/radio-valley-live-release/releases/tag/v1.1.0) for exact-file checks. Keep Windows protections on. If your file is blocked or flagged, don't override the warning.
+The current Offline Setup EXE was checked with Microsoft Defender and ClamAV; neither reported a detection. See the [release notes](https://github.com/swise01/radio-valley-live-release/releases/tag/v1.1.0#windows-download-verification) for what was tested and the earlier Microsoft submission. Keep Windows protections on and report any warning rather than overriding it.
 
 ## Bugs and feedback
 
