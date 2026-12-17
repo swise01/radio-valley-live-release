@@ -1,101 +1,16 @@
 <!doctype html>
-<html lang="en"><head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="referrer" content="strict-origin-when-cross-origin">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file: https://www.youtube.com https://s.ytimg.com; style-src 'self' file:; connect-src 'none'; img-src 'self' file:; media-src 'none'; frame-src 'self' file: https://www.youtube-nocookie.com; base-uri 'none'; form-action 'none'">
-<title>Radio Valley Live · Interactive demo</title>
-<link rel="stylesheet" href="style.css">
-<link rel="stylesheet" href="family-month.css">
-<link rel="stylesheet" href="demo-alerts.css">
-<link rel="stylesheet" href="possible.css?v=mobile-2">
-<link rel="stylesheet" href="identity.css">
-<script defer src="example-cards.js"></script><script defer src="fixtures.js"></script><script defer src="family-month.js"></script><script defer src="val-visit.js"></script><script defer src="demo-alerts.js"></script><script defer src="possible.js"></script><script defer src="identity.js"></script><script defer src="viewer.js"></script><script defer src="expanded-flow.js"></script>
-  <meta name="description" content="A customizable wall calendar and dashboard. Works on its own, with optional Home Assistant integration.">
-</head><body data-mode="demo">
-<header class="masthead">
-  <div class="brand"><span class="mark" aria-hidden="true">◈</span><div><h1 id="station">Radio Valley Live</h1><p class="station-description">A customizable wall calendar and dashboard. Works on its own, with optional Home Assistant integration.</p></div></div>
-  <div id="possible-rail"></div>
-  <div class="time"><time id="clock" aria-label="Local time"></time><small id="date"></small></div>
-
-</header>
-<aside id="demo-alert-strip" aria-label="Sample weather bulletin" aria-live="polite" hidden>
-  <span id="demo-strip-tier"></span><strong id="demo-strip-title"></strong><span id="demo-strip-text"></span>
-</aside>
-<main class="broadcast">
-  <iframe id="expanded-review-frame" title="Fictional original home-build scene" src="home-build/index.html?capture=1&amp;v=mobile-2" hidden></iframe>
-  <div class="landscape" aria-hidden="true"><i></i><i></i><i></i></div>
-  <img id="artwork" alt="" hidden>
-  <aside id="notice" class="notice" hidden><strong id="notice-title"></strong><span id="notice-text"></span></aside>
-  <section class="scene" aria-labelledby="scene-title">
-    <div id="standby" class="standby" hidden aria-label="Please stand by">
-      <div class="crt"><span class="screen-copy">Please stand by</span><div class="bars" aria-hidden="true"></div></div>
-    </div>
-    <header class="scene-heading"><p id="eyebrow"></p><h2 id="scene-title"></h2><p id="scene-summary"></p><p id="val-caption" class="val-caption" hidden></p></header>
-    <p id="daylight" class="daylight" aria-label="Today’s sunrise and sunset" hidden></p>
-    <section id="possible-content" aria-label="Fictional expanded readouts" hidden></section>
-    <div id="cards" class="cards"></div>
-    <section id="custom-reading" aria-label="Additional readings" hidden>
-      <div id="custom-grid" class="cards custom-grid"></div>
-      <div id="card-navigation" hidden>
-        <button id="card-previous" type="button">Previous cards</button>
-        <span id="card-page" aria-live="polite"></span>
-        <button id="card-next" type="button">More cards</button>
-      </div>
-    </section>
-    <div id="calendar" class="calendar" hidden></div>
-    <div id="official-alerts" hidden></div>
-    <div id="media" hidden></div>
-  </section>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; frame-src 'self' https://www.youtube-nocookie.com; img-src data:; base-uri 'none'; form-action 'none'; connect-src 'none'">
+<link rel="icon" href="data:,"><link rel="stylesheet" href="demo-shell.css"><script defer src="demo-shell.js"></script><script defer src="alert-demo.js"></script>
+<title>Radio Valley Live · Interactive Demo</title></head>
+<body><header class="demo-bar">
+<div class="demo-mode"><span class="demo-control-label">Demo mode</span><div class="demo-mode-buttons" role="group" aria-label="Demo mode">
+<button type="button" data-profile="standalone" aria-pressed="true">Standalone</button>
+<button type="button" data-profile="connected" aria-pressed="false">With Home Assistant</button>
+<button type="button" data-profile="wise" aria-pressed="false">What’s Possible · Wise HQ</button>
+</div></div><p id="demo-description" aria-live="polite">Without Home Assistant · Fictional demo readings.</p><div class="alert-choice" role="group" aria-label="Simulated weather"><span>Simulated weather</span><button type="button" data-alert="normal" aria-pressed="true">Normal</button><button type="button" data-alert="advisory" aria-pressed="false">Advisory</button><button type="button" data-alert="watch" aria-pressed="false">Watch</button><button type="button" data-alert="warning" aria-pressed="false">Warning</button></div><span id="alert-demo-state" role="status" aria-live="polite">Rehearsal off</span><div id="preview-video-tools" hidden><button id="awn-load" type="button">Play Alabama Weather Network</button><a href="https://www.youtube.com/@AlabamaWxNet/live" target="_blank" rel="noopener noreferrer">Open AWN live</a></div></header>
+<main><iframe id="wallboard" title="Radio Valley Live demo viewer" src="shipping/index.html?profile=standalone" sandbox="allow-scripts allow-same-origin" referrerpolicy="no-referrer" allow="fullscreen"></iframe>
 </main>
-<footer>
-  <div class="demo-bottom-controls" aria-label="Demo settings">
-    <div class="demo-mode"><span class="demo-control-label">Demo mode</span><div class="demo-mode-buttons" role="group" aria-label="Demo mode"><button type="button" id="demo-starter" aria-pressed="true">Starter</button><button type="button" id="demo-possible" aria-pressed="false">What’s Possible</button></div><select id="demo-mode" aria-label="Demo mode" hidden><option value="starter">Starter</option><option value="possible">What’s Possible</option></select><small id="demo-mode-note"></small></div>
-    <div class="demo-audio-option"><span class="demo-control-label">Warning video audio</span><button id="demo-audio" type="button" aria-pressed="false">Audio off · muted</button><small id="demo-audio-note">Optional · warning feed only</small></div>
-    <label class="demo-motion-option"><input type="checkbox" id="demo-motion"> Gentle display motion (optional)</label>
-  </div>
-  <p class="demo-links">For the best experience, try this demo on the screen you plan to use for your wallboard. On phones and smaller screens, the wallboard fits into less space, so cards and text may look crowded. <span aria-hidden="true">·</span> <a href="gallery.html">Screenshot gallery</a> · <a href="https://github.com/swise01/radio-valley-live-release/releases/tag/v1.0">Get Radio Valley Live</a></p>
-  <div class="transport">
-    <button id="previous" type="button" aria-label="Previous scene">←</button>
-    <button id="pause" type="button" aria-label="Hold rotation" aria-pressed="false">Hold</button>
-    <button id="next" type="button" aria-label="Next scene">→</button>
-    <label>Scene <select id="scene" aria-label="Scene"></select></label>
-  </div>
-  <div class="options"><span id="connection" class="fixture-label" role="status">Connecting</span>
-    <label><input id="guest" type="checkbox" checked> Guest view</label>
-    <label class="demo-alert-choice"><strong>Alert Example</strong> <select id="scenario" aria-label="Alert Example"><option value="normal">Normal</option>
-      <optgroup label="Header alerts">
-        <option value="advisory">Dense Fog Advisory</option><option value="heat">Heat Advisory</option>
-        <option value="watch">Severe Thunderstorm Watch</option><option value="tornado_watch">Tornado Watch</option><option value="flood_watch">Flood Watch</option>
-      </optgroup>
-      <optgroup label="Full-screen alerts">
-        <option value="warning">Severe Thunderstorm Warning</option><option value="tornado">Tornado Warning</option>
-        <option value="flash_flood">Flash Flood Warning</option><option value="other_warning">Winter Storm Warning</option>
-        <option value="public_safety">Public Safety Alert</option><option value="nws_test">National Weather Service Test</option>
-      </optgroup>
-      <optgroup label="Service status"><option value="offline">Test outage</option><option value="restored">Test restored</option></optgroup>
-    </select></label></div>
-</footer>
-<section id="demo-alert-screen" role="dialog" aria-modal="true" aria-labelledby="demo-screen-title" aria-describedby="demo-screen-copy" hidden>
-  <div class="review-storm-head"><div class="review-storm-brand">◈ RADIO VALLEY LIVE</div><div><span>TEST ONLY — NO ACTIVE WARNING</span><strong id="reviewStarterWarningTitle"></strong><small>No action required</small></div><div class="review-storm-clock">FICTIONAL DEMO</div></div><div class="review-storm-strip" id="reviewStarterWarningStrip"></div>
-  <div class="demo-desk">
-    <div class="demo-desk-copy">
-      <span class="demo-test-label">Demo · Test only · No action required</span>
-      <p id="demo-screen-tier"></p>
-      <h2 id="demo-screen-title"></h2>
-      <p id="demo-screen-copy"></p>
-      <button type="button" id="demo-exit">End demo alert</button>
-    </div>
-    <div id="demo-feed" hidden>
-      <h3>Alabama Weather Network · Live feed</h3>
-      <p>The on-screen warning is fictional. The independent video is live and may cover unrelated weather.</p>
-      <div id="demo-player"></div>
-      <div class="demo-player-controls">
-        <button type="button" id="demo-mute" aria-pressed="false" disabled>Unmute weather feed</button>
-        <a href="https://www.youtube.com/watch?v=ejbYGCblQWY" target="_blank" rel="noopener noreferrer">Open on YouTube</a>
-      </div>
-      <p>Warning video can start automatically, muted, when your TV browser allows autoplay for this site. In Safari on Mac, open Website Settings and set Auto-Play to Allow All Auto-Play for this site. If autoplay is blocked, press Play in the video. Use the sound button to unmute.</p>
-      <p id="demo-player-status" role="status"></p>
-    </div>
-  </div>
-</section>
 </body></html>

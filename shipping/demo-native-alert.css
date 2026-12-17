@@ -1,0 +1,4 @@
+#installed-warning-video.demo-awn:not([hidden]){display:grid;gap:.4rem}
+#installed-warning-video.demo-awn #installed-warning-player iframe{width:100%;height:auto;aspect-ratio:16/9}
+html[data-demo-alert=advisory] #val-caption,html[data-demo-alert=watch] #val-caption,html[data-demo-alert=warning] #val-caption{visibility:hidden!important}
+#preview-tools{display:none!important}

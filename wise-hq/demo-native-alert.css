@@ -1,0 +1,11 @@
+html[data-demo-alert=warning] .nws-alert-scene.active h2{display:block}
+html[data-demo-alert=warning] #nwsSceneEndTest{display:none}
+html[data-demo-alert=warning] .nws-video-dock.show{display:block}
+html[data-demo-alert=warning] .demo-wise-toolbar{display:none}
+body.tv-mode .footer{display:flex!important;min-height:42px;padding-block:4px;gap:10px}
+body.tv-mode .footer .ctrl{height:34px;min-width:36px}
+body.tv-mode .footer .demo-wise-toolbar{margin-left:auto;padding:.2rem .4rem}
+body.tv-mode .scene:not(.nws-alert-scene)>.scene-inner{width:100%;max-width:94vw}
+body.tv-mode .stage{width:100%}
+.scene.power .power-grid>.panel:nth-child(2){container-type:inline-size;min-width:0}
+.scene.power #powerCost{font-size:clamp(27px,16cqi,70px);letter-spacing:-.035em;white-space:nowrap;font-variant-numeric:tabular-nums}
