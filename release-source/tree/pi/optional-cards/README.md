@@ -6,7 +6,7 @@ These are community examples for showing **read-only Home Assistant readings** o
 
 1. Connect your own Home Assistant and enable the example's existing scene in Radio Valley Admin. Choose readings that are okay to show on your protected Wallboard. No card is offered on Guest TV or the public demo.
 2. Copy the file you want, drop the final `.example` from its name, and edit the copy. Replace each fictional `sensor.rvl_example_…` or `binary_sensor.rvl_example_…` with your mapped entity ID. Set `"enabled": true` only for cards you want. Don't edit the shipped example in place.
-3. In **Admin → Cards → Local card add-ons**, find your private app-data `custom-cards` folder. Move the edited lowercase `.json` copy there, keep it owner-only, and restart the wallboard. See [Local card add-ons](../docs/LOCAL_CARD_ADDONS.md) for limits, permissions, troubleshooting, and backup. A card without a fresh reading stays hidden.
+3. In **Admin → Cards → Local card add-ons**, find your private app-data `custom-cards` folder. Move the edited lowercase `.json` copy there, keep it owner-only, and restart the wallboard. See [Local card add-ons](https://github.com/swise01/radio-valley-live-release/blob/main/docs/LOCAL_CARD_ADDONS.md) for limits, permissions, troubleshooting, and backup. A card without a fresh reading stays hidden.
 
 | Example | Existing page | What it can show |
 | --- | --- | --- |
@@ -26,5 +26,3 @@ Do not submit real entity IDs, addresses, schedules, credentials, device identif
 ## Edit a card in Admin instead
 
 **Admin → Cards → Cards by scene** already has **Add card**. Pick a scene, enter a title and entity ID (or use **Find HA entities**), then choose Number or Status and Normal or Wide. You can preview a sample or a live reading, enable/disable a card, hide it without a fresh reading, move it up/down within the scene, or remove it. Keep **Show on Guest / LAN TV** unchecked for private readings. A numeric Power card can also use the circuit icon for W or kW.
-
-A possible future **Add from template** button would use these reviewed local recipes to start a draft in this same editor: choose a recipe and its source entity or entities, preview the mapped readings, then explicitly save the private draft. It would not import arbitrary code, fetch files, replace existing cards, or change settings without Save. This folder does not implement that button.

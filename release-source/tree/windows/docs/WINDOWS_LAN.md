@@ -4,7 +4,7 @@
 
 Discovery may miss readings. Choose Find devices, select your device and review each field. For Weather and Power, turn on Show readings from other devices only if you know another device supplies a missing reading. Check the device and entity before choosing. Use actual outdoor observations, whole-panel power and current, and totals since local midnight for rain and energy. Never substitute a circuit, a rate or a lifetime total. You can enter a known Home Assistant entity ID below the suggestions. Leave unknown fields blank. Changing the selected device keeps saved and manual entries. Review them before saving.
 
-Run Setup on Windows x64 with .NET Framework 4.8 and Internet access. Setup fetches the latest stable Windows x64 ZIP from the official GitHub release and verifies its SHA-256. Upgrades keep settings. Same-version reinstall requires uninstalling the program first. Keep data during uninstall to reuse it.
+Run the bundled Offline Setup on Windows x64 with .NET Framework 4.8. Setup verifies and installs its included application files without downloading the app. Optional integrations and update checks may still need a connection. Upgrades keep settings. To reinstall the same version, uninstall the program first and choose to keep your data.
 
 1. Choose Install to start the progress window. It follows the file checks and hands off to the tray when Start now is selected. For this PC only, leave both sharing options clear. To watch on a TV, select **Set up read-only TV sharing**. Leave LAN Admin off. Your TV needs neither a password nor a certificate.
 2. Select **Start Radio Valley Live now** or open it from Start later. Installation registers the program. The tray reports whether it is running. On first use, choose a strong password for the **admin** account. Use your existing password after a reinstall.
@@ -20,11 +20,11 @@ Leave Admin local for TV viewing. To share Admin, select the separate LAN Admin 
 
 Open the exact https link from **Open Admin**. A browser may warn because the certificate was issued locally. Compare its SHA-256 fingerprint with **Admin certificate fingerprint** in the tray on the host before signing in. If the fingerprint differs, the browser forbids a connection or you cannot verify the identity, stop and use local Admin. A warning may recur. Never send passwords or Home Assistant tokens through plain HTTP. **Stop Admin sharing** returns Admin to this PC. Existing manually configured trusted HTTPS setups are preserved. Reconfirm Admin sharing after a changed address or certificate expiry. Check both tray statuses after changes. A Windows account unable to inspect firewall policy may need fresh permission. No rule is created silently on startup.
 
-The TV page uses a separate read-only address and no credentials. Direct Tempest setup uses local Admin. Home Assistant OS keeps Admin in authenticated Ingress. No temporary test repository is required.
+The TV page uses a separate read-only address and no credentials. Direct Tempest setup uses local Admin.
 
 ## Windows verification and retry
 
-Leave LAN Admin off for TV sharing. The TV viewer uses HTTP on the selected Private network. The password-protected Admin link stays on this PC. An optional shared Admin requires its own trusted HTTPS setup. Home Assistant OS uses authenticated Ingress for Admin and a separate read-only HTTP TV port. No temporary testing repository is an installation prerequisite.
+Leave LAN Admin off for TV sharing. The TV viewer uses HTTP on the selected Private network. The password-protected Admin link stays on this PC. An optional shared Admin requires its own trusted HTTPS setup.
 
 Choosing Yes in TV sharing approves a check of this specific rule. If the current Windows account cannot read the rule or the rule is absent, Windows PowerShell may request elevation. Approve only the prompt you just initiated for this action. A helper checks the exact adapter, address, subnet, program, TV port and Private policy. It can add one missing TV rule and rechecks both policy stores. The elevated TV check exits before serving. The ordinary user process rechecks the effective Private rule and selected adapter without creating another rule. Startup never requests automatic elevation. If your account needs permission again, use TV sharing in the tray.
 
@@ -38,4 +38,4 @@ The last 32 verification events are recorded in %LOCALAPPDATA%\Radio Valley Live
 
 ## Direct Tempest
 
-In local Admin, open Direct Tempest and choose Listen for stations. This requests a receive-only test for up to 100 seconds. The app uses the highest priority eligible physical Private home route. If routes tie, choose the Hub network and press Listen again. No eligible route means no listening. Refresh the heard stations and select yours. Cancel listening stops the test. Changing away from Direct Tempest closes reception. Only a previously selected station on a matching network can resume automatically. Forecasts and alerts remain with NWS. No firewall rule is requested for Tempest. Native Windows Hub delivery still needs a device test.
+In local Admin, open Direct Tempest and choose Listen for stations. This requests a receive-only test for up to 100 seconds. The app uses the highest priority eligible physical Private home route. If routes tie, choose the Hub network and press Listen again. No eligible route means no listening. Refresh the heard stations and select yours. Cancel listening stops the test. Changing away from Direct Tempest closes reception. Only a previously selected station on a matching network can resume automatically. Forecasts and alerts remain with NWS. No firewall rule is requested for Tempest. Direct Tempest reception on Windows has not been verified with a physical Hub.
