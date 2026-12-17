@@ -1,0 +1,2451 @@
+{
+  "schema_version": 1,
+  "release": "5.1",
+  "default_enabled": false,
+  "publication_approved": false,
+  "rows": [
+    {
+      "id": "win.v1.cleaning.started.001",
+      "cue": "winston.cleaning.started",
+      "text": "Winston has clocked in. The floor is his department.",
+      "mood": "sharp_deadpan",
+      "mood_tag_basis": "heuristic_suggestion"
+    },
+    {
+      "id": "win.v1.cleaning.started.003",
+      "cue": "winston.cleaning.started",
+      "text": "The station now crosses to its rolling correspondent.",
+      "mood": "sharp_deadpan",
+      "mood_tag_basis": "heuristic_suggestion"
+    },
+    {
+      "id": "win.v1.cleaning.started.011",
+      "cue": "winston.cleaning.started",
+      "text": "The floor has been placed under active management.",
+      "mood": "mock_exasperation",
+      "mood_tag_basis": "heuristic_suggestion"
+    },
+    {
+      "id": "win.v1.cleaning.started.015",
+      "cue": "winston.cleaning.started",
+      "text": "Welcome to another edition of Winston at Work.",
+      "mood": "warm",
+      "mood_tag_basis": "heuristic_suggestion"
+    },
+    {
+      "id": "win.v1.cleaning.started.020",
+      "cue": "winston.cleaning.started",
+      "text": "And now, a little programming from below the furniture line.",
+      "mood": "sharp_deadpan",
+      "mood_tag_basis": "heuristic_suggestion"
+    },
+    {
+      "id": "win.v1.cleaning.active.001",
+      "cue": "winston.cleaning.active",
+      "text": "Winston has the floor. Management regrets the pun.",
+      "mood": "mock_exasperation",
+      "mood_tag_basis": "heuristic_suggestion"
+    },
+    {
+      "id": "win.v1.cleaning.active.004",
+      "cue": "winston.cleaning.active",
+      "text": "Winston takes a rather grounded approach to his profession.",
+      "mood": "sharp_deadpan",
+      "mood_tag_basis": "heuristic_suggestion"
+    },
+    {
+      "id": "win.v1.cleaning.active.006",
+      "cue": "winston.cleaning.active",
+      "text": "He's a man of few words and considerable rotation.",
+      "mood": "sharp_deadpan",
+      "mood_tag_basis": "heuristic_suggestion"
+    },
+    {
+      "id": "win.v1.cleaning.active.009",
+      "cue": "winston.cleaning.active",
+      "text": "Our roving reporter is particularly good at the roving part.",
+      "mood": "sharp_deadpan",
+      "mood_tag_basis": "heuristic_suggestion"
+    },
+    {
+      "id": "win.v1.cleaning.active.012",
+      "cue": "winston.cleaning.active",
+      "text": "This is what happens when the janitor gets a television station.",
+      "mood": "sharp_deadpan",
+      "mood_tag_basis": "heuristic_suggestion"
+    },
+    {
+      "id": "win.v1.cleaning.active.015",
+      "cue": "winston.cleaning.active",
+      "text": "The mobile department is holding its meeting on the move.",
+      "mood": "sharp_deadpan",
+      "mood_tag_basis": "heuristic_suggestion"
+    },
+    {
+      "id": "win.v1.cleaning.active.019",
+      "cue": "winston.cleaning.active",
+      "text": "His approach to office politics is to remain below them.",
+      "mood": "sharp_deadpan",
+      "mood_tag_basis": "heuristic_suggestion"
+    },
+    {
+      "id": "win.v1.cleaning.active.021",
+      "cue": "winston.cleaning.active",
+      "text": "We employ a very hands-on cleaner with no hands.",
+      "mood": "sharp_deadpan",
+      "mood_tag_basis": "heuristic_suggestion"
+    },
+    {
+      "id": "win.v1.cleaning.active.027",
+      "cue": "winston.cleaning.active",
+      "text": "The station's mobile unit remains in the field.",
+      "mood": "sharp_deadpan",
+      "mood_tag_basis": "heuristic_suggestion"
+    },
+    {
+      "id": "win.v1.cleaning.active.031",
+      "cue": "winston.cleaning.active",
+      "text": "Our correspondent specializes in very low-angle reporting.",
+      "mood": "sharp_deadpan",
+      "mood_tag_basis": "heuristic_suggestion"
+    },
+    {
+      "id": "win.v1.cleaning.active.033",
+      "cue": "winston.cleaning.active",
+      "text": "A circular employee in a largely rectangular profession.",
+      "mood": "sharp_deadpan",
+      "mood_tag_basis": "heuristic_suggestion"
+    },
+    {
+      "id": "win.v1.cleaning.map_fresh.004",
+      "cue": "winston.cleaning.map_fresh",
+      "text": "A rare occasion when watching the map is the program.",
+      "mood": "sharp_deadpan",
+      "mood_tag_basis": "heuristic_suggestion"
+    },
+    {
+      "id": "win.v1.cleaning.map_fresh.008",
+      "cue": "winston.cleaning.map_fresh",
+      "text": "The station's coverage map has become literal.",
+      "mood": "sharp_deadpan",
+      "mood_tag_basis": "heuristic_suggestion"
+    },
+    {
+      "id": "win.v1.cleaning.map_fresh.010",
+      "cue": "winston.cleaning.map_fresh",
+      "text": "We have a map and a correspondent. That's practically a newsroom.",
+      "mood": "sharp_deadpan",
+      "mood_tag_basis": "heuristic_suggestion"
+    },
+    {
+      "id": "win.v1.cleaning.map_fresh.011",
+      "cue": "winston.cleaning.map_fresh",
+      "text": "This is the local part of local television.",
+      "mood": "sharp_deadpan",
+      "mood_tag_basis": "heuristic_suggestion"
+    },
+    {
+      "id": "win.v1.cleaning.map_fresh.019",
+      "cue": "winston.cleaning.map_fresh",
+      "text": "This is about as local as live coverage gets.",
+      "mood": "sharp_deadpan",
+      "mood_tag_basis": "heuristic_suggestion"
+    },
+    {
+      "id": "win.v1.cleaning.segment.006",
+      "cue": "winston.cleaning.segment",
+      "text": "The station has commissioned a regional edition.",
+      "mood": "sharp_deadpan",
+      "mood_tag_basis": "heuristic_suggestion"
+    },
+    {
+      "id": "win.v1.cleaning.segment.010",
+      "cue": "winston.cleaning.segment",
+      "text": "The coverage has become rather more neighborhood-sized.",
+      "mood": "sharp_deadpan",
+      "mood_tag_basis": "heuristic_suggestion"
+    },
+    {
+      "id": "win.v1.cleaning.paused.003",
+      "cue": "winston.cleaning.paused",
+      "text": "The cleaning department has reached a punctuation mark.",
+      "mood": "sharp_deadpan",
+      "mood_tag_basis": "heuristic_suggestion"
+    },
+    {
+      "id": "win.v1.cleaning.paused.005",
+      "cue": "winston.cleaning.paused",
+      "text": "Winston has entered the stationary portion of the broadcast.",
+      "mood": "sharp_deadpan",
+      "mood_tag_basis": "heuristic_suggestion"
+    },
+    {
+      "id": "win.v1.cleaning.paused.006",
+      "cue": "winston.cleaning.paused",
+      "text": "The mobile department is temporarily neither.",
+      "mood": "sharp_deadpan",
+      "mood_tag_basis": "heuristic_suggestion"
+    },
+    {
+      "id": "win.v1.cleaning.paused.009",
+      "cue": "winston.cleaning.paused",
+      "text": "A moment of stillness from a normally circular employee.",
+      "mood": "sharp_deadpan",
+      "mood_tag_basis": "heuristic_suggestion"
+    },
+    {
+      "id": "win.v1.cleaning.paused.012",
+      "cue": "winston.cleaning.paused",
+      "text": "A pause in proceedings, rather than the closing credits.",
+      "mood": "sharp_deadpan",
+      "mood_tag_basis": "heuristic_suggestion"
+    },
+    {
+      "id": "win.v1.cleaning.paused.014",
+      "cue": "winston.cleaning.paused",
+      "text": "Winston is demonstrating the stationary arts.",
+      "mood": "sharp_deadpan",
+      "mood_tag_basis": "heuristic_suggestion"
+    },
+    {
+      "id": "win.v1.cleaning.resumed.002",
+      "cue": "winston.cleaning.resumed",
+      "text": "And we're back with the floor report.",
+      "mood": "sharp_deadpan",
+      "mood_tag_basis": "heuristic_suggestion"
+    },
+    {
+      "id": "win.v1.cleaning.resumed.003",
+      "cue": "winston.cleaning.resumed",
+      "text": "The mobile department has resumed being mobile.",
+      "mood": "sharp_deadpan",
+      "mood_tag_basis": "heuristic_suggestion"
+    },
+    {
+      "id": "win.v1.cleaning.resumed.008",
+      "cue": "winston.cleaning.resumed",
+      "text": "We now return to the feature already in progress.",
+      "mood": "sharp_deadpan",
+      "mood_tag_basis": "heuristic_suggestion"
+    },
+    {
+      "id": "win.v1.cleaning.resumed.015",
+      "cue": "winston.cleaning.resumed",
+      "text": "The station returns to its regularly interrupted programming.",
+      "mood": "sharp_deadpan",
+      "mood_tag_basis": "heuristic_suggestion"
+    },
+    {
+      "id": "win.v1.robot.returning.002",
+      "cue": "winston.robot.returning",
+      "text": "Our correspondent is heading back to the studio.",
+      "mood": "sharp_deadpan",
+      "mood_tag_basis": "heuristic_suggestion"
+    },
+    {
+      "id": "win.v1.robot.returning.005",
+      "cue": "winston.robot.returning",
+      "text": "A homeward-bound edition of the floor report.",
+      "mood": "sharp_deadpan",
+      "mood_tag_basis": "heuristic_suggestion"
+    },
+    {
+      "id": "win.v1.robot.returning.011",
+      "cue": "winston.robot.returning",
+      "text": "The dock is the destination, not necessarily the conclusion.",
+      "mood": "sharp_deadpan",
+      "mood_tag_basis": "heuristic_suggestion"
+    },
+    {
+      "id": "win.v1.robot.returning.013",
+      "cue": "winston.robot.returning",
+      "text": "Winston has an appointment with his own parking space.",
+      "mood": "sharp_deadpan",
+      "mood_tag_basis": "heuristic_suggestion"
+    },
+    {
+      "id": "win.v1.robot.returning.014",
+      "cue": "winston.robot.returning",
+      "text": "The mobile unit is returning to its rather compact garage.",
+      "mood": "sharp_deadpan",
+      "mood_tag_basis": "heuristic_suggestion"
+    },
+    {
+      "id": "win.v1.robot.returning.017",
+      "cue": "winston.robot.returning",
+      "text": "The station's vehicle fleet is heading toward the depot.",
+      "mood": "sharp_deadpan",
+      "mood_tag_basis": "heuristic_suggestion"
+    },
+    {
+      "id": "win.v1.robot.docked_idle.001",
+      "cue": "winston.robot.docked_idle",
+      "text": "Winston occupies the executive parking space.",
+      "mood": "sharp_deadpan",
+      "mood_tag_basis": "heuristic_suggestion"
+    },
+    {
+      "id": "win.v1.robot.docked_idle.003",
+      "cue": "winston.robot.docked_idle",
+      "text": "A stationary portrait of a normally mobile employee.",
+      "mood": "sharp_deadpan",
+      "mood_tag_basis": "heuristic_suggestion"
+    },
+    {
+      "id": "win.v1.robot.docked_idle.007",
+      "cue": "winston.robot.docked_idle",
+      "text": "Winston is available for the still-life portion of television.",
+      "mood": "sharp_deadpan",
+      "mood_tag_basis": "heuristic_suggestion"
+    },
+    {
+      "id": "win.v1.robot.docked_idle.010",
+      "cue": "winston.robot.docked_idle",
+      "text": "Winston has a remarkably economical office footprint.",
+      "mood": "sharp_deadpan",
+      "mood_tag_basis": "heuristic_suggestion"
+    },
+    {
+      "id": "win.v1.robot.docked_idle.012",
+      "cue": "winston.robot.docked_idle",
+      "text": "Our correspondent's studio is also his garage.",
+      "mood": "sharp_deadpan",
+      "mood_tag_basis": "heuristic_suggestion"
+    },
+    {
+      "id": "win.v1.robot.docked_idle.015",
+      "cue": "winston.robot.docked_idle",
+      "text": "The dock is doing a fine impression of a corner office.",
+      "mood": "sharp_deadpan",
+      "mood_tag_basis": "heuristic_suggestion"
+    },
+    {
+      "id": "win.v1.robot.docked_idle.022",
+      "cue": "winston.robot.docked_idle",
+      "text": "Winston is currently specializing in staying put.",
+      "mood": "sharp_deadpan",
+      "mood_tag_basis": "heuristic_suggestion"
+    },
+    {
+      "id": "win.v1.robot.docked_idle.024",
+      "cue": "winston.robot.docked_idle",
+      "text": "A little domestic still life, featuring Winston.",
+      "mood": "sharp_deadpan",
+      "mood_tag_basis": "heuristic_suggestion"
+    },
+    {
+      "id": "win.v1.robot.docked_idle.027",
+      "cue": "winston.robot.docked_idle",
+      "text": "The mobile unit is making a convincing desk ornament.",
+      "mood": "sharp_deadpan",
+      "mood_tag_basis": "heuristic_suggestion"
+    },
+    {
+      "id": "win.v1.robot.docked_idle.029",
+      "cue": "winston.robot.docked_idle",
+      "text": "Winston has the sort of office that requires no swivel chair.",
+      "mood": "sharp_deadpan",
+      "mood_tag_basis": "heuristic_suggestion"
+    },
+    {
+      "id": "win.v1.robot.docked_idle.030",
+      "cue": "winston.robot.docked_idle",
+      "text": "The station's parking arrangements are pleasantly uncomplicated.",
+      "mood": "sharp_deadpan",
+      "mood_tag_basis": "heuristic_suggestion"
+    },
+    {
+      "id": "win.v1.robot.charging.001",
+      "cue": "winston.robot.charging",
+      "text": "Winston is accepting a little positive energy.",
+      "mood": "sharp_deadpan",
+      "mood_tag_basis": "heuristic_suggestion"
+    },
+    {
+      "id": "win.v1.robot.charging.002",
+      "cue": "winston.robot.charging",
+      "text": "A charging station with an unusually dedicated customer.",
+      "mood": "sharp_deadpan",
+      "mood_tag_basis": "heuristic_suggestion"
+    },
+    {
+      "id": "win.v1.robot.charging.007",
+      "cue": "winston.robot.charging",
+      "text": "Winston is pursuing a career in current affairs.",
+      "mood": "sharp_deadpan",
+      "mood_tag_basis": "heuristic_suggestion"
+    },
+    {
+      "id": "win.v1.robot.charging.008",
+      "cue": "winston.robot.charging",
+      "text": "The dock is providing electrical hospitality.",
+      "mood": "sharp_deadpan",
+      "mood_tag_basis": "heuristic_suggestion"
+    },
+    {
+      "id": "win.v1.robot.charging.013",
+      "cue": "winston.robot.charging",
+      "text": "Winston is attending to the rechargeable part of his personality.",
+      "mood": "sharp_deadpan",
+      "mood_tag_basis": "heuristic_suggestion"
+    },
+    {
+      "id": "win.v1.robot.charging.016",
+      "cue": "winston.robot.charging",
+      "text": "Winston's current assignment is, technically, current.",
+      "mood": "sharp_deadpan",
+      "mood_tag_basis": "heuristic_suggestion"
+    },
+    {
+      "id": "win.v1.robot.recharge_open_job.002",
+      "cue": "winston.robot.recharge_open_job",
+      "text": "An electrical intermission in the floor report.",
+      "mood": "sharp_deadpan",
+      "mood_tag_basis": "heuristic_suggestion"
+    },
+    {
+      "id": "win.v1.robot.recharge_open_job.007",
+      "cue": "winston.robot.recharge_open_job",
+      "text": "This intermission comes with electrical equipment.",
+      "mood": "sharp_deadpan",
+      "mood_tag_basis": "heuristic_suggestion"
+    },
+    {
+      "id": "win.v1.robot.recharge_open_job.011",
+      "cue": "winston.robot.recharge_open_job",
+      "text": "Winston's assignment is still on the books.",
+      "mood": "sharp_deadpan",
+      "mood_tag_basis": "heuristic_suggestion"
+    },
+    {
+      "id": "win.v1.robot.recharge_open_job.013",
+      "cue": "winston.robot.recharge_open_job",
+      "text": "The production has not reached its closing credits.",
+      "mood": "sharp_deadpan",
+      "mood_tag_basis": "heuristic_suggestion"
+    },
+    {
+      "id": "win.v1.cleaning.finished_success.002",
+      "cue": "winston.cleaning.finished_success",
+      "text": "And that concludes this edition of the floor report.",
+      "mood": "sharp_deadpan",
+      "mood_tag_basis": "heuristic_suggestion"
+    },
+    {
+      "id": "win.v1.cleaning.finished_success.008",
+      "cue": "winston.cleaning.finished_success",
+      "text": "Winston has concluded proceedings without a press conference.",
+      "mood": "sharp_deadpan",
+      "mood_tag_basis": "heuristic_suggestion"
+    },
+    {
+      "id": "win.v1.cleaning.finished_success.017",
+      "cue": "winston.cleaning.finished_success",
+      "text": "Winston's latest production is officially in the can.",
+      "mood": "sharp_deadpan",
+      "mood_tag_basis": "heuristic_suggestion"
+    },
+    {
+      "id": "win.v1.cleaning.vacuum.005",
+      "cue": "winston.cleaning.vacuum",
+      "text": "A broadcast brought to you by the pressure differential.",
+      "mood": "sharp_deadpan",
+      "mood_tag_basis": "heuristic_suggestion"
+    },
+    {
+      "id": "win.v1.cleaning.vacuum.009",
+      "cue": "winston.cleaning.vacuum",
+      "text": "Our cleaner is putting negative pressure to constructive use.",
+      "mood": "sharp_deadpan",
+      "mood_tag_basis": "heuristic_suggestion"
+    },
+    {
+      "id": "win.v1.cleaning.vacuum.014",
+      "cue": "winston.cleaning.vacuum",
+      "text": "The cleaning department has a rather literal collection agency.",
+      "mood": "sharp_deadpan",
+      "mood_tag_basis": "heuristic_suggestion"
+    },
+    {
+      "id": "win.v1.cleaning.vacuum.020",
+      "cue": "winston.cleaning.vacuum",
+      "text": "Our floor report is being produced under negative pressure.",
+      "mood": "sharp_deadpan",
+      "mood_tag_basis": "heuristic_suggestion"
+    },
+    {
+      "id": "win.v1.cleaning.mop.005",
+      "cue": "winston.cleaning.mop",
+      "text": "A rather hands-free interpretation of mop work.",
+      "mood": "sharp_deadpan",
+      "mood_tag_basis": "heuristic_suggestion"
+    },
+    {
+      "id": "win.v1.cleaning.mop.007",
+      "cue": "winston.cleaning.mop",
+      "text": "Winston's mop has achieved supporting-actor status.",
+      "mood": "sharp_deadpan",
+      "mood_tag_basis": "heuristic_suggestion"
+    },
+    {
+      "id": "win.v1.cleaning.mop.013",
+      "cue": "winston.cleaning.mop",
+      "text": "Winston's approach to mopping requires remarkably few elbows.",
+      "mood": "sharp_deadpan",
+      "mood_tag_basis": "heuristic_suggestion"
+    },
+    {
+      "id": "win.v1.cleaning.mop.016",
+      "cue": "winston.cleaning.mop",
+      "text": "Winston has given the humble mop a television career.",
+      "mood": "sharp_deadpan",
+      "mood_tag_basis": "heuristic_suggestion"
+    },
+    {
+      "id": "win.v1.cleaning.combined.002",
+      "cue": "winston.cleaning.combined",
+      "text": "The vacuum and mop desks have arranged a joint production.",
+      "mood": "sharp_deadpan",
+      "mood_tag_basis": "heuristic_suggestion"
+    },
+    {
+      "id": "win.v1.cleaning.combined.006",
+      "cue": "winston.cleaning.combined",
+      "text": "The cleaning division is doing a double feature.",
+      "mood": "sharp_deadpan",
+      "mood_tag_basis": "heuristic_suggestion"
+    },
+    {
+      "id": "win.v1.cleaning.combined.011",
+      "cue": "winston.cleaning.combined",
+      "text": "The vacuum bureau and mop bureau share a remarkably small office.",
+      "mood": "sharp_deadpan",
+      "mood_tag_basis": "heuristic_suggestion"
+    },
+    {
+      "id": "win.v1.cleaning.combined.013",
+      "cue": "winston.cleaning.combined",
+      "text": "Winston has managed to combine two departments without a committee.",
+      "mood": "sharp_deadpan",
+      "mood_tag_basis": "heuristic_suggestion"
+    },
+    {
+      "id": "win.v1.dock.drying.001",
+      "cue": "winston.dock.drying",
+      "text": "Winston's drying cycle has its own programming block.",
+      "mood": "sharp_deadpan",
+      "mood_tag_basis": "heuristic_suggestion"
+    },
+    {
+      "id": "win.v1.dock.drying.003",
+      "cue": "winston.dock.drying",
+      "text": "A drying feature with a deliberately uneventful plot.",
+      "mood": "sharp_deadpan",
+      "mood_tag_basis": "heuristic_suggestion"
+    },
+    {
+      "id": "win.v1.dock.drying.005",
+      "cue": "winston.dock.drying",
+      "text": "Our correspondent's equipment is receiving some air time.",
+      "mood": "sharp_deadpan",
+      "mood_tag_basis": "heuristic_suggestion"
+    },
+    {
+      "id": "win.v1.dock.drying.006",
+      "cue": "winston.dock.drying",
+      "text": "The station presents a rather literal dry spell.",
+      "mood": "sharp_deadpan",
+      "mood_tag_basis": "heuristic_suggestion"
+    },
+    {
+      "id": "win.v1.dock.drying.011",
+      "cue": "winston.dock.drying",
+      "text": "The mop's current assignment is to become less damp.",
+      "mood": "sharp_deadpan",
+      "mood_tag_basis": "heuristic_suggestion"
+    },
+    {
+      "id": "win.v1.dock.drying.016",
+      "cue": "winston.dock.drying",
+      "text": "A feature in which the main character gradually loses moisture.",
+      "mood": "sharp_deadpan",
+      "mood_tag_basis": "heuristic_suggestion"
+    },
+    {
+      "id": "win.v1.dock.drying.021",
+      "cue": "winston.dock.drying",
+      "text": "The station's driest material is still in production.",
+      "mood": "sharp_deadpan",
+      "mood_tag_basis": "heuristic_suggestion"
+    },
+    {
+      "id": "win.v1.dock.drying.026",
+      "cue": "winston.dock.drying",
+      "text": "This program is sponsored by the general concept of dryness.",
+      "mood": "sharp_deadpan",
+      "mood_tag_basis": "heuristic_suggestion"
+    },
+    {
+      "id": "win.v1.dock.washing.005",
+      "cue": "winston.dock.washing",
+      "text": "The station's cleaning crew has a cleaning crew.",
+      "mood": "sharp_deadpan",
+      "mood_tag_basis": "heuristic_suggestion"
+    },
+    {
+      "id": "win.v1.dock.washing.007",
+      "cue": "winston.dock.washing",
+      "text": "The mop has become the customer for a change.",
+      "mood": "sharp_deadpan",
+      "mood_tag_basis": "heuristic_suggestion"
+    },
+    {
+      "id": "win.v1.dock.washing.009",
+      "cue": "winston.dock.washing",
+      "text": "A little housekeeping for the housekeeping equipment.",
+      "mood": "sharp_deadpan",
+      "mood_tag_basis": "heuristic_suggestion"
+    },
+    {
+      "id": "win.v1.dock.washing.018",
+      "cue": "winston.dock.washing",
+      "text": "Winston has outsourced some of the cleaning to his own headquarters.",
+      "mood": "sharp_deadpan",
+      "mood_tag_basis": "heuristic_suggestion"
+    },
+    {
+      "id": "win.v1.dock.emptying.001",
+      "cue": "winston.dock.emptying",
+      "text": "The dust department is arranging a transfer.",
+      "mood": "sharp_deadpan",
+      "mood_tag_basis": "heuristic_suggestion"
+    },
+    {
+      "id": "win.v1.dock.emptying.008",
+      "cue": "winston.dock.emptying",
+      "text": "The dock is taking over the collection assignment.",
+      "mood": "sharp_deadpan",
+      "mood_tag_basis": "heuristic_suggestion"
+    },
+    {
+      "id": "win.v1.dock.emptying.013",
+      "cue": "winston.dock.emptying",
+      "text": "A change of custody in the cleaning department.",
+      "mood": "sharp_deadpan",
+      "mood_tag_basis": "heuristic_suggestion"
+    },
+    {
+      "id": "win.v1.cleaning.preset_started.004",
+      "cue": "winston.cleaning.preset_started",
+      "text": "Winston has a script for this particular assignment.",
+      "mood": "sharp_deadpan",
+      "mood_tag_basis": "heuristic_suggestion"
+    },
+    {
+      "id": "win.v1.cleaning.preset_started.008",
+      "cue": "winston.cleaning.preset_started",
+      "text": "The mobile department is working from a saved brief.",
+      "mood": "sharp_deadpan",
+      "mood_tag_basis": "heuristic_suggestion"
+    },
+    {
+      "id": "win.v1.cleaning.progress_early.002",
+      "cue": "winston.cleaning.progress_early",
+      "text": "The floor report is still writing its introduction.",
+      "mood": "sharp_deadpan",
+      "mood_tag_basis": "heuristic_suggestion"
+    },
+    {
+      "id": "win.v1.cleaning.progress_early.003",
+      "cue": "winston.cleaning.progress_early",
+      "text": "Our rolling feature is in its opening act.",
+      "mood": "sharp_deadpan",
+      "mood_tag_basis": "heuristic_suggestion"
+    },
+    {
+      "id": "win.v1.cleaning.progress_middle.002",
+      "cue": "winston.cleaning.progress_middle",
+      "text": "The floor report has reached the body of its article.",
+      "mood": "sharp_deadpan",
+      "mood_tag_basis": "heuristic_suggestion"
+    },
+    {
+      "id": "win.v1.cleaning.progress_middle.005",
+      "cue": "winston.cleaning.progress_middle",
+      "text": "Winston is neither at the introduction nor the closing credits.",
+      "mood": "sharp_deadpan",
+      "mood_tag_basis": "heuristic_suggestion"
+    },
+    {
+      "id": "win.v1.cleaning.progress_late.005",
+      "cue": "winston.cleaning.progress_late",
+      "text": "The cleaning department is in the closing stretch, not the credits.",
+      "mood": "sharp_deadpan",
+      "mood_tag_basis": "heuristic_suggestion"
+    },
+    {
+      "id": "win.v1.cleaning.progress_late.008",
+      "cue": "winston.cleaning.progress_late",
+      "text": "The floor report is nearing its last paragraphs.",
+      "mood": "sharp_deadpan",
+      "mood_tag_basis": "heuristic_suggestion"
+    },
+    {
+      "id": "win.v1.recovery.wheel_suspended.001",
+      "cue": "winston.recovery.wheel_suspended",
+      "text": "Back from the suspension hearing. All wheels accounted for.",
+      "mood": "sharp_deadpan",
+      "mood_tag_basis": "heuristic_suggestion"
+    },
+    {
+      "id": "win.v1.recovery.wheel_suspended.002",
+      "cue": "winston.recovery.wheel_suspended",
+      "text": "Winston has regained his standing in the department.",
+      "mood": "sharp_deadpan",
+      "mood_tag_basis": "heuristic_suggestion"
+    },
+    {
+      "id": "win.v1.recovery.wheel_suspended.005",
+      "cue": "winston.recovery.wheel_suspended",
+      "text": "Winston's relationship with the floor is back on firm terms.",
+      "mood": "sharp_deadpan",
+      "mood_tag_basis": "heuristic_suggestion"
+    },
+    {
+      "id": "win.v1.recovery.wheel_suspended.008",
+      "cue": "winston.recovery.wheel_suspended",
+      "text": "Winston has returned to a more grounded professional outlook.",
+      "mood": "sharp_deadpan",
+      "mood_tag_basis": "heuristic_suggestion"
+    },
+    {
+      "id": "win.v1.recovery.robot_trapped.003",
+      "cue": "winston.recovery.robot_trapped",
+      "text": "The mobile department has regained its freedom of movement.",
+      "mood": "sharp_deadpan",
+      "mood_tag_basis": "heuristic_suggestion"
+    },
+    {
+      "id": "win.v1.recovery.robot_trapped.005",
+      "cue": "winston.recovery.robot_trapped",
+      "text": "The station's correspondent is no longer in a tight spot.",
+      "mood": "sharp_deadpan",
+      "mood_tag_basis": "heuristic_suggestion"
+    },
+    {
+      "id": "win.v1.recovery.brush_obstruction.001",
+      "cue": "winston.recovery.brush_obstruction",
+      "text": "The brush is back in business. The circular argument has ended.",
+      "mood": "sharp_deadpan",
+      "mood_tag_basis": "heuristic_suggestion"
+    },
+    {
+      "id": "win.v1.recovery.brush_obstruction.008",
+      "cue": "winston.recovery.brush_obstruction",
+      "text": "Winston's brush is no longer the subject of an obstruction report.",
+      "mood": "sharp_deadpan",
+      "mood_tag_basis": "heuristic_suggestion"
+    },
+    {
+      "id": "win.v1.recovery.dock_error.001",
+      "cue": "winston.recovery.dock_error",
+      "text": "The dock has returned to the respectable side of its job description.",
+      "mood": "impressed",
+      "mood_tag_basis": "heuristic_suggestion"
+    },
+    {
+      "id": "win.v1.recovery.dock_error.005",
+      "cue": "winston.recovery.dock_error",
+      "text": "The dock has concluded its unscheduled troubleshooting feature.",
+      "mood": "sharp_deadpan",
+      "mood_tag_basis": "heuristic_suggestion"
+    },
+    {
+      "id": "val50.winston.cleaning.started.001",
+      "cue": "winston.cleaning.started",
+      "text": "And away he goes. I do enjoy seeing somebody else start work.",
+      "mood": "warm",
+      "mood_tag_basis": "authored"
+    },
+    {
+      "id": "val50.winston.cleaning.started.003",
+      "cue": "winston.cleaning.started",
+      "text": "I had just settled in, too. Over to Winston.",
+      "mood": "bleary",
+      "mood_tag_basis": "authored"
+    },
+    {
+      "id": "val50.winston.cleaning.started.004",
+      "cue": "winston.cleaning.started",
+      "text": "We have movement at the cleaning desk. Roll the opening credits.",
+      "mood": "delighted",
+      "mood_tag_basis": "authored"
+    },
+    {
+      "id": "val50.winston.cleaning.started.005",
+      "cue": "winston.cleaning.started",
+      "text": "Off you go, little fellow. The station is rooting for you.",
+      "mood": "affectionate",
+      "mood_tag_basis": "authored"
+    },
+    {
+      "id": "val50.winston.cleaning.started.006",
+      "cue": "winston.cleaning.started",
+      "text": "There goes the only employee who never asks for an office chair.",
+      "mood": "mock_exasperation",
+      "mood_tag_basis": "authored"
+    },
+    {
+      "id": "val50.winston.cleaning.started.007",
+      "cue": "winston.cleaning.started",
+      "text": "Our floor show has begun. I apologize for nothing.",
+      "mood": "sharp_deadpan",
+      "mood_tag_basis": "authored"
+    },
+    {
+      "id": "val50.winston.cleaning.started.008",
+      "cue": "winston.cleaning.started",
+      "text": "Here's Winston, taking care of the little things.",
+      "mood": "warm",
+      "mood_tag_basis": "authored"
+    },
+    {
+      "id": "val50.winston.cleaning.started.009",
+      "cue": "winston.cleaning.started",
+      "text": "He's just starting work and I'm already looking for the end credits.",
+      "mood": "over_shift",
+      "mood_tag_basis": "authored"
+    },
+    {
+      "id": "val50.winston.cleaning.active.001",
+      "cue": "winston.cleaning.active",
+      "text": "This is investigative journalism at ankle height.",
+      "mood": "sharp_deadpan",
+      "mood_tag_basis": "authored"
+    },
+    {
+      "id": "val50.winston.cleaning.active.002",
+      "cue": "winston.cleaning.active",
+      "text": "Look at him go. I have a soft spot for that little machine.",
+      "mood": "affectionate",
+      "mood_tag_basis": "authored"
+    },
+    {
+      "id": "val50.winston.cleaning.active.003",
+      "cue": "winston.cleaning.active",
+      "text": "He's got a whole television segment. I had to work for mine.",
+      "mood": "mock_exasperation",
+      "mood_tag_basis": "authored"
+    },
+    {
+      "id": "val50.winston.cleaning.active.005",
+      "cue": "winston.cleaning.active",
+      "text": "I respect any employee who can work without a cup of coffee.",
+      "mood": "bleary",
+      "mood_tag_basis": "authored"
+    },
+    {
+      "id": "val50.winston.cleaning.active.006",
+      "cue": "winston.cleaning.active",
+      "text": "Now that's a floor show I can get behind.",
+      "mood": "delighted",
+      "mood_tag_basis": "authored"
+    },
+    {
+      "id": "val50.winston.cleaning.active.007",
+      "cue": "winston.cleaning.active",
+      "text": "He's a round peg in a rectangular business.",
+      "mood": "sharp_deadpan",
+      "mood_tag_basis": "authored"
+    },
+    {
+      "id": "val50.winston.cleaning.active.009",
+      "cue": "winston.cleaning.active",
+      "text": "Not glamorous work, but there's something rather satisfying about it.",
+      "mood": "warm",
+      "mood_tag_basis": "authored"
+    },
+    {
+      "id": "val50.winston.cleaning.active.010",
+      "cue": "winston.cleaning.active",
+      "text": "You can't accuse Winston of having his head in the clouds.",
+      "mood": "sharp_deadpan",
+      "mood_tag_basis": "authored"
+    },
+    {
+      "id": "val50.winston.cleaning.active.011",
+      "cue": "winston.cleaning.active",
+      "text": "All this rolling around and somehow I'm the one sitting here.",
+      "mood": "over_shift",
+      "mood_tag_basis": "authored"
+    },
+    {
+      "id": "val50.winston.cleaning.active.012",
+      "cue": "winston.cleaning.active",
+      "text": "A little thing with a rather serious work ethic.",
+      "mood": "impressed",
+      "mood_tag_basis": "authored"
+    },
+    {
+      "id": "val50.winston.cleaning.active.013",
+      "cue": "winston.cleaning.active",
+      "text": "He's the closest thing we have to a news van.",
+      "mood": "sharp_deadpan",
+      "mood_tag_basis": "authored"
+    },
+    {
+      "id": "val50.winston.cleaning.active.014",
+      "cue": "winston.cleaning.active",
+      "text": "I like a fellow who gets on with things without a speech.",
+      "mood": "affectionate",
+      "mood_tag_basis": "authored"
+    },
+    {
+      "id": "val50.winston.cleaning.active.015",
+      "cue": "winston.cleaning.active",
+      "text": "The man has no elbows and still found a career in housekeeping.",
+      "mood": "mock_exasperation",
+      "mood_tag_basis": "authored"
+    },
+    {
+      "id": "val50.winston.cleaning.active.016",
+      "cue": "winston.cleaning.active",
+      "text": "And now, an exclusive from our underfoot correspondent.",
+      "mood": "sharp_deadpan",
+      "mood_tag_basis": "authored"
+    },
+    {
+      "id": "val50.winston.cleaning.active.017",
+      "cue": "winston.cleaning.active",
+      "text": "My idea of exercise is changing the lower third.",
+      "mood": "bleary",
+      "mood_tag_basis": "authored"
+    },
+    {
+      "id": "val50.winston.cleaning.active.018",
+      "cue": "winston.cleaning.active",
+      "text": "A machine with a degree in floor management. An associate's, presumably.",
+      "mood": "sharp_deadpan",
+      "mood_tag_basis": "authored"
+    },
+    {
+      "id": "val50.winston.cleaning.map_fresh.001",
+      "cue": "winston.cleaning.map_fresh",
+      "text": "Some stations have a traffic helicopter. We have Winston.",
+      "mood": "sharp_deadpan",
+      "mood_tag_basis": "authored"
+    },
+    {
+      "id": "val50.winston.cleaning.map_fresh.002",
+      "cue": "winston.cleaning.map_fresh",
+      "text": "A little tour of our coverage area, courtesy of the man himself.",
+      "mood": "warm",
+      "mood_tag_basis": "authored"
+    },
+    {
+      "id": "val50.winston.cleaning.map_fresh.003",
+      "cue": "winston.cleaning.map_fresh",
+      "text": "He gets a map and a tracking graphic. I get a text box.",
+      "mood": "mock_exasperation",
+      "mood_tag_basis": "authored"
+    },
+    {
+      "id": "val50.winston.cleaning.map_fresh.004",
+      "cue": "winston.cleaning.map_fresh",
+      "text": "It's a very local edition of live television.",
+      "mood": "delighted",
+      "mood_tag_basis": "authored"
+    },
+    {
+      "id": "val50.winston.cleaning.map_fresh.005",
+      "cue": "winston.cleaning.map_fresh",
+      "text": "Our traffic report has been scaled down considerably.",
+      "mood": "sharp_deadpan",
+      "mood_tag_basis": "authored"
+    },
+    {
+      "id": "val50.winston.cleaning.map_fresh.006",
+      "cue": "winston.cleaning.map_fresh",
+      "text": "There he is. The star of our little map.",
+      "mood": "affectionate",
+      "mood_tag_basis": "authored"
+    },
+    {
+      "id": "val50.winston.cleaning.map_fresh.007",
+      "cue": "winston.cleaning.map_fresh",
+      "text": "That concludes the expensive part of our satellite budget.",
+      "mood": "sharp_deadpan",
+      "mood_tag_basis": "authored"
+    },
+    {
+      "id": "val50.winston.cleaning.map_fresh.008",
+      "cue": "winston.cleaning.map_fresh",
+      "text": "I can follow this map without getting out of my chair. Excellent.",
+      "mood": "bleary",
+      "mood_tag_basis": "authored"
+    },
+    {
+      "id": "val50.winston.cleaning.map_fresh.009",
+      "cue": "winston.cleaning.map_fresh",
+      "text": "We finally found a beat small enough for our travel budget.",
+      "mood": "sharp_deadpan",
+      "mood_tag_basis": "authored"
+    },
+    {
+      "id": "val50.winston.cleaning.segment.001",
+      "cue": "winston.cleaning.segment",
+      "text": "Winston's gone regional. Our definition of regional is generous.",
+      "mood": "sharp_deadpan",
+      "mood_tag_basis": "authored"
+    },
+    {
+      "id": "val50.winston.cleaning.segment.002",
+      "cue": "winston.cleaning.segment",
+      "text": "A little extra attention to a particular part of the assignment.",
+      "mood": "affectionate",
+      "mood_tag_basis": "authored"
+    },
+    {
+      "id": "val50.winston.cleaning.segment.003",
+      "cue": "winston.cleaning.segment",
+      "text": "The local edition has a local edition.",
+      "mood": "sharp_deadpan",
+      "mood_tag_basis": "authored"
+    },
+    {
+      "id": "val50.winston.cleaning.segment.004",
+      "cue": "winston.cleaning.segment",
+      "text": "Now he's got a specialist assignment. I'll just be over here.",
+      "mood": "mock_exasperation",
+      "mood_tag_basis": "authored"
+    },
+    {
+      "id": "val50.winston.cleaning.segment.005",
+      "cue": "winston.cleaning.segment",
+      "text": "A small story, but a worthwhile one.",
+      "mood": "warm",
+      "mood_tag_basis": "authored"
+    },
+    {
+      "id": "val50.winston.cleaning.paused.001",
+      "cue": "winston.cleaning.paused",
+      "text": "The floor show is on intermission. No refreshments provided.",
+      "mood": "sharp_deadpan",
+      "mood_tag_basis": "authored"
+    },
+    {
+      "id": "val50.winston.cleaning.paused.002",
+      "cue": "winston.cleaning.paused",
+      "text": "A pause. Finally, a programming decision I understand.",
+      "mood": "bleary",
+      "mood_tag_basis": "authored"
+    },
+    {
+      "id": "val50.winston.cleaning.paused.003",
+      "cue": "winston.cleaning.paused",
+      "text": "Of course he gets a break. It's in the unofficial robot contract.",
+      "mood": "mock_exasperation",
+      "mood_tag_basis": "authored"
+    },
+    {
+      "id": "val50.winston.cleaning.paused.004",
+      "cue": "winston.cleaning.paused",
+      "text": "We'll leave that story open for now.",
+      "mood": "warm",
+      "mood_tag_basis": "authored"
+    },
+    {
+      "id": "val50.winston.cleaning.paused.005",
+      "cue": "winston.cleaning.paused",
+      "text": "Please enjoy this brief period of absolutely no rolling.",
+      "mood": "sharp_deadpan",
+      "mood_tag_basis": "authored"
+    },
+    {
+      "id": "val50.winston.cleaning.paused.006",
+      "cue": "winston.cleaning.paused",
+      "text": "Take your time, Winston. We'll keep the lights on.",
+      "mood": "affectionate",
+      "mood_tag_basis": "authored"
+    },
+    {
+      "id": "val50.winston.cleaning.resumed.001",
+      "cue": "winston.cleaning.resumed",
+      "text": "As we were saying before the floor interrupted us.",
+      "mood": "sharp_deadpan",
+      "mood_tag_basis": "authored"
+    },
+    {
+      "id": "val50.winston.cleaning.resumed.002",
+      "cue": "winston.cleaning.resumed",
+      "text": "And the little guy is off again.",
+      "mood": "delighted",
+      "mood_tag_basis": "authored"
+    },
+    {
+      "id": "val50.winston.cleaning.resumed.003",
+      "cue": "winston.cleaning.resumed",
+      "text": "The intermission is over. I didn't even get to the vending machine.",
+      "mood": "mock_exasperation",
+      "mood_tag_basis": "authored"
+    },
+    {
+      "id": "val50.winston.cleaning.resumed.004",
+      "cue": "winston.cleaning.resumed",
+      "text": "Good to have you back on the beat, Winston.",
+      "mood": "warm",
+      "mood_tag_basis": "authored"
+    },
+    {
+      "id": "val50.winston.cleaning.resumed.005",
+      "cue": "winston.cleaning.resumed",
+      "text": "Previously on Winston. Well, just now, actually.",
+      "mood": "sharp_deadpan",
+      "mood_tag_basis": "authored"
+    },
+    {
+      "id": "val50.winston.cleaning.resumed.006",
+      "cue": "winston.cleaning.resumed",
+      "text": "Back to work. A phrase I have never particularly enjoyed.",
+      "mood": "bleary",
+      "mood_tag_basis": "authored"
+    },
+    {
+      "id": "val50.winston.robot.returning.002",
+      "cue": "winston.robot.returning",
+      "text": "Back toward the little garage we call headquarters.",
+      "mood": "affectionate",
+      "mood_tag_basis": "authored"
+    },
+    {
+      "id": "val50.winston.robot.returning.004",
+      "cue": "winston.robot.returning",
+      "text": "He gets a reserved parking space. I should renegotiate.",
+      "mood": "mock_exasperation",
+      "mood_tag_basis": "authored"
+    },
+    {
+      "id": "val50.winston.robot.returning.005",
+      "cue": "winston.robot.returning",
+      "text": "I'd like to make a similar journey at the end of this bulletin.",
+      "mood": "bleary",
+      "mood_tag_basis": "authored"
+    },
+    {
+      "id": "val50.winston.robot.returning.007",
+      "cue": "winston.robot.returning",
+      "text": "His commute is the envy of every local news station.",
+      "mood": "sharp_deadpan",
+      "mood_tag_basis": "authored"
+    },
+    {
+      "id": "val50.winston.robot.returning.008",
+      "cue": "winston.robot.returning",
+      "text": "Here comes the smallest motorcade in television.",
+      "mood": "delighted",
+      "mood_tag_basis": "authored"
+    },
+    {
+      "id": "val50.winston.robot.docked_idle.001",
+      "cue": "winston.robot.docked_idle",
+      "text": "Winston has a garage with better amenities than my newsroom.",
+      "mood": "sharp_deadpan",
+      "mood_tag_basis": "authored"
+    },
+    {
+      "id": "val50.winston.robot.docked_idle.002",
+      "cue": "winston.robot.docked_idle",
+      "text": "There he is, looking very much at home.",
+      "mood": "affectionate",
+      "mood_tag_basis": "authored"
+    },
+    {
+      "id": "val50.winston.robot.docked_idle.003",
+      "cue": "winston.robot.docked_idle",
+      "text": "Winston's parked. A lifestyle I could get behind.",
+      "mood": "bleary",
+      "mood_tag_basis": "authored"
+    },
+    {
+      "id": "val50.winston.robot.docked_idle.004",
+      "cue": "winston.robot.docked_idle",
+      "text": "The executive parking space is occupied by a circle.",
+      "mood": "sharp_deadpan",
+      "mood_tag_basis": "authored"
+    },
+    {
+      "id": "val50.winston.robot.docked_idle.005",
+      "cue": "winston.robot.docked_idle",
+      "text": "A robot gets his own office and I get the corner of the screen.",
+      "mood": "mock_exasperation",
+      "mood_tag_basis": "authored"
+    },
+    {
+      "id": "val50.winston.robot.docked_idle.006",
+      "cue": "winston.robot.docked_idle",
+      "text": "A quiet moment at Winston's little headquarters.",
+      "mood": "warm",
+      "mood_tag_basis": "authored"
+    },
+    {
+      "id": "val50.winston.robot.docked_idle.007",
+      "cue": "winston.robot.docked_idle",
+      "text": "The garage comes with a tenant who pays in floor care.",
+      "mood": "sharp_deadpan",
+      "mood_tag_basis": "authored"
+    },
+    {
+      "id": "val50.winston.robot.docked_idle.008",
+      "cue": "winston.robot.docked_idle",
+      "text": "He has mastered the art of sitting still. I consider myself a colleague.",
+      "mood": "bleary",
+      "mood_tag_basis": "authored"
+    },
+    {
+      "id": "val50.winston.robot.docked_idle.009",
+      "cue": "winston.robot.docked_idle",
+      "text": "Look at that. A machine that actually knows when to stop working.",
+      "mood": "mock_exasperation",
+      "mood_tag_basis": "authored"
+    },
+    {
+      "id": "val50.winston.robot.docked_idle.011",
+      "cue": "winston.robot.docked_idle",
+      "text": "Not much news from Winston, and that's perfectly fine.",
+      "mood": "affectionate",
+      "mood_tag_basis": "authored"
+    },
+    {
+      "id": "val50.winston.robot.charging.002",
+      "cue": "winston.robot.charging",
+      "text": "If only my chair had charging contacts.",
+      "mood": "bleary",
+      "mood_tag_basis": "authored"
+    },
+    {
+      "id": "val50.winston.robot.charging.003",
+      "cue": "winston.robot.charging",
+      "text": "I asked the battery for its opinion. It was positive.",
+      "mood": "sharp_deadpan",
+      "mood_tag_basis": "authored"
+    },
+    {
+      "id": "val50.winston.robot.charging.004",
+      "cue": "winston.robot.charging",
+      "text": "A little rest and a bit of electricity for our rolling friend.",
+      "mood": "affectionate",
+      "mood_tag_basis": "authored"
+    },
+    {
+      "id": "val50.winston.robot.charging.005",
+      "cue": "winston.robot.charging",
+      "text": "A machine with a designated charging spot. I'm jealous.",
+      "mood": "mock_exasperation",
+      "mood_tag_basis": "authored"
+    },
+    {
+      "id": "val50.winston.robot.charging.006",
+      "cue": "winston.robot.charging",
+      "text": "Winston's plugged into current events. Sorry, it was right there.",
+      "mood": "sharp_deadpan",
+      "mood_tag_basis": "authored"
+    },
+    {
+      "id": "val50.winston.robot.charging.007",
+      "cue": "winston.robot.charging",
+      "text": "Nothing wrong with taking time to recharge.",
+      "mood": "warm",
+      "mood_tag_basis": "authored"
+    },
+    {
+      "id": "val50.winston.robot.charging.008",
+      "cue": "winston.robot.charging",
+      "text": "The dock offers a very specialized kind of room service.",
+      "mood": "sharp_deadpan",
+      "mood_tag_basis": "authored"
+    },
+    {
+      "id": "val50.winston.robot.charging.009",
+      "cue": "winston.robot.charging",
+      "text": "I would also like to be returned to my original charge level.",
+      "mood": "bleary",
+      "mood_tag_basis": "authored"
+    },
+    {
+      "id": "val50.winston.robot.charging.010",
+      "cue": "winston.robot.charging",
+      "text": "Now that's what I call a power lunch, minus the lunch.",
+      "mood": "sharp_deadpan",
+      "mood_tag_basis": "authored"
+    },
+    {
+      "id": "val50.winston.robot.recharge_open_job.001",
+      "cue": "winston.robot.recharge_open_job",
+      "text": "An intermission brought to you by the power company.",
+      "mood": "sharp_deadpan",
+      "mood_tag_basis": "authored"
+    },
+    {
+      "id": "val50.winston.robot.recharge_open_job.002",
+      "cue": "winston.robot.recharge_open_job",
+      "text": "A little battery break, with the story still open.",
+      "mood": "affectionate",
+      "mood_tag_basis": "authored"
+    },
+    {
+      "id": "val50.winston.robot.recharge_open_job.003",
+      "cue": "winston.robot.recharge_open_job",
+      "text": "Even Winston gets a break in the middle of a feature.",
+      "mood": "mock_exasperation",
+      "mood_tag_basis": "authored"
+    },
+    {
+      "id": "val50.winston.robot.recharge_open_job.004",
+      "cue": "winston.robot.recharge_open_job",
+      "text": "We haven't reached the credits. We've reached the electrical outlet.",
+      "mood": "sharp_deadpan",
+      "mood_tag_basis": "authored"
+    },
+    {
+      "id": "val50.winston.robot.recharge_open_job.006",
+      "cue": "winston.robot.recharge_open_job",
+      "text": "We'll keep the assignment open while Winston recharges.",
+      "mood": "warm",
+      "mood_tag_basis": "authored"
+    },
+    {
+      "id": "val50.winston.cleaning.finished_success.001",
+      "cue": "winston.cleaning.finished_success",
+      "text": "Nicely done, Winston. Take a bow, as much as a circle can.",
+      "mood": "warm",
+      "mood_tag_basis": "authored"
+    },
+    {
+      "id": "val50.winston.cleaning.finished_success.002",
+      "cue": "winston.cleaning.finished_success",
+      "text": "That's a wrap. No need for an awards ceremony, apparently.",
+      "mood": "sharp_deadpan",
+      "mood_tag_basis": "authored"
+    },
+    {
+      "id": "val50.winston.cleaning.finished_success.003",
+      "cue": "winston.cleaning.finished_success",
+      "text": "Another job in the books for our little rolling colleague.",
+      "mood": "affectionate",
+      "mood_tag_basis": "authored"
+    },
+    {
+      "id": "val50.winston.cleaning.finished_success.004",
+      "cue": "winston.cleaning.finished_success",
+      "text": "A completed assignment without a committee meeting. Imagine that.",
+      "mood": "mock_exasperation",
+      "mood_tag_basis": "authored"
+    },
+    {
+      "id": "val50.winston.cleaning.finished_success.005",
+      "cue": "winston.cleaning.finished_success",
+      "text": "Well done, Winston. A fine little edition of the floor show.",
+      "mood": "delighted",
+      "mood_tag_basis": "authored"
+    },
+    {
+      "id": "val50.winston.cleaning.finished_success.006",
+      "cue": "winston.cleaning.finished_success",
+      "text": "He can put that one on his resume. If he ever needs one.",
+      "mood": "sharp_deadpan",
+      "mood_tag_basis": "authored"
+    },
+    {
+      "id": "val50.winston.cleaning.finished_success.007",
+      "cue": "winston.cleaning.finished_success",
+      "text": "The assignment is done. Now there's a beautiful sentence.",
+      "mood": "bleary",
+      "mood_tag_basis": "authored"
+    },
+    {
+      "id": "val50.winston.cleaning.finished_success.008",
+      "cue": "winston.cleaning.finished_success",
+      "text": "Winston has filed his report. It's rather light on dialogue.",
+      "mood": "sharp_deadpan",
+      "mood_tag_basis": "authored"
+    },
+    {
+      "id": "val50.winston.cleaning.finished_success.009",
+      "cue": "winston.cleaning.finished_success",
+      "text": "Good work from the smallest member of the station.",
+      "mood": "warm",
+      "mood_tag_basis": "authored"
+    },
+    {
+      "id": "val50.winston.cleaning.vacuum.001",
+      "cue": "winston.cleaning.vacuum",
+      "text": "A vacuum that sucks is just good at its job.",
+      "mood": "sharp_deadpan",
+      "mood_tag_basis": "authored"
+    },
+    {
+      "id": "val50.winston.cleaning.vacuum.003",
+      "cue": "winston.cleaning.vacuum",
+      "text": "I've always thought vacuuming was a rather absorbing subject.",
+      "mood": "sharp_deadpan",
+      "mood_tag_basis": "authored"
+    },
+    {
+      "id": "val50.winston.cleaning.vacuum.004",
+      "cue": "winston.cleaning.vacuum",
+      "text": "He works under negative pressure. I work under editorial pressure.",
+      "mood": "sharp_deadpan",
+      "mood_tag_basis": "authored"
+    },
+    {
+      "id": "val50.winston.cleaning.vacuum.005",
+      "cue": "winston.cleaning.vacuum",
+      "text": "Good old Winston, doing what vacuums do best.",
+      "mood": "affectionate",
+      "mood_tag_basis": "authored"
+    },
+    {
+      "id": "val50.winston.cleaning.vacuum.006",
+      "cue": "winston.cleaning.vacuum",
+      "text": "A suction story. This ought to draw an audience.",
+      "mood": "sharp_deadpan",
+      "mood_tag_basis": "authored"
+    },
+    {
+      "id": "val50.winston.cleaning.vacuum.007",
+      "cue": "winston.cleaning.vacuum",
+      "text": "He has an intake system. I have a coffee mug. Different trades.",
+      "mood": "bleary",
+      "mood_tag_basis": "authored"
+    },
+    {
+      "id": "val50.winston.cleaning.vacuum.008",
+      "cue": "winston.cleaning.vacuum",
+      "text": "Our vacuum correspondent is taking things in stride.",
+      "mood": "sharp_deadpan",
+      "mood_tag_basis": "authored"
+    },
+    {
+      "id": "val50.winston.cleaning.mop.002",
+      "cue": "winston.cleaning.mop",
+      "text": "There was a time when mops had handles. I feel old.",
+      "mood": "mock_exasperation",
+      "mood_tag_basis": "authored"
+    },
+    {
+      "id": "val50.winston.cleaning.mop.003",
+      "cue": "winston.cleaning.mop",
+      "text": "Winston is making a splash in the industry, figuratively speaking.",
+      "mood": "sharp_deadpan",
+      "mood_tag_basis": "authored"
+    },
+    {
+      "id": "val50.winston.cleaning.mop.004",
+      "cue": "winston.cleaning.mop",
+      "text": "A little mop work from our favorite round coworker.",
+      "mood": "warm",
+      "mood_tag_basis": "authored"
+    },
+    {
+      "id": "val50.winston.cleaning.mop.005",
+      "cue": "winston.cleaning.mop",
+      "text": "We have a mop correspondent. The station has really branched out.",
+      "mood": "sharp_deadpan",
+      "mood_tag_basis": "authored"
+    },
+    {
+      "id": "val50.winston.cleaning.mop.006",
+      "cue": "winston.cleaning.mop",
+      "text": "I was never this enthusiastic about a mop.",
+      "mood": "bleary",
+      "mood_tag_basis": "authored"
+    },
+    {
+      "id": "val50.winston.cleaning.mop.007",
+      "cue": "winston.cleaning.mop",
+      "text": "This is a very literal case of cleaning up the news.",
+      "mood": "sharp_deadpan",
+      "mood_tag_basis": "authored"
+    },
+    {
+      "id": "val50.winston.cleaning.mop.008",
+      "cue": "winston.cleaning.mop",
+      "text": "The little fellow has found his niche. Quite a useful one, too.",
+      "mood": "affectionate",
+      "mood_tag_basis": "authored"
+    },
+    {
+      "id": "val50.winston.cleaning.combined.001",
+      "cue": "winston.cleaning.combined",
+      "text": "A mop and a vacuum in one. That's a rather small merger.",
+      "mood": "sharp_deadpan",
+      "mood_tag_basis": "authored"
+    },
+    {
+      "id": "val50.winston.cleaning.combined.002",
+      "cue": "winston.cleaning.combined",
+      "text": "He's holding down multiple jobs. I hope somebody tells payroll.",
+      "mood": "mock_exasperation",
+      "mood_tag_basis": "authored"
+    },
+    {
+      "id": "val50.winston.cleaning.combined.004",
+      "cue": "winston.cleaning.combined",
+      "text": "Not bad for a machine that would fit under a desk.",
+      "mood": "impressed",
+      "mood_tag_basis": "authored"
+    },
+    {
+      "id": "val50.winston.cleaning.combined.006",
+      "cue": "winston.cleaning.combined",
+      "text": "Two trades, one chassis. I can barely handle the news.",
+      "mood": "bleary",
+      "mood_tag_basis": "authored"
+    },
+    {
+      "id": "val50.winston.cleaning.combined.007",
+      "cue": "winston.cleaning.combined",
+      "text": "Winston's bringing the whole cleaning kit to the story.",
+      "mood": "warm",
+      "mood_tag_basis": "authored"
+    },
+    {
+      "id": "val50.winston.cleaning.combined.008",
+      "cue": "winston.cleaning.combined",
+      "text": "The station's mop and vacuum correspondents are technically the same person.",
+      "mood": "sharp_deadpan",
+      "mood_tag_basis": "authored"
+    },
+    {
+      "id": "val50.winston.dock.drying.001",
+      "cue": "winston.dock.drying",
+      "text": "If you thought my humor was dry, wait until you see Winston's mop.",
+      "mood": "sharp_deadpan",
+      "mood_tag_basis": "authored"
+    },
+    {
+      "id": "val50.winston.dock.drying.002",
+      "cue": "winston.dock.drying",
+      "text": "A drying cycle. The television equivalent of a long blink.",
+      "mood": "bleary",
+      "mood_tag_basis": "authored"
+    },
+    {
+      "id": "val50.winston.dock.drying.003",
+      "cue": "winston.dock.drying",
+      "text": "We've reached the part of housekeeping that's just waiting for housekeeping.",
+      "mood": "mock_exasperation",
+      "mood_tag_basis": "authored"
+    },
+    {
+      "id": "val50.winston.dock.drying.004",
+      "cue": "winston.dock.drying",
+      "text": "A very dry documentary, by design.",
+      "mood": "sharp_deadpan",
+      "mood_tag_basis": "authored"
+    },
+    {
+      "id": "val50.winston.dock.drying.005",
+      "cue": "winston.dock.drying",
+      "text": "Even a mop deserves a little attention after work.",
+      "mood": "affectionate",
+      "mood_tag_basis": "authored"
+    },
+    {
+      "id": "val50.winston.dock.drying.006",
+      "cue": "winston.dock.drying",
+      "text": "Winston has a blow-dry appointment. I have a comb.",
+      "mood": "sharp_deadpan",
+      "mood_tag_basis": "authored"
+    },
+    {
+      "id": "val50.winston.dock.drying.007",
+      "cue": "winston.dock.drying",
+      "text": "I could provide dramatic narration, but it's a mop drying.",
+      "mood": "bleary",
+      "mood_tag_basis": "authored"
+    },
+    {
+      "id": "val50.winston.dock.drying.008",
+      "cue": "winston.dock.drying",
+      "text": "This is not a cliffhanger. It's more of a dampness hanger.",
+      "mood": "sharp_deadpan",
+      "mood_tag_basis": "authored"
+    },
+    {
+      "id": "val50.winston.dock.drying.009",
+      "cue": "winston.dock.drying",
+      "text": "The mop gets its own program. We really are a small station.",
+      "mood": "mock_exasperation",
+      "mood_tag_basis": "authored"
+    },
+    {
+      "id": "val50.winston.dock.drying.010",
+      "cue": "winston.dock.drying",
+      "text": "A quiet little bit of equipment care at headquarters.",
+      "mood": "warm",
+      "mood_tag_basis": "authored"
+    },
+    {
+      "id": "val50.winston.dock.drying.011",
+      "cue": "winston.dock.drying",
+      "text": "Coming up, more evaporation. We spared no expense on the plot.",
+      "mood": "sharp_deadpan",
+      "mood_tag_basis": "authored"
+    },
+    {
+      "id": "val50.winston.dock.drying.012",
+      "cue": "winston.dock.drying",
+      "text": "Our dry humor department has finally met its match.",
+      "mood": "sharp_deadpan",
+      "mood_tag_basis": "authored"
+    },
+    {
+      "id": "val50.winston.dock.washing.001",
+      "cue": "winston.dock.washing",
+      "text": "Who washes the mop? Apparently the mop has people. Well, equipment.",
+      "mood": "sharp_deadpan",
+      "mood_tag_basis": "authored"
+    },
+    {
+      "id": "val50.winston.dock.washing.002",
+      "cue": "winston.dock.washing",
+      "text": "The cleaner has a cleaner. I'm beginning to understand management.",
+      "mood": "mock_exasperation",
+      "mood_tag_basis": "authored"
+    },
+    {
+      "id": "val50.winston.dock.washing.003",
+      "cue": "winston.dock.washing",
+      "text": "Winston's mop is at the spa. No cucumber slices were budgeted.",
+      "mood": "sharp_deadpan",
+      "mood_tag_basis": "authored"
+    },
+    {
+      "id": "val50.winston.dock.washing.004",
+      "cue": "winston.dock.washing",
+      "text": "The little cleaning crew is getting some care of its own.",
+      "mood": "affectionate",
+      "mood_tag_basis": "authored"
+    },
+    {
+      "id": "val50.winston.dock.washing.005",
+      "cue": "winston.dock.washing",
+      "text": "A wash for the thing that does the washing. Somewhere a philosopher is smiling.",
+      "mood": "sharp_deadpan",
+      "mood_tag_basis": "authored"
+    },
+    {
+      "id": "val50.winston.dock.washing.006",
+      "cue": "winston.dock.washing",
+      "text": "Even the mop gets a bath before I get a break.",
+      "mood": "bleary",
+      "mood_tag_basis": "authored"
+    },
+    {
+      "id": "val50.winston.dock.washing.007",
+      "cue": "winston.dock.washing",
+      "text": "Housekeeping has hired housekeeping.",
+      "mood": "sharp_deadpan",
+      "mood_tag_basis": "authored"
+    },
+    {
+      "id": "val50.winston.dock.washing.008",
+      "cue": "winston.dock.washing",
+      "text": "A bit of maintenance behind the scenes, courtesy of the dock.",
+      "mood": "warm",
+      "mood_tag_basis": "authored"
+    },
+    {
+      "id": "val50.winston.dock.emptying.001",
+      "cue": "winston.dock.emptying",
+      "text": "Dust has a transfer department. Of course it does.",
+      "mood": "sharp_deadpan",
+      "mood_tag_basis": "authored"
+    },
+    {
+      "id": "val50.winston.dock.emptying.002",
+      "cue": "winston.dock.emptying",
+      "text": "Even the dust gets a dedicated segment around here.",
+      "mood": "mock_exasperation",
+      "mood_tag_basis": "authored"
+    },
+    {
+      "id": "val50.winston.dock.emptying.003",
+      "cue": "winston.dock.emptying",
+      "text": "Winston is in the collection business. His clients are microscopic.",
+      "mood": "sharp_deadpan",
+      "mood_tag_basis": "authored"
+    },
+    {
+      "id": "val50.winston.dock.emptying.004",
+      "cue": "winston.dock.emptying",
+      "text": "A little housekeeping for the vacuum itself.",
+      "mood": "affectionate",
+      "mood_tag_basis": "authored"
+    },
+    {
+      "id": "val50.winston.dock.emptying.005",
+      "cue": "winston.dock.emptying",
+      "text": "The dust desk is handling some rather small matters.",
+      "mood": "sharp_deadpan",
+      "mood_tag_basis": "authored"
+    },
+    {
+      "id": "val50.winston.dock.emptying.006",
+      "cue": "winston.dock.emptying",
+      "text": "We are now broadcasting the administrative life of a dustbin.",
+      "mood": "bleary",
+      "mood_tag_basis": "authored"
+    },
+    {
+      "id": "val50.winston.dock.emptying.007",
+      "cue": "winston.dock.emptying",
+      "text": "An internal transfer. I hope the dust didn't need a forwarding address.",
+      "mood": "sharp_deadpan",
+      "mood_tag_basis": "authored"
+    },
+    {
+      "id": "val50.winston.cleaning.preset_started.001",
+      "cue": "winston.cleaning.preset_started",
+      "text": "Winston has a prepared script. Some of us are not so fortunate.",
+      "mood": "sharp_deadpan",
+      "mood_tag_basis": "authored"
+    },
+    {
+      "id": "val50.winston.cleaning.preset_started.002",
+      "cue": "winston.cleaning.preset_started",
+      "text": "A familiar little feature, now underway.",
+      "mood": "warm",
+      "mood_tag_basis": "authored"
+    },
+    {
+      "id": "val50.winston.cleaning.preset_started.003",
+      "cue": "winston.cleaning.preset_started",
+      "text": "The robot gets a preset. I get a blank page and a deadline.",
+      "mood": "mock_exasperation",
+      "mood_tag_basis": "authored"
+    },
+    {
+      "id": "val50.winston.cleaning.preset_started.004",
+      "cue": "winston.cleaning.preset_started",
+      "text": "An established production format with a very round presenter.",
+      "mood": "sharp_deadpan",
+      "mood_tag_basis": "authored"
+    },
+    {
+      "id": "val50.winston.cleaning.progress_early.001",
+      "cue": "winston.cleaning.progress_early",
+      "text": "Opening act. Please hold the imaginary applause until the end.",
+      "mood": "sharp_deadpan",
+      "mood_tag_basis": "authored"
+    },
+    {
+      "id": "val50.winston.cleaning.progress_early.002",
+      "cue": "winston.cleaning.progress_early",
+      "text": "Still early in Winston's story. We'll let him get on with it.",
+      "mood": "warm",
+      "mood_tag_basis": "authored"
+    },
+    {
+      "id": "val50.winston.cleaning.progress_early.003",
+      "cue": "winston.cleaning.progress_early",
+      "text": "We're barely into the feature and I've already used my best joke.",
+      "mood": "bleary",
+      "mood_tag_basis": "authored"
+    },
+    {
+      "id": "val50.winston.cleaning.progress_early.004",
+      "cue": "winston.cleaning.progress_early",
+      "text": "The introduction is underway. No spoilers from the progress bar.",
+      "mood": "sharp_deadpan",
+      "mood_tag_basis": "authored"
+    },
+    {
+      "id": "val50.winston.cleaning.progress_middle.001",
+      "cue": "winston.cleaning.progress_middle",
+      "text": "We're into the main feature. The popcorn budget remains theoretical.",
+      "mood": "sharp_deadpan",
+      "mood_tag_basis": "authored"
+    },
+    {
+      "id": "val50.winston.cleaning.progress_middle.004",
+      "cue": "winston.cleaning.progress_middle",
+      "text": "An ongoing saga with an exceptionally round protagonist.",
+      "mood": "sharp_deadpan",
+      "mood_tag_basis": "authored"
+    },
+    {
+      "id": "val50.winston.cleaning.progress_late.001",
+      "cue": "winston.cleaning.progress_late",
+      "text": "We're into the later part of the feature. The credits can wait.",
+      "mood": "sharp_deadpan",
+      "mood_tag_basis": "authored"
+    },
+    {
+      "id": "val50.winston.cleaning.progress_late.003",
+      "cue": "winston.cleaning.progress_late",
+      "text": "He's in the later stages and I still haven't written a closing joke.",
+      "mood": "mock_exasperation",
+      "mood_tag_basis": "authored"
+    },
+    {
+      "id": "val50.winston.cleaning.progress_late.004",
+      "cue": "winston.cleaning.progress_late",
+      "text": "Late in the program is my favorite part, with the possible exception of after it.",
+      "mood": "bleary",
+      "mood_tag_basis": "authored"
+    },
+    {
+      "id": "val50.winston.recovery.wheel_suspended.001",
+      "cue": "winston.recovery.wheel_suspended",
+      "text": "The suspension hearing is adjourned. Winston has his footing again.",
+      "mood": "sharp_deadpan",
+      "mood_tag_basis": "authored"
+    },
+    {
+      "id": "val50.winston.recovery.wheel_suspended.002",
+      "cue": "winston.recovery.wheel_suspended",
+      "text": "Good to see you back on your wheels, little fellow.",
+      "mood": "affectionate",
+      "mood_tag_basis": "authored"
+    },
+    {
+      "id": "val50.winston.recovery.wheel_suspended.003",
+      "cue": "winston.recovery.wheel_suspended",
+      "text": "Winston has been reinstated as a ground-level reporter.",
+      "mood": "sharp_deadpan",
+      "mood_tag_basis": "authored"
+    },
+    {
+      "id": "val50.winston.recovery.wheel_suspended.004",
+      "cue": "winston.recovery.wheel_suspended",
+      "text": "Well, gravity and Winston have settled their differences.",
+      "mood": "mock_exasperation",
+      "mood_tag_basis": "authored"
+    },
+    {
+      "id": "val50.winston.recovery.wheel_suspended.005",
+      "cue": "winston.recovery.wheel_suspended",
+      "text": "The wheels of justice are back where they belong.",
+      "mood": "sharp_deadpan",
+      "mood_tag_basis": "authored"
+    },
+    {
+      "id": "val50.winston.recovery.robot_trapped.001",
+      "cue": "winston.recovery.robot_trapped",
+      "text": "Winston's out of the tight spot. No more limited engagement.",
+      "mood": "sharp_deadpan",
+      "mood_tag_basis": "authored"
+    },
+    {
+      "id": "val50.winston.recovery.robot_trapped.002",
+      "cue": "winston.recovery.robot_trapped",
+      "text": "Glad to see our little fellow has his freedom of movement back.",
+      "mood": "affectionate",
+      "mood_tag_basis": "authored"
+    },
+    {
+      "id": "val50.winston.recovery.robot_trapped.003",
+      "cue": "winston.recovery.robot_trapped",
+      "text": "The confined correspondent is now the roving correspondent again.",
+      "mood": "sharp_deadpan",
+      "mood_tag_basis": "authored"
+    },
+    {
+      "id": "val50.winston.recovery.brush_obstruction.001",
+      "cue": "winston.recovery.brush_obstruction",
+      "text": "The brush is clear. No more objections from the rotating committee.",
+      "mood": "sharp_deadpan",
+      "mood_tag_basis": "authored"
+    },
+    {
+      "id": "val50.winston.recovery.brush_obstruction.002",
+      "cue": "winston.recovery.brush_obstruction",
+      "text": "Good to have the brush back in business.",
+      "mood": "affectionate",
+      "mood_tag_basis": "authored"
+    },
+    {
+      "id": "val50.winston.recovery.brush_obstruction.003",
+      "cue": "winston.recovery.brush_obstruction",
+      "text": "The brush has been cleared of all charges. Except electrical ones.",
+      "mood": "sharp_deadpan",
+      "mood_tag_basis": "authored"
+    },
+    {
+      "id": "val50.winston.recovery.brush_obstruction.005",
+      "cue": "winston.recovery.brush_obstruction",
+      "text": "The brush has put that little chapter behind it. Round about it, perhaps.",
+      "mood": "sharp_deadpan",
+      "mood_tag_basis": "authored"
+    },
+    {
+      "id": "val50.winston.recovery.dock_error.001",
+      "cue": "winston.recovery.dock_error",
+      "text": "Good to have Winston's headquarters back to normal.",
+      "mood": "warm",
+      "mood_tag_basis": "authored"
+    },
+    {
+      "id": "val50.winston.recovery.dock_error.003",
+      "cue": "winston.recovery.dock_error",
+      "text": "Headquarters is back in order. I wish the paperwork worked like that.",
+      "mood": "mock_exasperation",
+      "mood_tag_basis": "authored"
+    },
+    {
+      "id": "val50.winston.recovery.dock_error.004",
+      "cue": "winston.recovery.dock_error",
+      "text": "The garage has been cleared for ordinary business again.",
+      "mood": "sharp_deadpan",
+      "mood_tag_basis": "authored"
+    },
+    {
+      "id": "val50.winston.recovery.dock_error.005",
+      "cue": "winston.recovery.dock_error",
+      "text": "A welcome bit of good news from Winston's little corner of the station.",
+      "mood": "affectionate",
+      "mood_tag_basis": "authored"
+    },
+    {
+      "id": "val50.winston.robot.idle_off_dock.001",
+      "cue": "winston.robot.idle_off_dock",
+      "text": "Winston has gone from floor show to still life.",
+      "mood": "sharp_deadpan",
+      "mood_tag_basis": "authored"
+    },
+    {
+      "id": "val50.winston.robot.idle_off_dock.003",
+      "cue": "winston.robot.idle_off_dock",
+      "text": "Standing still is an underrated professional skill.",
+      "mood": "bleary",
+      "mood_tag_basis": "authored"
+    },
+    {
+      "id": "val50.winston.robot.idle_off_dock.004",
+      "cue": "winston.robot.idle_off_dock",
+      "text": "He's found a way to do nothing and still make the news.",
+      "mood": "mock_exasperation",
+      "mood_tag_basis": "authored"
+    },
+    {
+      "id": "val50.winston.robot.full_charge_idle.001",
+      "cue": "winston.robot.full_charge_idle",
+      "text": "Winston's fully charged. No motivational speech required.",
+      "mood": "sharp_deadpan",
+      "mood_tag_basis": "authored"
+    },
+    {
+      "id": "val50.winston.robot.full_charge_idle.002",
+      "cue": "winston.robot.full_charge_idle",
+      "text": "A full battery. I remember the concept fondly.",
+      "mood": "bleary",
+      "mood_tag_basis": "authored"
+    },
+    {
+      "id": "val50.winston.robot.full_charge_idle.003",
+      "cue": "winston.robot.full_charge_idle",
+      "text": "Our little fellow has a full tank of electrons.",
+      "mood": "affectionate",
+      "mood_tag_basis": "authored"
+    },
+    {
+      "id": "val50.winston.robot.full_charge_idle.004",
+      "cue": "winston.robot.full_charge_idle",
+      "text": "A charged-up employee without any corporate training.",
+      "mood": "sharp_deadpan",
+      "mood_tag_basis": "authored"
+    },
+    {
+      "id": "val50.winston.dock.drying_with_remaining.001",
+      "cue": "winston.dock.drying_with_remaining",
+      "text": "A countdown to dry humor. The television industry has come full circle.",
+      "mood": "sharp_deadpan",
+      "mood_tag_basis": "authored"
+    },
+    {
+      "id": "val50.winston.dock.drying_with_remaining.002",
+      "cue": "winston.dock.drying_with_remaining",
+      "text": "The mop has a timer. I have a vague sense of when this show ends.",
+      "mood": "bleary",
+      "mood_tag_basis": "authored"
+    },
+    {
+      "id": "val50.winston.dock.drying_with_remaining.004",
+      "cue": "winston.dock.drying_with_remaining",
+      "text": "We're counting down to a less damp mop. This is local television.",
+      "mood": "sharp_deadpan",
+      "mood_tag_basis": "authored"
+    },
+    {
+      "id": "val50.winston.combo.drying_charging.001",
+      "cue": "winston.combo.drying_charging",
+      "text": "The mop gets a blow-dry and Winston gets a recharge. Quite the resort.",
+      "mood": "sharp_deadpan",
+      "mood_tag_basis": "authored"
+    },
+    {
+      "id": "val50.winston.combo.drying_charging.002",
+      "cue": "winston.combo.drying_charging",
+      "text": "The dock does a spa and a power station. My desk does neither.",
+      "mood": "mock_exasperation",
+      "mood_tag_basis": "authored"
+    },
+    {
+      "id": "val50.winston.combo.drying_charging.004",
+      "cue": "winston.combo.drying_charging",
+      "text": "Current affairs and dry humor, together at last.",
+      "mood": "sharp_deadpan",
+      "mood_tag_basis": "authored"
+    },
+    {
+      "id": "val50.winston.combo.washing_charging.001",
+      "cue": "winston.combo.washing_charging",
+      "text": "A bath for the mop and electrons for Winston. A rather efficient hotel.",
+      "mood": "sharp_deadpan",
+      "mood_tag_basis": "authored"
+    },
+    {
+      "id": "val50.winston.combo.washing_charging.002",
+      "cue": "winston.combo.washing_charging",
+      "text": "The dock multitasks better than the newsroom.",
+      "mood": "mock_exasperation",
+      "mood_tag_basis": "authored"
+    },
+    {
+      "id": "val50.winston.combo.cleaning_laundry_running.001",
+      "cue": "winston.combo.cleaning_laundry_running",
+      "text": "The floor show and the laundry show are on at the same time.",
+      "mood": "sharp_deadpan",
+      "mood_tag_basis": "authored"
+    },
+    {
+      "id": "val50.winston.combo.cleaning_laundry_running.002",
+      "cue": "winston.combo.cleaning_laundry_running",
+      "text": "Two cleaning departments at work. Suddenly my job looks suspiciously easy.",
+      "mood": "mock_exasperation",
+      "mood_tag_basis": "authored"
+    },
+    {
+      "id": "val50.winston.combo.cleaning_laundry_running.003",
+      "cue": "winston.combo.cleaning_laundry_running",
+      "text": "A little housekeeping double bill here at the station.",
+      "mood": "warm",
+      "mood_tag_basis": "authored"
+    },
+    {
+      "id": "val50.winston.combo.cleaning_laundry_running.004",
+      "cue": "winston.combo.cleaning_laundry_running",
+      "text": "A crossover episode between the floor desk and the laundry desk.",
+      "mood": "sharp_deadpan",
+      "mood_tag_basis": "authored"
+    },
+    {
+      "id": "val50.winston.combo.cleaning_overnight.001",
+      "cue": "winston.combo.cleaning_overnight",
+      "text": "Winston and I are on the night shift. Only one of us has wheels.",
+      "mood": "bleary",
+      "mood_tag_basis": "authored"
+    },
+    {
+      "id": "val50.winston.combo.cleaning_overnight.002",
+      "cue": "winston.combo.cleaning_overnight",
+      "text": "Late-night floor programming. We cater to a very specific audience.",
+      "mood": "sharp_deadpan",
+      "mood_tag_basis": "authored"
+    },
+    {
+      "id": "val50.winston.combo.cleaning_overnight.003",
+      "cue": "winston.combo.cleaning_overnight",
+      "text": "Good company on the late edition, this little fellow.",
+      "mood": "affectionate",
+      "mood_tag_basis": "authored"
+    },
+    {
+      "id": "val50.winston.combo.cleaning_overnight.004",
+      "cue": "winston.combo.cleaning_overnight",
+      "text": "He's working the graveyard shift without a coffee. Show-off.",
+      "mood": "mock_exasperation",
+      "mood_tag_basis": "authored"
+    },
+    {
+      "id": "val50.winston.combo.docked_evening.001",
+      "cue": "winston.combo.docked_evening",
+      "text": "A quiet evening at Winston's headquarters.",
+      "mood": "warm",
+      "mood_tag_basis": "authored"
+    },
+    {
+      "id": "val50.winston.combo.docked_evening.002",
+      "cue": "winston.combo.docked_evening",
+      "text": "The late edition, featuring a robot with nowhere in particular to be.",
+      "mood": "sharp_deadpan",
+      "mood_tag_basis": "authored"
+    },
+    {
+      "id": "val50.winston.combo.docked_evening.003",
+      "cue": "winston.combo.docked_evening",
+      "text": "Winston has parked for now. I would quite like to follow his example.",
+      "mood": "bleary",
+      "mood_tag_basis": "authored"
+    },
+    {
+      "id": "val50.winston.combo.docked_evening.004",
+      "cue": "winston.combo.docked_evening",
+      "text": "Good evening from the smallest garage on television.",
+      "mood": "affectionate",
+      "mood_tag_basis": "authored"
+    },
+    {
+      "id": "val50.winston.recovery.clean_water_supply.001",
+      "cue": "winston.recovery.clean_water_supply",
+      "text": "A welcome return to ordinary business at the dock's water desk.",
+      "mood": "warm",
+      "mood_tag_basis": "authored"
+    },
+    {
+      "id": "val50.winston.recovery.dirty_water_supply.001",
+      "cue": "winston.recovery.dirty_water_supply",
+      "text": "The waste-water headline has been retired. That's enough plumbing journalism for now.",
+      "mood": "sharp_deadpan",
+      "mood_tag_basis": "authored"
+    },
+    {
+      "id": "val50.winston.recovery.dirty_water_supply.002",
+      "cue": "winston.recovery.dirty_water_supply",
+      "text": "Good news from the dock. The reported tank issue is resolved.",
+      "mood": "warm",
+      "mood_tag_basis": "authored"
+    },
+    {
+      "id": "val50.winston.recovery.robot_water_shortage.002",
+      "cue": "winston.recovery.robot_water_shortage",
+      "text": "That's a little bit of good news for Winston.",
+      "mood": "warm",
+      "mood_tag_basis": "authored"
+    },
+    {
+      "id": "val50.winston.recovery.solution_supply.002",
+      "cue": "winston.recovery.solution_supply",
+      "text": "Good to have that dock supply issue behind us.",
+      "mood": "warm",
+      "mood_tag_basis": "authored"
+    },
+    {
+      "id": "val50.winston.dock.care_complete.002",
+      "cue": "winston.dock.care_complete",
+      "text": "That's the end of this little maintenance feature.",
+      "mood": "warm",
+      "mood_tag_basis": "authored"
+    },
+    {
+      "id": "val50.winston.maintenance.service_confirmed.004",
+      "cue": "winston.maintenance.service_confirmed",
+      "text": "Winston's had his service. He'll be insufferable at the next staff meeting.",
+      "mood": "sharp_deadpan",
+      "mood_tag_basis": "authored"
+    },
+    {
+      "id": "val50.winston.maintenance.service_confirmed.005",
+      "cue": "winston.maintenance.service_confirmed",
+      "text": "Nice to see our little coworker getting some proper care.",
+      "mood": "affectionate",
+      "mood_tag_basis": "authored"
+    },
+    {
+      "id": "val51.winston.cleaning.active_no_map.001",
+      "cue": "winston.cleaning.active_no_map",
+      "text": "Winston takes his work seriously. I make up for it.",
+      "mood": "sharp_deadpan",
+      "mood_tag_basis": "authored"
+    },
+    {
+      "id": "val51.winston.cleaning.active_no_map.002",
+      "cue": "winston.cleaning.active_no_map",
+      "text": "There's something rather lovely about a robot that does chores.",
+      "mood": "affectionate",
+      "mood_tag_basis": "authored"
+    },
+    {
+      "id": "val51.winston.cleaning.active_no_map.003",
+      "cue": "winston.cleaning.active_no_map",
+      "text": "Winston does the housework. I do the unnecessary commentary.",
+      "mood": "mock_exasperation",
+      "mood_tag_basis": "authored"
+    },
+    {
+      "id": "val51.winston.cleaning.active_no_map.004",
+      "cue": "winston.cleaning.active_no_map",
+      "text": "The future is here, and apparently it still has chores.",
+      "mood": "sharp_deadpan",
+      "mood_tag_basis": "authored"
+    },
+    {
+      "id": "val51.winston.cleaning.active_no_map.005",
+      "cue": "winston.cleaning.active_no_map",
+      "text": "A robot doing chores and a screen talking about it. What a century.",
+      "mood": "delighted",
+      "mood_tag_basis": "authored"
+    },
+    {
+      "id": "val51.winston.cleaning.active_no_map.006",
+      "cue": "winston.cleaning.active_no_map",
+      "text": "Winston's working. I could do with a cup of coffee.",
+      "mood": "bleary",
+      "mood_tag_basis": "authored"
+    },
+    {
+      "id": "val51.winston.cleaning.active_no_map.007",
+      "cue": "winston.cleaning.active_no_map",
+      "text": "Our cleaning correspondent doesn't even need a tie. I'm jealous.",
+      "mood": "sharp_deadpan",
+      "mood_tag_basis": "authored"
+    },
+    {
+      "id": "val51.winston.cleaning.active_no_map.008",
+      "cue": "winston.cleaning.active_no_map",
+      "text": "All those years of engineering and we got a machine that helps with chores. Nice.",
+      "mood": "impressed",
+      "mood_tag_basis": "authored"
+    },
+    {
+      "id": "val51.winston.cleaning.active_no_map.009",
+      "cue": "winston.cleaning.active_no_map",
+      "text": "I suspect Winston would be terrible at a desk job.",
+      "mood": "over_shift",
+      "mood_tag_basis": "authored"
+    },
+    {
+      "id": "val51.winston.cleaning.active_no_map.010",
+      "cue": "winston.cleaning.active_no_map",
+      "text": "And now, a little housekeeping on your local television station.",
+      "mood": "warm",
+      "mood_tag_basis": "authored"
+    },
+    {
+      "id": "val51.winston.recovery.clean_water_supply.001",
+      "cue": "winston.recovery.clean_water_supply",
+      "text": "The clean-water story is over. Water we going to talk about now?",
+      "mood": "sharp_deadpan",
+      "mood_tag_basis": "authored"
+    },
+    {
+      "id": "val51.winston.recovery.clean_water_supply.002",
+      "cue": "winston.recovery.clean_water_supply",
+      "text": "The dock's clean-water trouble is behind us. That's good news in my book.",
+      "mood": "warm",
+      "mood_tag_basis": "authored"
+    },
+    {
+      "id": "val51.winston.recovery.clean_water_supply.003",
+      "cue": "winston.recovery.clean_water_supply",
+      "text": "That clean-water issue is resolved. The plumbing desk can stand down.",
+      "mood": "mock_exasperation",
+      "mood_tag_basis": "authored"
+    },
+    {
+      "id": "val51.winston.recovery.clean_water_supply.004",
+      "cue": "winston.recovery.clean_water_supply",
+      "text": "Clean-water issue sorted. I'd raise a glass, but I'm a screen.",
+      "mood": "delighted",
+      "mood_tag_basis": "authored"
+    },
+    {
+      "id": "val51.winston.recovery.clean_water_supply.005",
+      "cue": "winston.recovery.clean_water_supply",
+      "text": "The dock's water supply issue is settled. So much for my imaginary rain barrel.",
+      "mood": "sharp_deadpan",
+      "mood_tag_basis": "authored"
+    },
+    {
+      "id": "val51.winston.recovery.dirty_water_supply.001",
+      "cue": "winston.recovery.dirty_water_supply",
+      "text": "The dirty-water issue is resolved. I won't be doing a deep dive on that one.",
+      "mood": "sharp_deadpan",
+      "mood_tag_basis": "authored"
+    },
+    {
+      "id": "val51.winston.recovery.dirty_water_supply.002",
+      "cue": "winston.recovery.dirty_water_supply",
+      "text": "That waste-water matter is settled. Let's not dredge it up again.",
+      "mood": "sharp_deadpan",
+      "mood_tag_basis": "authored"
+    },
+    {
+      "id": "val51.winston.recovery.dirty_water_supply.003",
+      "cue": "winston.recovery.dirty_water_supply",
+      "text": "The dirty tank story is over. No need for a graphic description.",
+      "mood": "mock_exasperation",
+      "mood_tag_basis": "authored"
+    },
+    {
+      "id": "val51.winston.recovery.dirty_water_supply.004",
+      "cue": "winston.recovery.dirty_water_supply",
+      "text": "Glad that dirty-water issue is behind us. Some stories are nicer in retrospect.",
+      "mood": "warm",
+      "mood_tag_basis": "authored"
+    },
+    {
+      "id": "val51.winston.recovery.robot_water_shortage.001",
+      "cue": "winston.recovery.robot_water_shortage",
+      "text": "Water shortage resolved. Winston can withdraw his application to be a cactus.",
+      "mood": "sharp_deadpan",
+      "mood_tag_basis": "authored"
+    },
+    {
+      "id": "val51.winston.recovery.robot_water_shortage.002",
+      "cue": "winston.recovery.robot_water_shortage",
+      "text": "Winston's water issue is sorted. I do like a happy ending for the little fellow.",
+      "mood": "affectionate",
+      "mood_tag_basis": "authored"
+    },
+    {
+      "id": "val51.winston.recovery.robot_water_shortage.003",
+      "cue": "winston.recovery.robot_water_shortage",
+      "text": "That shortage story is over. I was about to call it a dry documentary.",
+      "mood": "mock_exasperation",
+      "mood_tag_basis": "authored"
+    },
+    {
+      "id": "val51.winston.recovery.robot_water_shortage.004",
+      "cue": "winston.recovery.robot_water_shortage",
+      "text": "Winston's water trouble is behind him. My sense of humor remains dry.",
+      "mood": "sharp_deadpan",
+      "mood_tag_basis": "authored"
+    },
+    {
+      "id": "val51.winston.recovery.robot_water_shortage.005",
+      "cue": "winston.recovery.robot_water_shortage",
+      "text": "Good news for Winston's water supply. Even robots have their creature comforts.",
+      "mood": "delighted",
+      "mood_tag_basis": "authored"
+    },
+    {
+      "id": "val51.winston.recovery.solution_supply.001",
+      "cue": "winston.recovery.solution_supply",
+      "text": "The solution issue is resolved. Occasionally the headline is also the answer.",
+      "mood": "sharp_deadpan",
+      "mood_tag_basis": "authored"
+    },
+    {
+      "id": "val51.winston.recovery.solution_supply.002",
+      "cue": "winston.recovery.solution_supply",
+      "text": "That solution trouble is sorted. I promise not to turn it into a chemistry lesson.",
+      "mood": "mock_exasperation",
+      "mood_tag_basis": "authored"
+    },
+    {
+      "id": "val51.winston.recovery.solution_supply.003",
+      "cue": "winston.recovery.solution_supply",
+      "text": "The solution supply is sorted. That's what I call a clean resolution.",
+      "mood": "sharp_deadpan",
+      "mood_tag_basis": "authored"
+    },
+    {
+      "id": "val51.winston.recovery.solution_supply.004",
+      "cue": "winston.recovery.solution_supply",
+      "text": "Glad the solution supply issue is behind us. A small but welcome bit of news.",
+      "mood": "warm",
+      "mood_tag_basis": "authored"
+    },
+    {
+      "id": "val51.winston.recovery.solution_supply.005",
+      "cue": "winston.recovery.solution_supply",
+      "text": "The dock's solution problem is settled. No need to form a subcommittee.",
+      "mood": "delighted",
+      "mood_tag_basis": "authored"
+    },
+    {
+      "id": "val51.winston.dock.care_complete.001",
+      "cue": "winston.dock.care_complete",
+      "text": "Dock care complete. Even the cleaning equipment gets a housekeeping show.",
+      "mood": "sharp_deadpan",
+      "mood_tag_basis": "authored"
+    },
+    {
+      "id": "val51.winston.dock.care_complete.002",
+      "cue": "winston.dock.care_complete",
+      "text": "The dock has done its bit. Credit where credit is due.",
+      "mood": "warm",
+      "mood_tag_basis": "authored"
+    },
+    {
+      "id": "val51.winston.dock.care_complete.003",
+      "cue": "winston.dock.care_complete",
+      "text": "Dock care is done. I would applaud if the screen had hands.",
+      "mood": "delighted",
+      "mood_tag_basis": "authored"
+    },
+    {
+      "id": "val51.winston.dock.care_complete.004",
+      "cue": "winston.dock.care_complete",
+      "text": "The dock's care cycle is complete. That's a program I didn't have to edit.",
+      "mood": "mock_exasperation",
+      "mood_tag_basis": "authored"
+    },
+    {
+      "id": "val51.winston.dock.care_complete.005",
+      "cue": "winston.dock.care_complete",
+      "text": "Dock care complete. The station's smallest service bay earns its keep.",
+      "mood": "impressed",
+      "mood_tag_basis": "authored"
+    },
+    {
+      "id": "val51.winston.maintenance.service_confirmed.001",
+      "cue": "winston.maintenance.service_confirmed",
+      "text": "Service confirmed. Winston gets proper maintenance and I get software updates.",
+      "mood": "sharp_deadpan",
+      "mood_tag_basis": "authored"
+    },
+    {
+      "id": "val51.winston.maintenance.service_confirmed.002",
+      "cue": "winston.maintenance.service_confirmed",
+      "text": "Winston's service is complete. A good investment in a round coworker.",
+      "mood": "affectionate",
+      "mood_tag_basis": "authored"
+    },
+    {
+      "id": "val51.winston.maintenance.service_confirmed.003",
+      "cue": "winston.maintenance.service_confirmed",
+      "text": "That service is done. A fine day for the station's imaginary expense ledger.",
+      "mood": "mock_exasperation",
+      "mood_tag_basis": "authored"
+    },
+    {
+      "id": "val51.winston.maintenance.service_confirmed.004",
+      "cue": "winston.maintenance.service_confirmed",
+      "text": "Winston's service is complete. Somewhere a warranty booklet is smiling.",
+      "mood": "delighted",
+      "mood_tag_basis": "authored"
+    },
+    {
+      "id": "val51.winston.combo.washing_charging.001",
+      "cue": "winston.combo.washing_charging",
+      "text": "The dock has a wash-and-charge package. I wonder if it validates parking.",
+      "mood": "sharp_deadpan",
+      "mood_tag_basis": "authored"
+    },
+    {
+      "id": "val51.winston.combo.washing_charging.002",
+      "cue": "winston.combo.washing_charging",
+      "text": "A power lunch and a mop wash. Winston's got the better break room.",
+      "mood": "mock_exasperation",
+      "mood_tag_basis": "authored"
+    },
+    {
+      "id": "val51.winston.combo.washing_charging.003",
+      "cue": "winston.combo.washing_charging",
+      "text": "Mop washing and charging at once. The dock could teach time management.",
+      "mood": "impressed",
+      "mood_tag_basis": "authored"
+    },
+    {
+      "id": "val51.winston.combo.washing_charging.004",
+      "cue": "winston.combo.washing_charging",
+      "text": "A charge for Winston and a wash for the mop. A spa with a power bill.",
+      "mood": "sharp_deadpan",
+      "mood_tag_basis": "authored"
+    }
+  ]
+}

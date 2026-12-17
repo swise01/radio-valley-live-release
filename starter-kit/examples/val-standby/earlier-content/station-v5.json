@@ -1,0 +1,442 @@
+{
+  "schema_version": 1,
+  "release": "5.0",
+  "default_enabled": false,
+  "publication_approved": false,
+  "rows": [
+    {
+      "id": "val50.combo_cameras_dusk_all_frames.001",
+      "cue": "combo_cameras_dusk_all_frames",
+      "text": "A little local television for the last of the daylight.",
+      "mood": "warm",
+      "mood_tag_basis": "authored"
+    },
+    {
+      "id": "val50.combo_cameras_dusk_all_frames.002",
+      "cue": "combo_cameras_dusk_all_frames",
+      "text": "Our dusk edition. Still no helicopter, despite my repeated budget requests.",
+      "mood": "sharp_deadpan",
+      "mood_tag_basis": "authored"
+    },
+    {
+      "id": "val50.combo_cameras_dusk_all_frames.003",
+      "cue": "combo_cameras_dusk_all_frames",
+      "text": "There's something rather nice about this time of day.",
+      "mood": "affectionate",
+      "mood_tag_basis": "authored"
+    },
+    {
+      "id": "val50.combo_cameras_evening_all_frames.001",
+      "cue": "combo_cameras_evening_all_frames",
+      "text": "The very local late show is now in its regular time slot.",
+      "mood": "sharp_deadpan",
+      "mood_tag_basis": "authored"
+    },
+    {
+      "id": "val50.combo_cameras_evening_all_frames.002",
+      "cue": "combo_cameras_evening_all_frames",
+      "text": "And a little evening television, close to home.",
+      "mood": "warm",
+      "mood_tag_basis": "authored"
+    },
+    {
+      "id": "val50.combo_cameras_evening_all_frames.003",
+      "cue": "combo_cameras_evening_all_frames",
+      "text": "I was promised a late show. Nobody said I had to host it.",
+      "mood": "bleary",
+      "mood_tag_basis": "authored"
+    },
+    {
+      "id": "val50.combo_safety_quiet_closed.001",
+      "cue": "combo_safety_quiet_closed",
+      "text": "A quiet installment of the house desk. No need for a drumroll.",
+      "mood": "warm",
+      "mood_tag_basis": "authored"
+    },
+    {
+      "id": "val50.combo_safety_quiet_closed.002",
+      "cue": "combo_safety_quiet_closed",
+      "text": "Not every page needs a dramatic opening theme.",
+      "mood": "sharp_deadpan",
+      "mood_tag_basis": "authored"
+    },
+    {
+      "id": "val50.proposal_weather_cool_rain.001",
+      "cue": "proposal_weather_cool_rain",
+      "text": "A little cool rain. A fine excuse to enjoy being indoors.",
+      "mood": "warm",
+      "mood_tag_basis": "authored"
+    },
+    {
+      "id": "val50.proposal_weather_cool_rain.002",
+      "cue": "proposal_weather_cool_rain",
+      "text": "The weather is making a strong argument for a good raincoat.",
+      "mood": "sharp_deadpan",
+      "mood_tag_basis": "authored"
+    },
+    {
+      "id": "val50.proposal_weather_cool_rain.003",
+      "cue": "proposal_weather_cool_rain",
+      "text": "Rain and a chill in the air. My enthusiasm remains indoors.",
+      "mood": "bleary",
+      "mood_tag_basis": "authored"
+    },
+    {
+      "id": "val50.proposal_weather_warm_clear.001",
+      "cue": "proposal_weather_warm_clear",
+      "text": "A pleasant bit of weather for the local edition.",
+      "mood": "warm",
+      "mood_tag_basis": "authored"
+    },
+    {
+      "id": "val50.proposal_weather_warm_clear.002",
+      "cue": "proposal_weather_warm_clear",
+      "text": "A weather bulletin with very little need for dramatic music.",
+      "mood": "sharp_deadpan",
+      "mood_tag_basis": "authored"
+    },
+    {
+      "id": "val50.proposal_weather_warm_clear.003",
+      "cue": "proposal_weather_warm_clear",
+      "text": "Well, that's rather a nice combination from the weather desk.",
+      "mood": "delighted",
+      "mood_tag_basis": "authored"
+    },
+    {
+      "id": "val50.proposal_climate_humid_dehumidifier_rain.001",
+      "cue": "proposal_climate_humid_dehumidifier_rain",
+      "text": "The weather has a moisture department. Apparently so do we.",
+      "mood": "sharp_deadpan",
+      "mood_tag_basis": "authored"
+    },
+    {
+      "id": "val50.proposal_climate_humid_dehumidifier_rain.002",
+      "cue": "proposal_climate_humid_dehumidifier_rain",
+      "text": "The dehumidifier is on duty. It has chosen quite the line of work.",
+      "mood": "mock_exasperation",
+      "mood_tag_basis": "authored"
+    },
+    {
+      "id": "val50.proposal_climate_humid_dehumidifier_rain.003",
+      "cue": "proposal_climate_humid_dehumidifier_rain",
+      "text": "A little help for the indoor air on a rainy day.",
+      "mood": "warm",
+      "mood_tag_basis": "authored"
+    },
+    {
+      "id": "val50.proposal_ups_dns_all_healthy.001",
+      "cue": "proposal_ups_dns_all_healthy",
+      "text": "I asked DNS for directions. It knew exactly where to go.",
+      "mood": "sharp_deadpan",
+      "mood_tag_basis": "authored"
+    },
+    {
+      "id": "val50.proposal_ups_dns_all_healthy.002",
+      "cue": "proposal_ups_dns_all_healthy",
+      "text": "The name department is answering its calls. Lovely.",
+      "mood": "delighted",
+      "mood_tag_basis": "authored"
+    },
+    {
+      "id": "val50.proposal_ups_dns_all_healthy.003",
+      "cue": "proposal_ups_dns_all_healthy",
+      "text": "DNS is a very useful thing to have on speed dial, metaphorically.",
+      "mood": "sharp_deadpan",
+      "mood_tag_basis": "authored"
+    },
+    {
+      "id": "val50.proposal_ups_fiber_active_dns_healthy.001",
+      "cue": "proposal_ups_fiber_active_dns_healthy",
+      "text": "Fiber and DNS. A very nerdy sort of buddy comedy.",
+      "mood": "sharp_deadpan",
+      "mood_tag_basis": "authored"
+    },
+    {
+      "id": "val50.proposal_laundry_washer_idle_3d.001",
+      "cue": "proposal_laundry_washer_idle_3d",
+      "text": "The washer has had a few days off. I shall be speaking to management.",
+      "mood": "mock_exasperation",
+      "mood_tag_basis": "authored"
+    },
+    {
+      "id": "val50.proposal_laundry_washer_idle_3d.002",
+      "cue": "proposal_laundry_washer_idle_3d",
+      "text": "A few quiet days on the washer beat. I hope my column survives.",
+      "mood": "sharp_deadpan",
+      "mood_tag_basis": "authored"
+    },
+    {
+      "id": "val50.proposal_laundry_washer_idle_3d.003",
+      "cue": "proposal_laundry_washer_idle_3d",
+      "text": "The washer is taking a rather extended break. A fine example for the rest of us.",
+      "mood": "bleary",
+      "mood_tag_basis": "authored"
+    },
+    {
+      "id": "val50.proposal_laundry_washer_idle_7d.001",
+      "cue": "proposal_laundry_washer_idle_7d",
+      "text": "A week or more off the washer beat. Somebody knows how to negotiate a contract.",
+      "mood": "mock_exasperation",
+      "mood_tag_basis": "authored"
+    },
+    {
+      "id": "val50.proposal_laundry_washer_idle_7d.002",
+      "cue": "proposal_laundry_washer_idle_7d",
+      "text": "Our laundry feature has been on hiatus for at least a week. The plot can wait.",
+      "mood": "sharp_deadpan",
+      "mood_tag_basis": "authored"
+    },
+    {
+      "id": "val50.proposal_laundry_washer_idle_7d.003",
+      "cue": "proposal_laundry_washer_idle_7d",
+      "text": "The washer has enjoyed a very long break. I am trying to remain professional.",
+      "mood": "bleary",
+      "mood_tag_basis": "authored"
+    },
+    {
+      "id": "val50.proposal_laundry_dryer_idle_3d.001",
+      "cue": "proposal_laundry_dryer_idle_3d",
+      "text": "A few days without a tumble bulletin. I might have to learn another trade.",
+      "mood": "sharp_deadpan",
+      "mood_tag_basis": "authored"
+    },
+    {
+      "id": "val50.proposal_laundry_dryer_idle_3d.002",
+      "cue": "proposal_laundry_dryer_idle_3d",
+      "text": "The dryer has had a little sabbatical. A splendid use of its time, apparently.",
+      "mood": "mock_exasperation",
+      "mood_tag_basis": "authored"
+    },
+    {
+      "id": "val50.proposal_laundry_dryer_idle_3d.003",
+      "cue": "proposal_laundry_dryer_idle_3d",
+      "text": "A few days off the air for the dryer. I should have been an appliance.",
+      "mood": "bleary",
+      "mood_tag_basis": "authored"
+    },
+    {
+      "id": "val50.proposal_laundry_dryer_idle_7d.001",
+      "cue": "proposal_laundry_dryer_idle_7d",
+      "text": "At least a week without a dryer story. The tumble desk is practically a museum.",
+      "mood": "sharp_deadpan",
+      "mood_tag_basis": "authored"
+    },
+    {
+      "id": "val50.proposal_laundry_dryer_idle_7d.002",
+      "cue": "proposal_laundry_dryer_idle_7d",
+      "text": "The dryer has managed a very long break without submitting a vacation request.",
+      "mood": "mock_exasperation",
+      "mood_tag_basis": "authored"
+    },
+    {
+      "id": "val50.proposal_laundry_dryer_idle_7d.003",
+      "cue": "proposal_laundry_dryer_idle_7d",
+      "text": "A long quiet spell for the dryer. No need to make a production out of it.",
+      "mood": "warm",
+      "mood_tag_basis": "authored"
+    },
+    {
+      "id": "val50.proposal_cameras_day_all_frames.001",
+      "cue": "proposal_cameras_day_all_frames",
+      "text": "A little daytime programming from our very local station.",
+      "mood": "warm",
+      "mood_tag_basis": "authored"
+    },
+    {
+      "id": "val50.proposal_cameras_day_all_frames.002",
+      "cue": "proposal_cameras_day_all_frames",
+      "text": "The travel department remains remarkably economical.",
+      "mood": "sharp_deadpan",
+      "mood_tag_basis": "authored"
+    },
+    {
+      "id": "val50.proposal_cameras_day_all_frames.003",
+      "cue": "proposal_cameras_day_all_frames",
+      "text": "Our local edition has plenty of pictures and a very small script.",
+      "mood": "delighted",
+      "mood_tag_basis": "authored"
+    },
+    {
+      "id": "val50.proposal_systems_capacity_healthy.001",
+      "cue": "proposal_systems_capacity_healthy",
+      "text": "The storage shelf has room. A dangerous sentence in a computer hobby.",
+      "mood": "sharp_deadpan",
+      "mood_tag_basis": "authored"
+    },
+    {
+      "id": "val50.proposal_systems_capacity_healthy.002",
+      "cue": "proposal_systems_capacity_healthy",
+      "text": "A little breathing room on the storage desk is always welcome.",
+      "mood": "warm",
+      "mood_tag_basis": "authored"
+    },
+    {
+      "id": "val50.proposal_systems_capacity_healthy.003",
+      "cue": "proposal_systems_capacity_healthy",
+      "text": "Some stations have archives. Ours takes the word rather seriously.",
+      "mood": "sharp_deadpan",
+      "mood_tag_basis": "authored"
+    },
+    {
+      "id": "val50.proposal_systems_space_trending_down_nonurgent.001",
+      "cue": "proposal_systems_space_trending_down_nonurgent",
+      "text": "Free space is a remarkably temporary concept in computing.",
+      "mood": "sharp_deadpan",
+      "mood_tag_basis": "authored"
+    },
+    {
+      "id": "val50.proposal_systems_space_trending_down_nonurgent.002",
+      "cue": "proposal_systems_space_trending_down_nonurgent",
+      "text": "Storage capacity. The hobby that refuses to respect a budget.",
+      "mood": "mock_exasperation",
+      "mood_tag_basis": "authored"
+    },
+    {
+      "id": "val50.proposal_systems_planned_restart_complete.001",
+      "cue": "proposal_systems_planned_restart_complete",
+      "text": "A planned reboot that actually went to plan. Somebody mark the fictional calendar.",
+      "mood": "sharp_deadpan",
+      "mood_tag_basis": "authored"
+    },
+    {
+      "id": "val50.proposal_systems_planned_restart_complete.002",
+      "cue": "proposal_systems_planned_restart_complete",
+      "text": "A successful restart. That's the sort of technical bulletin I like.",
+      "mood": "delighted",
+      "mood_tag_basis": "authored"
+    },
+    {
+      "id": "val50.proposal_systems_planned_restart_complete.003",
+      "cue": "proposal_systems_planned_restart_complete",
+      "text": "Welcome back to the regular programming after that planned restart.",
+      "mood": "warm",
+      "mood_tag_basis": "authored"
+    },
+    {
+      "id": "val50.proposal_systems_service_uptime_milestone_capacity.001",
+      "cue": "proposal_systems_service_uptime_milestone_capacity",
+      "text": "The service has quite a run behind it, and the storage desk still has room to talk.",
+      "mood": "sharp_deadpan",
+      "mood_tag_basis": "authored"
+    },
+    {
+      "id": "val50.proposal_systems_service_uptime_milestone_capacity.002",
+      "cue": "proposal_systems_service_uptime_milestone_capacity",
+      "text": "A respectable uptime milestone. The service can have an imaginary certificate.",
+      "mood": "impressed",
+      "mood_tag_basis": "authored"
+    },
+    {
+      "id": "val50.proposal_systems_service_uptime_milestone_capacity.003",
+      "cue": "proposal_systems_service_uptime_milestone_capacity",
+      "text": "The uptime desk has cause for a little celebration. Nothing expensive, mind you.",
+      "mood": "sharp_deadpan",
+      "mood_tag_basis": "authored"
+    },
+    {
+      "id": "val50.single_climate_inside_cooler.001",
+      "cue": "single_climate_inside_cooler",
+      "text": "The inside has won the cooler argument. No medals were commissioned.",
+      "mood": "sharp_deadpan",
+      "mood_tag_basis": "authored"
+    },
+    {
+      "id": "val50.single_climate_inside_cooler.002",
+      "cue": "single_climate_inside_cooler",
+      "text": "A little cooler in here than out there.",
+      "mood": "warm",
+      "mood_tag_basis": "authored"
+    },
+    {
+      "id": "val50.single_climate_inside_cooler.003",
+      "cue": "single_climate_inside_cooler",
+      "text": "Indoors has a very simple advantage on the temperature desk today.",
+      "mood": "sharp_deadpan",
+      "mood_tag_basis": "authored"
+    },
+    {
+      "id": "val50.combo_water_normal_steady_flow.001",
+      "cue": "combo_water_normal_steady_flow",
+      "text": "A perfectly ordinary plumbing feature. The pipe correspondent appreciates that.",
+      "mood": "sharp_deadpan",
+      "mood_tag_basis": "authored"
+    },
+    {
+      "id": "val50.combo_water_normal_steady_flow.003",
+      "cue": "combo_water_normal_steady_flow",
+      "text": "The water and gas desks are both on the air. No need for dramatic music.",
+      "mood": "sharp_deadpan",
+      "mood_tag_basis": "authored"
+    },
+    {
+      "id": "val50.combo_work_no_upcoming_shift.001",
+      "cue": "combo_work_no_upcoming_shift",
+      "text": "Nothing further on the displayed dispatch schedule. A nice little bit of breathing room.",
+      "mood": "warm",
+      "mood_tag_basis": "authored"
+    },
+    {
+      "id": "val50.combo_work_no_upcoming_shift.002",
+      "cue": "combo_work_no_upcoming_shift",
+      "text": "The schedule has a blank space. I consider that a perfectly good feature.",
+      "mood": "sharp_deadpan",
+      "mood_tag_basis": "authored"
+    },
+    {
+      "id": "val50.combo_family_quiet_day.001",
+      "cue": "combo_family_quiet_day",
+      "text": "An empty calendar square. Somebody frame it.",
+      "mood": "sharp_deadpan",
+      "mood_tag_basis": "authored"
+    },
+    {
+      "id": "val50.combo_family_quiet_day.002",
+      "cue": "combo_family_quiet_day",
+      "text": "A quiet calendar today. Whatever else the day brings, that's a nice sight.",
+      "mood": "warm",
+      "mood_tag_basis": "authored"
+    },
+    {
+      "id": "val50.combo_family_busy_day.001",
+      "cue": "combo_family_busy_day",
+      "text": "The calendar appears to have booked itself a full-time job.",
+      "mood": "sharp_deadpan",
+      "mood_tag_basis": "authored"
+    },
+    {
+      "id": "val50.combo_family_busy_day.002",
+      "cue": "combo_family_busy_day",
+      "text": "Several entries on the calendar and not a commercial break among them.",
+      "mood": "mock_exasperation",
+      "mood_tag_basis": "authored"
+    },
+    {
+      "id": "val50.combo_power_water_heater_dryer.002",
+      "cue": "combo_power_water_heater_dryer",
+      "text": "The electrical desk has booked a double bill featuring things that make heat.",
+      "mood": "sharp_deadpan",
+      "mood_tag_basis": "authored"
+    },
+    {
+      "id": "val50.combo_power_fall_after_high.001",
+      "cue": "combo_power_fall_after_high",
+      "text": "The power desk has taken the drama down a notch.",
+      "mood": "sharp_deadpan",
+      "mood_tag_basis": "authored"
+    },
+    {
+      "id": "val50.combo_weather_clear_night_cool.001",
+      "cue": "combo_weather_clear_night_cool",
+      "text": "A clear, cool night. A rather pleasant backdrop to the late edition.",
+      "mood": "warm",
+      "mood_tag_basis": "authored"
+    },
+    {
+      "id": "val50.combo_weather_clear_night_cool.002",
+      "cue": "combo_weather_clear_night_cool",
+      "text": "The night edition has a cool reception. In the meteorological sense.",
+      "mood": "sharp_deadpan",
+      "mood_tag_basis": "authored"
+    }
+  ]
+}

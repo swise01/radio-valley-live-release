@@ -36,6 +36,8 @@ For all the geeks out there like me who want the assembly kit and want to make i
 
 [Browse or fork the starter source](starter-kit/). If you build a useful card or find a fix, send it back as an issue or pull request. It might make the polished version better, too.
 
+The [DIY Examples ZIP](https://github.com/swise01/radio-valley-live-release/releases/download/v1.1.0/Radio-Valley-Live-DIY-Examples.zip) includes the optional [Val v5.2 caption bank and synthetic connector](starter-kit/examples/val-standby/) and [how the Python backend uses the NWS API](starter-kit/examples/nws/). The basic kit still works offline on its own.
+
 ## Windows installer scan note
 
 Defender flagged an earlier private Windows prototype, so I kept it quarantined and submitted the R7 replacement to Microsoft Security Intelligence as a precaution. Its cloud and client scans both reported **No malware detected** for the exact submitted R7 file. The formal determination was still pending when checked. Submission ID: `2c172e1b-8502-4147-99a0-ca6ae2b794b2`.

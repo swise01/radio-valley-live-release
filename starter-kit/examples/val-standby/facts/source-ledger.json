@@ -1,0 +1,266 @@
+{
+  "release": "5.2",
+  "runtime_required": false,
+  "sources": [
+    {
+      "source_id": "fact52.venus_rotation",
+      "organization": "NASA",
+      "title": "Venus Facts",
+      "url": "https://science.nasa.gov/venus/venus-facts/",
+      "checked_date": "2026-12-15",
+      "evidence_summary": "Venus rotates in about 243 Earth days and orbits in about 225; rotation, not solar day.",
+      "verification": "Official institutional source retrieved in research; author paraphrase.",
+      "caption_id": "val52.offair.facts.0001"
+    },
+    {
+      "source_id": "fact52.moon_recession",
+      "organization": "NASA JPL",
+      "title": "Earth-Moon System",
+      "url": "https://www.jpl.nasa.gov/news/earth-moon-system/",
+      "checked_date": "2026-12-15",
+      "evidence_summary": "Lunar laser ranging measures recession around 3.7 cm per year.",
+      "verification": "Official institutional source retrieved in research; author paraphrase.",
+      "caption_id": "val52.offair.facts.0002"
+    },
+    {
+      "source_id": "fact52.saturn_density",
+      "organization": "NASA",
+      "title": "Saturn Facts",
+      "url": "https://science.nasa.gov/saturn/facts/",
+      "checked_date": "2026-12-15",
+      "evidence_summary": "Mean planetary density only; not a claim about placing Saturn in a bath.",
+      "verification": "Official institutional source retrieved in research; author paraphrase.",
+      "caption_id": "val52.offair.facts.0003"
+    },
+    {
+      "source_id": "fact52.mercury_solar_day",
+      "organization": "NASA",
+      "title": "Mercury Facts",
+      "url": "https://science.nasa.gov/mercury/facts/",
+      "checked_date": "2026-12-15",
+      "evidence_summary": "One sunrise-to-sunrise cycle takes 176 Earth days.",
+      "verification": "Official institutional source retrieved in research; author paraphrase.",
+      "caption_id": "val52.offair.facts.0004"
+    },
+    {
+      "source_id": "fact52.uranus_tilt",
+      "organization": "NASA",
+      "title": "Uranus",
+      "url": "https://science.nasa.gov/uranus/",
+      "checked_date": "2026-12-15",
+      "evidence_summary": "Unusually large axial tilt, nearly 90 degrees from orbital plane normal.",
+      "verification": "Official institutional source retrieved in research; author paraphrase.",
+      "caption_id": "val52.offair.facts.0005"
+    },
+    {
+      "source_id": "fact52.jupiter_rotation",
+      "organization": "NASA",
+      "title": "Jupiter Facts",
+      "url": "https://science.nasa.gov/jupiter/jupiter-facts/",
+      "checked_date": "2026-12-15",
+      "evidence_summary": "One rotation takes about 9.9 hours.",
+      "verification": "Official institutional source retrieved in research; author paraphrase.",
+      "caption_id": "val52.offair.facts.0006"
+    },
+    {
+      "source_id": "fact52.triton_orbit",
+      "organization": "NASA",
+      "title": "Neptune Facts",
+      "url": "https://science.nasa.gov/neptune/neptune-facts/",
+      "checked_date": "2026-12-15",
+      "evidence_summary": "Triton has a retrograde orbit.",
+      "verification": "Official institutional source retrieved in research; author paraphrase.",
+      "caption_id": "val52.offair.facts.0007"
+    },
+    {
+      "source_id": "fact52.martian_day",
+      "organization": "NASA",
+      "title": "Mars Facts",
+      "url": "https://science.nasa.gov/mars/facts/",
+      "checked_date": "2026-12-15",
+      "evidence_summary": "Martian rotation is similar to Earth's; sol is about 24 hours 39 minutes.",
+      "verification": "Official institutional source retrieved in research; author paraphrase.",
+      "caption_id": "val52.offair.facts.0008"
+    },
+    {
+      "source_id": "fact52.olympus_mons",
+      "organization": "NASA",
+      "title": "Mars Facts",
+      "url": "https://science.nasa.gov/mars/facts/",
+      "checked_date": "2026-12-15",
+      "evidence_summary": "NASA identifies Olympus Mons as the largest volcano in the solar system.",
+      "verification": "Official institutional source retrieved in research; author paraphrase.",
+      "caption_id": "val52.offair.facts.0009"
+    },
+    {
+      "source_id": "fact52.titan_lakes",
+      "organization": "NASA",
+      "title": "Titan Facts",
+      "url": "https://science.nasa.gov/saturn/moons/titan/facts/",
+      "checked_date": "2026-12-15",
+      "evidence_summary": "Titan's surface lakes and seas are liquid hydrocarbons.",
+      "verification": "Official institutional source retrieved in research; author paraphrase.",
+      "caption_id": "val52.offair.facts.0010"
+    },
+    {
+      "source_id": "fact52.moon_tracks",
+      "organization": "NASA",
+      "title": "About LRO",
+      "url": "https://science.nasa.gov/mission/lro/about/",
+      "checked_date": "2026-12-15",
+      "evidence_summary": "No ordinary atmospheric weather to sweep tracks away; not a claim they last forever.",
+      "verification": "Official institutional source retrieved in research; author paraphrase.",
+      "caption_id": "val52.offair.facts.0011"
+    },
+    {
+      "source_id": "fact52.moon_no_moons",
+      "organization": "NASA",
+      "title": "Moon Facts",
+      "url": "https://science.nasa.gov/moon/facts/",
+      "checked_date": "2026-12-15",
+      "evidence_summary": "The Moon has no moons of its own.",
+      "verification": "Official institutional source retrieved in research; author paraphrase.",
+      "caption_id": "val52.offair.facts.0012"
+    },
+    {
+      "source_id": "fact52.ocean_sound",
+      "organization": "NOAA",
+      "title": "Understanding Sound in the Ocean",
+      "url": "https://www.fisheries.noaa.gov/insight/understanding-sound-ocean",
+      "checked_date": "2026-12-15",
+      "evidence_summary": "NOAA describes faster sound propagation in water than air.",
+      "verification": "Official institutional source retrieved in research; author paraphrase.",
+      "caption_id": "val52.offair.facts.0013"
+    },
+    {
+      "source_id": "fact52.ocean_ridge",
+      "organization": "NOAA",
+      "title": "What is the longest mountain range on earth?",
+      "url": "https://oceanservice.noaa.gov/facts/midoceanridge.html",
+      "checked_date": "2026-12-15",
+      "evidence_summary": "Global mid-ocean ridge is the longest mountain chain.",
+      "verification": "Official institutional source retrieved in research; author paraphrase.",
+      "caption_id": "val52.offair.facts.0014"
+    },
+    {
+      "source_id": "fact52.rainbow_circle",
+      "organization": "NOAA",
+      "title": "What Causes a Rainbow?",
+      "url": "https://www.nesdis.noaa.gov/about/k-12-education/optical-phenomena/what-causes-rainbow",
+      "checked_date": "2026-12-15",
+      "evidence_summary": "A rainbow is circular; the ground commonly blocks the lower portion.",
+      "verification": "Official institutional source retrieved in research; author paraphrase.",
+      "caption_id": "val52.offair.facts.0015"
+    },
+    {
+      "source_id": "fact52.ice_density",
+      "organization": "USGS",
+      "title": "Water Density",
+      "url": "https://www.usgs.gov/water-science-school/science/water-density",
+      "checked_date": "2026-12-15",
+      "evidence_summary": "Ordinary ice has lower density than liquid water.",
+      "verification": "Official institutional source retrieved in research; author paraphrase.",
+      "caption_id": "val52.offair.facts.0016"
+    },
+    {
+      "source_id": "fact52.capillary",
+      "organization": "USGS",
+      "title": "Capillary Action and Water",
+      "url": "https://www.usgs.gov/water-science-school/science/capillary-action-and-water",
+      "checked_date": "2026-12-15",
+      "evidence_summary": "Water rises in small tubes through adhesion and surface tension; gravity limits rise.",
+      "verification": "Official institutional source retrieved in research; author paraphrase.",
+      "caption_id": "val52.offair.facts.0017"
+    },
+    {
+      "source_id": "fact52.pumice",
+      "organization": "USGS",
+      "title": "Volcano Hazards Program Glossary",
+      "url": "https://www.usgs.gov/glossary/volcano-hazards-program-glossary",
+      "checked_date": "2026-12-15",
+      "evidence_summary": "Low-density rhyolitic pumice commonly floats; not every specimen floats.",
+      "verification": "Official institutional source retrieved in research; author paraphrase.",
+      "caption_id": "val52.offair.facts.0018"
+    },
+    {
+      "source_id": "fact52.sequoia",
+      "organization": "NPS",
+      "title": "Frequently Asked Questions, Sequoia and Kings Canyon",
+      "url": "https://home.nps.gov/seki/faqs.htm",
+      "checked_date": "2026-12-15",
+      "evidence_summary": "Largest living single-trunk specimen by trunk volume, not height.",
+      "verification": "Official institutional source retrieved in research; author paraphrase.",
+      "caption_id": "val52.offair.facts.0019"
+    },
+    {
+      "source_id": "fact52.bat_flight",
+      "organization": "NPS",
+      "title": "How Bats Fly",
+      "url": "https://home.nps.gov/subjects/bats/how-bats-fly.htm",
+      "checked_date": "2026-12-15",
+      "evidence_summary": "Bats alone among mammals perform true flight rather than gliding.",
+      "verification": "Official institutional source retrieved in research; author paraphrase.",
+      "caption_id": "val52.offair.facts.0020"
+    },
+    {
+      "source_id": "fact52.octopus_hearts",
+      "organization": "Smithsonian National Zoo",
+      "title": "What Is in a Name? Smithsonian's National Zoo Opens Octopus Naming to a Public Vote",
+      "url": "https://nationalzoo.si.edu/news/what-name-smithsonians-national-zoo-opens-octopus-naming-public-vote",
+      "checked_date": "2026-12-15",
+      "evidence_summary": "Zoo describes octopuses having three hearts. Last sentence is obvious playful opinion.",
+      "verification": "Official institutional source retrieved in research; author paraphrase.",
+      "caption_id": "val52.offair.facts.0021"
+    },
+    {
+      "source_id": "fact52.braille",
+      "organization": "Library of Congress NLS",
+      "title": "About Braille",
+      "url": "https://www.loc.gov/nls/services-and-resources/informational-publications/about-braille/",
+      "checked_date": "2026-12-15",
+      "evidence_summary": "Traditional braille is based on six-position cells; not all positions must be raised.",
+      "verification": "Official institutional source retrieved in research; author paraphrase.",
+      "caption_id": "val52.offair.facts.0022"
+    },
+    {
+      "source_id": "fact52.second",
+      "organization": "NIST",
+      "title": "SI Units – Time",
+      "url": "https://www.nist.gov/pml/owm/si-units-time",
+      "checked_date": "2026-12-15",
+      "evidence_summary": "Definition fixes unperturbed ground-state hyperfine transition frequency of cesium-133.",
+      "verification": "Official institutional source retrieved in research; author paraphrase.",
+      "caption_id": "val52.offair.facts.0023"
+    },
+    {
+      "source_id": "fact52.kilogram",
+      "organization": "NIST",
+      "title": "Kilogram: The Present",
+      "url": "https://www.nist.gov/si-redefinition/kilogram/kilogram-present",
+      "checked_date": "2026-12-15",
+      "evidence_summary": "SI kilogram redefinition uses fixed numerical value of Planck constant.",
+      "verification": "Official institutional source retrieved in research; author paraphrase.",
+      "caption_id": "val52.offair.facts.0024"
+    },
+    {
+      "source_id": "fact52.phonograph",
+      "organization": "Library of Congress",
+      "title": "History of the Cylinder Phonograph",
+      "url": "https://www.loc.gov/collections/edison-company-motion-pictures-and-sound-recordings/articles-and-essays/history-of-edison-sound-recordings/history-of-the-cylinder-phonograph/",
+      "checked_date": "2026-12-15",
+      "evidence_summary": "Edison's original phonograph used tinfoil cylinders, before wax models.",
+      "verification": "Official institutional source retrieved in research; author paraphrase.",
+      "caption_id": "val52.offair.facts.0025"
+    },
+    {
+      "source_id": "fact52.telephone_patent",
+      "organization": "Library of Congress",
+      "title": "Invention of the Telephone",
+      "url": "https://guides.loc.gov/chronicling-america-telephone-invention",
+      "checked_date": "2026-12-15",
+      "evidence_summary": "Patent was awarded March 7, 1876; no exclusive inventor claim.",
+      "verification": "Official institutional source retrieved in research; author paraphrase.",
+      "caption_id": "val52.offair.facts.0026"
+    }
+  ]
+}

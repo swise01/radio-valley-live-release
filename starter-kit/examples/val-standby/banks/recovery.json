@@ -1,0 +1,108 @@
+{
+  "schema_version": 1,
+  "release": "5.2",
+  "bank": "technical_difficulties_only",
+  "default_enabled": false,
+  "publication_approved": false,
+  "rows": [
+    {
+      "id": "val52.offair.recovery.0001",
+      "cue": "technical_difficulties.recovered",
+      "category": "recovery",
+      "text": "Well, hello again.",
+      "mode": "WIT",
+      "mapping_status": "needs_mapping",
+      "publication_approved": false,
+      "fictional": false,
+      "content_kind": "transition_aside"
+    },
+    {
+      "id": "val52.offair.recovery.0002",
+      "cue": "technical_difficulties.recovered",
+      "category": "recovery",
+      "text": "Nice to be back at the desk.",
+      "mode": "WIT",
+      "mapping_status": "needs_mapping",
+      "publication_approved": false,
+      "fictional": false,
+      "content_kind": "transition_aside"
+    },
+    {
+      "id": "val52.offair.recovery.0003",
+      "cue": "technical_difficulties.recovered",
+      "category": "recovery",
+      "text": "Now, where were we?",
+      "mode": "WIT",
+      "mapping_status": "needs_mapping",
+      "publication_approved": false,
+      "fictional": false,
+      "content_kind": "transition_aside"
+    },
+    {
+      "id": "val52.offair.recovery.0004",
+      "cue": "technical_difficulties.recovered",
+      "category": "recovery",
+      "text": "Back to our regularly scheduled smallness.",
+      "mode": "WIT",
+      "mapping_status": "needs_mapping",
+      "publication_approved": false,
+      "fictional": false,
+      "content_kind": "transition_aside"
+    },
+    {
+      "id": "val52.offair.recovery.0005",
+      "cue": "technical_difficulties.recovered",
+      "category": "recovery",
+      "text": "Welcome back to the little station.",
+      "mode": "WIT",
+      "mapping_status": "needs_mapping",
+      "publication_approved": false,
+      "fictional": false,
+      "content_kind": "transition_aside"
+    },
+    {
+      "id": "val52.offair.recovery.0006",
+      "cue": "technical_difficulties.recovered",
+      "category": "recovery",
+      "text": "Right. Back to the broadcast.",
+      "mode": "WIT",
+      "mapping_status": "needs_mapping",
+      "publication_approved": false,
+      "fictional": false,
+      "content_kind": "transition_aside"
+    },
+    {
+      "id": "val52.offair.recovery.0007",
+      "cue": "technical_difficulties.recovered",
+      "category": "recovery",
+      "text": "The regular edition returns.",
+      "mode": "WIT",
+      "mapping_status": "needs_mapping",
+      "publication_approved": false,
+      "fictional": false,
+      "content_kind": "transition_aside"
+    },
+    {
+      "id": "val52.offair.recovery.0008",
+      "cue": "technical_difficulties.recovered",
+      "category": "recovery",
+      "text": "Ah. There we are.",
+      "mode": "WIT",
+      "mapping_status": "needs_mapping",
+      "publication_approved": false,
+      "fictional": false,
+      "content_kind": "transition_aside"
+    },
+    {
+      "id": "val52.offair.recovery.0009",
+      "cue": "technical_difficulties.recovered",
+      "category": "recovery",
+      "text": "I believe that's my cue.",
+      "mode": "WIT",
+      "mapping_status": "needs_mapping",
+      "publication_approved": false,
+      "fictional": false,
+      "content_kind": "transition_aside"
+    }
+  ]
+}

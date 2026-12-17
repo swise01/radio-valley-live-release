@@ -1,0 +1,130 @@
+{
+  "schema_version": 1,
+  "release": "5.2",
+  "bank": "technical_difficulties_only",
+  "default_enabled": false,
+  "publication_approved": false,
+  "rows": [
+    {
+      "id": "val52.offair.pre_takeover.0001",
+      "cue": "technical_difficulties.pre_takeover",
+      "category": "pre_takeover",
+      "text": "Well, that doesn't seem right.",
+      "mode": "WIT",
+      "mapping_status": "needs_mapping",
+      "publication_approved": false,
+      "fictional": false,
+      "content_kind": "transition_aside"
+    },
+    {
+      "id": "val52.offair.pre_takeover.0002",
+      "cue": "technical_difficulties.pre_takeover",
+      "category": "pre_takeover",
+      "text": "Oh. That's different.",
+      "mode": "WIT",
+      "mapping_status": "needs_mapping",
+      "publication_approved": false,
+      "fictional": false,
+      "content_kind": "transition_aside"
+    },
+    {
+      "id": "val52.offair.pre_takeover.0003",
+      "cue": "technical_difficulties.pre_takeover",
+      "category": "pre_takeover",
+      "text": "Hm. Wasn't expecting that.",
+      "mode": "WIT",
+      "mapping_status": "needs_mapping",
+      "publication_approved": false,
+      "fictional": false,
+      "content_kind": "transition_aside"
+    },
+    {
+      "id": "val52.offair.pre_takeover.0004",
+      "cue": "technical_difficulties.pre_takeover",
+      "category": "pre_takeover",
+      "text": "Well, there's a wrinkle.",
+      "mode": "WIT",
+      "mapping_status": "needs_mapping",
+      "publication_approved": false,
+      "fictional": false,
+      "content_kind": "transition_aside"
+    },
+    {
+      "id": "val52.offair.pre_takeover.0005",
+      "cue": "technical_difficulties.pre_takeover",
+      "category": "pre_takeover",
+      "text": "That's not in my script.",
+      "mode": "WIT",
+      "mapping_status": "needs_mapping",
+      "publication_approved": false,
+      "fictional": false,
+      "content_kind": "transition_aside"
+    },
+    {
+      "id": "val52.offair.pre_takeover.0006",
+      "cue": "technical_difficulties.pre_takeover",
+      "category": "pre_takeover",
+      "text": "Oh, dear.",
+      "mode": "WIT",
+      "mapping_status": "needs_mapping",
+      "publication_approved": false,
+      "fictional": false,
+      "content_kind": "transition_aside"
+    },
+    {
+      "id": "val52.offair.pre_takeover.0007",
+      "cue": "technical_difficulties.pre_takeover",
+      "category": "pre_takeover",
+      "text": "Well, hello, plot twist.",
+      "mode": "WIT",
+      "mapping_status": "needs_mapping",
+      "publication_approved": false,
+      "fictional": false,
+      "content_kind": "transition_aside"
+    },
+    {
+      "id": "val52.offair.pre_takeover.0008",
+      "cue": "technical_difficulties.pre_takeover",
+      "category": "pre_takeover",
+      "text": "What an odd turn of events.",
+      "mode": "WIT",
+      "mapping_status": "needs_mapping",
+      "publication_approved": false,
+      "fictional": false,
+      "content_kind": "transition_aside"
+    },
+    {
+      "id": "val52.offair.pre_takeover.0009",
+      "cue": "technical_difficulties.pre_takeover",
+      "category": "pre_takeover",
+      "text": "Well, that's peculiar.",
+      "mode": "WIT",
+      "mapping_status": "needs_mapping",
+      "publication_approved": false,
+      "fictional": false,
+      "content_kind": "transition_aside"
+    },
+    {
+      "id": "val52.offair.pre_takeover.0010",
+      "cue": "technical_difficulties.pre_takeover",
+      "category": "pre_takeover",
+      "text": "I wasn't quite ready for that.",
+      "mode": "WIT",
+      "mapping_status": "needs_mapping",
+      "publication_approved": false,
+      "fictional": false,
+      "content_kind": "transition_aside"
+    },
+    {
+      "id": "val52.offair.pre_takeover.0011",
+      "cue": "technical_difficulties.pre_takeover",
+      "category": "pre_takeover",
+      "text": "That's a new paragraph.",
+      "mode": "WIT",
+      "mapping_status": "needs_mapping",
+      "publication_approved": false,
+      "fictional": false,
+      "content_kind": "transition_aside"
+    }
+  ]
+}

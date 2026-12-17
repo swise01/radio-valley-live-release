@@ -1,0 +1,107 @@
+{
+  "schema_version": 1,
+  "release": "5.2",
+  "default_enabled": false,
+  "publication_approved": false,
+  "production_mappings_verified": 0,
+  "proposed_thresholds": {
+    "display_dwell_ms": 20000,
+    "post_suppression_cooldown_ms": 12000,
+    "stable_recovery_min_ms": 30000,
+    "local_and_priority_max_age_ms": 5000,
+    "closed_episode_retention_cap": 256
+  },
+  "global_required_true": [
+    "local_state_verified",
+    "local_state_fresh",
+    "scene_verified",
+    "signals_coherent",
+    "priority_state_verified",
+    "priority_state_fresh",
+    "private_view",
+    "caption_space_available",
+    "mapping_confirmed",
+    "publication_approved",
+    "policy_approved",
+    "ledger_continuity_verified"
+  ],
+  "global_required_false": [
+    "guest",
+    "official_warning",
+    "emergency_alert",
+    "household_overlay",
+    "higher_priority_notice",
+    "warning_test",
+    "test",
+    "replay",
+    "privacy_block",
+    "other_attention"
+  ],
+  "phase_semantics": {
+    "confirmed_loss": "Existing board has positively confirmed loss of HA data feed, not HA host status.",
+    "unconfirmed": "Existing board declares feed unconfirmed; no claim about outage.",
+    "recovering": "Existing board has candidate return of data; no off-air caption.",
+    "stable_recovered": "Existing board verifies stable coherent restored feed for same episode; no inference from one packet."
+  },
+  "cues": {
+    "technical_difficulties.pre_takeover": {
+      "mode": "WIT",
+      "default_enabled": false,
+      "classification": "needs_mapping",
+      "category": "pre_takeover",
+      "requires": [
+        "confirmed_loss",
+        "confirmed_loss_transition",
+        "loss_event_id",
+        "loss_transition_seq equals current seq",
+        "normal scene actually rendered",
+        "fallback_committed",
+        "immediate_frame_slot",
+        "no_fallback_delay"
+      ],
+      "frequency": "at most once per episode; consumed even if suppressed; skip if frame unavailable"
+    },
+    "technical_difficulties.displayed": {
+      "mode": "WIT",
+      "default_enabled": false,
+      "classification": "needs_mapping",
+      "categories": [
+        "newsroom",
+        "fiction",
+        "dad_jokes",
+        "facts"
+      ],
+      "requires": [
+        "technical_difficulties scene actually visible",
+        "fresh independent local scene and priority evidence",
+        "fallback_reason and feed_state coherent: ha_feed_loss/confirmed_loss or ha_feed_unconfirmed/unconfirmed"
+      ],
+      "frequency": "one line per dwell; no repeats until all approved displayed shards exhausted; suppressed immediately"
+    },
+    "technical_difficulties.recovered": {
+      "mode": "WIT",
+      "default_enabled": false,
+      "classification": "needs_mapping",
+      "category": "recovery",
+      "requires": [
+        "same observed episode",
+        "stable_recovered",
+        "stable_recovery_verified",
+        "same_episode_recovery",
+        "stable_recovery_ms threshold",
+        "recovery_event_id",
+        "recovery_transition_seq equals current seq",
+        "normal scene restored",
+        "recovery_transition",
+        "previously observed TD"
+      ],
+      "frequency": "at most once; skip if proof or render opportunity absent"
+    }
+  },
+  "notes": [
+    "No data from HA sensors used as a claim.",
+    "All facts are evergreen and locally bundled; no runtime internet.",
+    "The board alone controls alerts, test mode, fallback, recovery, focus and accessibility.",
+    "No legacy cue changes or aliases."
+  ]
+}

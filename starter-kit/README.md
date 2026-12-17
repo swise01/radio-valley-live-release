@@ -33,6 +33,12 @@ There are examples modeled on the full board: a wide **Uptime** card, outside te
 
 [Read the wiring guide](WIRING.md) for a card walkthrough, the data contract, Val, and where the same pieces live in the release. [License](LICENSE): AGPL-3.0.
 
+## Optional extras, when you're ready
+
+- [Val v5.2 Standby Desk bank and connector](examples/val-standby/): an offline, synthetic example and extra caption collections. Nothing is enabled automatically.
+- [NWS backend example](examples/nws/): see the forecast, observations, and alert requests the full Python server makes. Run it separately when you want to try a live public weather point.
+- [Download both examples](https://github.com/swise01/radio-valley-live-release/releases/download/v1.1.0/Radio-Valley-Live-DIY-Examples.zip). Unzip into the same parent folder as the basic kit to add the **examples/** subfolder.
+
 ## Share what you build
 
 Fork the repository to keep your version. If you fix a bug or make a card others could use, open an issue or a pull request with a short example and fictional readings. Say what the card shows and what happens if a reading is missing. Leave out credentials, private links and real household data.
