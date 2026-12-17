@@ -30,6 +30,12 @@ Standalone setup offers Home Assistant browser sign-in where supported. If it ca
 
 The [browser demo](https://swise01.github.io/radio-valley-live-release/) has Standalone, With Home Assistant, and What’s Possible · Wise HQ modes. The shipping modes use sample data; Wise HQ is my personal example with recorded readings and fictional private scenes. No mode connects to my house. The weather alert controls are rehearsals only.
 
+## The DIY assembly kit
+
+For all the geeks out there like me who want the assembly kit and want to make it theirs, here you go. The [DIY Starter Kit ZIP](https://github.com/swise01/radio-valley-live-release/releases/download/v1.1.0/Radio-Valley-Live-DIY-Starter-Kit.zip) is a working Python backend and plain browser frontend. It comes with fictional readings, simple examples from our cards, and Val’s offline caption code. Start by changing a card, then dig into the wiring guide when you’re ready.
+
+[Browse or fork the starter source](starter-kit/). If you build a useful card or find a fix, send it back as an issue or pull request. It might make the polished version better, too.
+
 ## Windows installer scan note
 
 Defender flagged an earlier private Windows prototype, so I kept it quarantined and submitted the R7 replacement to Microsoft Security Intelligence as a precaution. Its cloud and client scans both reported **No malware detected** for the exact submitted R7 file. The formal determination was still pending when checked. Submission ID: `2c172e1b-8502-4147-99a0-ca6ae2b794b2`.

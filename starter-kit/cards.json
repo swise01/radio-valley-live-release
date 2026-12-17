@@ -1,0 +1,75 @@
+{
+  "title": "My Wallboard",
+  "sample": true,
+  "condition": "clear",
+  "pages": {
+    "now": "Now",
+    "weather": "Weather",
+    "comfort": "Comfort",
+    "power": "Power",
+    "backup": "Backup Power"
+  },
+  "val": {
+    "enabled": true,
+    "scenes": {
+      "now": true,
+      "weather": true,
+      "comfort": true,
+      "power": true,
+      "backup": true
+    }
+  },
+  "cards": [
+    {
+      "page": "now",
+      "title": "Device uptime",
+      "source": "uptime",
+      "wide": true
+    },
+    {
+      "page": "weather",
+      "title": "Outside temperature",
+      "source": "outside_temp"
+    },
+    {
+      "page": "weather",
+      "title": "Conditions",
+      "source": "conditions"
+    },
+    {
+      "page": "comfort",
+      "title": "Indoor temperature",
+      "source": "inside_temp"
+    },
+    {
+      "page": "comfort",
+      "title": "Relative humidity",
+      "source": "humidity"
+    },
+    {
+      "page": "comfort",
+      "title": "System status",
+      "source": "hvac"
+    },
+    {
+      "page": "power",
+      "title": "Smart plug power",
+      "source": "plug_power"
+    },
+    {
+      "page": "backup",
+      "title": "UPS battery charge",
+      "source": "battery"
+    },
+    {
+      "page": "backup",
+      "title": "UPS estimated runtime",
+      "source": "runtime"
+    },
+    {
+      "page": "backup",
+      "title": "Line power",
+      "source": "utility"
+    }
+  ]
+}

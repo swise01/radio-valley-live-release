@@ -1,0 +1,39 @@
+{
+  "uptime": {
+    "value": 6.2,
+    "unit": "days"
+  },
+  "outside_temp": {
+    "value": 57,
+    "unit": "°F"
+  },
+  "conditions": {
+    "value": "Mostly cloudy"
+  },
+  "inside_temp": {
+    "value": 71,
+    "unit": "°F"
+  },
+  "humidity": {
+    "value": 46,
+    "unit": "%"
+  },
+  "hvac": {
+    "value": "Heating"
+  },
+  "plug_power": {
+    "value": 0,
+    "unit": "W"
+  },
+  "battery": {
+    "value": 99,
+    "unit": "%"
+  },
+  "runtime": {
+    "value": 38,
+    "unit": "min"
+  },
+  "utility": {
+    "value": "Online"
+  }
+}

@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wallboard Starter</title>
+<link rel="stylesheet" href="/style.css">
+<script defer src="/val-visit.js"></script>
+<script defer src="/app.js"></script>
+</head>
+<body>
+<header><h1 id="brand">My Wallboard</h1><p id="sample">Connecting…</p></header>
+<nav aria-label="Wallboard pages"><div id="tabs"></div><button id="pause" type="button" aria-pressed="false">Pause rotation</button></nav>
+<main>
+<h2 id="scene">Now</h2>
+<p id="val" hidden><strong>Val:</strong> <span id="line"></span></p>
+<section id="cards" aria-labelledby="scene"></section>
+<p id="status" role="status">Waiting for the local server.</p>
+</main>
+</body>
+</html>

@@ -1,0 +1,18 @@
+* { box-sizing: border-box; }
+body { font: 18px/1.45 system-ui, sans-serif; margin: auto; max-width: 76rem; padding: clamp(1rem, 4vw, 3rem); background: #f5f7f9; color: #142436; }
+h1, h2, p { margin: 0; }
+h1 { font-size: clamp(2rem, 6vw, 4rem); }
+h2 { margin-block: 1.15rem .55rem; }
+header { border-bottom: 1px solid #aabcca; padding-bottom: 1rem; }
+nav, #tabs { display: flex; flex-wrap: wrap; gap: .4rem; }
+nav { padding-top: .8rem; }
+button { font: inherit; padding: .35rem .65rem; border: 1px solid #59738b; border-radius: .35rem; background: white; color: #142436; cursor: pointer; }
+button[aria-current="page"] { background: #244866; color: white; }
+#pause { margin-inline-start: auto; }
+#cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); gap: .8rem; }
+article { border: 1px solid #aabcca; border-radius: .5rem; background: white; padding: .9rem; min-width: 0; overflow-wrap: anywhere; }
+article h3 { margin: 0; font-size: 1rem; }
+.reading { margin-top: .2rem; font-size: clamp(1.5rem, 4vw, 2.75rem); font-variant-numeric: tabular-nums; }
+.wide { grid-column: 1 / -1; }
+#val { margin-bottom: .65rem; }
+#status { margin-top: .8rem; }

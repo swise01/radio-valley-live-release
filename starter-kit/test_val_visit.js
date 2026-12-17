@@ -1,0 +1,14 @@
+'use strict';
+const assert = require('node:assert/strict');
+const {newValVisit,visitCaption} = require('./val-visit');
+const first = {id:'first',text:'A quick line.'};
+const other = {id:'second',text:'Another line.'};
+const v = newValVisit();
+assert.equal(visitCaption(v,null,true,0,16000), null);
+assert.deepEqual(visitCaption(v,first,true,3000,13000), first);
+assert.deepEqual(visitCaption(v,other,true,6500,9500), first);
+assert.equal(visitCaption(v,null,false,7000,9000), null);
+assert.equal(visitCaption(v,first,true,7100,8900), null);
+assert.equal(visitCaption(newValVisit(),first,true,12000,4000), null);
+assert.deepEqual(visitCaption(newValVisit(),other,true,0,16000), other);
+console.log('Val visit timing and suppression checks passed.');
