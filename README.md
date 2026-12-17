@@ -1,5 +1,7 @@
 # Radio Valley Live 1.0
 
+[![Buy me a coffee](https://img.shields.io/badge/Buy_me_a_coffee-FFDD00?logo=buymeacoffee&logoColor=black)](https://buymeacoffee.com/swise01)
+
 A customizable wall calendar and dashboard. Works on its own, with optional Home Assistant integration.
 
 [Try the browser demo](https://swise01.github.io/radio-valley-live-release/) · [Download the latest release](https://github.com/swise01/radio-valley-live-release/releases/latest) · [Screenshot gallery](https://swise01.github.io/radio-valley-live-release/gallery.html) · [Linux standalone](#linux-standalone) · [Home Assistant OS](#home-assistant-os)
