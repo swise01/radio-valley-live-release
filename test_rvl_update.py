@@ -168,5 +168,14 @@ class StandaloneUpdateTests(unittest.TestCase):
         self.assertNotIn('active',m.state)
 
 
+class VendorUpdateTests(unittest.TestCase):
+    def test_only_the_expected_pure_python_vendor_family_is_allowed(self):
+        self.assertTrue(u.allowed_file('vendor/websockets-16.0-py3-none-any.whl'))
+        self.assertTrue(u.allowed_file('vendor/README.md'))
+        self.assertFalse(u.allowed_file('vendor/unexpected-16.0-py3-none-any.whl'))
+        self.assertFalse(u.allowed_file('vendor/websockets-16.0-cp311-linux-x86_64.whl'))
+        self.assertFalse(u.allowed_file('vendor/../websockets-16.0-py3-none-any.whl'))
+
+
 if __name__=='__main__':
     unittest.main()

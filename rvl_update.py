@@ -193,6 +193,9 @@ def allowed_file(name):
         return False
     if len(parts)==1:
         return name in ROOT_FILES or name.endswith('.py')
+    if parts[0]=='vendor':
+        return name=='vendor/README.md' or bool(re.fullmatch(
+            r'vendor/websockets-[0-9]+\.[0-9]+(?:\.[0-9]+)?-py3-none-any\.whl',name))
     if parts[0] not in ('admin','viewer'):
         return False
     return Path(name).suffix in FILE_SUFFIX
