@@ -89,13 +89,16 @@
   </fieldset>
   <fieldset><legend>Branding</legend>
     <label>Station name <input id="brand" maxlength="60" required></label>
+    <label>Station ID (optional) <input id="stationID" maxlength="16" placeholder="e.g. WXYZ"></label>
+    <label>Home Name (optional) <input id="homeName" maxlength="48"></label>
+    <p>Station ID appears in the masthead. Home Name appears on Now in signed-in Household view and Admin’s live preview, not in Guest view. Leave them blank to keep the standard display.</p>
     <label>Welcome wording <input id="welcomeText" maxlength="140"></label>
     <label>Palette <select id="theme"><option value="slate">Slate</option><option value="navy">Navy</option><option value="amber">Amber</option></select></label>
     <label>Artwork filename <input id="artwork" list="artwork-files" maxlength="72" aria-describedby="art-help"></label>
     <datalist id="artwork-files"></datalist><small id="art-help">Choose a PNG, JPG or WebP in the installer's artwork folder. Leave blank for the standard backdrop.</small>
   </fieldset>
   <fieldset><legend>Pages shown on the TV</legend><p>Turn pages on or off, set how many seconds they show, and use the arrows to change their order.</p><ol id="scenes"></ol></fieldset>
-  <fieldset><legend>Val captions</legend><p>Optional, offline text on ordinary pages. Val never changes official alerts or tests.</p><div id="val-switches"></div></fieldset>
+  <fieldset><legend>Val captions</legend><p>Optional, offline text on ordinary pages. Val never changes official alerts or tests.</p><div id="val-switches"></div><label>Optional Now caption template <input id="valIdentityTemplate" maxlength="95" placeholder="e.g. You’re tuned to {stationID}."></label><p>Use {stationID}, {homeName}, or both. Val falls back to its normal caption if a value is missing or the line is too long. Custom templates are used only with live readings in Household or live Admin preview, never in Guest or Sample.</p></fieldset>
   <details class="settings-panel"><summary>Optional features</summary><div id="flags"></div></details>
   <fieldset><legend>Calendars and cameras</legend>
     <p>Enable the scene and private content to show it on the trusted viewer. Set separate private Family and Work iCalendar feeds. Work starts disabled. Use go2rtc aliases for RTSP cameras. HTTPS MP4 links can be used for slots without an alias.</p>

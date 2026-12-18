@@ -119,3 +119,9 @@ Radio Valley Live is a household display. Use established official weather and e
 Radio Valley Live software by **Steven Wise** is licensed under [GNU Affero General Public License version 3](LICENSE), SPDX **AGPL-3.0-only**. This grant does not cover third-party names, marks, or separately licensed software. The optional go2rtc companion retains its [upstream MIT license](relay/LICENSE-go2rtc).
 
 For update channels, opt-in signed portable updates, and rollback, see [Stable updates](docs/UPDATES.md).
+
+### Optional station identity
+
+In Admin, keep the existing Station name or choose your own, then optionally enter a short **Station ID** for the masthead and a **Home Name** for the Now page. Leave them blank to keep the existing look. Guests can see Station ID, but Home Name is shown only in signed-in Household and live Admin preview. Custom templates are only used with live readings in Household and live Admin preview. Guest and Sample use the reviewed built-in captions. They aren't included in layout exports.
+
+Under **Val captions**, you can write an optional Now caption using `{stationID}`, `{homeName}`, or both. For example, “You're tuned to {stationID}.” It uses only the text you authored, falls back to the reviewed captions if a named value is blank or the expanded caption is over 95 characters, and follows the same Val switches, data checks, and alert restrictions as the other captions.

@@ -4,6 +4,7 @@ import json
 import math
 from datetime import date, datetime, timezone
 from pathlib import Path
+from settings import IDENTITY_TOKENS
 
 SCENE_EVENTS = {'now': 'scene_now', 'power': 'scene_power',
                 'comfort': 'scene_climate', 'weather': 'scene_weather'}
@@ -90,6 +91,12 @@ def captions(settings, scenes, ready, today=None):
             continue
         chosen = max(valid, key=lambda row: hashlib.sha256(
             f"{key}:{day}:{row['id']}".encode('utf-8')).digest())
+        template = settings.get('valIdentityTemplate','') if scene == 'now' and ready[scene] == 'live' else ''
+        keys = IDENTITY_TOKENS.findall(template)
+        if keys and all(settings.get(token) for token in keys):
+            line = IDENTITY_TOKENS.sub(lambda match: settings[match.group(1)], template)
+            if len(line) <= 95:
+                chosen = {'id': 'scene_now-custom-identity', 'text': line}
         result[scene] = {'id': chosen['id'], 'text': chosen['text'],
                          'sample': ready[scene] == 'sample'}
     return result

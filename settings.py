@@ -51,9 +51,13 @@ def video_id(value):
         raise ValueError('Use a direct YouTube video URL or an 11-character video ID')
     return target
 
+IDENTITY_KEYS = ('stationID', 'homeName', 'valIdentityTemplate')
+IDENTITY_TOKENS = re.compile(r"\{(stationID|homeName)\}")
+
 DEFAULT = {
     'revision': 0,
     'settings': {
+        **dict.fromkeys(IDENTITY_KEYS, ''),
         'brand': 'Radio Valley Live', 'welcomeText': 'Your local station for weather and household updates.',
         'useHomeAssistant': False, 'customCards':[], 'workLayout':'standard', 'familyLayout':'week', 'timeFormat':'24h', 'weatherGraphics':'static',
         'pageCopy': {name:{'name':LABELS[name], 'headline':''} for name in SCENES}, 'theme': 'slate', 'artwork': '', 'video': '',
@@ -136,6 +140,12 @@ def cleaned(settings, secrets):
             sum(row['scene']==scene for row in rows)>SCENE_LIMIT for scene in SCENES):
         raise ValueError('Duplicate card ID or too many cards on one page')
     settings['customCards']=rows
+    for key, limit in zip(IDENTITY_KEYS, (16, 48, 95)):
+        value = text(settings[key], limit)
+        remainder = IDENTITY_TOKENS.sub('', value) if key == 'valIdentityTemplate' else value
+        if any(ch in remainder for ch in '{}<>') or (key == 'valIdentityTemplate' and value and remainder == value):
+            raise ValueError('Use plain identity text and only the listed Val placeholders')
+        settings[key] = value
     settings['brand'] = text(settings['brand'], 60)
     settings['welcomeText'] = text(settings['welcomeText'], 140)
     if settings['timeFormat'] not in ('12h','24h'):
@@ -224,6 +234,10 @@ class Store:
             with self.path.open(encoding='utf-8') as handle:
                 document = json.load(handle)
             stored_settings = DEFAULT['settings'] | document['settings']
+            identity = document.get('identity', {})
+            if not isinstance(identity, dict) or not set(identity) <= set(IDENTITY_KEYS):
+                raise ValueError('Invalid saved identity')
+            stored_settings.update(identity)
             if isinstance(stored_settings['mapping'],dict):
                 extra=document.get('stationMapping',{})
                 if not isinstance(extra,dict) or not set(extra)<=set(STATION_METRICS[1:]):
@@ -258,6 +272,7 @@ class Store:
             # Keep new station slots in an optional document extension. Earlier 1.2
             # RC binaries ignore it and continue to read the six legacy slots.
             on_disk = deepcopy(after)
+            on_disk['identity'] = {key:on_disk['settings'].pop(key) for key in IDENTITY_KEYS}
             on_disk['stationMapping'] = {key:on_disk['settings']['mapping'].pop(key) for key in STATION_METRICS[1:]}
             with tempfile.NamedTemporaryFile(mode='w', encoding='utf-8', dir=self.directory, delete=False) as handle:
                 temporary = Path(handle.name)

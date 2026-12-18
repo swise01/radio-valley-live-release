@@ -31,7 +31,7 @@ function updateVisibility(){
   get('no-private-sources').hidden=['calendar','work','cameras'].some(id=>enabled.has(id));
 }
 function preview(){
-  get('preview-station').textContent=get('brand').value+' · '+get('welcomeText').value;
+  get('preview-station').textContent=['brand','stationID','homeName','welcomeText'].map(key=>get(key).value).filter(Boolean).join(' · ');
   get('preview-pages').replaceChildren(...model.settings.scenes.filter(row=>row.enabled).map(row=>{
     const copy=model.settings.pageCopy[row.id];
     return node('li',(copy.headline||copy.name)+' · '+row.seconds+' sec');
@@ -184,7 +184,7 @@ function drawHaConnection(){
 }
 function draw(){
   const {settings}=model;
-  for(const key of ['brand','welcomeText','theme','artwork','ha_url'])get(key).value=settings[key];
+  for(const key of ['brand','stationID','homeName','valIdentityTemplate','welcomeText','theme','artwork','ha_url'])get(key).value=settings[key];
   get('video').value=settings.video?'https://www.youtube.com/watch?v='+settings.video:'';
   get('weather-address-find').disabled=false;
   get('flags').replaceChildren(...Object.entries(flagLabels).map(([key,title])=>label(title,checked(key,settings.flags[key]))));
@@ -366,7 +366,7 @@ async function saveSettings(){
   get('ha-save').disabled=true;
   get('status').textContent='Saving settings…';
   const settings=structuredClone(model.settings),secrets={};
-  for(const key of ['brand','welcomeText','theme','artwork','video','ha_url'])settings[key]=get(key).value;
+  for(const key of ['brand','stationID','homeName','valIdentityTemplate','welcomeText','theme','artwork','video','ha_url'])settings[key]=get(key).value;
   for(const key of Object.keys(flagLabels))settings.flags[key]=get(key).checked;
   settings.val.enabled=get('val-enabled').checked;
   for(const key of Object.keys(valScenes))settings.val.scenes[key]=get('val-'+key).checked;

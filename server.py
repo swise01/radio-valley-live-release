@@ -120,6 +120,7 @@ class App:
     def report(self, guest, *, preview=False, sample=False):
         document = self.store.snapshot()
         settings, secrets = document['settings'], document['secrets']
+        show_home_name = not sample and (preview or not guest)
         guest = guest or not settings['flags']['allowPrivate']
         enabled = [row for row in settings['scenes'] if row['enabled']]
         if guest:
@@ -169,11 +170,14 @@ class App:
         return {
             'revision': document['revision'], 'privateAllowed':settings['flags']['allowPrivate'] and bool(self.viewer_password),
             'signInAvailable':bool(self.viewer_password), 'brand':settings['brand'],
+            'stationID':settings['stationID'] if not sample else '', 'homeName':settings['homeName'] if show_home_name else '',
             'welcomeText':settings['welcomeText'], 'linkedHA':settings['useHomeAssistant'] and not sample, 'theme':settings['theme'], 'timeFormat':settings['timeFormat'],
             'weatherGraphics':settings['weatherGraphics'],
             'artwork': ('artwork' if preview else '/artwork') if self.artwork(artwork) else None,
             'scenes':scenes, 'sampleReadings':sample or settings['flags']['sampleReadings'], 'customCards':selected_cards,
-            'val':val_captions(settings, published_scenes, val_ready),
+            'val':val_captions(settings | {'homeName': settings['homeName'] if show_home_name else '',
+                                     'valIdentityTemplate': settings['valIdentityTemplate'] if show_home_name else ''},
+                                published_scenes, val_ready),
             'video':settings['video'] if settings['flags']['weatherVideo'] and not guest else '',
             'cards':{key:value for key,value in data.items() if key in published_scenes and key not in ('work','calendar')},
             'calendars':calendar_data, 'familyLayout':settings['familyLayout'], 'familyToday':date.today().isoformat(), 'weather':weather, 'outside':outside,

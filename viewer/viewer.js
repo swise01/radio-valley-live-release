@@ -329,6 +329,12 @@ function render(){
   else if(!outage&&row?.id==='now'&&state?.welcomeText)get('scene-summary').textContent=state.welcomeText;
   else if(!outage&&weatherView&&weather?.enabled)get('scene-summary').textContent=pointForecast.length?
     'Official NWS point forecast':'NWS forecast '+(weather.forecast.status==='stale'?'stale':'unavailable');
+  const homeName=get('home-name');
+  if(homeName){
+    const name=kind==='normal'&&!stale&&!official.length&&!test&&row?.id==='now'?state?.homeName:'';
+    homeName.textContent=name||'';
+    homeName.hidden=!name;
+  }
   const val=get('val-caption'),line=kind==='normal'&&!stale&&!official.length&&!test&&row?state?.val?.[row.id]:null;
   if(!line)valPin=null;
   else if(!valPin)valPin={scene:row.id,...line};
@@ -402,6 +408,8 @@ async function refresh(){
     state=data;
     rehearsalUntil=data.rehearsal?performance.now()+Math.max(0,data.rehearsal.expires-data.serverNow):0;
     get('station').textContent=data.brand;
+    const stationID=get('station-id');
+    if(stationID)stationID.textContent=data.stationID||'Valley station';
     document.title=data.brand;
     const art=get('artwork');
     if(data.artwork&&art.getAttribute('src')!==data.artwork)art.setAttribute('src',data.artwork);
