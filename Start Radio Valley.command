@@ -12,4 +12,4 @@ if [ "${#RVL_ADMIN_PASSWORD}" -lt 14 ]; then
   exit 1
 fi
 printf '%s\n' 'Press Control-C in this window to stop both ports.'
-exec python3 server.py --data ./private-review-data
+exec python3 rvl_update.py --data ./private-review-data launch

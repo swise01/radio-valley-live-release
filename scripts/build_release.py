@@ -7,6 +7,10 @@ import re
 from shutil import copy2
 from tempfile import TemporaryDirectory
 from zipfile import ZIP_DEFLATED, ZipFile
+import sys
+
+sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
+import rvl_update
 
 ROOT = Path(__file__).resolve().parents[1]
 SHARED = (
@@ -21,7 +25,7 @@ SHARED = (
 )
 DEMO = ('style.css', 'viewer.js', 'fixtures.js', 'example-cards.js', 'family-month.js', 'family-month.css')
 GALLERY = ('gallery.html', 'gallery.css', 'showcase.html', 'showcase.js', 'showcase.css')
-GUIDES = ('CONNECTED_SETUP.md', 'CUSTOMIZE_WITH_CODEX.md', 'HOME_ASSISTANT.md', 'RELEASE.md')
+GUIDES = ('CONNECTED_SETUP.md', 'CUSTOMIZE_WITH_CODEX.md', 'HOME_ASSISTANT.md', 'RELEASE.md', 'UPDATES.md')
 COMPANIONS = (
     'examples/home-assistant-dashboard.yaml', 'relay/LICENSE-go2rtc', 'relay/NOTICE.md',
     'relay/README.md', 'relay/compose.yaml', 'relay/go2rtc.example.yaml',
@@ -93,7 +97,7 @@ def build(output):
         approved_copy(ROOT/'LICENSE', static/'LICENSE')
         standalone = scratch/'standalone'/'Radio Valley Live'
         app = scratch/'haos'/'radio_valley_live_rc'
-        copy_list(('README.md', 'docs/badges/home-assistant-optional.svg', 'Start Radio Valley.command', 'Start Radio Valley LAN.sh', 'Install Radio Valley LAN Service.sh', *SHARED, *documents, *COMPANIONS), standalone)
+        copy_list(('README.md', 'docs/badges/home-assistant-optional.svg', 'Start Radio Valley.command', 'Start Radio Valley LAN.sh', 'Install Radio Valley LAN Service.sh', 'rvl_update.py', *SHARED, *documents, *COMPANIONS), standalone)
         copy_list(HAOS, app, ROOT/'haos-app')
         copy_list(SHARED, app/'app')
         copy_list(('Preview HAOS Ingress.command', 'preview_gateway.py', 'START HERE.md', *documents, *COMPANIONS), app.parent)
@@ -118,7 +122,43 @@ def build(output):
             print(f'{sha256(destination.read_bytes()).hexdigest()}  {destination.name}')
 
 
+def build_stable_update(output, version):
+    """Package compatible files; signing is an explicit maintainer-only step."""
+    archive_name, manifest_name, sig_name = rvl_update.names(version)
+    portable_name = f'Radio-Valley-Live-{version}-Portable-Standalone.zip'
+    output.mkdir(parents=True,exist_ok=True)
+    if any((output/n).exists() or (output/n).is_symlink() for n in (archive_name, manifest_name, sig_name, portable_name)):
+        raise ValueError('Use a clean output folder; do not overwrite prepared stable files')
+    with TemporaryDirectory(prefix='.stable-portable-',dir=output) as scratch:
+        stage=Path(scratch)
+        runtime=stage/'Radio Valley Live'
+        copy_list(SHARED,runtime)
+        (runtime/rvl_update.RECEIPT).write_bytes(rvl_update.json_bytes(rvl_update.receipt(version)))
+        files=sorted(p.relative_to(runtime) for p in runtime.rglob('*') if p.is_file())
+        if not all(rvl_update.allowed_file(f.as_posix()) for f in files):
+            raise ValueError('Stable portable update includes an incompatible file')
+        with ZipFile(stage/archive_name,'w',ZIP_DEFLATED) as zip:
+            for file in files:
+                zip.write(runtime/file,file.as_posix())
+        bundle=(stage/archive_name).read_bytes()
+        (stage/manifest_name).write_bytes(rvl_update.json_bytes(rvl_update.manifest_for(version,bundle)))
+        copy_list(('README.md','docs/UPDATES.md','Start Radio Valley.command','Start Radio Valley LAN.sh',
+                   'Install Radio Valley LAN Service.sh','rvl_update.py'),runtime)
+        with ZipFile(stage/portable_name,'w',ZIP_DEFLATED) as zip:
+            for file in sorted(runtime.rglob('*')):
+                if file.is_file():
+                    zip.write(file,file.relative_to(stage).as_posix())
+        for n in (archive_name,manifest_name,portable_name):
+            (stage/n).replace(output/n)
+        print('Unsigned build outputs only. Follow docs/UPDATES.md for offline release signing.')
+
+
 if __name__ == '__main__':
     args = ArgumentParser()
     args.add_argument('output', type=Path)
-    build(args.parse_args().output)
+    args.add_argument('--stable-update',help='Separately build portable update and initial install candidates for stable X.Y.Z')
+    parsed=args.parse_args()
+    if parsed.stable_update:
+        build_stable_update(parsed.output,parsed.stable_update)
+    else:
+        build(parsed.output)

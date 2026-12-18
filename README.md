@@ -117,3 +117,5 @@ Radio Valley Live is a household display. Use established official weather and e
 ## License
 
 Radio Valley Live software by **Steven Wise** is licensed under [GNU Affero General Public License version 3](LICENSE), SPDX **AGPL-3.0-only**. This grant does not cover third-party names, marks, or separately licensed software. The optional go2rtc companion retains its [upstream MIT license](relay/LICENSE-go2rtc).
+
+For update channels, opt-in signed portable updates, and rollback, see [Stable updates](docs/UPDATES.md).
