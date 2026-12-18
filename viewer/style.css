@@ -142,3 +142,9 @@ body:not([data-weather-motion]) :is(.rvl-atmosphere,.cards .rvl-forecast-motion)
 @media(prefers-reduced-motion:reduce){
   .rvl-forecast-motion::before,.rvl-forecast-motion::after,.rvl-forecast-motion .rvl-fc-detail{animation:none!important}
 }
+
+.ha-station-readings{display:flex;flex-wrap:wrap;gap:clamp(5px,.6vw,11px);margin:0 0 clamp(10px,1vh,18px)}
+.ha-station-readings[hidden]{display:none!important}
+.ha-station-readings article{display:flex;flex-direction:column;gap:3px;min-width:clamp(82px,9vw,132px);padding:.48rem .7rem;border:1px solid #9ad6ef56;border-radius:.42rem;background:#0b2339d4}
+.ha-station-readings article span{font-size:clamp(.72rem,.92vw,1.05rem);color:#bfdfee}
+.ha-station-readings article strong{font-size:clamp(.94rem,1.25vw,1.45rem)}

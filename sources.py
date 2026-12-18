@@ -10,7 +10,8 @@ from urllib.parse import quote
 from urllib.request import HTTPRedirectHandler, Request, build_opener
 from zoneinfo import ZoneInfo
 
-from settings import METRICS, text
+from settings import METRICS, STATION_METRICS, text
+from ha_discovery import COMPATIBLE
 from cards import ENTITY_ID, render_card
 from family_month import expanded_month, project
 
@@ -79,32 +80,33 @@ def metrics(settings, token):
         return {}
     cards = {}
     enabled={row['id'] for row in settings['scenes'] if row['enabled']}
-    for key, name in settings['mapping'].items():
-        if not name or (METRICS[key][0] not in enabled and not ('now' in enabled and key in ('outside','indoor','demand'))):
-            continue
+    selections=[(key,name) for key,name in settings['mapping'].items() if name and
+        (METRICS[key][0] in enabled or ('now' in enabled and key in ('outside','indoor','demand')))]
+    unique_names=list(dict.fromkeys(name for _,name in selections))
+    with ThreadPoolExecutor(max_workers=4) as pool:
+        rows=dict(zip(unique_names,pool.map(lambda entity:entity_state(settings,token,entity),unique_names)))
+    for key,name in selections:
+        row=rows.get(name) or {}
         try:
-            row = json.loads(bounded(base+'/api/states/'+quote(name, safe='.'), 16384, token))
-            raw = float(row['state'])
-            if not math.isfinite(raw):
-                continue
-            unit = row.get('attributes',{}).get('unit_of_measurement')
-            if unit not in ('°F','°C','W','kW','Wh','kWh','s','min','h','%'):
-                unit = ''
-            stamp = datetime.fromisoformat(row['last_reported'] if 'last_reported' in row else row['last_updated'])
-            if not 0 <= (datetime.now(timezone.utc)-stamp).total_seconds() <= 900:
-                continue
-        except (OSError, ValueError, KeyError, TypeError, AttributeError):
+            raw=float(row['state'])
+            unit=row.get('attributes',{}).get('unit_of_measurement') or ''
+            if not math.isfinite(raw) or not isinstance(unit,str):raise ValueError()
+            stamp=datetime.fromisoformat(row.get('last_reported') or row['last_updated'])
+            if not 0 <= (datetime.now(timezone.utc)-stamp).total_seconds() <= 900:raise ValueError()
+        except (KeyError, TypeError, ValueError, AttributeError, OverflowError):
             continue
         if key=='outside':
-            if unit in ('°F','°C'):
-                cards['outside_reading']={'value':raw,'unit':unit,'source':'Home Assistant outside sensor',
-                                          'at':stamp.isoformat()}
+            if unit in COMPATIBLE[key]:
+                cards['outside_reading']={'value':raw,'unit':unit,'source':'Home Assistant outside sensor','at':stamp.isoformat()}
             continue
-        scene, label = METRICS[key]
-        entry = [label, f'{raw:g} {unit}'.strip(), 'Home Assistant']
-        cards.setdefault(scene, []).append(entry)
-        if scene in ('weather', 'comfort', 'power') and key in ('outside','indoor','demand'):
-            cards.setdefault('now', []).append(entry)
+        if key in STATION_METRICS and unit not in COMPATIBLE[key]:
+            continue
+        if key not in STATION_METRICS and unit not in ('°F','°C','W','kW','Wh','kWh','s','min','h','%'):
+            unit=''
+        scene,label=METRICS[key]
+        entry=[label,f'{raw:g} {unit}'.strip(),'Home Assistant']
+        cards.setdefault(scene,[]).append(entry)
+        if key in ('indoor','demand'):cards.setdefault('now',[]).append(entry)
     return cards
 
 

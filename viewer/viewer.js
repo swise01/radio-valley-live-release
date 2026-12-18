@@ -309,7 +309,7 @@ function render(){
   const outsideCard=outside?{label:'Outside',value:String(outside.value),unit:outside.unit,
     source:outside.source,status:'Observed '+sourceTime,layout:'lead'}:
     outsideExpected?{label:'Outside',value:'Unavailable',source:'Selected temperature source'}:null;
-  let readings=pointForecast.length?[...pointForecast]:cards?.length?[...cards]:
+  let readings=pointForecast.length?[...pointForecast]:cards?.length&&!weatherView?[...cards]:
     weatherView&&weather?.enabled?[]:[...(samples?.cards??[])];
   if(outsideCard){
     readings=readings.filter(item=>item.label!=='Outside');
@@ -352,6 +352,15 @@ function render(){
   if(row?.id==='calendar'&&get('calendar').classList.contains('rvl-family-month'))get('eyebrow').textContent='The month ahead';
   document.body.toggleAttribute('data-weather-motion',animateWeather);
   setWeatherBackdrop(animateWeather,row,weather,state?.sampleReadings&&!state?.linkedHA);
+  const stationHost=get('ha-station-readings');
+  if(stationHost){
+    const stationRows=weatherView&&!outage&&!blocked&&!test?.scene&&state?.linkedHA?cards??[]:[];
+    stationHost.hidden=!stationRows.length;
+    stationHost.replaceChildren(...stationRows.map(([label,value])=>{
+      const tile=document.createElement('article'),title=document.createElement('span'),reading=document.createElement('strong');
+      title.textContent=label;reading.textContent=value;tile.append(title,reading);return tile;
+    }));
+  }
   const cardsHost=get('cards');
   cardsHost.hidden=outage||!shown.length;
   cardsHost.replaceChildren(...shown.map(entry=>{

@@ -7,7 +7,7 @@ const flagLabels={
   allowPrivate:'Show private scenes on trusted household viewers',
 };
 const valScenes={now:'Now',power:'Power & Energy',comfort:'Comfort',weather:'Weather'};
-let model, confirmedPoint=null, haMethod=null;
+let model, confirmedPoint=null, haMethod=null, deviceInventory=null, deviceChoices=new Map();
 const signInResult=new URL(location.href).searchParams.get('ha_sign_in');
 if(signInResult)history.replaceState(null,'',location.pathname);
 if(signInResult)haMethod='sign-in';
@@ -22,7 +22,7 @@ const requirements={
   work:'Private Work iCal feed. Optional.',
   cameras:'Private go2rtc alias or HTTPS MP4 source. Home Assistant is optional.',
 };
-const metricsByScene={outside:['now','weather'],indoor:['now','comfort'],demand:['now','power'],energy:['power'],runtime:['backup'],charge:['backup']};
+const metricsByScene={outside:['now','weather'],indoor:['now','comfort'],demand:['now','power'],energy:['power'],runtime:['backup'],charge:['backup'],weather_humidity:['weather'],weather_wind:['weather'],weather_gust:['weather'],weather_rain_today:['weather'],weather_pressure:['weather'],weather_uv:['weather']};
 function updateVisibility(){
   const enabled=new Set(model.settings.scenes.filter(row=>row.enabled).map(row=>row.id));
   get('ha').hidden=!['connected','origin-changed'].includes(model.haSignIn)&&get('integration').value!=='ha';
@@ -192,6 +192,7 @@ function draw(){
     ...Object.entries(valScenes).map(([key,title])=>label(title,checked('val-'+key,settings.val.scenes[key]))));
   get('mapping').replaceChildren(...Object.entries(model.metrics).map(([key,title])=>label(title,input(key,'text',settings.mapping[key]))));
   get('ha-secret').replaceChildren(...secret('ha_token','Access token'));
+  deviceInventory=null;deviceChoices.clear();get('ha-device-results').hidden=true;get('ha-device-status').textContent='';get('ha-device-find').disabled=false;
   drawHaConnection();
   get('family-layout').value=settings.familyLayout;
   get('family-secret').replaceChildren(...secret('family_ical','Family iCal or webcal URL'));
@@ -228,6 +229,99 @@ async function request(path,data){
   if(!response.ok)throw new Error(result.error||'Request failed.');
   return result;
 }
+const stationSlots=['outside','weather_humidity','weather_wind','weather_gust','weather_rain_today','weather_pressure','weather_uv'];
+const otherSlots=['indoor','demand','energy','runtime','charge'];
+function inMode(){
+  return get('ha-device-purpose').value==='other'?otherSlots:stationSlots;
+}
+function drawDeviceGroups(){
+  const list=get('ha-device-list'), selected=list.value,query=get('ha-device-search').value.trim().toLocaleLowerCase();
+  const groups=(deviceInventory?.groups??[]).filter(g=>[g.name,g.room,g.provider].join(' ').toLocaleLowerCase().includes(query));
+  list.replaceChildren(new Option('Choose a device…',''),...groups.map(g=>new Option(
+    [g.name,g.provider,g.room].filter(Boolean).join(' · '),g.id)));
+  if(groups.some(g=>g.id===selected))list.value=selected;
+  else if(groups.length===1)list.value=groups[0].id;
+  if(!groups.length)list.replaceChildren(new Option('No matching devices',''));
+  drawDevicePicks();
+}
+function drawDevicePicks(){
+  const container=get('ha-device-picks');
+  container.replaceChildren();
+  get('ha-device-apply').disabled=true;
+  const group=deviceInventory?.groups.find(g=>g.id===get('ha-device-list').value);
+  if(!group)return;
+  const mode=get('ha-device-purpose').value;
+  const cacheKey=group.id+':'+mode;
+  const edits=deviceChoices.get(cacheKey)??{};
+  deviceChoices.set(cacheKey,edits);
+  let count=0;
+  for(const slot of inMode()){
+    const search=get('ha-reading-search').value.trim().toLocaleLowerCase();
+    const eligible=group.entities.filter(e=>e.slots.includes(slot));
+    const fits=eligible.filter(e=>!search||e.id===edits[slot]||e.id===group.suggestions?.[slot]||[e.name,e.id,e.unit].join(' ').toLocaleLowerCase().includes(search));
+    const mapped=get(slot).value;
+    const field=node('select');field.dataset.haSlot=slot;
+    const existing=fits.find(e=>e.id===mapped);
+    field.add(new Option(mapped?(existing?'Keep '+existing.name:'Keep current mapping'):'Not mapped',''));
+    if(!fits.length){field.disabled=true;container.append(label(model.metrics[slot],field));continue;}
+    for(const entity of fits){
+      const name=entity.name+' · '+entity.id+(entity.unit?' · '+entity.unit:'')+(entity.available?'':' · unavailable');
+      field.add(new Option(name,entity.id));
+    }
+    const proposed=group.suggestions?.[slot];
+    field.value=Object.hasOwn(edits,slot)?edits[slot]:(!mapped&&proposed?proposed:'');
+    field.onchange=()=>{
+      edits[slot]=field.value;
+      get('ha-device-apply').disabled=![...container.querySelectorAll('select')].some(f=>f.value);
+    };
+    const fieldWrap=label(model.metrics[slot],field);
+    if(!mapped&&proposed&&field.value===proposed)fieldWrap.append(node('small','Suggested from this device. Review before applying.'));
+    else if(mapped&&deviceInventory.missing?.includes(slot))fieldWrap.append(node('small','Saved sensor is no longer visible. Choose a replacement only if you recognize it.'));
+    container.append(fieldWrap);
+    count+=fits.length;
+  }
+  if(!count)container.append(node('p','No compatible sensors for these readings on this device. Choose another device or switch reading groups.'));
+  get('ha-device-apply').disabled=![...container.querySelectorAll('select')].some(f=>f.value);
+}
+get('ha-device-find').onclick=async()=>{
+  const btn=get('ha-device-find'),status=get('ha-device-status');
+  if(!model)return;
+  if(get('integration').value!=='ha'||!model.settings.useHomeAssistant||
+     get('ha_url').value.trim().replace(/\/$/,'')!==model.settings.ha_url||
+     get('secret-ha_token').value||get('clear-ha_token').checked){
+    status.textContent='Save the Home Assistant connection first, then find devices.';return;
+  }
+  btn.disabled=true;status.textContent='Looking for devices on the saved connection…';
+  get('ha-device-results').hidden=true;
+  try{
+    const found=await request('/api/ha-device-discovery');
+    deviceInventory=found;deviceChoices.clear();
+    if(found.status==='not_connected'){status.textContent='Connect Home Assistant before looking for devices.';return}
+    if(found.status==='unavailable'){status.textContent='Could not read from Home Assistant. Check the saved address and authorization.';return}
+    if(found.status==='too_many'){status.textContent='This installation has too many readable entities for a full list. Keep your saved mappings or use Advanced.';return}
+    if(!found.groups.length){status.textContent='Home Assistant responded, but no compatible readable sensors were found.';return}
+    status.textContent=(found.status==='states_only'?'Device details aren’t available. You can still select readable sensors.':'Pick a device and review the suggested readings.')+
+      (found.missing?.length?' '+found.missing.length+' saved mapping(s) were not visible; none changed.':'');
+    get('ha-device-search').value='';get('ha-reading-search').value='';get('ha-device-list').replaceChildren();get('ha-device-results').hidden=false;
+    drawDeviceGroups();
+  }catch(error){status.textContent=error.message}
+  finally{btn.disabled=false}
+};
+get('ha-device-search').oninput=drawDeviceGroups;
+get('ha-device-list').onchange=()=>{get('ha-reading-search').value='';drawDevicePicks()};
+get('ha-reading-search').oninput=drawDevicePicks;
+get('ha-device-purpose').onchange=drawDevicePicks;
+get('ha-device-apply').onclick=()=>{
+  let changed=0;
+  for(const field of get('ha-device-picks').querySelectorAll('select[data-ha-slot]')){
+    if(field.value&&get(field.dataset.haSlot).value!==field.value){
+      get(field.dataset.haSlot).value=field.value;changed++;
+    }
+  }
+  get('ha-device-status').textContent=changed?changed+' reading(s) added to your draft. Select Save settings to use them on the board.':'No mappings changed.';
+  drawDevicePicks();
+};
+
 async function findWeatherAddress(){
   if(!model)return;
   const field=get('weather-address'),list=get('weather-address-results'),status=get('weather-address-status');

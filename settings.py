@@ -12,10 +12,14 @@ from cards import CARD_LIMIT, SCENE_LIMIT, validate_card
 
 SCENES = ('now', 'weather', 'comfort', 'power', 'backup', 'calendar', 'work', 'cameras')
 LABELS = dict(zip(SCENES, ('Now', 'Weather', 'Comfort', 'Power & Energy', 'Backup Power', 'Calendar', 'Work', 'Cameras')))
+STATION_METRICS = ('outside','weather_humidity','weather_wind','weather_gust','weather_rain_today','weather_pressure','weather_uv')
 METRICS = {
     'outside': ('weather', 'Outside'), 'indoor': ('comfort', 'Indoor'),
     'demand': ('power', 'Demand'), 'energy': ('power', 'Energy today'),
     'runtime': ('backup', 'Estimated runtime'), 'charge': ('backup', 'Battery charge'),
+    'weather_humidity': ('weather', 'Humidity'), 'weather_wind': ('weather', 'Wind speed'),
+    'weather_gust': ('weather', 'Wind gust'), 'weather_rain_today': ('weather', 'Rain today'),
+    'weather_pressure': ('weather', 'Pressure'), 'weather_uv': ('weather', 'UV index'),
 }
 FLAGS = ('sampleReadings', 'weatherVideo', 'rehearsals', 'allowPrivate')
 VAL_SCENES = ('now', 'power', 'comfort', 'weather')
@@ -220,6 +224,11 @@ class Store:
             with self.path.open(encoding='utf-8') as handle:
                 document = json.load(handle)
             stored_settings = DEFAULT['settings'] | document['settings']
+            if isinstance(stored_settings['mapping'],dict):
+                extra=document.get('stationMapping',{})
+                if not isinstance(extra,dict) or not set(extra)<=set(STATION_METRICS[1:]):
+                    raise ValueError('Invalid saved station readings')
+                stored_settings['mapping'] = DEFAULT['settings']['mapping'] | stored_settings['mapping'] | extra
             if 'useHomeAssistant' not in document['settings'] and stored_settings['ha_url']:
                 stored_settings['useHomeAssistant']=True
             settings, secrets = cleaned(stored_settings, DEFAULT['secrets'] | document['secrets'])
@@ -246,10 +255,14 @@ class Store:
                 return False
             settings, secrets = cleaned(settings, self.data['secrets'] | patch)
             after = dict(revision=revision+1, settings=settings, secrets=secrets)
+            # Keep new station slots in an optional document extension. Earlier 1.2
+            # RC binaries ignore it and continue to read the six legacy slots.
+            on_disk = deepcopy(after)
+            on_disk['stationMapping'] = {key:on_disk['settings']['mapping'].pop(key) for key in STATION_METRICS[1:]}
             with tempfile.NamedTemporaryFile(mode='w', encoding='utf-8', dir=self.directory, delete=False) as handle:
                 temporary = Path(handle.name)
                 try:
-                    json.dump(after, handle)
+                    json.dump(on_disk, handle)
                     handle.flush()
                     os.fsync(handle.fileno())
                     os.replace(temporary, self.path)

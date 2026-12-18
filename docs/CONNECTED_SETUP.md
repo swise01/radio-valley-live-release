@@ -80,3 +80,11 @@ The artwork picker reads approved PNG, JPG and WebP names from **private-review-
 The separate HAOS app ZIP contains the local app folder and its instructions. Clean amd64 Supervisor installs were verified during review; upgrades are not yet verified. The test simulated the documented gateway and nested ingress path and verified saved cards and artwork after a clean process restart. The packaged amd64 container rejected direct ingress, and kept its LAN viewer separate from admin. Aarch64 is declared for Supervisor builds and remains untested.
 
 The optional sunrise and sunset line uses the saved weather pin and the NWS point timezone when NWS mode is on. If NWS mode is off, the server’s configured local timezone is used. The calculation uses the [NOAA solar equations](https://gml.noaa.gov/grad/solcalc/solareqns.PDF). The viewer hides the line when today’s pair cannot be established. The offline demo uses fictional times.
+
+### Pick a Home Assistant device instead of copying entity IDs
+
+In the **Home Assistant connection** section of Admin, save the existing connection, then use **Find my devices**. Pick a device (the list can include the room and source integration), review the compatible readings, apply the selections to the draft, then save. Weather stations can map outside temperature, humidity, wind speed and gust, today's rain, pressure, and UV independently. The Weather view can show those station readings alongside its separately sourced NWS forecast.
+
+Suggestions do not replace mappings you already saved. If choices are ambiguous, select the correct reading yourself. An unavailable or renamed sensor is flagged; Radio Valley Live won't silently switch to another sensor. If Home Assistant doesn't return device metadata, use **Other readable sensors** and filter readings by name. Advanced entity-ID entry remains available. Discovery uses only read operations with the connection you saved; no additional Home Assistant administrator permission is required just to use the state-list fallback.
+
+New Weather selections are stored separately from the six older mappings. Earlier 1.2 preview builds can still open the profile, but they don’t display the new readings. Back up the profile before switching builds; saving settings in an older build can discard the extra mappings.

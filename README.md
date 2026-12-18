@@ -18,6 +18,10 @@ Each forecast tile uses that period’s own condition. Now and Weather use the l
 
 This option is available in the release-candidate source. Previously built downloads are unchanged.
 
+## Device-first Home Assistant setup (release candidate source)
+
+Save your Home Assistant connection in Admin, then choose **Find my devices**. Pick a device such as Tempest, review the suggested readings, and save the ones you want. Missing or ambiguous readings remain editable; the picker falls back to readable sensor names if device metadata is unavailable. [See the setup guide](docs/CONNECTED_SETUP.md#pick-a-home-assistant-device-instead-of-copying-entity-ids).
+
 ## Val captions
 
 Val adds optional offline text to the ordinary Now, Power & Energy, Comfort, and Weather pages. The master switch and each page switch are in Admin → Val captions. All five switches default on for a new or upgraded installation, and saved choices persist across restarts. Turning off one page does not affect the others. Val is independent of the alert and rehearsal controls. It disappears during official alerts, rehearsals, outages, or a lost viewer connection. Warning commentary is not included.

@@ -26,7 +26,8 @@ from settings import CAMERAS, LABELS, METRICS, SCENES, Store, import_layout, lay
 from geocode import lookup as lookup_address
 from cards import render_card, validate_card
 from val import captions as val_captions, evidence as val_evidence
-from sources import CachedSources, entity_picker, entity_state, upstream
+from sources import CachedSources, entity_picker, entity_state, upstream, bounded
+from ha_discovery import discover
 from relay_client import video_from_alias
 from weather import PointWeather, choose_outside
 from ha_signin import SignIn, HOST as SIGN_IN_HOST, CALLBACK as SIGN_IN_CALLBACK, SESSION as SIGN_IN_SESSION, LIFETIME as SIGN_IN_LIFETIME
@@ -334,6 +335,16 @@ class Handler(BaseHTTPRequestHandler):
                 'haSignIn':app.sign_in.status(document['settings']['ha_url']) if app.sign_in and role=='admin' else None,
                 'csrf':app.csrf, 'viewer':self.ingress_path()+'/preview/' if role=='ingress' else self.server.viewer_url, 'labels':LABELS, 'metrics':{key:value[1] for key,value in METRICS.items()},
             })
+        if admin and path=='/api/ha-device-discovery':
+            if not app.admin_sources.acquire(blocking=False):
+                return self.json_response(503,{'error':'Home Assistant discovery is busy. Try again.'})
+            try:
+                document=app.ha_source(app.store.snapshot())
+                result=discover(document['settings'],document['secrets']['ha_token'],
+                                fallback=lambda origin,token:json.loads(bounded(origin+'/api/states',6_000_000,token)))
+                return self.json_response(200,result)
+            finally:
+                app.admin_sources.release()
         if admin and path=='/api/entities':
             query=parse_qs(self.address().query).get('q',[''])[0].lower()
             if not re.fullmatch(r'[a-z0-9_.]{2,60}',query):

@@ -57,3 +57,8 @@ fieldset,nav a,[id]{scroll-margin-bottom:110px}
   label:has(input[type=text],input[type=url],input[type=password],select){flex-direction:column;gap:5px}
   label:has(input[type=text],input[type=url],input[type=password],select)>input{width:100%}
 }
+
+.ha-device-setup{margin:1rem 0;padding:1rem;border:1px solid #769eb85e;border-radius:.6rem}
+.ha-device-setup h2{margin-top:0}.ha-device-setup label{min-width:0}.ha-device-setup select{max-width:100%;width:100%}
+#ha-device-picks{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,18rem),1fr));gap:.5rem 1rem;margin:.7rem 0}
+#ha-device-results[hidden]{display:none!important}

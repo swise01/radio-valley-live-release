@@ -71,7 +71,21 @@
       <button id="ha-sign-in-end" type="button">Disconnect Home Assistant sign-in</button>
     </div>
     <p id="ha-sign-in-state" role="status"></p>
-    <div id="mapping"></div>
+    <section class="ha-device-setup" aria-labelledby="ha-device-heading">
+      <h2 id="ha-device-heading">Choose a device</h2>
+      <p>Save your Home Assistant connection first. Then pick a weather station or another device and review the readings before applying them.</p>
+      <button type="button" id="ha-device-find" disabled>Find my devices</button>
+      <p id="ha-device-status" role="status"></p>
+      <div id="ha-device-results" hidden>
+        <label>Find a device <input id="ha-device-search" type="search" placeholder="Search by device, room, or integration"></label>
+        <label>Device <select id="ha-device-list"></select></label>
+        <label>Readings <select id="ha-device-purpose"><option value="weather">Weather station</option><option value="other">Comfort, power, or backup</option></select></label>
+        <label>Filter readings by name <input id="ha-reading-search" type="search" placeholder="e.g. rain or living room"></label>
+        <div id="ha-device-picks"></div>
+        <button type="button" id="ha-device-apply" disabled>Apply selected readings to draft</button>
+      </div>
+    </section>
+    <details class="settings-panel"><summary>Advanced: review or enter entity IDs</summary><div id="mapping"></div></details>
   </fieldset>
   <fieldset><legend>Branding</legend>
     <label>Station name <input id="brand" maxlength="60" required></label>

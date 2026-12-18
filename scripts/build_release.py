@@ -11,7 +11,8 @@ from zipfile import ZIP_DEFLATED, ZipFile
 ROOT = Path(__file__).resolve().parents[1]
 SHARED = (
     'server.py', 'settings.py', 'sources.py', 'weather.py', 'cards.py', 'val.py', 'val-bank.json',
-    'relay_client.py', 'ha_signin.py', 'lan_setup.py', 'geocode.py', 'family_month.py', 'daylight.py', 'calendar-requirements.txt',
+    'relay_client.py', 'ha_signin.py', 'ha_discovery.py',
+    'vendor/websockets-16.0-py3-none-any.whl', 'vendor/README.md', 'lan_setup.py', 'geocode.py', 'family_month.py', 'daylight.py', 'calendar-requirements.txt',
     'LICENSE',
     'admin/admin.js', 'admin/index.html', 'admin/style.css', 'admin/world.svg',
     'viewer/index.html', 'viewer/demo.html', 'viewer/style.css', 'viewer/viewer.js',
