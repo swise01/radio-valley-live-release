@@ -10,6 +10,14 @@ A customizable wall calendar and dashboard. Works on its own, with optional Home
 
 Created by **Steven Wise**. Radio Valley Live rotates through weather, energy, comfort, calendars, and other selected scenes.
 
+## Optional weather graphics (release candidate source)
+
+In **Admin → Local weather → Weather graphics**, select **Animated conditions and forecast tiles** and save. **Static graphics** are the default, including after an upgrade. The animation lives behind the readings and any uploaded artwork stays in place. No video download, external animation request, or Home Assistant integration is needed.
+
+Each forecast tile uses that period’s own condition. Now and Weather use the latest verified nearby NWS station observation for the backdrop, independently of the temperature source selected in Admin. A missing, stale, or unrecognized observation leaves the static backdrop alone. If NWS is off and the standalone sampler is enabled, example graphics are clearly labeled as sample data. Official watches and advisories can keep the ordinary effects; warning takeovers and rehearsals are unchanged. Animations stop in hidden viewer tabs or when the system requests reduced motion.
+
+This option is available in the release-candidate source. Previously built downloads are unchanged.
+
 ## Val captions
 
 Val adds optional offline text to the ordinary Now, Power & Energy, Comfort, and Weather pages. The master switch and each page switch are in Admin → Val captions. All five switches default on for a new or upgraded installation, and saved choices persist across restarts. Turning off one page does not affect the others. Val is independent of the alert and rehearsal controls. It disappears during official alerts, rehearsals, outages, or a lost viewer connection. Warning commentary is not included.

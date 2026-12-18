@@ -129,7 +129,14 @@ class App:
         data = {} if sample else self.sources.read(self.ha_source(document))
         weather = {'enabled':False} if sample else self.weather.poll(settings['weather'])
         outside = choose_outside(settings['weather'],weather,data)
-        weather.pop('observation',None)
+        if outside is not None:
+            outside={key:value for key,value in outside.items() if key!='condition'}
+        observed=weather.pop('observation',None) or {}
+        if settings['weatherGraphics']=='animated' and observed.get('status')=='live':
+            reading=observed.get('value') or {}
+            if reading.get('condition'):
+                weather['currentConditions']={'description':reading['condition'],'observedAt':reading['at'],
+                                              'temperatureF':reading['value']}
         selected_cards={}
         for row in settings['customCards']:
             if not row['enabled'] or row['scene'] not in published_scenes or (guest and not preview and not row['guest']):
@@ -162,6 +169,7 @@ class App:
             'revision': document['revision'], 'privateAllowed':settings['flags']['allowPrivate'] and bool(self.viewer_password),
             'signInAvailable':bool(self.viewer_password), 'brand':settings['brand'],
             'welcomeText':settings['welcomeText'], 'linkedHA':settings['useHomeAssistant'] and not sample, 'theme':settings['theme'], 'timeFormat':settings['timeFormat'],
+            'weatherGraphics':settings['weatherGraphics'],
             'artwork': ('artwork' if preview else '/artwork') if self.artwork(artwork) else None,
             'scenes':scenes, 'sampleReadings':sample or settings['flags']['sampleReadings'], 'customCards':selected_cards,
             'val':val_captions(settings, published_scenes, val_ready),

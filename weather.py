@@ -113,7 +113,8 @@ def forecast(data, now):
             continue
         periods.append({'label':short(item.get('name'),35),'value':item['temperature'],
                         'unit':'°'+item['temperatureUnit'],'source':'NWS point forecast',
-                        'status':short(item.get('shortForecast'),100)})
+                        'status':short(item.get('shortForecast'),100),
+                        'daytime':item.get('isDaytime') if type(item.get('isDaytime')) is bool else None, 'validUntil':end.isoformat()})
         if len(periods)>=4:
             break
     return periods
@@ -157,13 +158,15 @@ def nearby_observation(point, metadata, read, now):
                 value=(value-32)*5/9
             if not -100<=value<=65:
                 continue
-            valid.append((observed,-distance,code,round(value*9/5+32,1)))
+            condition=short(row.get('textDescription'),100)
+            valid.append((observed,-distance,code,round(value*9/5+32,1),condition))
         except (OSError,ValueError,KeyError,TypeError,AttributeError):
             continue
     if not valid:
         return None
-    at,_,code,value=max(valid)
-    return {'value':value,'unit':'°F','source':f'Nearby NWS station {code}', 'at':at.isoformat()}
+    at,_,code,value,condition=max(valid)
+    return {'value':value,'unit':'°F','source':f'Nearby NWS station {code}', 'at':at.isoformat(),
+            'condition':condition}
 
 
 @lru_cache(maxsize=8)

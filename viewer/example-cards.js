@@ -10,8 +10,8 @@ const exampleScenes = [
   {id:'weather', title:'Valley Futurecast', eyebrow:'Local weather', seconds:20,
     summary:'A sample forecast for Valley District.',
     cards:[
-      {label:'Today',value:'68',unit:'°F',source:'Sample forecast',status:'Low 47 °F',layout:'lead'},
-      {label:'Tomorrow',value:'66',unit:'°F',source:'Sample forecast',status:'Low 49 °F'},
+      {label:'Today',value:'68',unit:'°F',source:'Sample forecast',forecastCondition:'Partly cloudy',status:'Low 47 °F',layout:'lead'},
+      {label:'Tomorrow',value:'66',unit:'°F',source:'Sample forecast',forecastCondition:'Rain',status:'Low 49 °F'},
       {label:'Rain today',value:'0.00',unit:'in',source:'Sample rain gauge',status:'Daily total'},
     ]},
   {id:'comfort', title:'Comfort, in context', eyebrow:'Indoor climate', seconds:16,

@@ -13,6 +13,8 @@
     <p>You can leave everything as-is to see fictional readings on the TV. For real forecasts, set a location under Weather. Home Assistant, calendars, and cameras are optional.</p>
   </fieldset>
   <fieldset id="weather-settings"><legend>Local weather</legend>
+    <label>Weather graphics <select id="weather-graphics"><option value="static">Static graphics (default)</option><option value="animated">Animated conditions and forecast tiles</option></select></label>
+    <small>Animation is optional. It pauses for warnings, rehearsals, and reduced-motion preferences. Watches and advisories still allow motion.</small>
     <p>For U.S. forecasts, look up an address and choose the match. Then save your changes.</p>
     <label><input id="nwsEnabled" type="checkbox"> Show local forecasts and alerts from the National Weather Service (U.S.)</label>
     <label>U.S. street address <input id="weather-address" type="text" maxlength="200" autocomplete="off" placeholder="Street, city, state or ZIP"></label>

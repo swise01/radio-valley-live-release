@@ -215,6 +215,76 @@ function renderCustom(row, hidden){
 }
 get('card-previous').onclick=()=>{cardPage--;render();};
 get('card-next').onclick=()=>{cardPage++;render();};
+// Forecast decoration does not select a scene or change alert handling.
+function weatherMotionKind(description, fahrenheit, daytime){
+  const s=typeof description==='string'?description.trim().toLowerCase():'';
+  if(!s)return '';
+  if(/\b(?:freezing (?:rain|drizzle)|ice storm|glaze)\b/.test(s))return 'ice';
+  if(/\b(?:thunder(?:storms?)?|t-?storms?|lightning)\b/.test(s))return 'thunder';
+  const rain=/\b(?:rain|rainy|rainfall|drizzle|sprinkles?)\b/.test(s);
+  const snow=/\b(?:snow|snowy|snowfall|flurr(?:y|ies)|blizzard)\b/.test(s);
+  if((rain&&snow)||/\b(?:sleet|hail|ice pellets|wint(?:er|ry) mix|mixed precipitation)\b/.test(s))return 'mixed';
+  if(snow)return 'snow';
+  if(rain||/\bshowers?\b/.test(s))return 'rain';
+  if(/\b(?:fog|foggy|mist|misty|haze)\b/.test(s))return 'fog';
+  if(/\b(?:windy|breezy|gusty|high winds)\b/.test(s))return 'wind';
+  const sun=/\b(?:sunny|clear|fair)\b/.test(s);
+  if(/\b(?:hot|excessive heat)\b/.test(s)||(sun&&daytime!==false&&Number.isFinite(fahrenheit)&&fahrenheit>=95&&fahrenheit<=135))return 'heat';
+  if(/\bpartly (?:sunny|cloudy|clear)\b|\bmostly sunny\b/.test(s))return 'partly';
+  if(/\b(?:cloudy|overcast)\b/.test(s))return 'cloudy';
+  if(sun)return daytime===false||(/\bclear\b/.test(s)&&daytime!==true)?'night':'sunny';
+  return '';
+}
+function weatherMotionAllowed(graphics, scenario, officialTier, stale, backgrounded, weather){
+  const ordinary=scenario==='normal'&&!officialTier;
+  const noninterrupting=['watch','advisory'].includes(scenario)&&officialTier===scenario&&weather?.alerts?.status==='live';
+  return graphics==='animated'&&(ordinary||noninterrupting)&&!stale&&!backgrounded&&
+    (!weather?.enabled||weather.alerts?.status==='live');
+}
+function forecastMotionData(entry, now){
+  if(entry?.source==='NWS point forecast'){
+    if(!Number.isFinite(Date.parse(entry.validUntil))||Date.parse(entry.validUntil)<=now)return null;
+    const f=typeof entry.value==='number'?(entry.unit==='°F'?entry.value:entry.unit==='°C'?entry.value*1.8+32:null):null;
+    const kind=weatherMotionKind(entry.status,f,entry.daytime);
+    return {kind,frost:kind==='ice'||(entry.daytime===false&&Number.isFinite(f)&&f<32)};
+  }
+  if(entry?.source==='Sample forecast'&&entry.forecastCondition)
+    return {kind:weatherMotionKind(entry.forecastCondition,Number(entry.value),true),frost:false};
+  return null;
+}
+function setWeatherBackdrop(allowed,row,weather,sampling){
+  const host=get('weather-motion-backdrop'), caption=get('weather-motion-source');
+  if(!host||!caption)return;
+  const observed=weather?.currentConditions, elapsed=Date.now()-Date.parse(observed?.observedAt);
+  const condition=allowed&&['now','weather'].includes(row?.id)?
+    weather?.enabled?(elapsed>=-30000&&elapsed<=5400000?observed?.description:null):sampling?'Partly cloudy':null:null;
+  const kind=weatherMotionKind(condition,observed?.temperatureF,null);
+  if(!kind){host.hidden=true;delete host.dataset.rvlMotion;caption.hidden=true;caption.textContent='';return;}
+  host.dataset.rvlMotion=kind;
+  host.hidden=false;
+  caption.textContent=(weather?.enabled?'Nearby NWS observation':'Sample conditions')+' · '+condition;
+  caption.hidden=false;
+}
+function decorateWeatherForecast(item,entry){
+  const fx=forecastMotionData(entry,Date.now());
+  if(!fx||(!fx.kind&&!fx.frost))return;
+  item.dataset.rvlMotion=fx.kind||'frost';
+  const layer=document.createElement('span');layer.className='rvl-forecast-motion';layer.setAttribute('aria-hidden','true');
+  // Continue the same animation phase when the viewer refreshes its cards.
+  layer.style.setProperty('--rvl-motion-offset',-Math.round(performance.now())+'ms');
+  if(fx.kind==='rain'||fx.kind==='heat'){
+    const accent=document.createElement('span');accent.className='rvl-fc-detail';layer.append(accent);
+  }
+  if(fx.frost){
+    const frost=document.createElementNS('http://www.w3.org/2000/svg','svg');
+    frost.setAttribute('viewBox','0 0 120 11');frost.setAttribute('preserveAspectRatio','none');frost.setAttribute('class','rvl-forecast-frost');
+    const path=document.createElementNS(frost.namespaceURI,'path');
+    path.setAttribute('d','M0 0H120V3L113 2l-2 3-2-1-1 6-2-7-5 1-4-2-8 2-1 3-2-4-7 1-7-2-2 2-2-1-1 4-2-5-8 2-3-1-2 3-1-4-5 1-1 7-2-6-4-2-8 2-4-5-8 1-3 2-4-3-4 1Z');
+    frost.append(path);layer.append(frost);
+  }
+  item.prepend(layer);
+}
+
 function render(){
   const row=scene();
   const weather=state?.weather;
@@ -230,6 +300,7 @@ function render(){
   const samples=state?.sampleReadings&&row?fixture.get(row.id):null;
   const cards=row&&state.cards[row.id]?.length?state.cards[row.id]:null;
   const weatherView=row?.id==='weather';
+  const animateWeather=weatherMotionAllowed(state?.weatherGraphics,kind,primary?.tier,stale,document.hidden,weather);
   const pointForecast=weatherView&&weather?.enabled&&weather.forecast.status==='live'?weather.forecast.value??[]:[];
   const outsideRelevant=['now','weather'].includes(row?.id);
   const outside=outsideRelevant?state?.outside:null;
@@ -279,9 +350,18 @@ function render(){
   const shown=blocked&&primary?[]:outage?[]:test?.scene?.cards??readings;
   if(week)get('scene-summary').textContent=week==='Sample calendar'?'Fictional events this week.':week;
   if(row?.id==='calendar'&&get('calendar').classList.contains('rvl-family-month'))get('eyebrow').textContent='The month ahead';
+  document.body.toggleAttribute('data-weather-motion',animateWeather);
+  setWeatherBackdrop(animateWeather,row,weather,state?.sampleReadings&&!state?.linkedHA);
   const cardsHost=get('cards');
   cardsHost.hidden=outage||!shown.length;
-  cardsHost.replaceChildren(...shown.map(card));
+  cardsHost.replaceChildren(...shown.map(entry=>{
+    const drawMotion=animateWeather&&weatherView;
+    const info=drawMotion&&entry?.source==='Sample forecast'&&entry.forecastCondition?
+      {...entry,status:entry.forecastCondition+' · '+entry.status}:entry;
+    const item=card(info);
+    if(drawMotion)decorateWeatherForecast(item,entry);
+    return item;
+  }));
   const alertStatus=weatherView&&weather?.enabled&&!primary&&kind!=='watch'?
     (weather.alerts.status==='live'?'No active NWS alerts at the saved point':'NWS alert status unavailable'):null;
   const customReadings=row?state?.customCards?.[row.id]??[]:[];
@@ -373,6 +453,7 @@ if(demo){
   refresh();
   setInterval(refresh,2500);
 }
+document.addEventListener('visibilitychange',()=>{if(state?.weatherGraphics==='animated')render();});
 window.addEventListener('resize',()=>{if(scene()?.id==='calendar')render();});
 tick();
 setInterval(tick,250);
