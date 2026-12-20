@@ -2,8 +2,8 @@
 
 This archive contains the installer and uninstaller source for the Windows x64 Offline Setup. The installer embeds the released 1.2.0 Windows app ZIP; it does not download the app. Optional network integrations and update checking are separate.
 
-- Windows app ZIP: **Radio-Valley-Live-1.2.0-Windows-x64.zip**, SHA-256 **1113513b0e75a98073b85969b815910ef0f77faa3859d9e36fa924fdb20b9929**.
-- Offline Setup EXE: **Radio-Valley-Live-1.2.0-Windows-x64-Offline-Setup.exe**, SHA-256 **bbeb9332243c6b95fd9656b995426fbfbc9f7086d03c6e190deebba6415434c3**.
+- Windows app ZIP: **Radio-Valley-Live-1.2.0-Windows-x64.zip**, SHA-256 **23a4be8f53851e1d2dac5066b803fcd740914e55f35405d178d3c4da745f7eee**.
+- Offline Setup EXE: **Radio-Valley-Live-1.2.0-Windows-x64-Offline-Setup.exe**, SHA-256 **51499b599405f531205c7de102208f4ddf37d825cda08018e91f9ae673ef8fb2**.
 - The corresponding app source and build instructions are available alongside these files in the [v1.2.0 release](https://github.com/swise01/radio-valley-live-release/releases/tag/v1.2.0).
 
 ## Rebuild the installer
