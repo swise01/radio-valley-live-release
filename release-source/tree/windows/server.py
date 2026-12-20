@@ -207,9 +207,9 @@ class App:
                     'secrets':{**document['secrets'],'ha_token':self.supervisor_read_source}}
         if self.sign_in:
             token, generation = self.sign_in.token(document['settings'])
-            if token:
-                document['secrets']['ha_token'] = token
-            document['revision'] = (document['revision'],generation,bool(token))
+            # Keep the settings revision intact for private-snapshot authorization.
+            return {**document, 'revision':(document['revision'],generation,bool(token)),
+                    'secrets':{**document['secrets'], **({'ha_token':token} if token else {})}}
         return document
 
     def camera_view_available(self):
