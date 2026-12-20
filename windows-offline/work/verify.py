@@ -6,7 +6,7 @@ import struct
 import zipfile
 from pathlib import Path
 
-APP_SHA = 'b5dc2cb1a3f81235731386f33c3e752bc323f392fe4ccb654be71f3625958107'
+APP_SHA = '0671a704ad21284ebd04ae66a0e1155459fbc92c8a4fe91fe20d6bbff5b13f44'
 OLD_SHA = '93ca2d78c4afb48e28db0c17689fb2beb2708e8585b49f52cc04e8576bb711d9'
 ROOT = 'Radio Valley Live/'
 p = argparse.ArgumentParser(description=__doc__)
@@ -46,7 +46,7 @@ with zipfile.ZipFile(args.app_zip) as z:
     assert len(manifest)==969 and set(names)=={ROOT+k for k in manifest}|{ROOT+'SHA256SUMS.txt'}
     assert all(hashlib.sha256(z.read(ROOT+n)).hexdigest()==sha for n,sha in manifest.items())
     settings = json.loads(z.read(ROOT+'WINDOWS-BUILD.json'))
-    assert settings['version']=='1.1.0' and settings['architecture']=='x64'
+    assert settings['version']=='1.2.0' and settings['architecture']=='x64'
     assert all(ROOT+n in names for n in ('RadioValleyTray.exe','Check Radio Valley Updates.cmd'))
-print('Windows x64 GUI assembly. Exact 1.1.0 Windows app ZIP in managed resources; 969 manifest hashes verified.')
+print('Windows x64 GUI assembly. Exact 1.2.0 Windows app ZIP in managed resources; 969 manifest hashes verified.')
 print('Setup SHA-256:',hashlib.sha256(exe).hexdigest())

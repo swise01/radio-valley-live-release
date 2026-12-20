@@ -15,7 +15,7 @@ using System.Windows.Forms;
 using System.Web.Script.Serialization;
 using Microsoft.Win32.SafeHandles;
 [assembly: AssemblyTitle("Radio Valley Live TV verification")]
-[assembly: AssemblyFileVersion("1.1.0.5")]
+[assembly: AssemblyFileVersion("1.2.0.5")]
 internal static class TvPolicy {
  const int Exact=40, Absent=41, Needed=42, Policy=43, Unknown=44, Mismatch=45, Changed=46, Cancelled=47;
  [StructLayout(LayoutKind.Sequential)]

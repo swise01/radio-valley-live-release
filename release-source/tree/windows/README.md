@@ -1,4 +1,4 @@
-# Radio Valley Live 1.1.0 for Windows
+# Radio Valley Live 1.2.0 for Windows
 
 ## Guided Home Assistant setup (Experimental)
 
@@ -9,3 +9,5 @@ Radio Valley Live turns a browser into a rotating TV display. Choose Now and Wea
 Anyone on the approved subnet can see a shared HTTP TV display. Use only a trusted private network. Never forward ports. Use Guest mode to hide private cards.
 
 Run the bundled Offline Setup on Windows x64 with .NET Framework 4.8. Setup verifies and installs its included application files without downloading the app. Optional integrations and update checks may still need a connection. Upgrades keep settings. To reinstall the same version, uninstall the program first and choose to keep your data. See docs/WINDOWS_LAN.md for the tray controls. Local Admin works independently of TV sharing.
+
+Normal Wallboard TV is Guest-only and requires no password. Optional private viewer credentials are independent of Admin and can be set from local Admin for loopback or verified HTTPS viewer transport. HTTP LAN sharing and HAOS LAN remain Guest-only.

@@ -83,7 +83,7 @@ DEFAULT = {
     'revision': 0,
     'settings': {
         'brand': 'Radio Valley Live', 'welcomeText': 'Your local station for weather and household updates.',
-        'useHomeAssistant': False, 'customCards':[], 'workLayout':'standard', 'familyLayout':'week', 'timeFormat':'24h',
+        'useHomeAssistant': False, 'customCards':[], 'workLayout':'standard', 'familyLayout':'week', 'timeFormat':'24h', 'weatherGraphics':'static',
         'pageCopy': {name:{'name':LABELS[name], 'headline':''} for name in SCENES}, 'theme': 'slate', 'artwork': '', 'video': '', 'warningVideo': '', 'watchVideo': '',
         'scenes': [{'id': name, 'enabled': False, 'seconds': 15} for name in SCENES],
         'mapping': {key: '' for key in METRICS},
@@ -205,6 +205,8 @@ def cleaned(settings, secrets):
     settings['customCards']=rows
     settings['brand'] = text(settings['brand'], 60)
     settings['welcomeText'] = text(settings['welcomeText'], 140)
+    if settings['weatherGraphics'] not in ('static','animated'):
+        raise ValueError('Choose static or animated weather graphics')
     if settings['timeFormat'] not in ('12h','24h'):
         raise ValueError('Invalid display time format')
     if settings['familyLayout'] not in ('week','month'):
@@ -280,7 +282,7 @@ def cleaned(settings, secrets):
     return settings, secrets
 
 
-LAYOUT_KEYS = ('brand','welcomeText','theme','artwork','scenes','pageCopy','customCards','workLayout','familyLayout','timeFormat')
+LAYOUT_KEYS = ('brand','welcomeText','theme','artwork','scenes','pageCopy','customCards','workLayout','familyLayout','timeFormat','weatherGraphics')
 LAYOUT_FORMAT = 'radio-valley-layout-1'
 
 
@@ -309,7 +311,7 @@ def import_layout(document, settings, secrets):
         raise ValueError('Unsupported layout format')
     layout=document['layout']
     if isinstance(layout,dict):
-        layout={**{key:settings[key] for key in ('familyLayout','timeFormat')},**layout}
+        layout={**{key:settings[key] for key in ('familyLayout','timeFormat','weatherGraphics')},**layout}
     exact(layout,LAYOUT_KEYS)
     return cleaned(settings|with_optional_scenes(layout),secrets)[0]
 

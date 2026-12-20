@@ -259,7 +259,7 @@ function renderMedia(row,kind,alertMedia={}){
       if(camera.configured){
         const video=document.createElement('video');
         video.autoplay=true;video.playsInline=true;video.defaultMuted=true;video.muted=true;
-        video.src=(state?.singleWallboard?'/camera/':'/household/camera/')+encodeURIComponent(camera.id);
+        video.src=('/household/camera/')+encodeURIComponent(camera.id);
         video.onplaying=()=>{status.hidden=true;};
         video.onerror=()=>{video.hidden=true;status.hidden=false;status.textContent='Feed unavailable';};
         video.onended=video.onerror;
@@ -481,7 +481,7 @@ function renderRobotMap(row,kind){
     if(turn!==robotMapTurn)return;
     image.removeAttribute('src');hide();
   };
-  next.src='/roborock/map';
+  next.src='/household/roborock/map';
 }
 let bad=0,healthy=0,lossSinceMs=0,lossCaption='',warningAtLoss=false;
 function standbyStatus(){
@@ -569,6 +569,9 @@ function render(){
   }
   document.body.dataset.scenario=restored?'restored':outage?'offline':kind;
   document.body.dataset.scene=row?.id??'now';
+  document.body.toggleAttribute('data-weather-motion',state?.weatherGraphics==='animated'&&row?.id==='weather'&&
+    kind==='normal'&&!stale&&!test&&!primary&&!document.hidden&&
+    (!weather?.enabled||weather.forecast?.status==='live'&&weather.alerts?.status==='live'));
   document.body.dataset.theme=state?.theme??'slate';
   const definition=row?(demo?row:row.id==='laundry'&&!state?.sampleReadings?null:fixture.get(row.id)):null;
   const configuredTitle=row?.headline||(!demo&&row?.id==='comfort'?'Comfort & Context':'')||(!demo&&row?.id==='weather'?'Local Futurecast':definition?.title);
@@ -702,7 +705,9 @@ async function refresh(){
     }
     const endpoint=ingress?('api/viewer'+(sample?'?sample=1':'')):display?'/display/api/viewer':household?'/household/api/viewer':'/api/viewer';
     const response=await fetch(endpoint,{cache:'no-store',signal:AbortSignal.timeout(8000)});
-    if(response.status===403&&(household||display)){location.replace('/');return;}
+    if([401,403,404].includes(response.status)&&(household||display)){
+      state=null;weatherTrend.clear();location.replace('/');return;
+    }
     if(!response.ok)throw new Error('Viewer connection failed');
     const data=await response.json();
     if(id!==loadId)return;
@@ -826,3 +831,5 @@ if(demo){
 window.addEventListener('resize',()=>{if(scene()?.id==='calendar')render();});
 tick();
 setInterval(tick,250);
+
+document.addEventListener('visibilitychange',()=>{if(state?.weatherGraphics==='animated')render();});

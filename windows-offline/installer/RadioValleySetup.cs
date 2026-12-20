@@ -7,8 +7,8 @@ using System.Reflection;
 using System.Security.Cryptography;
 using System.Windows.Forms;
 [assembly: AssemblyTitle("Radio Valley Live Offline Setup")]
-[assembly: AssemblyFileVersion("1.1.0.8")]
-[assembly: AssemblyVersion("1.1.0.0")]
+[assembly: AssemblyFileVersion("1.2.0.8")]
+[assembly: AssemblyVersion("1.2.0.0")]
 
 sealed class InstallerOptions : Form {
  internal readonly CheckBox StartNow, StartAtSignIn, AutomaticUpdates, ShareTV, ShareAdmin;
@@ -21,7 +21,7 @@ sealed class InstallerOptions : Form {
  }
  internal InstallerOptions(){
   AutoScaleMode=AutoScaleMode.None;
-  Text="Radio Valley Live Offline Setup · 1.1.0";
+  Text="Radio Valley Live Offline Setup · 1.2.0";
   StartPosition=FormStartPosition.CenterScreen; MinimizeBox=false;
   BackColor=Color.FromArgb(9,23,38);ForeColor=Color.FromArgb(230,246,255);
   Icon=Icon.ExtractAssociatedIcon(Application.ExecutablePath);
@@ -31,9 +31,9 @@ sealed class InstallerOptions : Form {
   body.Controls.Add(new Label{Text="Install for this Windows account. Python is included."});
   StartNow=Option("Start Radio Valley Live now");StartNow.Checked=true;
   StartAtSignIn=Option("Start when I sign in to Windows");
-  AutomaticUpdates=Option("Check for updates automatically (ask before installing)");
+  AutomaticUpdates=Option("Check for updates automatically (notification only)");
   ShareTV=Option("Set up read-only TV sharing on my home network");
-  body.Controls.Add(new Label {Text="Choose the Private adapter and approve TV access in the tray. Anyone on that subnet can see the unencrypted HTTP display. Never forward the port."});
+  body.Controls.Add(new Label {Text="Choose the Private adapter and approve TV access in the tray. Anyone on that subnet can see the Guest-only unencrypted HTTP display. Never forward the port."});
   ShareAdmin=Option("Set up optional LAN Admin with automatic HTTPS");
   body.Controls.Add(new Label {Text="Leave off for local Admin. LAN Admin creates a unique certificate on this PC after confirmation. Browsers may warn. TV sharing is separate."});
   foreach(var b in new[]{install,cancel}){
@@ -112,7 +112,7 @@ sealed class InstallerOptions : Form {
  protected override void Dispose(bool disposing){if(disposing){art?.Dispose();emblem?.Dispose();uiFont?.Dispose();}base.Dispose(disposing);}
 }
 static class Setup {
- const string Expected="b5dc2cb1a3f81235731386f33c3e752bc323f392fe4ccb654be71f3625958107";
+ const string Expected="0671a704ad21284ebd04ae66a0e1155459fbc92c8a4fe91fe20d6bbff5b13f44";
  static string ProgramDirectory {get{return WindowsInstalledProduct.ProgramDirectory;}}
  static ProgressWindow progress;
  static void BeginProgress(){
@@ -174,7 +174,7 @@ static class Setup {
    string srcRoot=Path.Combine(extracted,"Radio Valley Live");
    if(!File.Exists(Path.Combine(srcRoot,"RadioValleyTray.exe"))||!File.Exists(Path.Combine(srcRoot,"Check Radio Valley Updates.cmd")))
     throw new InvalidDataException("The bundled tray or update checker is missing.");
-   const string packageVersion="1.1.0";
+   const string packageVersion="1.2.0";
    string staged=srcRoot;
    Stage("Verifying the installation","Checking each file against the bundled manifest before registering the application.");
    WindowsInstalledProduct.VerifyPayloadManifest(staged);

@@ -1,4 +1,4 @@
-# Radio Valley Live 1.1.0 for Home Assistant OS
+# Radio Valley Live 1.2.0 for Home Assistant OS
 
 ## Guided Home Assistant setup (Experimental)
 
@@ -9,3 +9,5 @@ Radio Valley Live turns a browser into a rotating TV display. Choose Now and Wea
 Anyone on the approved subnet can see a shared HTTP TV display. Use only a trusted private network. Never forward ports. Use Guest mode to hide private cards.
 
 Place radio_valley_live under local add-ons, reload the store, install, start and open Web UI. Supervisor builds the image on amd64 or aarch64. Admin is restricted to authenticated administrator Ingress. The built-in administrator-capable Home Assistant API grant is used on the server for selected read-only data. No TV credentials are needed. Check Network maps 8780/tcp to the configured tv_port. Use the address shown in Web UI. Set tv_subnet to your exact trusted IPv4 network if necessary. Disable lan_tv and remove the port mapping to stop sharing. No bundled camera relay or Direct Tempest reception is provided here. Back up /data before removal.
+
+Normal Wallboard TV is Guest-only and requires no password. Optional private viewer credentials are independent of Admin and can be set from local Admin for loopback or verified HTTPS viewer transport. HTTP LAN sharing and HAOS LAN remain Guest-only.

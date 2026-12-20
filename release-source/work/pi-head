@@ -95,8 +95,8 @@ def main():
     check(args in ([],['--verify'],['--uninstall']),'Usage: sh installer.run [--verify|--uninstall]')
     if args!=['--verify']:require_target()
     members=read_payload(Path(sys.argv[1]))
-    print('Radio Valley Live 1.1.0 • ARM64 • experimental cameras • verified',len(members),'files',flush=True)
-    if args!=['--verify']:apply(Path.home()/'.local/opt/radio-valley-live-pi-1.1.0',members,bool(args))
+    print('Radio Valley Live 1.2.0 • ARM64 • experimental cameras • verified',len(members),'files',flush=True)
+    if args!=['--verify']:apply(Path.home()/'.local/opt/radio-valley-live-pi-1.2.0',members,bool(args))
 
 if __name__=='__main__':
     try:main()

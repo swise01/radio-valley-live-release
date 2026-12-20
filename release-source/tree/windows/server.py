@@ -91,6 +91,15 @@ class App:
         self.geocoder = BoundedSemaphore(1)
         self.password = password.encode()
         self.viewer_password = viewer_password.encode()
+        self.household_owner = Ownership(self.store.directory,'')
+        self.household_owner.file=self.store.directory/'household-password.json'
+        try:
+            if self.household_owner.file.exists():
+                if self.household_owner.file.is_symlink() or not owner_private(self.household_owner.file):
+                    raise ValueError('Unsafe household credential file')
+                self.household_owner.prepare('127.0.0.1',False)
+        except (OSError, ValueError, KeyError, TypeError):
+            self.household_owner.record=None
         self.relay_socket = relay_socket
         self.local_camera_preview_ready=False
         self.owned_relay=OwnedCameraRelay(self.store.directory,allowed=lambda:owned_relay_allowed and self.camera_view_available())
@@ -380,7 +389,7 @@ class App:
                 if not committed and candidate:
                     candidate.close()
 
-    def report(self, guest, *, preview=False, sample=False, display=False, local_board=False, single=False, scoped=False, ingress_preview=False, addon_tv=False, history_allowed=True):
+    def report(self, guest, *, preview=False, sample=False, display=False, local_board=False, single=False, scoped=False, ingress_preview=False, addon_tv=False, history_allowed=True, private_view=False):
         document = self.store.snapshot()
         settings, secrets = document['settings'], document['secrets']
         guest_mode=settings['flags']['guestMode']
@@ -390,7 +399,7 @@ class App:
         local_calendars={'calendar','work'} if (local_board and not guest_mode and
                           settings['flags']['allowPrivate'] and not sample and not preview) else set()
         if single:
-            guest=not (scoped and settings['flags']['allowPrivate'] and not guest_mode)
+            guest=not (scoped and private_view and settings['flags']['allowPrivate'] and not guest_mode)
         elif local_board:guest=True
         private_weather=not (guest or preview or sample)
         selected_tempest=private_weather and settings['weather']['temperatureSource']=='tempest'
@@ -543,7 +552,7 @@ class App:
             'signInAvailable':bool(self.viewer_password) and not local_board and not single,
             'singleWallboard':single, 'wallboardGuest':guest if single else None, 'brand':settings['brand'],
             'welcomeText':'Your local station for weather and household updates.' if single and guest else settings['welcomeText'], 'linkedHA':has_ha and not sample if single else settings['useHomeAssistant'] and not sample, 'theme':settings['theme'], 'timeFormat':settings['timeFormat'],
-            'artwork': ('artwork' if preview else '/artwork') if self.artwork(artwork) else None,
+            'artwork': ('artwork' if preview else '/household/artwork' if single and private_view else '/artwork') if self.artwork(artwork) else None,
             'scenes':scenes, 'sampleReadings':sample, 'customCards':selected_cards,
             'robotMap':bool(single and scoped and not guest and 'roborock' in published_scenes
                             and robot_map_selected(source_document,ha_origin)),
@@ -551,6 +560,7 @@ class App:
             'video':settings['video'] if not single and settings['flags']['weatherVideo'] and not guest else '',
             'warningVideo':settings['warningVideo'] if not (single and scoped) and not sample and settings['flags']['showWarningVideo'] else '',
             'watchVideo':settings['watchVideo'] if not (single and scoped) and not sample and settings['flags']['showWatchVideo'] else '',
+            'weatherGraphics':settings['weatherGraphics'],
             'weatherPresentation':{key:settings['flags'][key] for key in ('showWeatherNotices','interruptWeatherWarnings','weatherChime')},
             **({'powerHistory':history} if history else {}),
             'comfortAirMapped':bool(has_ha and 'comfort' in published_scenes and settings['mapping']['comfort_co2'] and not sample and (not guest or ingress_preview) and not display),
@@ -754,7 +764,7 @@ class Handler(BaseHTTPRequestHandler):
         # Admin and the TV are separate ports. Only a top-level GET of
         # the read-only viewer document may cross that same-site boundary.
         entry=(wallboard_entry and site==['same-site'] and self.command=='GET'
-               and self.route_path()=='/' and self.headers.get_all('Origin') is None
+               and self.route_path() in ('/','/household/') and self.headers.get_all('Origin') is None
                and self.headers.get_all('Sec-Fetch-Mode')==['navigate']
                and self.headers.get_all('Sec-Fetch-Dest')==['document'])
         return (self.headers.get_all('Host')==[authority]
@@ -769,7 +779,7 @@ class Handler(BaseHTTPRequestHandler):
         authority=self.server.wallboard_authority
         if self.server.wallboard_tls:
             return (isinstance(self.connection,ssl.SSLSocket) and self.windows_tv_client_allowed()
-                    and self.exact_scope(authority,'https'))
+                    and self.exact_scope(authority,'https',wallboard_entry=True))
         if getattr(self.server,'addon_tv',False):
             hosts=self.headers.get_all('Host') or []
             if len(hosts)!=1:return False
@@ -811,9 +821,21 @@ class Handler(BaseHTTPRequestHandler):
         return bool(app.tempest and (origin.startswith('https://') or
                     (getattr(self.server,'loopback_owner',False) and self.exact_scope(self.server.admin_host,'http'))))
 
+    def private_wallboard_transport(self):
+        if getattr(self.server,'addon_tv',False) or not self.scoped_wallboard():
+            return False
+        return bool(self.server.wallboard_tls or
+                    (self.server.server_address[0]=='127.0.0.1' and self.client_address[0]=='127.0.0.1'
+                     and not getattr(self.server,'private_tv_subnet',None)))
+
+    def private_wallboard(self):
+        owner=self.server.app.household_owner
+        return bool(self.private_wallboard_transport() and owner.record and not owner.limited(self.client_address[0])
+                    and self.credentials(b'household',b'',lambda p:owner.verify(p,self.client_address[0])))
+
     def serve_robot_map(self):
         app=self.server.app
-        if self.address().query or not self.scoped_wallboard():
+        if self.address().query or not self.private_wallboard():
             return self.json_response(404,{'error':'Map unavailable.'})
         def pick_now():
             return robot_map_selected(app.ha_source(app.store.snapshot()),ha_origin)
@@ -823,7 +845,7 @@ class Handler(BaseHTTPRequestHandler):
         body=app.robot_maps.get(expected)
         # Recheck after upstream I/O; Guest or disabling the page also clears
         # any active map client and cancels in-memory reuse.
-        if (not body or not self.scoped_wallboard() or pick_now()!=expected
+        if (not body or not self.private_wallboard() or pick_now()!=expected
                 or not app.robot_maps.register(self.connection,expected)):
             return self.json_response(404,{'error':'Map unavailable.'})
         try:
@@ -847,17 +869,31 @@ class Handler(BaseHTTPRequestHandler):
             app=self.server.app
             if path=='/api/viewer':
                 return self.json_response(200,app.report(True,single=True,scoped=True,
-                    addon_tv=getattr(self.server,'addon_tv',False),history_allowed=self.server.wallboard_tls or
-                    (self.server.server_address[0]=='127.0.0.1' and not getattr(self.server,'private_tv_subnet',None)
-                     and not getattr(self.server,'addon_tv',False))))
-            if path=='/roborock/map':
-                return self.serve_robot_map()
-            if path=='/artwork' and app.store.snapshot()['settings']['flags']['allowPrivate']:
-                return self.image()
-            if path.startswith('/camera/'):
-                key=path.removeprefix('/camera/')
-                if key in CAMERAS:
-                    return self.camera(key,None)
+                    addon_tv=getattr(self.server,'addon_tv',False),history_allowed=False))
+            if path.startswith('/household/'):
+                if not self.private_wallboard_transport() or not app.household_owner.record:
+                    return self.json_response(404,{'error':'Private viewer unavailable on this connection.'})
+                if not self.private_wallboard():
+                    if path=='/household/':
+                        return self.send(401,extra={'WWW-Authenticate':'Basic realm="Radio Valley Household", charset="UTF-8"'})
+                    return self.json_response(403,{'error':'Private viewer authorization required.'})
+                if path=='/household/':
+                    return self.send(200,(ROOT/'viewer/index.html').read_bytes(),'text/html; charset=utf-8')
+                if path=='/household/api/viewer':
+                    report=app.report(True,single=True,scoped=True,private_view=True)
+                    if not self.private_wallboard():
+                        return self.json_response(403,{'error':'Private viewer authorization changed.'})
+                    return self.json_response(200,report)
+                if path=='/household/roborock/map':
+                    return self.serve_robot_map()
+                if path=='/household/artwork':
+                    if not self.private_wallboard():return self.json_response(404,{'error':'Artwork unavailable.'})
+                    return self.image()
+                if path.startswith('/household/camera/'):
+                    key=path.removeprefix('/household/camera/')
+                    if key in CAMERAS:
+                        return self.camera(key,None)
+                return self.json_response(404,{'error':'Not found.'})
             if path not in STATIC['viewer']:
                 return self.json_response(404,{'error':'Not found.'})
         preview_owner=getattr(self.server,'preview_owner',None)
@@ -941,7 +977,9 @@ class Handler(BaseHTTPRequestHandler):
                 'localAddons':app.local_addons.status(document['settings']['customCards']),
                 'cameraPreview':getattr(self.server,'camera_preview',{'status':'off','url':None}),
                 'displayLinkAvailable':bool(getattr(self.server,'display_url','')),
-                'householdViewer':urljoin(self.server.viewer_url, 'household/') if role=='admin' and app.viewer_password and self.server.viewer_url else '',
+                 'householdViewer':urljoin(self.server.viewer_url,'household/') if role=='admin' and app.household_owner.record and getattr(self.server,'private_viewer_available',False) else '',
+                'householdConfigured':bool(app.household_owner.record),
+                'householdAvailable':role=='admin' and bool(self.device_draft_admin_origin()) and getattr(self.server,'private_viewer_available',False),
                 'localWallboard':role=='admin' and getattr(self.server,'local_wallboard',False),
                 'tvViewer':self.ingress_path()+'/preview/' if role=='ingress' else self.server.viewer_url,
                 'haSignIn':app.sign_in.status(document['settings']['ha_url']) if app.sign_in and role=='admin' else None,
@@ -1071,6 +1109,11 @@ class Handler(BaseHTTPRequestHandler):
 
     def camera(self,key,token):
         app = self.server.app
+        credential=app.household_owner.record if getattr(self.server,'single_wallboard',False) else None
+        def authorized_stream():
+            return not getattr(self.server,'single_wallboard',False) or (credential is not None and app.household_owner.record==credential)
+        if not authorized_stream() or (credential is not None and not self.private_wallboard()):
+            return self.json_response(404,{'error':'Camera unavailable.'})
         document = app.store.snapshot()
         enabled = any(row['id']=='cameras' and row['enabled'] for row in document['settings']['scenes'])
         url = document['secrets'][key]
@@ -1086,12 +1129,12 @@ class Handler(BaseHTTPRequestHandler):
             return self.json_response(503, {'error':'Camera capacity reached.'})
         started = False
         try:
-            if not app.add_camera_client(self.connection,document['revision'],token):
+            if not authorized_stream() or not app.add_camera_client(self.connection,document['revision'],token):
                 return self.json_response(404,{'error':'Camera unavailable.'})
             source = (app.owned_relay.video_from_managed(slot) if managed else
                       video_from_alias(app.relay_socket,alias) if alias else upstream(url))
             with source as response:
-                if not app.camera_client_active(document['revision'],token):
+                if not authorized_stream() or not app.camera_client_active(document['revision'],token):
                     return self.json_response(404,{'error':'Camera unavailable.'})
                 if response.status != 200 or response.headers.get_content_type() != 'video/mp4':
                     return self.json_response(502, {'error':'An MP4 stream is required.'})
@@ -1105,9 +1148,9 @@ class Handler(BaseHTTPRequestHandler):
                 self.connection.settimeout(4)
                 started = True
                 deadline = monotonic()+185
-                while monotonic()<deadline and app.camera_client_active(document['revision'],token):
+                while monotonic()<deadline and authorized_stream() and app.camera_client_active(document['revision'],token):
                     chunk=response.read1(65536)
-                    if not chunk or not app.camera_client_active(document['revision'],token):
+                    if not chunk or not authorized_stream() or not app.camera_client_active(document['revision'],token):
                         break
                     self.wfile.write(chunk)
         except (OSError, ValueError, http.client.HTTPException):
@@ -1212,6 +1255,34 @@ class Handler(BaseHTTPRequestHandler):
                 revoked=app.sign_in.disconnect()
                 if revoked:app.robot_maps.clear()
                 return self.json_response(200,{'revoked':revoked})
+            if path=='/api/household-password':
+                if self.server.role!='admin' or not self.device_draft_admin_origin() or not getattr(self.server,'private_viewer_available',False):
+                    return self.json_response(403,{'error':'Use local Admin and a local or protected HTTPS viewer.'})
+                action=data.get('action')
+                household=app.household_owner
+                with household.lock:
+                    if action=='clear':
+                        household.file.unlink(missing_ok=True)
+                        household.record=None
+                    elif action=='set':
+                        value=data.get('password')
+                        if not isinstance(value,str) or not 14<=len(value)<=128 or any(ord(c)<32 or ord(c)==127 for c in value):
+                            return self.json_response(400,{'error':'Use 14–128 characters without control characters.'})
+                        password=value.encode()
+                        admin_owner=getattr(self.server,'owner',None)
+                        if ((admin_owner and admin_owner.record and hmac.compare_digest(admin_owner.digest(password,admin_owner.record[0]),admin_owner.record[1]))
+                                or (app.password and hmac.compare_digest(password,app.password))):
+                            return self.json_response(400,{'error':'Choose a different password from Admin.'})
+                        salt=secrets.token_bytes(16)
+                        digest=household.digest(password,salt)
+                        atomic_private(household.file,json.dumps({'salt':salt.hex(),'digest':digest.hex()}).encode())
+                        household.record=(salt,digest)
+                    else:
+                        raise ValueError
+                    household.failures.clear()
+                app.cut_private_camera_clients()
+                app.robot_maps.clear()
+                return self.json_response(200,{'configured':bool(household.record)})
             if path=='/api/display-link':
                 target=getattr(self.server,'display_url','')
                 if data.get('action')=='revoke':
@@ -1634,6 +1705,8 @@ def serve(*, gateway=INGRESS_GATEWAY, argv=None, on_ready=None, on_preview_ready
         admin.role='ingress' if ingress else 'admin'
         admin.admin_host=(owner_host if admin_context else lan or '127.0.0.1')+':'+str(admin.server_port)
         admin.viewer_url=scheme+'://'+(lan or split_tv or '127.0.0.1')+':'+str(viewer.server_port)+'/' if viewer else ''
+        admin.private_viewer_available=bool(not ingress and viewer and args.single_wallboard and
+            (wallboard_context or (viewer.server_address[0]=='127.0.0.1' and not split_tv)))
         admin.display_url=admin.viewer_url if viewer and not args.single_wallboard and (args.lan_https or (
             not ingress and not lan and viewer.server_address[0]=='127.0.0.1' and not app.secure_cookies)) else ''
         if args.single_wallboard:

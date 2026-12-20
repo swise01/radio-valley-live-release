@@ -1,4 +1,4 @@
-# Radio Valley Live 1.1.0 for Linux x64
+# Radio Valley Live 1.2.0 for Linux x64
 
 ## Guided Home Assistant setup (Experimental)
 
@@ -8,4 +8,6 @@ Radio Valley Live turns a browser into a rotating TV display. Choose Now and Wea
 
 Anyone on the approved subnet can see a shared HTTP TV display. Use only a trusted private network. Never forward ports. Use Guest mode to hide private cards.
 
-Run the .run file using Bash as a regular user on x86-64 Linux with glibc. The installer needs GNU tar, gzip, coreutils and awk. It checks and installs to ~/.local/opt/radio-valley-live-1.1.0 by default. Run ./start there. Admin and TV start locally by default. For unattended TV selection set RVL_TV_INTERFACE, RVL_TV_ADDRESS and RVL_TV_SUBNET to an approved exact interface, address and network. Use ./start --loopback for local mode. See ./start --help. Stop with Ctrl+C and remove only the dedicated program folder to uninstall. Preserve $XDG_STATE_HOME/radio-valley-live (default ~/.local/state/radio-valley-live). Back up before upgrading.
+Run the .run file using Bash as a regular user on x86-64 Linux with glibc. The installer needs GNU tar, gzip, coreutils and awk. It checks and installs to ~/.local/opt/radio-valley-live-1.2.0 by default. Run ./start there. Admin and TV start locally by default. For unattended TV selection set RVL_TV_INTERFACE, RVL_TV_ADDRESS and RVL_TV_SUBNET to an approved exact interface, address and network. Use ./start --loopback for local mode. See ./start --help. Stop with Ctrl+C and remove only the dedicated program folder to uninstall. Preserve $XDG_STATE_HOME/radio-valley-live (default ~/.local/state/radio-valley-live). Back up before upgrading.
+
+Normal Wallboard TV is Guest-only and requires no password. Optional private viewer credentials are independent of Admin and can be set from local Admin for loopback or verified HTTPS viewer transport. HTTP LAN sharing and HAOS LAN remain Guest-only.

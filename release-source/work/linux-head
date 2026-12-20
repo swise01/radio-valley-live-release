@@ -2,7 +2,7 @@
 set -euo pipefail
 umask 077
 [[ $(uname -s) == Linux && $(uname -m) == x86_64 && $EUID != 0 ]] || { echo "Use a regular user on native Linux x86-64."; exit 2; }
-dest=${1:-"$HOME/.local/opt/radio-valley-live-1.1.0"}
+dest=${1:-"$HOME/.local/opt/radio-valley-live-1.2.0"}
 [[ "$dest" = /* && ! -e "$dest" && ! -L "$dest" ]] || { echo "Choose a new absolute installation directory."; exit 2; }
 mkdir -p -- "$(dirname -- "$dest")"
 work=$(mktemp -d "$(dirname -- "$dest")/.rvl.XXXXXXXX")

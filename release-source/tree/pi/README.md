@@ -1,4 +1,4 @@
-# Radio Valley Live 1.1.0 for Raspberry Pi
+# Radio Valley Live 1.2.0 for Raspberry Pi
 
 ## Guided Home Assistant setup (Experimental)
 
@@ -17,11 +17,11 @@ Use native Raspberry Pi OS 64-bit or compatible Debian ARM64 with glibc and the 
 Compare the installer SHA-256 with the published checksum before executing anything. From its delivery folder run
 
 ~~~sh
-file=Radio-Valley-Live-1.1.0-Pi-ARM64.run
+file=Radio-Valley-Live-1.2.0-Pi-ARM64.run
 sha256sum "$file"
 sh "$file" --verify
 sh "$file"
-"$HOME/.local/opt/radio-valley-live-pi-1.1.0/start"
+"$HOME/.local/opt/radio-valley-live-pi-1.2.0/start"
 ~~~
 
 The installer checks the payload, stages a fresh program and checks the runtime before activation. It does not start services, add packages, change the desktop or configure automatic login. No sudo, global pip or firewall edits. The camera relay stays off until explicitly configured. Use the included calendar dependencies. The program does not overwrite an existing installation.
@@ -36,7 +36,7 @@ For unattended input on the first run, provide one line from a protected input s
 
 ~~~sh
 RVL_TV_INTERFACE=eth0 RVL_TV_ADDRESS=192.168.25.4 RVL_TV_SUBNET=192.168.25.0/24 \
-  "$HOME/.local/opt/radio-valley-live-pi-1.1.0/start" </dev/null
+  "$HOME/.local/opt/radio-valley-live-pi-1.2.0/start" </dev/null
 ~~~
 
 Replace all three values with the exact trusted local assignment. Use start --loopback to force local. Use --tv-port for a different unprivileged TV port. Reopen the kiosk after a port, address or scope change.
@@ -48,7 +48,7 @@ Choose No for standalone Now, NWS Weather, optional Family and Shift Calendar fe
 Sign in to an existing local Raspberry Pi OS desktop as the same user. With the host already running, open another local terminal and run
 
 ~~~sh
-"$HOME/.local/opt/radio-valley-live-pi-1.1.0/kiosk"
+"$HOME/.local/opt/radio-valley-live-pi-1.2.0/kiosk"
 ~~~
 
 This follows the [Raspberry Pi kiosk guide](https://www.raspberrypi.com/tutorials/how-to-use-a-raspberry-pi-in-kiosk-mode/) for Chromium and labwc. A supported local Wayland or X11 session and /usr/bin/chromium or /usr/bin/chromium-browser are required. It waits about two minutes for the owner's actual viewer. It accepts no URL and passes no Admin credentials. Chromium uses its normal sandbox and a fresh temporary profile. Close with Alt+F4 or Ctrl+C in the kiosk terminal. Stop the host separately with Ctrl+C. This is a display convenience, not a locked-down device.
@@ -58,7 +58,7 @@ Missing desktop or Chromium? Leave the headless host running and use the shared 
 **Optional manual labwc startup only.** After confirming the kiosk works, you may add this single line at the end of their own ~/.config/labwc/autostart if labwc is in use and the host will be ready within the wait window. Preserve existing entries. Remove this exact line to undo it. This starts only the browser at a future desktop login. The installer never adds it.
 
 ~~~sh
-"$HOME/.local/opt/radio-valley-live-pi-1.1.0/kiosk" &
+"$HOME/.local/opt/radio-valley-live-pi-1.2.0/kiosk" &
 ~~~
 
 ### Remove or replace
@@ -66,3 +66,5 @@ Missing desktop or Chromium? Leave the headless host running and use the shared 
 Exit kiosk, stop the host, and remove any manual startup line. Run the **matching** original installer with sh "$file" --uninstall from its delivery folder. It refuses a running or changed program. Private settings under ~/.local/state/radio-valley-live-pi remain for a reinstall. Keep this folder private. Back it up before replacing versions. Automatic upgrade and state migration are unavailable.
 
 [![Support Radio Valley Live](https://img.shields.io/badge/Support-Buy%20Me%20a%20Coffee-ffdd00)](https://buymeacoffee.com/swise01)
+
+Normal Wallboard TV is Guest-only and requires no password. Optional private viewer credentials are independent of Admin and can be set from local Admin for loopback or verified HTTPS viewer transport. HTTP LAN sharing and HAOS LAN remain Guest-only.

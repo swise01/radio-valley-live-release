@@ -340,11 +340,17 @@ function draw(){
   drawCameraSettings(settings);
   get('integration').value=settings.useHomeAssistant?'ha':'standalone';
   get('display-time-format').value=settings.timeFormat;
+  get('weather-graphics').value=settings.weatherGraphics;
 
   const viewer=model.tvViewer||model.viewer;
   get('open-viewer').href=viewer;
   get('open-viewer-top').href=viewer;
   get('open-viewer-top').hidden=!viewer;
+  get('household-access').hidden=!model.householdAvailable;
+  get('open-private-viewer').hidden=!model.householdViewer;
+  if(model.householdViewer)get('open-private-viewer').href=model.householdViewer;
+  get('household-status').textContent=model.householdConfigured?'Private viewer password configured.':'Private viewer is off.';
+
   drawWeather(settings.weather);
   get('forecast-headline').value=settings.pageCopy.weather.headline;
   cityHeadline='';autoHeadline='';get('forecast-use-city').hidden=true;
@@ -514,6 +520,7 @@ async function saveSettings({guided=false}={}){
   settings.workLayout=get('work-layout').value;
   settings.familyLayout=get('family-layout').value;
   settings.timeFormat=get('display-time-format').value;
+  settings.weatherGraphics=get('weather-graphics').value;
   settings.weather={
     enabled:get('nwsEnabled').checked, firstPointAutoEnable:firstPointAutoEnable&&!confirmedPoint, latitude:confirmedPoint?.latitude??null, longitude:confirmedPoint?.longitude??null,
     identification:get('nwsContact').value, temperatureSource:get('tempSource').value,
@@ -1403,7 +1410,7 @@ function drawWizard(){
       wizardCheckbox(id==='weather'?'Use Home Assistant readings on the Weather page':id==='laundry'?'Do you have a connected washer or dryer?':id==='homewatch'?'Do you have a connected security system?':id==='roborock'?'Robot Vacuum (requires a compatible map)':model.labels[id], 'wizard-'+id,wizardSelectedPages.has(id),x=>{if(x)wizardSelectedPages.add(id);else wizardSelectedPages.delete(id);});
     }
     wizardCheckbox('Show private pages on this Wallboard when Guest Mode is off','wizard-house-private',get('allowPrivate').checked,on=>{get('allowPrivate').checked=on;});
-    wizardContent.append(node('p','Anyone who can reach the Wallboard can see its private pages while Guest Mode is off.'));
+    wizardContent.append(node('p','Private pages require the separate protected viewer; Guest Mode hides them there too.'));
   }else if(step==='houseMapping'){
     const mapping=get('mapping');
     if(!wizardSelectedPages.size)wizardContent.append(node('p','No Home Assistant pages selected.'));
@@ -1633,3 +1640,14 @@ async function displayLink(action){
 }
 get('create-display-link').onclick=()=>displayLink('create');
 get('revoke-display-link').onclick=()=>displayLink('revoke');
+
+for(const [id,action] of [['household-set','set'],['household-clear','clear']]){
+  get(id).onclick=async ()=>{
+    const input=get('household-password');
+    try{
+      await request('/api/household-password',{action,password:action==='set'?input.value:''});
+      input.value='';
+      await load();
+    }catch(error){input.value='';get('household-status').textContent=error.message;}
+  };
+}

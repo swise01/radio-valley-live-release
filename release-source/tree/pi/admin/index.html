@@ -23,6 +23,7 @@
   <fieldset id="setup"><legend>Getting started</legend>
     <div id="ha-settings"><div class="actions"><button type="button" id="guided-add-ha" disabled>Add Home Assistant with guided setup (Experimental)</button><button type="button" id="manual-map-ha" disabled>Map Home Assistant devices manually</button></div><label>Data source <select id="integration"><option value="standalone">No Home Assistant connection</option><option value="ha">Connect to Home Assistant</option></select></label></div>
     <label>Display time format <select id="display-time-format"><option value="24h">24-hour</option><option value="12h">12-hour (AM/PM)</option></select></label>
+    <label>Forecast card graphics <select id="weather-graphics"><option value="static">Static (default)</option><option value="animated">Gentle motion</option></select></label><small>Optional local animation; stops during notices, warnings, outages and reduced-motion preference.</small>
     <p>Use guided setup or configure sources below. An installed board does not substitute fictional readings. Home Assistant and calendars are optional. Cameras are disabled on Pi.</p>
   </fieldset>
   <fieldset id="weather-settings"><legend>Local weather</legend>
@@ -151,7 +152,7 @@
   <fieldset id="preview"><legend>Review and open the TV</legend>
     <p id="preview-station"></p><ol id="preview-pages"></ol>
     <div class="actions"><button id="refresh-preview" type="button">Preview page order</button>
-      <a id="open-viewer" target="_blank" rel="noopener">Open Wallboard TV</a></div>
+      <a id="open-viewer" target="_blank" rel="noopener">Open Wallboard TV</a><a id="open-private-viewer" target="_blank" rel="noopener" hidden>Open private Wallboard</a></div>
     <details><summary>Private display links</summary>
       <p>Use only for a TV you trust. Keep the link private; the ordinary TV link does not show private pages.</p>
       <div class="actions"><button id="create-display-link" type="button">Create private TV link</button><button id="revoke-display-link" type="button">Revoke private TV links</button></div>
@@ -160,7 +161,10 @@
   </fieldset>
   <div class="save-bar"><div class="actions"><button id="save" type="submit" disabled>Save changes</button><button id="reload" type="button">Discard unsaved changes</button></div>
   <p id="status" role="status" aria-live="polite"></p></div>
-</form>
+<fieldset id="household-access" hidden><legend>Optional private viewer password</legend>
+<p>The normal TV link never needs a password and hides private content. A separate private viewer requires this password and local or trusted HTTPS transport. Guest Mode still hides private content.</p>
+<label>New household password <input type="password" id="household-password" maxlength="128" autocomplete="new-password"></label>
+<button type="button" id="household-set">Set private viewer password</button> <button type="button" id="household-clear">Disable private viewer</button><p id="household-status" role="status"></p></fieldset></form>
 <section aria-labelledby="test-title">
   <h2 id="test-title">Screen rehearsals</h2>
   <p>These samples only change the connected viewer. They expire in 20 seconds.</p>

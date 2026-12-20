@@ -27,7 +27,7 @@ def makezip(root,prefix):
    z.writestr(i,p.read_bytes(),compress_type=zipfile.ZIP_DEFLATED,compresslevel=9)
  return b.getvalue()
 def put(name,b):
- p=out/('Radio-Valley-Live-1.1.0-'+name)
+ p=out/('Radio-Valley-Live-1.2.0-'+name)
  p.write_bytes(b)
  if name.endswith('.run'):p.chmod(0o755)
  print(p,len(b),sha(b),flush=True)

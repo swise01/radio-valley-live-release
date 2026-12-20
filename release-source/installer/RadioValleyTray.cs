@@ -38,7 +38,7 @@ internal static class RadioValleyTray
         private bool independent, invalidScopes, adminLan, wallboardLan;
         private bool SecureLan { get { return independent && (adminLan || wallboardLan); } }
         private readonly ContextMenuStrip menu = new ContextMenuStrip();
-        private readonly ToolStripMenuItem title, admin, tv, share, shareAdmin, identity, updates, automatic, start, changePort;
+        private readonly ToolStripMenuItem title, admin, tv, privateTv, share, shareAdmin, identity, updates, automatic, start, changePort;
         private readonly System.Windows.Forms.Timer timer = new System.Windows.Forms.Timer();
         private Process owned, updater, helper;
         private Endpoint ready;
@@ -53,6 +53,10 @@ internal static class RadioValleyTray
             title.Enabled = false;
             admin = Item("Open Admin", delegate { if (ready != null) Open(ready.Admin); });
             tv = Item("Open TV", delegate { if (ready != null) Open(ready.TV); });
+            privateTv = Item("Open private TV (configure in Admin)", delegate {
+                if (ready != null && (ready.TV.IsLoopback || ready.TV.Scheme == "https"))
+                    Open(new Uri(ready.TV,"household/"));
+            });
             start = Item("Start wallboard / set up…", delegate { InteractiveStart(); });
             share = Item("TV sharing…", delegate { ChangeSharing(); });
             shareAdmin=Item("Admin sharing…",delegate {ChangeAdmin();});
@@ -92,6 +96,7 @@ internal static class RadioValleyTray
             title.Text = label;
             admin.Enabled = endpoint != null;
             tv.Enabled = endpoint != null;
+            privateTv.Enabled = endpoint != null && (endpoint.TV.IsLoopback || endpoint.TV.Scheme == "https");
             start.Enabled = owned == null && helper == null;
             shareAdmin.Text=endpoint!=null && endpoint.AdminShared?"Stop Admin sharing…":"Admin sharing…";
             shareAdmin.Enabled=OwnerExists() && helper==null && !guiding && !ownerOnlyBootstrap && !reconfiguring;
@@ -158,7 +163,7 @@ internal static class RadioValleyTray
                 MaximizeBox = false; MinimizeBox = false;
                 AutoScaleDimensions=new SizeF(96,96); AutoScaleMode = AutoScaleMode.Dpi; AutoScroll=true; Icon=Icon.ExtractAssociatedIcon(Application.ExecutablePath);
                 Controls.Add(new Label { Left = 18, Top = 14, Width = 472, Height = 44,
-                    Text = "Choose your Admin password. Username: admin.\r\nThe TV viewer does not require a password." });
+                    Text = "Choose your Admin password. Username: admin.\r\nThe normal TV viewer is Guest-only. Private viewing can be set separately in Admin." });
                 Controls.Add(new Label { Left = 18, Top = 63, Width = 472, Text = "Admin password (4–128 characters; a longer password is better)" });
                 Password = new TextBox { Left = 18, Top = 84, Width = 472, MaxLength = 128, UseSystemPasswordChar = true };
                 Controls.Add(Password);
@@ -746,7 +751,7 @@ internal static class RadioValleyTray
                                     string url="http://"+Str(row,"ip")+":"+row["port"]+"/";
                                     string prompt="Allow read-only TV viewing on this home network?\r\n\r\n"+
                                       Str(row,"interface")+"   •   "+Str(row,"cidr")+"\r\n"+url+
-                                      "\r\n\r\nAnyone on this subnet can see the unencrypted display without a login. Use Guest to hide private pages. Never forward the port."+
+                                      "\r\n\r\nAnyone on this subnet can see the Guest-only unencrypted display without a login. Never forward the port."+
                                       "\r\n\r\nYes lets Windows PowerShell request permission to check this app’s TV rule and create it only if missing. The check finishes automatically. The rule stays until uninstall or a TV port change. Admin access is separate. No skips this adapter. Cancel keeps TV local.";
                                     if(adminGuide)prompt="Allow password-protected Admin on this Private network?\r\n\r\n"+
                                       Str(row,"interface")+"   •   "+Str(row,"cidr")+"\r\nhttps://"+Str(row,"ip")+":8781/\r\n\r\n"+
