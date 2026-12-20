@@ -588,3 +588,49 @@ body:has(> .signal-loss.show){overflow:hidden}
 .standby-pill{display:inline-flex;align-items:center;gap:clamp(7px,.8vw,14px);min-height:clamp(34px,4.5vh,54px);padding:4px clamp(13px,1.4vw,26px);border:2px solid #f5a15a;border-radius:999px;background:rgba(2,10,22,.93);box-shadow:0 0 14px rgba(249,145,59,.55),inset 0 0 12px rgba(249,145,59,.12);font-size:clamp(13px,1.25vw,23px);letter-spacing:.12em}.standby-pill b{color:#fff}.standby-signal{color:#ffae6b;font-size:1em}.standby-pill time{font-size:inherit;line-height:inherit;color:#ffd6b3;font-variant-numeric:tabular-nums;font-weight:800;letter-spacing:.05em;border-left:1px solid #a66038;padding-left:clamp(7px,.8vw,14px)}.standby-status{margin-top:clamp(5px,.7vh,10px);font-size:clamp(10px,.85vw,15px);color:#b9ccdb}
 @media(max-height:650px){.signal-loss{flex-direction:column;gap:2px}.standby-art{height:clamp(160px,36vh,200px)}.standby-copy{text-align:center;max-width:96vw}.signal-loss h2{font-size:clamp(24px,3.5vw,45px)}}
 @media(max-width:700px){.signal-loss{flex-direction:column;gap:2px}.standby-art{height:clamp(280px,38vh,370px)}.standby-copy{text-align:center;max-width:96vw}.signal-loss h2{font-size:clamp(28px,7vw,52px)}}
+/* Optional conditions and forecast graphics. Existing alert styles stay separate. */
+.rvl-forecast-card[data-rvl-motion]{position:relative;isolation:isolate;overflow:hidden}
+.rvl-forecast-card[data-rvl-motion]>.rvl-forecast-motion{position:absolute;inset:0;pointer-events:none;overflow:hidden;border-radius:inherit;z-index:0;color:#b9e6fc}
+.rvl-forecast-motion::before,.rvl-forecast-motion::after{content:"";position:absolute;inset:0;pointer-events:none}
+.rvl-forecast-motion::before{background:var(--atm,none)}
+.rvl-forecast-motion::after{background:var(--film,none)}
+[data-rvl-motion=sunny]>.rvl-forecast-motion{--atm:radial-gradient(ellipse at 104% 0%,rgba(250,194,104,.22),transparent 63%)}
+[data-rvl-motion=night]>.rvl-forecast-motion{--atm:radial-gradient(ellipse at 92% 8%,rgba(91,134,211,.31),transparent 68%);--film:radial-gradient(circle at 83% 18%,#abcaff 0 1px,transparent 2px),radial-gradient(circle at 92% 37%,#c9e8ff 0 1px,transparent 2px),radial-gradient(circle at 70% 12%,#adcee5 0 1px,transparent 2px)}
+[data-rvl-motion=night]>.rvl-forecast-motion::after{animation:rvl-fc-breathe 7s ease-in-out infinite}
+[data-rvl-motion=partly]>.rvl-forecast-motion{--atm:radial-gradient(ellipse at 92% 7%,rgba(252,200,126,.29),transparent 60%)}
+[data-rvl-motion=cloudy]>.rvl-forecast-motion{--atm:radial-gradient(ellipse at 100% 20%,rgba(140,168,197,.24),transparent 73%)}
+[data-rvl-motion=fog]>.rvl-forecast-motion{--atm:linear-gradient(0deg,rgba(179,215,226,.27),transparent 54%)}
+[data-rvl-motion=wind]>.rvl-forecast-motion{--atm:linear-gradient(12deg,rgba(116,180,204,.23),transparent 51%)}
+:is([data-rvl-motion=partly],[data-rvl-motion=cloudy],[data-rvl-motion=fog],[data-rvl-motion=wind])>.rvl-forecast-motion::after{
+ inset:-12%;background:radial-gradient(ellipse 48% 13% at 80% 77%,rgba(175,211,227,.28),transparent 90%),radial-gradient(ellipse 40% 15% at 95% 62%,rgba(183,213,229,.15),transparent 95%),radial-gradient(ellipse 36% 18% at 64% 49%,rgba(184,207,228,.17),transparent 93%);animation:rvl-fc-drift 12s ease-in-out infinite alternate}
+:is([data-rvl-motion=partly],[data-rvl-motion=cloudy])>.rvl-forecast-motion::after{top:-42%;bottom:12%}
+[data-rvl-motion=wind]>.rvl-forecast-motion::after{animation-duration:4s;transform:skew(-12deg)}
+:is([data-rvl-motion=rain],[data-rvl-motion=thunder],[data-rvl-motion=ice],[data-rvl-motion=mixed])>.rvl-forecast-motion{--atm:radial-gradient(ellipse at 92% 30%,rgba(78,177,219,.34),transparent 71%),linear-gradient(0deg,rgba(90,187,227,.22),transparent 18%)}
+[data-rvl-motion=thunder]>.rvl-forecast-motion{--atm:radial-gradient(ellipse at 88% 10%,rgba(120,117,232,.36),transparent 74%),linear-gradient(0deg,rgba(46,106,170,.20),transparent 32%)}
+[data-rvl-motion=thunder]>.rvl-forecast-motion::before{animation:rvl-fc-distant-glow 10s ease-in-out infinite}
+:is([data-rvl-motion=rain],[data-rvl-motion=thunder],[data-rvl-motion=ice],[data-rvl-motion=snow],[data-rvl-motion=mixed])>.rvl-forecast-motion::after{
+ inset:-54px -5% 0 27%;background-size:39px 54px,59px 54px;background-image:radial-gradient(ellipse 1px 7px at 17px 11px,#b8ebff 32%,transparent 100%),radial-gradient(ellipse 1.4px 9px at 46px 27px,#a4e6fb 20%,transparent 100%);opacity:.57;transform:skew(-9deg);animation:rvl-fc-fall 1.35s linear infinite}
+[data-rvl-motion=rain]>.rvl-forecast-motion .rvl-fc-detail{position:absolute;inset:0;background:radial-gradient(ellipse 3px 6px at 91% 2%,#e4f9ff 18%,#75c4ec 46%,transparent 96%),radial-gradient(ellipse 4px 7px at 80% 1%,#e0f7ff 12%,#75c4ec 36%,transparent 95%),radial-gradient(ellipse 29% 3% at 89% 100%,rgba(172,231,255,.63),transparent 94%)}
+:is([data-rvl-motion=snow],[data-rvl-motion=mixed])>.rvl-forecast-motion::after{background-image:radial-gradient(circle 2px at 12px 11px,#e8f9ff 26%,transparent 100%),radial-gradient(circle 2.8px at 44px 28px,#b6dff5 24%,transparent 100%);inset:-54px -8% 0 4%;opacity:.65;animation-duration:4s}
+[data-rvl-motion=snow]>.rvl-forecast-motion{--atm:linear-gradient(0deg,rgba(192,226,242,.46),rgba(92,152,196,.12) 21%,transparent 52%)}
+[data-rvl-motion=ice]>.rvl-forecast-motion::after{opacity:.52;animation-duration:2.1s}
+[data-rvl-motion=heat]>.rvl-forecast-motion{
+ --atm:linear-gradient(0deg,rgba(255,148,47,.30),transparent 23%),radial-gradient(ellipse at 95% 0%,rgba(255,174,64,.43),transparent 66%);
+ --film:radial-gradient(circle at 94% 3%,#fff3ad 0 6px,#ffa34f 10px,rgba(245,159,61,.32) 16px,transparent 37px),conic-gradient(from 40deg at 94% 3%,transparent 28%,rgba(255,184,70,.28) 31%,transparent 36%,transparent 43%,rgba(255,194,96,.28) 46%,transparent 50%,transparent 55%,rgba(255,194,96,.19) 57%,transparent 61%)}
+[data-rvl-motion=heat]>.rvl-forecast-motion::after{animation:rvl-fc-breathe 5.5s ease-in-out infinite}
+[data-rvl-motion=heat]>.rvl-forecast-motion .rvl-fc-detail{position:absolute;inset:auto 0 0;height:19%;background:radial-gradient(ellipse 42% 18% at 63% 88%,rgba(255,200,116,.51),transparent 96%);animation:rvl-fc-drift 4s ease-in-out infinite alternate}
+[data-rvl-motion=ice]>.rvl-forecast-motion .rvl-forecast-frost{height:clamp(9px,1.5vh,16px)}
+@keyframes rvl-fc-fall{to{background-position:0 54px,0 54px}}
+@keyframes rvl-fc-drift{from{translate:-7% 1%}to{translate:7% -2%}}
+@keyframes rvl-fc-breathe{0%,100%{opacity:.65}50%{opacity:1}}
+@keyframes rvl-fc-distant-glow{0%,48%,72%,100%{opacity:.63}59%{opacity:1}}
+
+.rvl-forecast-card[data-rvl-motion]>:not(.rvl-forecast-motion){position:relative;z-index:1}
+.rvl-forecast-motion::before,.rvl-forecast-motion::after,.rvl-forecast-motion .rvl-fc-detail{animation-delay:var(--rvl-motion-offset,0ms)!important}
+/* Existing native frost edge is authoritative. */
+.rvl-forecast-motion>.rvl-forecast-frost{z-index:1;position:absolute;inset:0 0 auto;width:100%;height:12px;fill:#d0effad6;filter:drop-shadow(0 1px 2px #63b6dc9a)}
+
+body:not([data-weather-motion]) .rvl-forecast-motion{display:none!important}
+@media(prefers-reduced-motion:reduce){.rvl-forecast-motion{display:none!important}}
+
+.rvl-weather-current-art[data-weather-art="sunny"]{object-fit:contain;object-position:center}

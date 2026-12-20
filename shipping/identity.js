@@ -95,6 +95,37 @@ function renderWeatherTrend(el,sample){
  return section;
 }
 
+function weatherMotionKind(description, fahrenheit, daytime){
+  const s=typeof description==='string'?description.trim().toLowerCase():'';
+  if(!s)return '';
+  if(/\b(?:freezing (?:rain|drizzle)|ice storm|glaze)\b/.test(s))return 'ice';
+  if(/\b(?:thunder(?:storms?)?|t-?storms?|lightning)\b/.test(s))return 'thunder';
+  const rain=/\b(?:rain|rainy|rainfall|drizzle|sprinkles?)\b/.test(s);
+  const snow=/\b(?:snow|snowy|snowfall|flurr(?:y|ies)|blizzard)\b/.test(s);
+  if((rain&&snow)||/\b(?:sleet|hail|ice pellets|wint(?:er|ry) mix|mixed precipitation)\b/.test(s))return 'mixed';
+  if(snow)return 'snow';
+  if(rain||/\bshowers?\b/.test(s))return 'rain';
+  if(/\b(?:fog|foggy|mist|misty|haze)\b/.test(s))return 'fog';
+  if(/\b(?:windy|breezy|gusty|high winds)\b/.test(s))return 'wind';
+  const sun=/\b(?:sunny|clear|fair)\b/.test(s);
+  if(/\b(?:hot|excessive heat)\b/.test(s)||(sun&&daytime!==false&&Number.isFinite(fahrenheit)&&fahrenheit>=95&&fahrenheit<=135))return 'heat';
+  if(/\bpartly (?:sunny|cloudy|clear)\b|\bmostly sunny\b/.test(s))return 'partly';
+  if(/\b(?:cloudy|overcast)\b/.test(s))return 'cloudy';
+  if(sun)return daytime===false||(/\bclear\b/.test(s)&&daytime!==true)?'night':'sunny';
+  return '';
+}
+function animateForecastTile(tile,day,status,sample){
+ if(!document.body.hasAttribute('data-weather-motion')||(!sample&&status!=='live'))return;
+ const daytime=Boolean(day.dayText);
+ const text=day.dayText||day.nightText;
+ const kind=weatherMotionKind(text,daytime?day.high:day.low,daytime);
+ if(!kind)return;
+ tile.dataset.rvlMotion=kind;
+ const layer=document.createElement('span');layer.className='rvl-forecast-motion';layer.setAttribute('aria-hidden','true');
+ layer.style.setProperty('--rvl-motion-offset',-Math.round(performance.now())+'ms');
+ if(kind==='rain'||kind==='heat'){const detail=document.createElement('span');detail.className='rvl-fc-detail';layer.append(detail)}
+ tile.prepend(layer);
+}
 function renderWeatherIdentity(host,current,days,status,sample,daylight){
  const el=(tag,cls,text)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(text!==undefined)e.textContent=text;return e};
  const reading=(v,u)=>v!=null?String(v)+(u==='°F'||u==='°C'||u==='%'||u==='°'?u:u?' '+u:''):'Unavailable';
@@ -144,6 +175,7 @@ function renderWeatherIdentity(host,current,days,status,sample,daylight){
      if(day.dayText)tile.append(el('p','',day.dayText));
      if(day.nightText&&day.nightText!==day.dayText)tile.append(el('p','','Night: '+day.nightText));
      if(day.rain!=null)tile.append(el('small','','Peak rain chance '+day.rain+'%'));
+     animateForecastTile(tile,day,status,sample);
      grid.append(tile);
    }
    wrap.append(grid);

@@ -17,3 +17,17 @@ function switchMode(next,write=true){
 }
 for(const button of buttons)button.addEventListener('click',()=>switchMode(button.dataset.profile));
 switchMode(new URLSearchParams(location.search).get('mode')||'standalone',false);
+
+const graphics=document.getElementById('forecast-motion');
+function updateGraphics(){
+ const child=demoFrame.contentDocument;
+ const supported=active==='standalone'||active==='connected';
+ graphics.disabled=!supported;
+ if(supported&&child?.body){
+  child.body.dataset.demoGraphics=graphics.checked?'animated':'static';
+  child.dispatchEvent(new demoFrame.contentWindow.Event('rvl-demo-graphics'));
+ }
+}
+graphics.addEventListener('change',updateGraphics);
+demoFrame.addEventListener('load',updateGraphics);
+for(const button of buttons)button.addEventListener('click',()=>{graphics.disabled=active==='wise';});

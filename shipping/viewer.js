@@ -569,6 +569,9 @@ function render(){
   }
   document.body.dataset.scenario=restored?'restored':outage?'offline':kind;
   document.body.dataset.scene=row?.id??'now';
+  document.body.toggleAttribute('data-weather-motion',document.body.dataset.demoGraphics==='animated'&&
+    row?.id==='weather'&&kind==='normal'&&!stale&&!test&&!primary&&!document.hidden);
+
   document.body.dataset.theme=state?.theme??'slate';
   const definition=row?(demo?row:row.id==='laundry'&&!state?.sampleReadings?null:fixture.get(row.id)):null;
   const configuredTitle=row?.headline||(!demo&&row?.id==='comfort'?'Comfort & Context':'')||(!demo&&row?.id==='weather'?'Local Futurecast':definition?.title);
@@ -826,3 +829,6 @@ if(demo){
 window.addEventListener('resize',()=>{if(scene()?.id==='calendar')render();});
 tick();
 setInterval(tick,250);
+
+document.addEventListener('rvl-demo-graphics',()=>render());
+document.addEventListener('visibilitychange',()=>render());
