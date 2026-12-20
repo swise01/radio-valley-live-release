@@ -112,7 +112,7 @@ sealed class InstallerOptions : Form {
  protected override void Dispose(bool disposing){if(disposing){art?.Dispose();emblem?.Dispose();uiFont?.Dispose();}base.Dispose(disposing);}
 }
 static class Setup {
- const string Expected="0671a704ad21284ebd04ae66a0e1155459fbc92c8a4fe91fe20d6bbff5b13f44";
+ const string Expected="1113513b0e75a98073b85969b815910ef0f77faa3859d9e36fa924fdb20b9929";
  static string ProgramDirectory {get{return WindowsInstalledProduct.ProgramDirectory;}}
  static ProgressWindow progress;
  static void BeginProgress(){

@@ -38,7 +38,7 @@ internal static class RadioValleyTray
         private bool independent, invalidScopes, adminLan, wallboardLan;
         private bool SecureLan { get { return independent && (adminLan || wallboardLan); } }
         private readonly ContextMenuStrip menu = new ContextMenuStrip();
-        private readonly ToolStripMenuItem title, admin, tv, privateTv, share, shareAdmin, identity, updates, automatic, start, changePort;
+        private readonly ToolStripMenuItem title, admin, tv, privateTv, share, shareAdmin, identity, updates, installUpdate, automatic, start, changePort;
         private readonly System.Windows.Forms.Timer timer = new System.Windows.Forms.Timer();
         private Process owned, updater, helper;
         private Endpoint ready;
@@ -68,6 +68,7 @@ internal static class RadioValleyTray
             changePort = Item("Change TV port…", delegate { ChangeViewerPort(); });
             menu.Items.Add(new ToolStripSeparator());
             updates = Item("Check for updates", delegate { CheckUpdates(false); });
+            installUpdate = Item("Install newer release…", delegate { ApplyUpdate(); });
             automatic = Item("Automatically check for updates", delegate { ToggleAutomatic(); });
             menu.Items.Add(new ToolStripSeparator());
             Item("Stop and Exit", delegate { ExitThread(); });
@@ -876,7 +877,7 @@ internal static class RadioValleyTray
             catch { if (!background) Flash("The update checker is unavailable.", ToolTipIcon.Warning); return; }
             Process p = updater;
             checking = true;
-            updates.Enabled = false;
+            updates.Enabled = installUpdate.Enabled = false;
             ThreadPool.QueueUserWorkItem(delegate
             {
                 string state = null, pythonState = null, pythonVersion = null;
@@ -907,7 +908,7 @@ internal static class RadioValleyTray
                 {
                     if (closing) return;
                     StopChild(updater); updater = null; checking = false;
-                    updates.Enabled = true;
+                    updates.Enabled = installUpdate.Enabled = true;
                     if (background && !automatic.Checked) return;
                     var lines = new List<string>();
                     if (state == "newer") lines.Add("A newer Radio Valley Live release is available on GitHub.");
@@ -921,6 +922,42 @@ internal static class RadioValleyTray
                             pythonState == "newer_without_windows_embed" ? "A newer Python source release has no matching Windows package." :
                             "Couldn't verify the bundled Python version against Python.org.");
                     if (lines.Count != 0) Flash(String.Join("\n", lines.ToArray()), ToolTipIcon.Info);
+                }, null);
+            });
+        }
+
+        private void ApplyUpdate()
+        {
+            if (guiding || checking || closing) return;
+            if (MessageBox.Show("Download the latest official Windows x64 Offline Setup and verify its SHA-256? Setup will ask before replacing the app. Your existing settings are kept by Setup.",
+                "Radio Valley Live Update", MessageBoxButtons.YesNo, MessageBoxIcon.Question,
+                MessageBoxDefaultButton.Button2) != DialogResult.Yes) return;
+            try { updater = Launch("install_windows_update.py", "", true); }
+            catch { Flash("The installer download is unavailable.", ToolTipIcon.Warning); return; }
+            Process p = updater;
+            checking = true;
+            updates.Enabled = installUpdate.Enabled = false;
+            Flash("Checking and downloading the official installer…", ToolTipIcon.Info);
+            ThreadPool.QueueUserWorkItem(delegate
+            {
+                string result = null;
+                try {
+                    if (p.WaitForExit(300000)) {
+                        char[] chars = new char[2049];
+                        int n = p.StandardOutput.ReadBlock(chars, 0, chars.Length);
+                        if (n < chars.Length) result = Str(new JavaScriptSerializer { MaxJsonLength = 2048 }
+                            .Deserialize<Dictionary<string,object>>(new string(chars,0,n)), "state");
+                    }
+                } catch { }
+                ui.Post(delegate {
+                    if (closing) return;
+                    StopChild(updater); updater = null; checking = false;
+                    updates.Enabled = installUpdate.Enabled = true;
+                    Flash(result == "setup_opened" ? "Verified installer opened. Follow Setup to confirm the upgrade." :
+                        result == "not_newer" ? "Radio Valley Live is up to date." :
+                        result == "no_matching_asset" ? "No verified Windows x64 Offline Setup is available." :
+                        "Update could not be verified or opened. No program files were changed by the downloader.",
+                        result == "setup_opened" || result == "not_newer" ? ToolTipIcon.Info : ToolTipIcon.Warning);
                 }, null);
             });
         }
