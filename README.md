@@ -2,7 +2,7 @@
 
 **A TV wallboard and wall calendar that looks like a local weather broadcast.** Run it on its own for weather and calendars, or connect Home Assistant to bring in readings from around the house. The TV opens the board in a browser. No Home Assistant dashboard or video encoder required.
 
-[Try the browser demo](https://swise01.github.io/radio-valley-live-release/) · [Pick your installer](#install-v110) · [See screenshots](https://swise01.github.io/radio-valley-live-release/gallery.html) · [Help improve setup](#help-improve-setup)
+[Try the browser demo](https://swise01.github.io/radio-valley-live-release/) · [Pick your installer](#install-v120) · [See screenshots](https://swise01.github.io/radio-valley-live-release/gallery.html) · [Help improve setup](#help-improve-setup)
 
 [![Radio Valley Live Weather page in the public demo, with current conditions and forecast tiles](https://swise01.github.io/radio-valley-live-release/screenshots/visual-starter-weather.jpg)](https://swise01.github.io/radio-valley-live-release/)
 
@@ -11,22 +11,22 @@
 | I want to… | Start with… |
 | --- | --- |
 | See what it looks like | [Open the demo](https://swise01.github.io/radio-valley-live-release/). Start with **Standalone** or **With Home Assistant**, or see my customized **Wise HQ** example. |
-| Put it on a TV | [Pick your installer](#install-v110), open **Admin**, choose your pages, then select **Open Wallboard TV**. |
+| Put it on a TV | [Pick your installer](#install-v120), open **Admin**, choose your pages, then select **Open Wallboard TV**. |
 | Take it apart and make it mine | [Get the DIY starter kit](#build-and-customize) with the Python server, browser frontend, and example cards. |
 
-The demo uses sample or recorded readings and doesn’t connect to my house. Its weather controls are rehearsals only.
+The demo uses sample or recorded readings and doesn’t connect to my house. Its weather controls are rehearsals only. Try optional animated forecast cards; installed graphics remain static by default.
 
-## Install v1.1.0
+## Install v1.2.0
 
 | Platform | Download | Setup |
 | --- | --- | --- |
-| Windows x64 | [Offline Setup EXE](https://github.com/swise01/radio-valley-live-release/releases/download/v1.1.0/Radio-Valley-Live-1.1.0-Windows-x64-Offline-Setup.exe) | [Windows guide](INSTALL.md#windows-x64). Includes the app and runtime; the installer does not fetch them from GitHub. |
-| Linux x64 | [Linux installer](https://github.com/swise01/radio-valley-live-release/releases/download/v1.1.0/Radio-Valley-Live-1.1.0-Linux-x64.run) | [Linux guide](INSTALL.md#linux-x64) |
-| Raspberry Pi ARM64 | [Pi installer](https://github.com/swise01/radio-valley-live-release/releases/download/v1.1.0/Radio-Valley-Live-1.1.0-Pi-ARM64.run) | [Pi guide](INSTALL.md#raspberry-pi-arm64). 64-bit OS; Pi 4/5 are the targets. |
-| Home Assistant OS | [Local add-on ZIP](https://github.com/swise01/radio-valley-live-release/releases/download/v1.1.0/Radio-Valley-Live-1.1.0-HAOS-Local-Addon.zip) | [HAOS guide](INSTALL.md#home-assistant-os). Copy the local add-on files first; this isn’t a one-click store install. |
-| macOS / DIY | [Python starter kit](https://github.com/swise01/radio-valley-live-release/releases/download/v1.1.0/Radio-Valley-Live-DIY-Starter-Kit.zip) | [Starter guide](starter-kit/README.md). No native Mac installer for v1.1.0. |
+| Windows x64 | [Offline Setup EXE](https://github.com/swise01/radio-valley-live-release/releases/download/v1.2.0/Radio-Valley-Live-1.2.0-Windows-x64-Offline-Setup.exe) | [Windows guide](INSTALL.md#windows-x64). Includes the app and runtime; supports verified upgrades. The 1.2 tray adds an optional installer download command. |
+| Linux x64 | [Linux installer](https://github.com/swise01/radio-valley-live-release/releases/download/v1.2.0/Radio-Valley-Live-1.2.0-Linux-x64.run) | [Linux guide](INSTALL.md#linux-x64) |
+| Raspberry Pi ARM64 | [Pi installer](https://github.com/swise01/radio-valley-live-release/releases/download/v1.2.0/Radio-Valley-Live-1.2.0-Pi-ARM64.run) | [Pi guide](INSTALL.md#raspberry-pi-arm64). 64-bit OS; Pi 4/5 are the targets. |
+| Home Assistant OS | [Local add-on ZIP](https://github.com/swise01/radio-valley-live-release/releases/download/v1.2.0/Radio-Valley-Live-1.2.0-HAOS-Local-Addon.zip) | [HAOS guide](INSTALL.md#home-assistant-os). Copy the local add-on files first; this isn’t a one-click store install. |
+| macOS / DIY | [Python starter kit](https://github.com/swise01/radio-valley-live-release/releases/download/v1.1.0/Radio-Valley-Live-DIY-Starter-Kit.zip) | [Starter guide](starter-kit/README.md). The earlier DIY kit remains available; no native Mac installer. |
 
-[Release notes](https://github.com/swise01/radio-valley-live-release/releases/tag/v1.1.0) · [Download checksums](https://github.com/swise01/radio-valley-live-release/releases/download/v1.1.0/SHA256SUMS.txt) · [Windows verification](https://github.com/swise01/radio-valley-live-release/releases/tag/v1.1.0#windows-download-verification)
+[Release notes](https://github.com/swise01/radio-valley-live-release/releases/tag/v1.2.0) · [Download checksums](https://github.com/swise01/radio-valley-live-release/releases/download/v1.2.0/SHA256SUMS.txt) · [Windows verification](https://github.com/swise01/radio-valley-live-release/releases/tag/v1.2.0#windows-download-verification)
 
 Keep antivirus protection on. If Windows flags a download, stop and report it. Keep Admin protected and share the read-only TV view only on a private network you trust; don’t forward its port to the internet.
 
@@ -35,7 +35,7 @@ Keep antivirus protection on. If Windows flags a download, stop and report it. K
 - **Without Home Assistant:** U.S. National Weather Service forecasts and alerts, a family calendar, a general hourly shift calendar, and optional cameras where supported.
 - **With Home Assistant:** Add supported comfort, power, backup-power, laundry, home-status, and robot vacuum readings. Choose only the pages you want. Vacuum maps depend on a compatible integration.
 - **On supported builds:** Direct Tempest is a separate, optional listening mode. Pi camera playback is experimental and off unless you enable it. See the [install guide](INSTALL.md) for platform limits.
-- **When guests are over:** Guest Mode hides private content on the same TV link and leaves branding and weather visible.
+- **When guests are over:** The normal TV link needs no password and is Guest-only. Optional private viewing on supported standalone local or verified HTTPS viewers uses a separate Household password; Guest Mode also filters those views.
 
 ### Connecting Home Assistant
 
