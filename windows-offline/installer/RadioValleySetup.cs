@@ -33,7 +33,7 @@ sealed class InstallerOptions : Form {
   StartAtSignIn=Option("Start when I sign in to Windows");
   AutomaticUpdates=Option("Check for updates automatically (notification only)");
   ShareTV=Option("Set up read-only TV sharing on my home network");
-  body.Controls.Add(new Label {Text="Choose the Private adapter and approve TV access in the tray. Anyone on that subnet can see the Guest-only unencrypted HTTP display. Never forward the port."});
+  body.Controls.Add(new Label {Text="Choose the Private adapter and approve TV access in the tray. Anyone on that subnet can see Home unless Guest Mode is enabled. Never forward the port."});
   ShareAdmin=Option("Set up optional LAN Admin with automatic HTTPS");
   body.Controls.Add(new Label {Text="Leave off for local Admin. LAN Admin creates a unique certificate on this PC after confirmation. Browsers may warn. TV sharing is separate."});
   foreach(var b in new[]{install,cancel}){
@@ -112,7 +112,7 @@ sealed class InstallerOptions : Form {
  protected override void Dispose(bool disposing){if(disposing){art?.Dispose();emblem?.Dispose();uiFont?.Dispose();}base.Dispose(disposing);}
 }
 static class Setup {
- const string Expected="b6fbe552a6a9b7938e693086c0d32e603e40190e6efb643013e4663f05dcb6dd";
+ const string Expected="d6f264bfe484b848cd359a39d8715e29e87323a0339c550b7470bef4c4ff5132";
  static string ProgramDirectory {get{return WindowsInstalledProduct.ProgramDirectory;}}
  static ProgressWindow progress;
  static void BeginProgress(){

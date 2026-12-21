@@ -159,7 +159,7 @@ internal static class RadioValleyTray
                 MaximizeBox = false; MinimizeBox = false;
                 AutoScaleDimensions=new SizeF(96,96); AutoScaleMode = AutoScaleMode.Dpi; AutoScroll=true; Icon=Icon.ExtractAssociatedIcon(Application.ExecutablePath);
                 Controls.Add(new Label { Left = 18, Top = 14, Width = 472, Height = 44,
-                    Text = "Choose your Admin password. Username: admin.\r\nThe normal TV viewer is Guest-only. Private viewing can be set separately in Admin." });
+                    Text = "Choose your Admin password. Username: admin.\r\nTV needs no password. Guest Mode in Admin controls what viewers see." });
                 Controls.Add(new Label { Left = 18, Top = 63, Width = 472, Text = "Admin password (4–128 characters; a longer password is better)" });
                 Password = new TextBox { Left = 18, Top = 84, Width = 472, MaxLength = 128, UseSystemPasswordChar = true };
                 Controls.Add(Password);
@@ -747,7 +747,7 @@ internal static class RadioValleyTray
                                     string url="http://"+Str(row,"ip")+":"+row["port"]+"/";
                                     string prompt="Allow read-only TV viewing on this home network?\r\n\r\n"+
                                       Str(row,"interface")+"   •   "+Str(row,"cidr")+"\r\n"+url+
-                                      "\r\n\r\nAnyone on this subnet can see the Guest-only unencrypted display without a login. Never forward the port."+
+                                      "\r\n\r\nAnyone on this subnet can see the unencrypted Home display when Guest Mode is off. Never forward the port."+
                                       "\r\n\r\nYes lets Windows PowerShell request permission to check this app’s TV rule and create it only if missing. The check finishes automatically. The rule stays until uninstall or a TV port change. Admin access is separate. No skips this adapter. Cancel keeps TV local.";
                                     if(adminGuide)prompt="Allow password-protected Admin on this Private network?\r\n\r\n"+
                                       Str(row,"interface")+"   •   "+Str(row,"cidr")+"\r\nhttps://"+Str(row,"ip")+":8781/\r\n\r\n"+

@@ -6,7 +6,7 @@ import struct
 import zipfile
 from pathlib import Path
 
-APP_SHA = 'b6fbe552a6a9b7938e693086c0d32e603e40190e6efb643013e4663f05dcb6dd'
+APP_SHA = 'd6f264bfe484b848cd359a39d8715e29e87323a0339c550b7470bef4c4ff5132'
 OLD_SHA = '23a4be8f53851e1d2dac5066b803fcd740914e55f35405d178d3c4da745f7eee'
 ROOT = 'Radio Valley Live/'
 p = argparse.ArgumentParser(description=__doc__)
