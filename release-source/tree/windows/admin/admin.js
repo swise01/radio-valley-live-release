@@ -316,6 +316,8 @@ function draw(){
   get('warningVideo').value=settings.warningVideo?'https://www.youtube.com/watch?v='+settings.warningVideo:'';
   get('weather-address-find').disabled=false;
   get('flags').replaceChildren(...Object.entries(flagLabels).map(([key,title])=>label(title,checked(key,settings.flags[key]))));
+  get('allowPrivate').closest('label').hidden=Boolean(model.openWallboard);
+  if(model.openWallboard)get('flags').prepend(node('p','On your trusted local TV URL, Guest Mode off shows Home; Guest Mode on hides private information. Anyone on the approved subnet can view Home without a password.'));
   for(const key of ['showWeatherNotices','interruptWeatherWarnings'])get(key).onchange=()=>{
     const field=get(key);
     if(field.checked)return;
@@ -1361,7 +1363,7 @@ function drawWizard(){
       get('work-secret').hidden=!sceneRow('work')?.enabled;
       help.hidden=get('work-secret').hidden;
       familyHelp.hidden=get('family-settings').hidden;
-      privacy.closest('label').hidden=!active();
+      privacy.closest('label').hidden=!active()||Boolean(model.openWallboard);
       get('wizard-next').textContent=active()?'Continue':'Continue without calendars';
     };
     const toggle=(id,on)=>{enablePage(id,on);refresh();};
@@ -1380,10 +1382,10 @@ function drawWizard(){
   }else if(step==='cameras'){
     wizardContent.append(node('p','Do you want to set up RTSP feeds for home security cameras?'));
     wizardButton('wizard-cameras-no','No, continue',()=>{enablePage('cameras',false);get('cameras').querySelectorAll('[data-rtsp]').forEach(field=>field.value='');moveWizard(1);});
-    wizardButton('wizard-cameras-yes','Yes, set up cameras',()=>{enablePage('cameras',true);drawWizard();get('wizard-camera-private').focus();});
+    wizardButton('wizard-cameras-yes','Yes, set up cameras',()=>{enablePage('cameras',true);drawWizard();if(!model.openWallboard)get('wizard-camera-private').focus();});
     const enabled=sceneRow('cameras')?.enabled;
     const privacy=wizardCheckbox('Show private pages on this Wallboard when Guest Mode is off','wizard-camera-private',get('allowPrivate').checked,on=>{get('allowPrivate').checked=on;});
-    privacy.closest('label').hidden=!enabled;
+    privacy.closest('label').hidden=!enabled||Boolean(model.openWallboard);
 
     putWizardField(get('camera-settings'));
     get('camera-settings').hidden=!enabled;
@@ -1408,7 +1410,7 @@ function drawWizard(){
       if(wizardAddHA&&id==='weather')continue;
       wizardCheckbox(id==='weather'?'Use Home Assistant readings on the Weather page':id==='laundry'?'Do you have a connected washer or dryer?':id==='homewatch'?'Do you have a connected security system?':id==='roborock'?'Robot Vacuum (requires a compatible map)':model.labels[id], 'wizard-'+id,wizardSelectedPages.has(id),x=>{if(x)wizardSelectedPages.add(id);else wizardSelectedPages.delete(id);});
     }
-    wizardCheckbox('Show private pages on this Wallboard when Guest Mode is off','wizard-house-private',get('allowPrivate').checked,on=>{get('allowPrivate').checked=on;});
+    wizardCheckbox('Show private pages on this Wallboard when Guest Mode is off','wizard-house-private',get('allowPrivate').checked,on=>{get('allowPrivate').checked=on;}).closest('label').hidden=Boolean(model.openWallboard);
     wizardContent.append(node('p','Private pages require the separate protected viewer; Guest Mode hides them there too.'));
   }else if(step==='houseMapping'){
     const mapping=get('mapping');
@@ -1449,7 +1451,7 @@ function drawWizard(){
     wizardContent.append(list);
     if(wizardAddHA)wizardContent.append(node('p','Save applies Home Assistant changes only. Your existing forecasts, alerts, calendars, cameras and other saved settings stay in place.'));
     if(!wizardAddHA&&['calendar','work'].some(key=>sceneRow(key)?.enabled)){
-      wizardContent.append(node('p',get('allowPrivate').checked?
+      wizardContent.append(node('p',(model.openWallboard||get('allowPrivate').checked)?
         'Guest Mode hides both calendars on the same Wallboard URL.' :
         'Private TV access is off. The configured calendars stay hidden until you allow private viewing.'));
     }
@@ -1574,7 +1576,7 @@ get('wizard-next').onclick=async()=>{
     const usingManaged=!managed.disabled&&managed.value==='yes';
     try{requestedCameraRelay();}catch(error){return fail(error.message);}
     const fields=[...get('cameras').querySelectorAll('[data-camera]')].slice(0,Number(get('camera-count').value));
-    if(!get('allowPrivate').checked)return fail('Allow private Wallboard viewing, or turn off the camera page.');
+    if(!model.openWallboard&&!get('allowPrivate').checked)return fail('Allow private Wallboard viewing, or turn off the camera page.');
     if(!fields.some(section=>{const k=section.dataset.camera;return get(k+'-alias').value.trim()||(!get('clear-'+k).checked&&(get('secret-'+k).value.trim()||model.configured[k]))||(usingManaged&&(section.querySelector('[data-rtsp]').value.trim()||(!section.querySelector('[data-managed-clear]').checked&&(model.cameraRelay?.slots??[]).includes(Number(k.split('_')[1])))));}))return fail('Set at least one private RTSP address, go2rtc alias or HTTPS MP4 link, or turn off the camera page.');
     if(!usingManaged&&fields.some(section=>section.querySelector('[data-rtsp]').value.trim()))return fail('Copy the local go2rtc setup first, or clear pasted RTSP links. They are not saved here.');
   }

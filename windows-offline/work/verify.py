@@ -6,8 +6,8 @@ import struct
 import zipfile
 from pathlib import Path
 
-APP_SHA = '23a4be8f53851e1d2dac5066b803fcd740914e55f35405d178d3c4da745f7eee'
-OLD_SHA = '93ca2d78c4afb48e28db0c17689fb2beb2708e8585b49f52cc04e8576bb711d9'
+APP_SHA = '75ca03115940149f70fc16c1ff9467832e5faa96dccce66c52df5f7c801f990f'
+OLD_SHA = '23a4be8f53851e1d2dac5066b803fcd740914e55f35405d178d3c4da745f7eee'
 ROOT = 'Radio Valley Live/'
 p = argparse.ArgumentParser(description=__doc__)
 p.add_argument('installer', type=Path)
@@ -46,7 +46,7 @@ with zipfile.ZipFile(args.app_zip) as z:
     assert len(manifest)==970 and set(names)=={ROOT+k for k in manifest}|{ROOT+'SHA256SUMS.txt'}
     assert all(hashlib.sha256(z.read(ROOT+n)).hexdigest()==sha for n,sha in manifest.items())
     settings = json.loads(z.read(ROOT+'WINDOWS-BUILD.json'))
-    assert settings['version']=='1.2.0' and settings['architecture']=='x64'
+    assert settings['version']=='1.2.1' and settings['architecture']=='x64'
     assert all(ROOT+n in names for n in ('RadioValleyTray.exe','Check Radio Valley Updates.cmd','scripts/install_windows_update.py'))
-print('Windows x64 GUI assembly. Exact 1.2.0 Windows app ZIP in managed resources; 970 manifest hashes verified.')
+print('Windows x64 GUI assembly. Exact 1.2.1 Windows app ZIP in managed resources; 970 manifest hashes verified.')
 print('Setup SHA-256:',hashlib.sha256(exe).hexdigest())

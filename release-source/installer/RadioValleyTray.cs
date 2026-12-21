@@ -54,7 +54,7 @@ internal static class RadioValleyTray
             admin = Item("Open Admin", delegate { if (ready != null) Open(ready.Admin); });
             tv = Item("Open TV", delegate { if (ready != null) Open(ready.TV); });
             privateTv = Item("Open private TV (configure in Admin)", delegate {
-                if (ready != null && (ready.TV.IsLoopback || ready.TV.Scheme == "https"))
+                if (ready != null && (ready.TV.Scheme == "https"))
                     Open(new Uri(ready.TV,"household/"));
             });
             start = Item("Start wallboard / set up…", delegate { InteractiveStart(); });
@@ -97,7 +97,8 @@ internal static class RadioValleyTray
             title.Text = label;
             admin.Enabled = endpoint != null;
             tv.Enabled = endpoint != null;
-            privateTv.Enabled = endpoint != null && (endpoint.TV.IsLoopback || endpoint.TV.Scheme == "https");
+            privateTv.Visible = endpoint != null && endpoint.TV.Scheme == "https";
+            privateTv.Enabled = privateTv.Visible;
             start.Enabled = owned == null && helper == null;
             shareAdmin.Text=endpoint!=null && endpoint.AdminShared?"Stop Admin sharing…":"Admin sharing…";
             shareAdmin.Enabled=OwnerExists() && helper==null && !guiding && !ownerOnlyBootstrap && !reconfiguring;

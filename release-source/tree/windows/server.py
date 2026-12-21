@@ -229,15 +229,15 @@ class App:
     def guest_mode(self):
         return self.store.snapshot()['settings']['flags']['guestMode']
 
-    def camera_client_active(self, revision, token):
+    def camera_client_active(self, revision, token, open_tv=False):
         current=self.store.snapshot()
         flags=current['settings']['flags']
-        return (current['revision']==revision and flags['allowPrivate'] and not flags['guestMode']
+        return (current['revision']==revision and (open_tv or flags['allowPrivate']) and not flags['guestMode']
                 and (token is None or self.session(token)))
 
-    def add_camera_client(self, connection, revision, token):
+    def add_camera_client(self, connection, revision, token, open_tv=False):
         with self.camera_clients_lock:
-            if not self.camera_client_active(revision,token):
+            if not self.camera_client_active(revision,token,open_tv):
                 return False
             self.camera_clients.add(connection)
             return True
@@ -389,8 +389,14 @@ class App:
                 if not committed and candidate:
                     candidate.close()
 
-    def report(self, guest, *, preview=False, sample=False, display=False, local_board=False, single=False, scoped=False, ingress_preview=False, addon_tv=False, history_allowed=True, private_view=False):
-        document = self.store.snapshot()
+    def wallboard_document(self, open_tv=False):
+        document=self.store.snapshot()
+        if not open_tv:return document
+        settings=document['settings']
+        return {**document,'settings':{**settings,'flags':{**settings['flags'],'allowPrivate':True}}}
+
+    def report(self, guest, *, preview=False, sample=False, display=False, local_board=False, single=False, scoped=False, ingress_preview=False, addon_tv=False, history_allowed=True, private_view=False, open_tv=False):
+        document = self.wallboard_document(open_tv and single and scoped and not addon_tv)
         settings, secrets = document['settings'], document['secrets']
         guest_mode=settings['flags']['guestMode']
         guest=guest or guest_mode or not settings['flags']['allowPrivate']
@@ -701,7 +707,7 @@ class Handler(BaseHTTPRequestHandler):
             after=app.store.snapshot()
             if (not after['settings']['flags']['guestMode'] and
                     (not getattr(self.server,'single_wallboard',False) or
-                     (after['revision']==before['revision'] and after['settings']['flags']['allowPrivate']))):
+                     (after['revision']==before['revision'] and (self.open_wallboard() or after['settings']['flags']['allowPrivate'])))):
                 return self.send(200,content,mimetypes.guess_type(name)[0])
         self.json_response(404,{'error':'Artwork not found.'})
 
@@ -763,8 +769,9 @@ class Handler(BaseHTTPRequestHandler):
         ordinary=site in (None,['same-origin'],['none'])
         # Admin and the TV are separate ports. Only a top-level GET of
         # the read-only viewer document may cross that same-site boundary.
-        entry=(wallboard_entry and site==['same-site'] and self.command=='GET'
-               and self.route_path() in ('/','/household/') and self.headers.get_all('Origin') is None
+        entry=(wallboard_entry and (site==['same-site'] or
+               (getattr(self.server,'open_tv',False) and site==['cross-site'])) and self.command=='GET'
+               and self.route_path() in ('/','/household/','/household/guest') and self.headers.get_all('Origin') is None
                and self.headers.get_all('Sec-Fetch-Mode')==['navigate']
                and self.headers.get_all('Sec-Fetch-Dest')==['document'])
         return (self.headers.get_all('Host')==[authority]
@@ -795,7 +802,7 @@ class Handler(BaseHTTPRequestHandler):
             return self.exact_scope(hosts[0],'http')
         if getattr(self.server,'private_tv_subnet',None) is not None:
             return (self.windows_tv_client_allowed() and not isinstance(self.connection,ssl.SSLSocket)
-                    and self.exact_scope(authority,'http'))
+                    and self.exact_scope(authority,'http',wallboard_entry=getattr(self.server,'open_tv',False)))
         return (self.client_address[0]==self.server.server_address[0]=='127.0.0.1'
                 and self.exact_scope(authority,'http',wallboard_entry=True))
 
@@ -828,7 +835,12 @@ class Handler(BaseHTTPRequestHandler):
                     (self.server.server_address[0]=='127.0.0.1' and self.client_address[0]=='127.0.0.1'
                      and not getattr(self.server,'private_tv_subnet',None)))
 
+    def open_wallboard(self):
+        return bool(getattr(self.server,'open_tv',False) and self.scoped_wallboard())
+
     def private_wallboard(self):
+        if self.open_wallboard():
+            return not self.server.app.guest_mode()
         owner=self.server.app.household_owner
         return bool(self.private_wallboard_transport() and owner.record and not owner.limited(self.client_address[0])
                     and self.credentials(b'household',b'',lambda p:owner.verify(p,self.client_address[0])))
@@ -838,7 +850,7 @@ class Handler(BaseHTTPRequestHandler):
         if self.address().query or not self.private_wallboard():
             return self.json_response(404,{'error':'Map unavailable.'})
         def pick_now():
-            return robot_map_selected(app.ha_source(app.store.snapshot()),ha_origin)
+            return robot_map_selected(app.ha_source(app.wallboard_document(self.open_wallboard())),ha_origin)
         expected=pick_now()
         if expected is None:
             return self.json_response(404,{'error':'Map unavailable.'})
@@ -867,10 +879,23 @@ class Handler(BaseHTTPRequestHandler):
             if not self.scoped_wallboard():
                 return self.json_response(403,{'error':'Use the approved Wallboard address.'})
             app=self.server.app
-            if path=='/api/viewer':
+            open_tv=self.open_wallboard()
+            if path=='/api/viewer' or (open_tv and path=='/household/api/viewer'):
                 return self.json_response(200,app.report(True,single=True,scoped=True,
-                    addon_tv=getattr(self.server,'addon_tv',False),history_allowed=False))
+                    addon_tv=getattr(self.server,'addon_tv',False),history_allowed=open_tv,
+                    private_view=open_tv,open_tv=open_tv))
+            if open_tv and path in ('/household/','/household/guest'):
+                return self.send(303,extra={'Location':'/'})
             if path.startswith('/household/'):
+                if open_tv:
+                    if not self.private_wallboard():
+                        return self.json_response(404,{'error':'Private content unavailable.'})
+                    if path=='/household/roborock/map':return self.serve_robot_map()
+                    if path=='/household/artwork':return self.image()
+                    if path.startswith('/household/camera/'):
+                        key=path.removeprefix('/household/camera/')
+                        if key in CAMERAS:return self.camera(key,None)
+                    return self.json_response(404,{'error':'Not found.'})
                 if not self.private_wallboard_transport() or not app.household_owner.record:
                     return self.json_response(404,{'error':'Private viewer unavailable on this connection.'})
                 if not self.private_wallboard():
@@ -978,6 +1003,7 @@ class Handler(BaseHTTPRequestHandler):
                 'cameraPreview':getattr(self.server,'camera_preview',{'status':'off','url':None}),
                 'displayLinkAvailable':bool(getattr(self.server,'display_url','')),
                  'householdViewer':urljoin(self.server.viewer_url,'household/') if role=='admin' and app.household_owner.record and getattr(self.server,'private_viewer_available',False) else '',
+                'openWallboard':bool(getattr(self.server,'open_tv',False)),
                 'householdConfigured':bool(app.household_owner.record),
                 'householdAvailable':role=='admin' and bool(self.device_draft_admin_origin()) and getattr(self.server,'private_viewer_available',False),
                 'localWallboard':role=='admin' and getattr(self.server,'local_wallboard',False),
@@ -1109,8 +1135,10 @@ class Handler(BaseHTTPRequestHandler):
 
     def camera(self,key,token):
         app = self.server.app
-        credential=app.household_owner.record if getattr(self.server,'single_wallboard',False) else None
+        open_tv=self.open_wallboard()
+        credential=app.household_owner.record if getattr(self.server,'single_wallboard',False) and not open_tv else None
         def authorized_stream():
+            if open_tv:return self.private_wallboard()
             return not getattr(self.server,'single_wallboard',False) or (credential is not None and app.household_owner.record==credential)
         if not authorized_stream() or (credential is not None and not self.private_wallboard()):
             return self.json_response(404,{'error':'Camera unavailable.'})
@@ -1123,18 +1151,18 @@ class Handler(BaseHTTPRequestHandler):
         available=app.camera_available(key,document)
         if (key not in CAMERAS[:document['settings']['cameraCount']] or not enabled
                 or not available or (token is None and (not self.scoped_wallboard() or not managed))
-                or not app.camera_client_active(document['revision'],token)):
+                or not app.camera_client_active(document['revision'],token,open_tv)):
             return self.json_response(404, {'error':'Camera unavailable.'})
         if not app.media.acquire(blocking=False):
             return self.json_response(503, {'error':'Camera capacity reached.'})
         started = False
         try:
-            if not authorized_stream() or not app.add_camera_client(self.connection,document['revision'],token):
+            if not authorized_stream() or not app.add_camera_client(self.connection,document['revision'],token,open_tv):
                 return self.json_response(404,{'error':'Camera unavailable.'})
             source = (app.owned_relay.video_from_managed(slot) if managed else
                       video_from_alias(app.relay_socket,alias) if alias else upstream(url))
             with source as response:
-                if not authorized_stream() or not app.camera_client_active(document['revision'],token):
+                if not authorized_stream() or not app.camera_client_active(document['revision'],token,open_tv):
                     return self.json_response(404,{'error':'Camera unavailable.'})
                 if response.status != 200 or response.headers.get_content_type() != 'video/mp4':
                     return self.json_response(502, {'error':'An MP4 stream is required.'})
@@ -1148,9 +1176,9 @@ class Handler(BaseHTTPRequestHandler):
                 self.connection.settimeout(4)
                 started = True
                 deadline = monotonic()+185
-                while monotonic()<deadline and authorized_stream() and app.camera_client_active(document['revision'],token):
+                while monotonic()<deadline and authorized_stream() and app.camera_client_active(document['revision'],token,open_tv):
                     chunk=response.read1(65536)
-                    if not chunk or not authorized_stream() or not app.camera_client_active(document['revision'],token):
+                    if not chunk or not authorized_stream() or not app.camera_client_active(document['revision'],token,open_tv):
                         break
                     self.wfile.write(chunk)
         except (OSError, ValueError, http.client.HTTPException):
@@ -1678,11 +1706,13 @@ def serve(*, gateway=INGRESS_GATEWAY, argv=None, on_ready=None, on_preview_ready
             viewer.role='viewer'
             viewer.local_wallboard_enabled=bool(owned_local and not split_tv and host=='127.0.0.1')
             viewer.private_tv_subnet=split_network
-            viewer.single_wallboard=args.single_wallboard
+            viewer.single_wallboard=bool(args.single_wallboard or (owned_local and not split_tv and host=='127.0.0.1'))
             viewer.addon_tv=bool(ingress and args.single_wallboard and args.lan_tv)
             viewer.wallboard_tls=bool(wallboard_context)
+            viewer.open_tv=bool(owned_local and viewer.single_wallboard and not ingress and not wallboard_context
+                                and (host=='127.0.0.1' or args.wallboard_http))
             viewer.wallboard_authority=(args.wallboard_tls[0] if wallboard_context else host)+':'+str(viewer.server_port)
-            app.scoped_wallboard_ready=args.single_wallboard and bool(wallboard_context or viewer.local_wallboard_enabled or args.wallboard_http)
+            app.scoped_wallboard_ready=viewer.single_wallboard and bool(wallboard_context or viewer.local_wallboard_enabled or args.wallboard_http)
             viewer.admin_url=owner.endpoint+'/' if owner and not split_tv and not args.single_wallboard else None
             Thread(target=viewer.serve_forever,daemon=True).start()
         contexts.callback(app.close_camera_relay)
@@ -1705,11 +1735,12 @@ def serve(*, gateway=INGRESS_GATEWAY, argv=None, on_ready=None, on_preview_ready
         admin.role='ingress' if ingress else 'admin'
         admin.admin_host=(owner_host if admin_context else lan or '127.0.0.1')+':'+str(admin.server_port)
         admin.viewer_url=scheme+'://'+(lan or split_tv or '127.0.0.1')+':'+str(viewer.server_port)+'/' if viewer else ''
-        admin.private_viewer_available=bool(not ingress and viewer and args.single_wallboard and
+        admin.open_tv=bool(viewer and getattr(viewer,'open_tv',False))
+        admin.private_viewer_available=bool(not admin.open_tv and not ingress and viewer and args.single_wallboard and
             (wallboard_context or (viewer.server_address[0]=='127.0.0.1' and not split_tv)))
-        admin.display_url=admin.viewer_url if viewer and not args.single_wallboard and (args.lan_https or (
+        admin.display_url=admin.viewer_url if viewer and not viewer.single_wallboard and (args.lan_https or (
             not ingress and not lan and viewer.server_address[0]=='127.0.0.1' and not app.secure_cookies)) else ''
-        if args.single_wallboard:
+        if viewer and viewer.single_wallboard:
             admin.display_url=''
             if viewer:
                 admin.viewer_url=('https' if wallboard_context else 'http')+'://'+viewer.wallboard_authority+'/'
