@@ -16,17 +16,17 @@
 
 The demo uses sample or recorded readings and doesn’t connect to my house. Its weather controls are rehearsals only. Try optional animated forecast cards; installed graphics remain static by default.
 
-## Install v1.2.0
+## Install
 
 | Platform | Download | Setup |
 | --- | --- | --- |
-| Windows x64 | [Offline Setup EXE](https://github.com/swise01/radio-valley-live-release/releases/download/v1.2.0/Radio-Valley-Live-1.2.0-Windows-x64-Offline-Setup.exe) | [Windows guide](INSTALL.md#windows-x64). Includes the app and runtime; supports verified upgrades. The 1.2 tray adds an optional installer download command. |
+| Windows x64 | [Offline Setup EXE](https://github.com/swise01/radio-valley-live-release/releases/download/v1.2.1/Radio-Valley-Live-1.2.1-Windows-x64-Offline-Setup.exe) | [Windows guide](INSTALL.md#windows-x64). Includes the app and runtime; supports verified upgrades. The 1.2 tray adds an optional installer download command. |
 | Linux x64 | [Linux installer](https://github.com/swise01/radio-valley-live-release/releases/download/v1.2.0/Radio-Valley-Live-1.2.0-Linux-x64.run) | [Linux guide](INSTALL.md#linux-x64) |
 | Raspberry Pi ARM64 | [Pi installer](https://github.com/swise01/radio-valley-live-release/releases/download/v1.2.0/Radio-Valley-Live-1.2.0-Pi-ARM64.run) | [Pi guide](INSTALL.md#raspberry-pi-arm64). 64-bit OS; Pi 4/5 are the targets. |
 | Home Assistant OS | [Local add-on ZIP](https://github.com/swise01/radio-valley-live-release/releases/download/v1.2.0/Radio-Valley-Live-1.2.0-HAOS-Local-Addon.zip) | [HAOS guide](INSTALL.md#home-assistant-os). Copy the local add-on files first; this isn’t a one-click store install. |
 | macOS / DIY | [Python starter kit](https://github.com/swise01/radio-valley-live-release/releases/download/v1.1.0/Radio-Valley-Live-DIY-Starter-Kit.zip) | [Starter guide](starter-kit/README.md). The earlier DIY kit remains available; no native Mac installer. |
 
-[Release notes](https://github.com/swise01/radio-valley-live-release/releases/tag/v1.2.0) · [Download checksums](https://github.com/swise01/radio-valley-live-release/releases/download/v1.2.0/SHA256SUMS.txt) · [Windows verification](https://github.com/swise01/radio-valley-live-release/releases/tag/v1.2.0#windows-download-verification)
+[Windows 1.2.1 notes and checksums](https://github.com/swise01/radio-valley-live-release/releases/tag/v1.2.1) · [Linux, Pi, and HAOS 1.2.0 notes and checksums](https://github.com/swise01/radio-valley-live-release/releases/tag/v1.2.0)
 
 Keep antivirus protection on. If Windows flags a download, stop and report it. Keep Admin protected and share the read-only TV view only on a private network you trust; don’t forward its port to the internet.
 
