@@ -8,7 +8,6 @@ const flagLabels={
   showWatchVideo:'Play the configured watch video on the Weather page during a live watch (muted)',
   showWarningVideo:'Play the configured warning video on live warnings (starts muted)',
   rehearsals:'Allow shared screen rehearsals',
-  allowPrivate:'Show private pages on this Wallboard when Guest Mode is off',
   guestMode:'Guest Mode (hide calendar details, work, cameras and other private content on every display)',
 };
 const valScenes={now:'Now',power:'Power & Energy',comfort:'Comfort',weather:'Weather',backup:'Backup Power'};
@@ -316,8 +315,8 @@ function draw(){
   get('warningVideo').value=settings.warningVideo?'https://www.youtube.com/watch?v='+settings.warningVideo:'';
   get('weather-address-find').disabled=false;
   get('flags').replaceChildren(...Object.entries(flagLabels).map(([key,title])=>label(title,checked(key,settings.flags[key]))));
-  get('allowPrivate').closest('label').hidden=Boolean(model.openWallboard);
   if(model.openWallboard)get('flags').prepend(node('p','On your trusted local TV URL, Guest Mode off shows Home; Guest Mode on hides private information. Anyone on the approved subnet can view Home without a password.'));
+  else if(model.standardWallboard)get('flags').prepend(node('p','This older TV network profile remains Guest-only. Use TV sharing in the Windows tray to approve the normal HTTP TV address. Admin access stays separate.'));
   for(const key of ['showWeatherNotices','interruptWeatherWarnings'])get(key).onchange=()=>{
     const field=get(key);
     if(field.checked)return;
@@ -347,10 +346,6 @@ function draw(){
   get('open-viewer').href=viewer;
   get('open-viewer-top').href=viewer;
   get('open-viewer-top').hidden=!viewer;
-  get('household-access').hidden=!model.householdAvailable;
-  get('open-private-viewer').hidden=!model.householdViewer;
-  if(model.householdViewer)get('open-private-viewer').href=model.householdViewer;
-  get('household-status').textContent=model.householdConfigured?'Private viewer password configured.':'Private viewer is off.';
 
   drawWeather(settings.weather);
   get('forecast-headline').value=settings.pageCopy.weather.headline;
@@ -904,7 +899,7 @@ async function openWizard(addHA=false){
   wizardSelectedPages=new Set(['power','comfort','backup','laundry','homewatch','roborock'].filter(id=>sceneRow(id)?.enabled));
   if(!wizardAddHA&&guidedPageFields.weather.some(k=>get(k)?.value.trim()))wizardSelectedPages.add('weather');
   initialCalendarSettings={
-    private:get('allowPrivate').checked,workLayout:get('work-layout').value,
+    workLayout:get('work-layout').value,
     calendar:{value:get('secret-family_ical').value,clear:get('clear-family_ical').checked},
     work:{value:get('secret-work_ical').value,clear:get('clear-work_ical').checked},
   };
@@ -1363,7 +1358,6 @@ function drawWizard(){
       get('work-secret').hidden=!sceneRow('work')?.enabled;
       help.hidden=get('work-secret').hidden;
       familyHelp.hidden=get('family-settings').hidden;
-      privacy.closest('label').hidden=!active()||Boolean(model.openWallboard);
       get('wizard-next').textContent=active()?'Continue':'Continue without calendars';
     };
     const toggle=(id,on)=>{enablePage(id,on);refresh();};
@@ -1374,18 +1368,14 @@ function drawWizard(){
     const help=node('a','How to set up a Work Calendar');help.id='wizard-work-help';
     help.href=adminBase+'work-calendar-help.html';help.target='_blank';help.rel='noopener noreferrer';
     wizardContent.append(help);
-    const privacy=wizardCheckbox('Show private pages on this Wallboard when Guest Mode is off','wizard-private-choice',get('allowPrivate').checked,
-      enabled=>{get('allowPrivate').checked=enabled;});
     putWizardField(get('family-settings'));
     putWizardField(get('work-secret'));
     refresh();
   }else if(step==='cameras'){
     wizardContent.append(node('p','Do you want to set up RTSP feeds for home security cameras?'));
     wizardButton('wizard-cameras-no','No, continue',()=>{enablePage('cameras',false);get('cameras').querySelectorAll('[data-rtsp]').forEach(field=>field.value='');moveWizard(1);});
-    wizardButton('wizard-cameras-yes','Yes, set up cameras',()=>{enablePage('cameras',true);drawWizard();if(!model.openWallboard)get('wizard-camera-private').focus();});
+    wizardButton('wizard-cameras-yes','Yes, set up cameras',()=>{enablePage('cameras',true);drawWizard();get('camera-count').focus();});
     const enabled=sceneRow('cameras')?.enabled;
-    const privacy=wizardCheckbox('Show private pages on this Wallboard when Guest Mode is off','wizard-camera-private',get('allowPrivate').checked,on=>{get('allowPrivate').checked=on;});
-    privacy.closest('label').hidden=!enabled||Boolean(model.openWallboard);
 
     putWizardField(get('camera-settings'));
     get('camera-settings').hidden=!enabled;
@@ -1410,15 +1400,14 @@ function drawWizard(){
       if(wizardAddHA&&id==='weather')continue;
       wizardCheckbox(id==='weather'?'Use Home Assistant readings on the Weather page':id==='laundry'?'Do you have a connected washer or dryer?':id==='homewatch'?'Do you have a connected security system?':id==='roborock'?'Robot Vacuum (requires a compatible map)':model.labels[id], 'wizard-'+id,wizardSelectedPages.has(id),x=>{if(x)wizardSelectedPages.add(id);else wizardSelectedPages.delete(id);});
     }
-    wizardCheckbox('Show private pages on this Wallboard when Guest Mode is off','wizard-house-private',get('allowPrivate').checked,on=>{get('allowPrivate').checked=on;}).closest('label').hidden=Boolean(model.openWallboard);
-    wizardContent.append(node('p','Private pages require the separate protected viewer; Guest Mode hides them there too.'));
+    wizardContent.append(node('p','On the approved Windows HTTP TV address, Home shows configured pages. Save Guest Mode in Admin to hide private information.'));
   }else if(step==='houseMapping'){
     const mapping=get('mapping');
     if(!wizardSelectedPages.size)wizardContent.append(node('p','No Home Assistant pages selected.'));
     else{
       for(const id of wizardSelectedPages)if(['weather','power','comfort'].includes(id))drawGuidedDevicePicker(id,mapping);
       if(wizardSelectedPages.has('laundry')){
-        wizardContent.append(node('p','Pick your washer, dryer, or both. Leave a machine blank if it is not connected. Laundry is private, never shown in Guest Mode. Enable private viewing in Admin to show it.'));
+        wizardContent.append(node('p','Pick your washer, dryer, or both. Leave a machine blank if it is not connected. Laundry appears on the approved TV address in Home mode and is hidden in Guest Mode.'));
         drawGuidedDevicePicker('washer',mapping);
         drawGuidedDevicePicker('dryer',mapping);
       }
@@ -1451,9 +1440,7 @@ function drawWizard(){
     wizardContent.append(list);
     if(wizardAddHA)wizardContent.append(node('p','Save applies Home Assistant changes only. Your existing forecasts, alerts, calendars, cameras and other saved settings stay in place.'));
     if(!wizardAddHA&&['calendar','work'].some(key=>sceneRow(key)?.enabled)){
-      wizardContent.append(node('p',(model.openWallboard||get('allowPrivate').checked)?
-        'Guest Mode hides both calendars on the same Wallboard URL.' :
-        'Private TV access is off. The configured calendars stay hidden until you allow private viewing.'));
+      wizardContent.append(node('p','Guest Mode hides both calendars on the same approved Windows TV URL.'));
     }
     if(wizardSaved){
       const viewer=get('open-viewer');
@@ -1471,7 +1458,6 @@ function drawWizard(){
 function wizardCalendarInput(){
   if(get('wizard-calendar')&&get('secret-family_ical').value.trim()){
     get('wizard-calendar').checked=true;enablePage('calendar',true);
-    get('wizard-private-choice').closest('label').hidden=false;
   }
 }
 function wizardCalendarValid(key){
@@ -1515,7 +1501,6 @@ get('wizard-skip').onclick=()=>{
       get('clear-'+key).checked=initialCalendarSettings[scene].clear;
     }
     get('work-layout').value=initialCalendarSettings.workLayout;
-    get('allowPrivate').checked=initialCalendarSettings.private;
   }
   if(step==='cameras'){
     enablePage('cameras',initiallyEnabled.cameras);
@@ -1576,7 +1561,6 @@ get('wizard-next').onclick=async()=>{
     const usingManaged=!managed.disabled&&managed.value==='yes';
     try{requestedCameraRelay();}catch(error){return fail(error.message);}
     const fields=[...get('cameras').querySelectorAll('[data-camera]')].slice(0,Number(get('camera-count').value));
-    if(!model.openWallboard&&!get('allowPrivate').checked)return fail('Allow private Wallboard viewing, or turn off the camera page.');
     if(!fields.some(section=>{const k=section.dataset.camera;return get(k+'-alias').value.trim()||(!get('clear-'+k).checked&&(get('secret-'+k).value.trim()||model.configured[k]))||(usingManaged&&(section.querySelector('[data-rtsp]').value.trim()||(!section.querySelector('[data-managed-clear]').checked&&(model.cameraRelay?.slots??[]).includes(Number(k.split('_')[1])))));}))return fail('Set at least one private RTSP address, go2rtc alias or HTTPS MP4 link, or turn off the camera page.');
     if(!usingManaged&&fields.some(section=>section.querySelector('[data-rtsp]').value.trim()))return fail('Copy the local go2rtc setup first, or clear pasted RTSP links. They are not saved here.');
   }
@@ -1622,33 +1606,4 @@ async function saveHomeAssistantOnly(){
     await load();
     return true;
   }catch(error){get('status').textContent=error.message;return false;}
-}
-async function displayLink(action){
-  const status=get('display-link-status'),field=get('display-link'),row=get('display-link-row');
-  if(action==='revoke'&&!window.confirm('Remove access for previously created private TV links?'))return;
-  const buttons=['create-display-link','revoke-display-link'].map(get);
-  buttons.forEach(x=>x.disabled=true);status.textContent='Working…';
-  try{
-    const r=await request('/api/display-link',{action});
-    if(action==='create'){
-      const url=new URL(r.url,location.href);
-      if(!['http:','https:'].includes(url.protocol)||url.username||url.password||url.pathname!=='/display/')throw new Error('The server returned an invalid display link.');
-      field.value=url.href;row.hidden=false;field.focus();field.select();
-      status.textContent='Copy this private link to the TV. It does not provide Admin access.';
-    }else{field.value='';row.hidden=true;status.textContent='Private TV links revoked.';}
-  }catch(error){status.textContent=error.message;}
-  finally{buttons.forEach(x=>x.disabled=false);}
-}
-get('create-display-link').onclick=()=>displayLink('create');
-get('revoke-display-link').onclick=()=>displayLink('revoke');
-
-for(const [id,action] of [['household-set','set'],['household-clear','clear']]){
-  get(id).onclick=async ()=>{
-    const input=get('household-password');
-    try{
-      await request('/api/household-password',{action,password:action==='set'?input.value:''});
-      input.value='';
-      await load();
-    }catch(error){input.value='';get('household-status').textContent=error.message;}
-  };
 }

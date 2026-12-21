@@ -38,7 +38,7 @@ internal static class RadioValleyTray
         private bool independent, invalidScopes, adminLan, wallboardLan;
         private bool SecureLan { get { return independent && (adminLan || wallboardLan); } }
         private readonly ContextMenuStrip menu = new ContextMenuStrip();
-        private readonly ToolStripMenuItem title, admin, tv, privateTv, share, shareAdmin, identity, updates, installUpdate, automatic, start, changePort;
+        private readonly ToolStripMenuItem title, admin, tv, share, shareAdmin, identity, updates, installUpdate, automatic, start, changePort;
         private readonly System.Windows.Forms.Timer timer = new System.Windows.Forms.Timer();
         private Process owned, updater, helper;
         private Endpoint ready;
@@ -53,10 +53,6 @@ internal static class RadioValleyTray
             title.Enabled = false;
             admin = Item("Open Admin", delegate { if (ready != null) Open(ready.Admin); });
             tv = Item("Open TV", delegate { if (ready != null) Open(ready.TV); });
-            privateTv = Item("Open private TV (configure in Admin)", delegate {
-                if (ready != null && (ready.TV.Scheme == "https"))
-                    Open(new Uri(ready.TV,"household/"));
-            });
             start = Item("Start wallboard / set up…", delegate { InteractiveStart(); });
             share = Item("TV sharing…", delegate { ChangeSharing(); });
             shareAdmin=Item("Admin sharing…",delegate {ChangeAdmin();});
@@ -97,8 +93,6 @@ internal static class RadioValleyTray
             title.Text = label;
             admin.Enabled = endpoint != null;
             tv.Enabled = endpoint != null;
-            privateTv.Visible = endpoint != null && endpoint.TV.Scheme == "https";
-            privateTv.Enabled = privateTv.Visible;
             start.Enabled = owned == null && helper == null;
             shareAdmin.Text=endpoint!=null && endpoint.AdminShared?"Stop Admin sharing…":"Admin sharing…";
             shareAdmin.Enabled=OwnerExists() && helper==null && !guiding && !ownerOnlyBootstrap && !reconfiguring;

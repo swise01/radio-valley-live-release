@@ -152,19 +152,12 @@
   <fieldset id="preview"><legend>Review and open the TV</legend>
     <p id="preview-station"></p><ol id="preview-pages"></ol>
     <div class="actions"><button id="refresh-preview" type="button">Preview page order</button>
-      <a id="open-viewer" target="_blank" rel="noopener">Open Wallboard TV</a><a id="open-private-viewer" target="_blank" rel="noopener" hidden>Open private Wallboard</a></div>
-    <details><summary>Private display links</summary>
-      <p>Use only for a TV you trust. Keep the link private; the ordinary TV link does not show private pages.</p>
-      <div class="actions"><button id="create-display-link" type="button">Create private TV link</button><button id="revoke-display-link" type="button">Revoke private TV links</button></div>
-      <label id="display-link-row" hidden>Private TV link <input id="display-link" type="url" readonly></label><p id="display-link-status" role="status"></p>
-    </details>
+      <a id="open-viewer" target="_blank" rel="noopener">Open Wallboard TV</a></div>
+    <p>Use the address from Open Wallboard TV on your trusted network. Save Guest Mode in Admin to choose what appears on the TV.</p>
   </fieldset>
   <div class="save-bar"><div class="actions"><button id="save" type="submit" disabled>Save changes</button><button id="reload" type="button">Discard unsaved changes</button></div>
   <p id="status" role="status" aria-live="polite"></p></div>
-<fieldset id="household-access" hidden><legend>Optional private viewer password</legend>
-<p>The normal TV link never needs a password and hides private content. A separate private viewer requires this password and local or trusted HTTPS transport. Guest Mode still hides private content.</p>
-<label>New household password <input type="password" id="household-password" maxlength="128" autocomplete="new-password"></label>
-<button type="button" id="household-set">Set private viewer password</button> <button type="button" id="household-clear">Disable private viewer</button><p id="household-status" role="status"></p></fieldset></form>
+</form>
 <section aria-labelledby="test-title">
   <h2 id="test-title">Screen rehearsals</h2>
   <p>These samples only change the connected viewer. They expire in 20 seconds.</p>

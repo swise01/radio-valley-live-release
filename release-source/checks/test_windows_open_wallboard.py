@@ -27,7 +27,7 @@ class OpenWallboardTest(unittest.TestCase):
         self.app=App(self.tmp.name,'fixture-owner-password-long','',None,False,owned_relay_allowed=False)
         self.server=ThreadingHTTPServer(('127.0.0.1',0),FixtureHandler)
         self.server.app=self.app; self.server.role='viewer';self.server.single_wallboard=True
-        self.server.open_tv=True;self.server.addon_tv=False;self.server.wallboard_tls=False
+        self.server.standard_tv=True;self.server.open_tv=True;self.server.addon_tv=False;self.server.wallboard_tls=False
         self.server.fixture_peer='192.168.253.31';self.server.private_tv_subnet=ipaddress.IPv4Network('192.168.253.0/24')
         self.server.wallboard_authority='192.168.253.10:'+str(self.server.server_port)
         self.runner=Thread(target=self.server.serve_forever,daemon=True);self.runner.start()
@@ -91,8 +91,27 @@ class OpenWallboardTest(unittest.TestCase):
         for headers in ({'Host':'untrusted.invalid'},{'Origin':'https://untrusted.invalid'},{'X-Forwarded-For':'192.168.253.31'},{'Sec-Fetch-Site':'cross-site','Sec-Fetch-Mode':'cors','Sec-Fetch-Dest':'empty'}):
             self.assertEqual(self.request('/api/viewer',headers)[0],403)
         self.server.fixture_peer='192.168.254.31';self.assertEqual(self.request('/')[0],403);self.assertEqual(self.request('/api/viewer')[0],403)
-    def test_other_listeners_keep_guest_boundary(self):
+    def test_retired_bookmarks_and_read_only_startup(self):
+        status,body,headers=self.request('/')
+        self.assertEqual(status,200);self.assertIn(b'id="guest" type="checkbox" checked disabled',body)
+        for guest in (False,True):
+            self.guest(guest)
+            for path,target in (('/household','/'),('/household/','/'),('/household/guest','/'),('/household/guest/','/'),('/display','/#'),('/display/','/#')):
+                status,_,headers=self.request(path,{'Cookie':'rvl_display=legacy','Sec-Fetch-Site':'cross-site','Sec-Fetch-Mode':'navigate','Sec-Fetch-Dest':'document'})
+                self.assertEqual(status,303);self.assertEqual(headers['Location'],target);self.assertNotIn('WWW-Authenticate',headers)
+            self.assertEqual(json.loads(self.request('/api/viewer')[1])['wallboardGuest'],guest)
+            self.assertEqual(self.request('/display/api/viewer')[0],404)
+            self.assertEqual(self.request('/display/pair',method='POST')[0],405)
+        self.server.fixture_peer='192.168.254.31'
+        self.assertEqual(self.request('/display/')[0],403)
+    def test_standard_nonopen_listener_remains_guest(self):
         self.server.open_tv=False
+        self.assertTrue(json.loads(self.request('/api/viewer')[1])['wallboardGuest'])
+        self.assertEqual(self.request('/household/')[0],303)
+        self.assertTrue(json.loads(self.request('/household/api/viewer')[1])['wallboardGuest'])
+        self.assertEqual(self.request('/household/artwork')[0],404)
+    def test_other_listeners_keep_guest_boundary(self):
+        self.server.open_tv=False;self.server.standard_tv=False
         self.assertTrue(json.loads(self.request('/api/viewer')[1])['wallboardGuest']);self.assertEqual(self.request('/household/api/viewer')[0],404)
 
 if __name__=='__main__':unittest.main()

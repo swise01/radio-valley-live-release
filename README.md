@@ -35,7 +35,7 @@ Keep antivirus protection on. If Windows flags a download, stop and report it. K
 - **Without Home Assistant:** U.S. National Weather Service forecasts and alerts, a family calendar, a general hourly shift calendar, and optional cameras where supported.
 - **With Home Assistant:** Add supported comfort, power, backup-power, laundry, home-status, and robot vacuum readings. Choose only the pages you want. Vacuum maps depend on a compatible integration.
 - **On supported builds:** Direct Tempest is a separate, optional listening mode. Pi camera playback is experimental and off unless you enable it. See the [install guide](INSTALL.md) for platform limits.
-- **When guests are over:** The normal TV link needs no password and is Guest-only. Optional private viewing on supported standalone local or verified HTTPS viewers uses a separate Household password; Guest Mode also filters those views.
+- **When guests are over:** Windows 1.2.1 uses the same password-free, approved HTTP TV address in Home and Guest Mode. Save Guest Mode in Admin to hide private information. Other platform builds and older versions retain their existing Guest-only viewer and supported protected preview options.
 
 ### Connecting Home Assistant
 

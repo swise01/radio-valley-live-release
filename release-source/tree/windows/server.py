@@ -769,9 +769,12 @@ class Handler(BaseHTTPRequestHandler):
         ordinary=site in (None,['same-origin'],['none'])
         # Admin and the TV are separate ports. Only a top-level GET of
         # the read-only viewer document may cross that same-site boundary.
+        standard_tv=getattr(self.server,'standard_tv',False) or getattr(self.server,'open_tv',False)
+        entries=('/','/household/')
+        if standard_tv:entries+=('/household','/household/guest','/household/guest/','/display','/display/')
         entry=(wallboard_entry and (site==['same-site'] or
-               (getattr(self.server,'open_tv',False) and site==['cross-site'])) and self.command=='GET'
-               and self.route_path() in ('/','/household/','/household/guest') and self.headers.get_all('Origin') is None
+               (standard_tv and site==['cross-site'])) and self.command=='GET'
+               and self.route_path() in entries and self.headers.get_all('Origin') is None
                and self.headers.get_all('Sec-Fetch-Mode')==['navigate']
                and self.headers.get_all('Sec-Fetch-Dest')==['document'])
         return (self.headers.get_all('Host')==[authority]
@@ -841,6 +844,8 @@ class Handler(BaseHTTPRequestHandler):
     def private_wallboard(self):
         if self.open_wallboard():
             return not self.server.app.guest_mode()
+        if getattr(self.server,'standard_tv',False):
+            return False
         owner=self.server.app.household_owner
         return bool(self.private_wallboard_transport() and owner.record and not owner.limited(self.client_address[0])
                     and self.credentials(b'household',b'',lambda p:owner.verify(p,self.client_address[0])))
@@ -880,12 +885,18 @@ class Handler(BaseHTTPRequestHandler):
                 return self.json_response(403,{'error':'Use the approved Wallboard address.'})
             app=self.server.app
             open_tv=self.open_wallboard()
-            if path=='/api/viewer' or (open_tv and path=='/household/api/viewer'):
+            standard_tv=open_tv or getattr(self.server,'standard_tv',False)
+            if path=='/api/viewer' or (standard_tv and path=='/household/api/viewer'):
                 return self.json_response(200,app.report(True,single=True,scoped=True,
                     addon_tv=getattr(self.server,'addon_tv',False),history_allowed=open_tv,
                     private_view=open_tv,open_tv=open_tv))
-            if open_tv and path in ('/household/','/household/guest'):
-                return self.send(303,extra={'Location':'/'})
+            if standard_tv and path in ('/household','/household/','/household/guest','/household/guest/','/display','/display/'):
+                # An explicit empty fragment discards any old private display token.
+                return self.send(303,extra={'Location':'/#' if path.startswith('/display') else '/'})
+            if standard_tv and path=='/':
+                content=(ROOT/'viewer/index.html').read_bytes().replace(
+                    b'<input id="guest" type="checkbox" checked>',b'<input id="guest" type="checkbox" checked disabled>')
+                return self.send(200,content,'text/html; charset=utf-8')
             if path.startswith('/household/'):
                 if open_tv:
                     if not self.private_wallboard():
@@ -896,7 +907,7 @@ class Handler(BaseHTTPRequestHandler):
                         key=path.removeprefix('/household/camera/')
                         if key in CAMERAS:return self.camera(key,None)
                     return self.json_response(404,{'error':'Not found.'})
-                if not self.private_wallboard_transport() or not app.household_owner.record:
+                if standard_tv or not self.private_wallboard_transport() or not app.household_owner.record:
                     return self.json_response(404,{'error':'Private viewer unavailable on this connection.'})
                 if not self.private_wallboard():
                     if path=='/household/':
@@ -1004,6 +1015,7 @@ class Handler(BaseHTTPRequestHandler):
                 'displayLinkAvailable':bool(getattr(self.server,'display_url','')),
                  'householdViewer':urljoin(self.server.viewer_url,'household/') if role=='admin' and app.household_owner.record and getattr(self.server,'private_viewer_available',False) else '',
                 'openWallboard':bool(getattr(self.server,'open_tv',False)),
+                'standardWallboard':bool(getattr(self.server,'standard_tv',False)),
                 'householdConfigured':bool(app.household_owner.record),
                 'householdAvailable':role=='admin' and bool(self.device_draft_admin_origin()) and getattr(self.server,'private_viewer_available',False),
                 'localWallboard':role=='admin' and getattr(self.server,'local_wallboard',False),
@@ -1284,6 +1296,8 @@ class Handler(BaseHTTPRequestHandler):
                 if revoked:app.robot_maps.clear()
                 return self.json_response(200,{'revoked':revoked})
             if path=='/api/household-password':
+                if getattr(self.server,'standard_tv',False):
+                    return self.json_response(410,{'error':'Use Open Wallboard TV and the saved Guest Mode setting. No viewer password is needed.'})
                 if self.server.role!='admin' or not self.device_draft_admin_origin() or not getattr(self.server,'private_viewer_available',False):
                     return self.json_response(403,{'error':'Use local Admin and a local or protected HTTPS viewer.'})
                 action=data.get('action')
@@ -1312,6 +1326,8 @@ class Handler(BaseHTTPRequestHandler):
                 app.robot_maps.clear()
                 return self.json_response(200,{'configured':bool(household.record)})
             if path=='/api/display-link':
+                if getattr(self.server,'standard_tv',False):
+                    return self.json_response(410,{'error':'Use the normal Wallboard TV address. Guest Mode is controlled in Admin.'})
                 target=getattr(self.server,'display_url','')
                 if data.get('action')=='revoke':
                     app.issue_display(revoke=True)
@@ -1604,6 +1620,8 @@ def serve(*, gateway=INGRESS_GATEWAY, argv=None, on_ready=None, on_preview_ready
             parser.error('Scoped TLS unavailable; confirm exact subnet, hostname, certificate chain, and owner-only private key.')
     if args.require_owner and not (lan or owned_local):
         parser.error('--require-owner requires an owned LAN or loopback mode')
+    if owned_local and (args.single_wallboard or not split_tv):
+        os.environ.pop('RVL_HOUSEHOLD_PASSWORD',None)
     if owned_local and (password or os.environ.get('RVL_HOUSEHOLD_PASSWORD')):
         parser.error('Owner-authenticated loopback uses only the stored Admin password')
     if args.lan_https and not lan:
@@ -1709,7 +1727,8 @@ def serve(*, gateway=INGRESS_GATEWAY, argv=None, on_ready=None, on_preview_ready
             viewer.single_wallboard=bool(args.single_wallboard or (owned_local and not split_tv and host=='127.0.0.1'))
             viewer.addon_tv=bool(ingress and args.single_wallboard and args.lan_tv)
             viewer.wallboard_tls=bool(wallboard_context)
-            viewer.open_tv=bool(owned_local and viewer.single_wallboard and not ingress and not wallboard_context
+            viewer.standard_tv=bool(owned_local and viewer.single_wallboard and not ingress)
+            viewer.open_tv=bool(viewer.standard_tv and not wallboard_context
                                 and (host=='127.0.0.1' or args.wallboard_http))
             viewer.wallboard_authority=(args.wallboard_tls[0] if wallboard_context else host)+':'+str(viewer.server_port)
             app.scoped_wallboard_ready=viewer.single_wallboard and bool(wallboard_context or viewer.local_wallboard_enabled or args.wallboard_http)
@@ -1736,7 +1755,8 @@ def serve(*, gateway=INGRESS_GATEWAY, argv=None, on_ready=None, on_preview_ready
         admin.admin_host=(owner_host if admin_context else lan or '127.0.0.1')+':'+str(admin.server_port)
         admin.viewer_url=scheme+'://'+(lan or split_tv or '127.0.0.1')+':'+str(viewer.server_port)+'/' if viewer else ''
         admin.open_tv=bool(viewer and getattr(viewer,'open_tv',False))
-        admin.private_viewer_available=bool(not admin.open_tv and not ingress and viewer and args.single_wallboard and
+        admin.standard_tv=bool(viewer and getattr(viewer,'standard_tv',False))
+        admin.private_viewer_available=bool(not admin.standard_tv and not ingress and viewer and args.single_wallboard and
             (wallboard_context or (viewer.server_address[0]=='127.0.0.1' and not split_tv)))
         admin.display_url=admin.viewer_url if viewer and not viewer.single_wallboard and (args.lan_https or (
             not ingress and not lan and viewer.server_address[0]=='127.0.0.1' and not app.secure_cookies)) else ''

@@ -71,7 +71,7 @@ button#save{background:#1a5377}
 :focus-visible{outline:3px solid #a4e8ff;outline-offset:2px}
 @media(max-width:550px){.claim-masthead{margin:12px}.admin-masthead h1{padding-left:32px}.admin-mark{font-size:24px}.admin-masthead{padding:14px}}
 
-.quick-setup[hidden],#display-link-row[hidden]{display:none}
+.quick-setup[hidden]{display:none}
 .quick-setup{gap:10px;padding:clamp(14px,3vw,27px);background:linear-gradient(145deg,#1a344e,#0c1e30);border-color:#76bde68f}
 .quick-setup>h2,.quick-setup>p{margin:0}.wizard-progress{color:#9ed9ff;font-size:.86rem;font-weight:800;text-transform:uppercase;letter-spacing:.15em}
 #wizard-slot:empty,#wizard-message:empty{display:none}
@@ -79,7 +79,6 @@ button#save{background:#1a5377}
 #wizard-next{background:#205b7c;border-color:#9adfff;font-weight:750}
 #wizard-content label:first-child{margin-top:0}
 #wizard-message{color:#f8cd8a}
-#display-link{width:min(100%,550px)}
 
 main > [hidden], #settings > [hidden]{display:none!important}
 #forecast-headline{min-width:min(100%,295px)}
