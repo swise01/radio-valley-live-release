@@ -14,9 +14,12 @@ from urllib.parse import parse_qs, urlsplit
 from cards import CARD_LIMIT, SCENE_LIMIT, validate_card
 
 from roborock_scene import FIELDS as ROBOROCK_FIELDS
+from racing_receiver import GAME_NAME_BY_KEY, DEFAULT_PORT, player_address
 
-SCENES = ('now', 'weather', 'comfort', 'power', 'backup', 'calendar', 'work', 'cameras', 'laundry', 'homewatch', 'roborock')
-LABELS = dict(zip(SCENES, ('Now', 'Weather', 'Comfort & Context', 'Power & Energy', 'Backup Power', 'Family Calendar', 'Shift Calendar', 'Cameras', 'Laundry', 'Home Watch', 'Robot Vacuum')))
+MODULE_SCENES = frozenset(('domestic','printer','infrastructure'))
+
+SCENES = ('now', 'weather', 'comfort', 'power', 'backup', 'calendar', 'work', 'cameras', 'laundry', 'homewatch', 'roborock', 'domestic', 'printer', 'infrastructure')
+LABELS = dict(zip(SCENES, ('Now', 'Weather', 'Comfort & Context', 'Power & Energy', 'Backup Power', 'Family Calendar', 'Shift Calendar', 'Cameras', 'Laundry', 'Home Watch', 'Robot Vacuum', 'Domestic Affairs', '3D Printer', 'Infrastructure')))
 WEATHER_METRICS = {
     'weather_humidity': ('Humidity', ('%',), 0, 100),
     'weather_wind': ('Wind', ('mph','km/h','m/s','kn'), 0, 500),
@@ -83,7 +86,8 @@ DEFAULT = {
     'revision': 0,
     'settings': {
         'brand': 'Radio Valley Live', 'welcomeText': 'Your local station for weather and household updates.',
-        'useHomeAssistant': False, 'customCards':[], 'workLayout':'standard', 'familyLayout':'week', 'timeFormat':'24h', 'weatherGraphics':'static',
+        'useHomeAssistant': False, 'customCards':[], 'workLayout':'standard', 'familyLayout':'week', 'timeFormat':'24h', 'weatherGraphics':'static', 'displayMotion':'system', 'seasonalTheme':'off', 'printerVisibility':'active', 'printerActivityCard':'',
+        'racing':{'enabled':False,'source':'','port':DEFAULT_PORT,'game':'auto','view':'auto','grace':6,'audience':'private','tvAddress':''},
         'pageCopy': {name:{'name':LABELS[name], 'headline':''} for name in SCENES}, 'theme': 'slate', 'artwork': '', 'video': '', 'warningVideo': '', 'watchVideo': '',
         'scenes': [{'id': name, 'enabled': False, 'seconds': 15} for name in SCENES],
         'mapping': {key: '' for key in METRICS},
@@ -205,6 +209,35 @@ def cleaned(settings, secrets):
     settings['customCards']=rows
     settings['brand'] = text(settings['brand'], 60)
     settings['welcomeText'] = text(settings['welcomeText'], 140)
+    racing=settings['racing']
+    exact(racing,DEFAULT['settings']['racing'])
+    if type(racing['enabled']) is not bool or type(racing['source']) is not str:
+        raise ValueError('Invalid racing enable or source')
+    if racing['source']:
+        racing['source']=player_address(racing['source'])
+    if racing['audience'] not in ('private','approved_tv') or not isinstance(racing['tvAddress'],str):
+        raise ValueError('Invalid racing display access')
+    if racing['tvAddress']:
+        racing['tvAddress']=player_address(racing['tvAddress'])
+    if racing['enabled'] and not racing['source']:
+        raise ValueError('Enter the console private IPv4 address to enable Racing Telemetry')
+    if (type(racing['port']) is not int or not 1024<=racing['port']<=65535 or 5200<=racing['port']<=5300 or
+        racing['game'] not in GAME_NAME_BY_KEY or racing['view'] not in ('auto','engineering') or
+        type(racing['grace']) is not int or not 0<=racing['grace']<=8):
+        raise ValueError('Invalid racing profile, port or view')
+    if settings['displayMotion'] not in ('system','reduced'):
+        raise ValueError('Choose system or reduced motion')
+    if settings['seasonalTheme'] not in ('off','auto','winter','spring','summer','autumn','halloween','christmas','newyear','independence'):
+        raise ValueError('Invalid seasonal theme')
+    if settings['printerVisibility'] not in ('active','configured'):
+        raise ValueError('Invalid printer visibility')
+    activity=settings['printerActivityCard']
+    if not isinstance(activity,str) or (activity and not re.fullmatch(r'[a-f0-9]{32}',activity)):
+        raise ValueError('Invalid printer activity card')
+    # New modules are always private; older user configurations remain intact.
+    for row in rows:
+        if row['scene'] in MODULE_SCENES:
+            row['guest']=False
     if settings['weatherGraphics'] not in ('static','animated'):
         raise ValueError('Choose static or animated weather graphics')
     if settings['timeFormat'] not in ('12h','24h'):
@@ -282,7 +315,7 @@ def cleaned(settings, secrets):
     return settings, secrets
 
 
-LAYOUT_KEYS = ('brand','welcomeText','theme','artwork','scenes','pageCopy','customCards','workLayout','familyLayout','timeFormat','weatherGraphics')
+LAYOUT_KEYS = ('brand','welcomeText','theme','artwork','scenes','pageCopy','customCards','workLayout','familyLayout','timeFormat','weatherGraphics','displayMotion','seasonalTheme')
 LAYOUT_FORMAT = 'radio-valley-layout-1'
 
 
@@ -298,7 +331,7 @@ def with_optional_scenes(settings):
         return settings
     keys={row['id'] for row in scenes}
     missing=set(SCENES)-keys
-    if keys!=set(copy) or not missing or not missing<= {'laundry','homewatch','roborock'} or keys-set(SCENES):
+    if keys!=set(copy) or not missing or not missing<= {'laundry','homewatch','roborock','domestic','printer','infrastructure'} or keys-set(SCENES):
         return settings
     added=[key for key in SCENES if key in missing]
     return {**settings,'scenes':scenes+[{'id':key,'enabled':False,'seconds':15} for key in added],
@@ -311,7 +344,7 @@ def import_layout(document, settings, secrets):
         raise ValueError('Unsupported layout format')
     layout=document['layout']
     if isinstance(layout,dict):
-        layout={**{key:settings[key] for key in ('familyLayout','timeFormat','weatherGraphics')},**layout}
+        layout={**{key:settings[key] for key in ('familyLayout','timeFormat','weatherGraphics','displayMotion','seasonalTheme')},**layout}
     exact(layout,LAYOUT_KEYS)
     return cleaned(settings|with_optional_scenes(layout),secrets)[0]
 
@@ -332,6 +365,8 @@ class Store:
             with self.path.open(encoding='utf-8') as handle:
                 document = json.load(handle)
             stored_settings = DEFAULT['settings'] | with_optional_scenes(document['settings'])
+            if isinstance(stored_settings.get('racing'),dict):
+                stored_settings['racing']=DEFAULT['settings']['racing'] | stored_settings['racing']
             for key in ('cameraLabels', 'cameraAliases'):
                 if isinstance(stored_settings.get(key), dict):
                     stored_settings[key] = DEFAULT['settings'][key] | stored_settings[key]

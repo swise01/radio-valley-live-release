@@ -376,6 +376,9 @@ function renderInstalledAlert(official,primary,test,kind,feedStatus){
   }
 }
 
+const optionalModuleIds=new Set(['domestic','printer','infrastructure']);
+const moduleWideDisplay=matchMedia('(min-width: 900px) and (min-height: 600px)');
+moduleWideDisplay.addEventListener?.('change',()=>{if(optionalModuleIds.has(scene()?.id)){cardPage=0;render();}});
 function renderCustom(row, hidden){
   const section=get('custom-reading');
   const cards=!hidden&&row?state?.customCards?.[row.id]??[]:[];
@@ -383,14 +386,24 @@ function renderCustom(row, hidden){
   const circuits=cards.filter(item=>item.powerCircuit);
   const other=cards.filter(item=>!item.powerCircuit);
   const pages=circuits.length?[circuits.slice(0,3)]:[];
-  let used=0;
+  const expanded=optionalModuleIds.has(row?.id)&&moduleWideDisplay.matches;
+  let used=0,gridRow=0;
   for(const reading of [...other,...circuits.slice(3)]){
     const width=reading.layout==='wide'?2:1;
-    if(!pages.length||(circuits.length&&pages.length===1)||used+width>3){pages.push([]);used=0;}
+    if(!pages.length||(circuits.length&&pages.length===1)){pages.push([]);used=0;gridRow=0;}
+    if(used+width>3){
+      if(expanded&&gridRow===0){gridRow=1;used=0;}
+      else{pages.push([]);used=0;gridRow=0;}
+    }
     pages.at(-1).push(reading);used+=width;
   }
   cardPage=Math.min(cardPage,Math.max(0,pages.length-1));
-  get('custom-grid').replaceChildren(...(pages[cardPage]??[]).map(card));
+  const current=pages[cardPage]??[];
+  get('custom-grid').replaceChildren(...current.map(reading=>{
+    const item=card(reading);
+    if(optionalModuleIds.has(row?.id))item.dataset.moduleReading=reading.status==='Live reading'?'live':'unavailable';
+    return item;
+  }));
   get('card-navigation').hidden=pages.length<2;
   get('card-page').textContent=pages.length>1?(cardPage+1)+' / '+pages.length:'';
   get('card-previous').disabled=cardPage===0;
@@ -521,6 +534,18 @@ function verified(){
     valEnteredAt=performance.now();
   }
 }
+function seasonalAccent(pref,day){
+  if(!pref||pref==='off')return '';
+  if(pref!=='auto')return ['winter','spring','summer','autumn','halloween','christmas','newyear','independence'].includes(pref)?pref:'';
+  const parts=typeof day==='string'&&/^[0-9]{4}-[0-9]{2}-[0-9]{2}$/.test(day)?day.split('-').map(Number):null;
+  if(!parts)return '';
+  const month=parts[1],date=parts[2];
+  if(month===12&&date>=1&&date<=25)return 'christmas';
+  if((month===12&&date>=31)||(month===1&&date===1))return 'newyear';
+  if(month===10&&date>=24)return 'halloween';
+  if(month===7&&date===4)return 'independence';
+  return month===12||month<=2?'winter':month<=5?'spring':month<=8?'summer':'autumn';
+}
 function render(){
   if(!stale)observeWeatherTrend(state?.weather?.current);
   renderWeatherMasthead(demo?fictionalWeather:state?.weather?.current, !stale&&!state?.critical?.active?.length);
@@ -569,9 +594,21 @@ function render(){
   }
   document.body.dataset.scenario=restored?'restored':outage?'offline':kind;
   document.body.dataset.scene=row?.id??'now';
-  document.body.toggleAttribute('data-weather-motion',state?.weatherGraphics==='animated'&&row?.id==='weather'&&
+  const reduced=state?.displayMotion==='reduced'||matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.body.toggleAttribute('data-reduced-motion',reduced);
+  document.body.dataset.seasonalTheme=kind==='normal'&&!stale&&!primary&&!test&&!state?.critical?.active?.length?
+    seasonalAccent(state?.seasonalTheme,state?.houseClock?.today||localDay(new Date())):'';
+  document.body.toggleAttribute('data-weather-motion',!reduced&&state?.weatherGraphics==='animated'&&row?.id==='weather'&&
     kind==='normal'&&!stale&&!test&&!primary&&!document.hidden&&
     (!weather?.enabled||weather.forecast?.status==='live'&&weather.alerts?.status==='live'));
+  // Optional racing is subordinate to the normal broadcast and verified public weather status.
+  // A non-warning watch may remain visible on its own strip while racing.
+  const onlyWatch=official.length>0&&official.every(alert=>alert.tier==='watch'&&typeof alert.event==='string'&&alert.event.endsWith(' Watch'));
+  const weatherSafe=weather?.enabled===false||(weather?.enabled===true&&feedStatus==='live'&&weather?.coverage==='verified'&&(!official.length||onlyWatch));
+  window.RVLRacing?.update({permitted:!demo&&!ingress&&!display&&!stale&&!blocked&&!test&&
+    !state?.guestMode&&state?.racing?.enabled===true&&weatherSafe&&
+    (!primary||onlyWatch)&&!state?.critical?.active?.length&&performance.now()>=rehearsalUntil,
+    view:state?.racing?.view,reduced,watch:onlyWatch?official.map(alert=>alert.event).slice(0,2).join(' · '):''});
   document.body.dataset.theme=state?.theme??'slate';
   const definition=row?(demo?row:row.id==='laundry'&&!state?.sampleReadings?null:fixture.get(row.id)):null;
   const configuredTitle=row?.headline||(!demo&&row?.id==='comfort'?'Comfort & Context':'')||(!demo&&row?.id==='weather'?'Local Futurecast':definition?.title);
@@ -585,6 +622,13 @@ function render(){
   else if(!outage&&!test?.scene&&!demo&&state&&(!row||row.configuration==='unconfigured')){
     get('scene-title').textContent=row?(row.headline||row.title):'No pages enabled';
     get('scene-summary').textContent=row?'Not configured':'Enable a page and connect its data sources in Admin settings.';
+  }
+  else if(!outage&&!test?.scene&&!demo&&!interruptOfficial&&optionalModuleIds.has(row?.id)){
+    const mapped=state?.customCards?.[row.id]??[];
+    const count=mapped.filter(reading=>reading.status==='Live reading').length;
+    const label=count===mapped.length&&count?'All readings current':count?'Some readings unavailable':'Waiting for fresh readings';
+    get('scene-summary').textContent=mapped.length?label+' · '+count+' / '+mapped.length+' connected':'No readings mapped yet';
+    get('eyebrow').textContent=({domestic:'HOUSEHOLD MONITOR',printer:'WORKSHOP MONITOR',infrastructure:'SYSTEMS MONITOR'})[row.id];
   }
   else if(!outage&&row?.id==='now'&&state?.welcomeText)get('scene-summary').textContent=state.welcomeText;
   else if(!outage&&weatherView&&weather?.enabled)get('scene-summary').textContent=(weather.daily?.length||pointForecast.length)?

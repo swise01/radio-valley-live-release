@@ -1,3 +1,9 @@
+# Building Radio Valley Live 1.3.0 RC1 (prerelease)
+
+The existing published platform archives are pinned inputs to the prerelease. Check out this tag with its git history (the builder checks individual baseline file bytes against commit 8968474177dd7918bb73b9cf368179b908fbfcb2). Supply the exact public 1.2.0 HAOS, Linux and Pi files and 1.2.1 Windows ZIP plus the published 1.2.1 SHA256SUMS.txt (rename to SHA256SUMS-1.2.1.txt) in `release-inputs-1.3.0-rc1/`. Run `python3 release-source/work/build_v130_rc1.py` to generate the four platform archives. Exact output bytes can depend on runtime/toolchain; compare the published manifest before use. Build the Windows Offline Setup using [its separate recipe](windows-offline/README.md) with the exact published ZIP. The standalone Solo package is the contents of [release-source/nightshift-gt](release-source/nightshift-gt/); see its README. The offline racing demo is in [docs/nightshift-gt-preview](docs/nightshift-gt-preview/). Do not publish a locally rebuilt artifact without testing it separately.
+
+## Historical release 1.2 build documentation
+
 # Building Radio Valley Live 1.2.0
 
 [Install the app](INSTALL.md) · [Download one component](components/README.md) · [Published checksums](https://github.com/swise01/radio-valley-live-release/releases/download/v1.2.0/SHA256SUMS.txt)

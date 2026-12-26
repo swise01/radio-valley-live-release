@@ -23,6 +23,9 @@ const requirements={
   calendar:'Requires a private Family iCal feed.',
   work:'Private Work iCal feed. Optional.',
   cameras:'Private go2rtc alias or HTTPS MP4 source. Home Assistant is optional.',
+  domestic:'Private custom cards for appliances, utilities and starter telemetry.',
+  printer:'Private printer status and readings. Configure activity under Optional features.',
+  infrastructure:'Private custom cards for network, storage and host health.',
 };
 const metricsByScene={outside:['now','weather'],indoor:['now','comfort'],demand:['now','power'],energy:['power'],current:['power'],runtime:['backup'],charge:['backup']};
 function updateVisibility(){
@@ -368,6 +371,15 @@ function draw(){
   get('integration').value=settings.useHomeAssistant?'ha':'standalone';
   get('display-time-format').value=settings.timeFormat;
   get('weather-graphics').value=settings.weatherGraphics;
+  get('display-motion').value=settings.displayMotion;
+  get('seasonal-theme').value=settings.seasonalTheme;
+  get('printer-visibility').value=settings.printerVisibility;
+  get('racing-enabled').checked=settings.racing.enabled;
+  for(const key of ['source','port','game','view','grace','audience','tvAddress'])get('racing-'+key).value=settings.racing[key];
+  const rs=model.racingStatus;
+  get('racing-status').textContent=rs?.error?'Receiver failed to bind. Check the configured port and retry.':rs?.listening?'Listening · '+rs.validPackets+' valid packets / '+rs.rejectedPackets+' rejected (reload to refresh)':settings.racing.enabled?'Paused or not listening':'Disabled';
+  drawPrinterActivity();
+  get('printer-activity-card').onchange=()=>model.settings.printerActivityCard=get('printer-activity-card').value;
 
   const viewer=model.tvViewer||model.viewer;
   get('open-viewer').href=viewer;
@@ -540,6 +552,12 @@ async function saveSettings({guided=false}={}){
   settings.familyLayout=get('family-layout').value;
   settings.timeFormat=get('display-time-format').value;
   settings.weatherGraphics=get('weather-graphics').value;
+  settings.displayMotion=get('display-motion').value;
+  settings.seasonalTheme=get('seasonal-theme').value;
+  settings.printerVisibility=get('printer-visibility').value;
+  settings.racing={enabled:get('racing-enabled').checked,source:get('racing-source').value.trim(),port:Number(get('racing-port').value),
+    game:get('racing-game').value,view:get('racing-view').value,grace:Number(get('racing-grace').value),audience:get('racing-audience').value,tvAddress:get('racing-tvAddress').value.trim()};
+  settings.printerActivityCard=get('printer-activity-card').value;
   settings.weather={
     enabled:get('nwsEnabled').checked, firstPointAutoEnable:firstPointAutoEnable&&!confirmedPoint, latitude:confirmedPoint?.latitude??null, longitude:confirmedPoint?.longitude??null,
     identification:get('nwsContact').value, temperatureSource:get('tempSource').value,
@@ -584,7 +602,17 @@ function makeSelect(options,value){
   for(const [key,title] of options)field.add(new Option(title,key));
   field.value=value;return field;
 }
+function drawPrinterActivity(){
+  const picker=get('printer-activity-card');
+  if(!picker||!model)return;
+  const chosen=model.settings.printerActivityCard;
+  picker.replaceChildren(new Option('Choose a mapped status card',''),
+    ...model.settings.customCards.filter(card=>card.scene==='printer'&&card.mode==='status'&&card.enabled).map(card=>new Option(card.title,card.id)));
+  picker.value=chosen||'';
+  if(!picker.value)model.settings.printerActivityCard='';
+}
 function drawCards(){
+  drawPrinterActivity();
   if(!model)return;
   const addons=model.localAddons;
   if(addons){
@@ -629,7 +657,8 @@ function drawCards(){
     circuit.onchange=()=>row.powerCircuit=circuit.checked;
     const hideUnavailable=checked(row.id+'-hide-unavailable',row.hideUnavailable===true);
     hideUnavailable.onchange=()=>row.hideUnavailable=hideUnavailable.checked;
-    enabled.onchange=()=>{row.enabled=enabled.checked;title.required=row.enabled;};
+    enabled.onchange=()=>{row.enabled=enabled.checked;title.required=row.enabled;drawPrinterActivity();};
+    if(['domestic','printer','infrastructure'].includes(scene)){row.guest=false;guest.checked=false;guest.disabled=true;}
     guest.onchange=()=>row.guest=guest.checked;
     const move=(delta)=>{
       const a=rows.indexOf(row),b=rows.indexOf(selected[index+delta]);

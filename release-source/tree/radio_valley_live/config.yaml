@@ -16,8 +16,10 @@ panel_icon: mdi:television
 panel_admin: true
 ports:
   8780/tcp: 8780
+  5311/udp: null
 ports_description:
   8780/tcp: Read-only HTTP TV for the trusted LAN only. Match tv_port or disable.
+  5311/udp: Optional local Forza Data Out. Enable only when using Racing Telemetry.
 map:
   - type: app_config
     read_only: true

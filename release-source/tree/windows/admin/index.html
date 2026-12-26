@@ -119,7 +119,26 @@
   </fieldset>
   <fieldset><legend>Pages shown on the TV</legend><p>Turn pages on or off, set how many seconds they show, and use the arrows to change their order.</p><ol id="scenes"></ol></fieldset>
   <fieldset><legend>Val captions</legend><p>Optional, offline text on ordinary pages. Val never changes official alerts or tests.</p><div id="val-switches"></div></fieldset>
-  <details class="settings-panel"><summary>Optional features</summary><div id="flags"></div></details>
+  <details class="settings-panel"><summary>Optional features and display preferences</summary><div id="flags"></div>
+    <label>Display motion <select id="display-motion"><option value="system">Follow display accessibility preference</option><option value="reduced">Reduced motion / lightweight</option></select></label>
+    <label>Seasonal accents <select id="seasonal-theme"><option value="off">Off (default)</option><option value="auto">Automatic calendar</option><option value="winter">Winter</option><option value="spring">Spring</option><option value="summer">Summer</option><option value="autumn">Autumn</option><option value="halloween">Halloween</option><option value="christmas">Christmas</option><option value="newyear">New Year</option><option value="independence">Independence Day (US)</option></select></label>
+    <small>Seasonal accents never overlay the artwork or change an alert's colors. Enable Domestic Affairs, 3D Printer or Infrastructure in Pages and map readings in Custom Cards. These pages are private only.</small>
+    <fieldset><legend>Racing Telemetry (Forza)</legend>
+    <label><input id="racing-enabled" type="checkbox"> Enable local UDP receiver and automatic dashboard takeover</label>
+    <label>Console private IPv4 address <input id="racing-source" type="text" placeholder="Console LAN IPv4"></label>
+    <label>Racing viewers <select id="racing-audience"><option value="private">This computer and authorized private viewers</option><option value="approved_tv">Also allow the approved TV subnet</option></select></label>
+    <label>Restrict to one display IPv4 (optional) <input id="racing-tvAddress" type="text" placeholder="Leave blank for the chosen scope"></label>
+    <small>Approved TV subnet is an explicit opt-in and shares only game telemetry, never additional Home Assistant data. The optional display IP limits all racing streams. Guest Mode always disables racing. Allow inbound UDP only on your private network; do not forward the port on your router.</small>
+    <label>Data Out UDP port <input id="racing-port" type="number" min="1024" max="65535" step="1"></label>
+    <label>Game profile <select id="racing-game"><option value="auto">Auto / shared fields</option><option value="fh4">Forza Horizon 4</option><option value="fh5">Forza Horizon 5</option><option value="fh6">Forza Horizon 6</option><option value="fm8">Forza Motorsport</option></select></label>
+    <label>Display view <select id="racing-view"><option value="auto">Touring / Race automatic</option><option value="engineering">Engineering</option></select></label>
+    <label>Rewind grace (seconds) <input id="racing-grace" type="number" min="0" max="8" step="1"></label>
+    <p id="racing-status" role="status">Disabled</p>
+    <small>Enter the RVL server's LAN IP and selected UDP port in the game's Data Out options. Only the selected console address is accepted. No Home Assistant, WLED or cloud required. Guest Mode and warnings preempt racing. HAOS: enable and map the add-on's 5311/UDP port in Network first (use port 5311 inside the add-on).</small>
+    </fieldset>
+    <label>3D Printer visibility <select id="printer-visibility"><option value="active">Only while active (default)</option><option value="configured">Whenever enabled and configured</option></select></label>
+    <label>Printer activity status card <select id="printer-activity-card"><option value="">Choose a mapped status card</option></select></label><small>Active mode requires a fresh status card on 3D Printer. Idle, missing and unsupported states hide that page.</small>
+    </details>
   <fieldset id="schedule-sources"><legend>Calendars</legend>
     <p>Enable the scene and private content to show it on the trusted viewer. Set separate private Family and Work iCalendar feeds. Work starts disabled.</p>
     <div id="family-settings"><label>Family Calendar view <select id="family-layout"><option value="week">Week</option><option value="month">Month</option></select></label><div id="family-secret"></div></div><div id="work-secret"></div>

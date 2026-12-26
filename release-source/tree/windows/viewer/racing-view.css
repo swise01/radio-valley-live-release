@@ -1,0 +1,5 @@
+
+#rvl-racing-overlay[hidden],#rvl-racing-watch[hidden]{display:none!important}
+#rvl-racing-overlay{position:fixed;inset:0;z-index:100;display:flex;flex-direction:column;background:#08141b;color:#eaf7ff}
+#rvl-racing-overlay iframe{flex:1;min-height:0;width:100%;border:0}
+#rvl-racing-watch{background:#7c4b0d;color:#fff4d6;text-align:center;padding:7px 12px;font-weight:750;font-size:clamp(15px,2.1vw,28px);white-space:normal}

@@ -23,7 +23,8 @@ from datetime import datetime
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from threading import BoundedSemaphore, Lock, Thread, current_thread, main_thread
-from time import monotonic, time
+from time import monotonic, time, sleep
+from racing_receiver import RacingReceiver
 from urllib.parse import parse_qs, urlsplit, urljoin
 
 from lan_setup import Ownership, SETUP_HTML, SETUP_JS, atomic_private, private_address
@@ -66,6 +67,9 @@ STATIC = {
     'viewer': {'/':'index.html','/art/offline-full-preview.png':'art/offline-full-preview.png','/art/roborock.svg':'art/roborock.svg','/style.css':'style.css','/identity.css':'identity.css','/identity.js':'identity.js','/installed-warning.js':'installed-warning.js','/installed-alerts.css':'installed-alerts.css','/art/thunderstorm.svg':'art/thunderstorm.svg','/art/now.webp':'art/now.webp','/art/weather.webp':'art/weather.webp','/art/power.webp':'art/power.webp','/art/climate.webp':'art/climate.webp','/art/systems.webp':'art/systems.webp','/art/family.webp':'art/family.webp','/art/water.svg':'art/water.svg','/art/safety.svg':'art/safety.svg','/scene-data.js':'scene-data.js','/viewer.js':'viewer.js','/val-visit.js':'val-visit.js','/family-month.js':'family-month.js','/family-month.css':'family-month.css'},
     'admin': {'/':'index.html','/style.css':'style.css','/admin.js':'admin.js','/world.svg':'world.svg','/work-calendar-help.html':'work-calendar-help.html'},
 }
+for _racing_file in ('racing-frame.html','racing-frame.css','racing-frame.js','racing-view.js','racing-view.css'):
+    STATIC['viewer']['/'+_racing_file]=_racing_file
+del _racing_file
 # Public current-condition art is served only for these bundled files.
 for _name in ('cloudy','fog','hail','heavyRain','mix','night','partly','rain','snow','sunny','thunder','wind'):
     _art = f'art/weather-current/{_name}.webp'
@@ -122,6 +126,12 @@ class App:
         self.camera_clients = set()
         self.lock = Lock()
         self.rehearsal = None
+        self.racing=RacingReceiver()
+        self.racing_change=Lock()
+        self.racing_config=None
+        self.racing_error=False
+        self.racing_clients=BoundedSemaphore(2)
+        self.sync_racing()
         self.sign_in = None
         self.supervisor_read_source = None
         self.display_digest = ''
@@ -214,6 +224,25 @@ class App:
 
     def camera_view_available(self):
         return bool(self.viewer_password or self.local_camera_preview_ready or getattr(self,"scoped_wallboard_ready",False))
+
+    def sync_racing(self):
+        with self.racing_change:
+            settings=self.store.snapshot()['settings']
+            config=settings['racing']
+            desired=(config['source'],config['port'],config['game'],config['grace']) if config['enabled'] and not settings['flags']['guestMode'] else None
+            if desired==self.racing_config and not self.racing_error:return
+            self.racing.stop();self.racing_config=None;self.racing_error=False
+            if desired:
+                try:self.racing.start(*desired)
+                except (OSError,ValueError):
+                    self.racing_error=True
+                    return
+            self.racing_config=desired
+
+    def racing_status(self):
+        snapshot=self.racing.snapshot()
+        return {'listening':snapshot['enabled'],'error':self.racing_error,
+                'validPackets':snapshot['valid_packets'],'rejectedPackets':snapshot['rejected_packets']}
 
     def close_camera_relay(self):
         with self.camera_change:
@@ -389,7 +418,7 @@ class App:
                 if not committed and candidate:
                     candidate.close()
 
-    def report(self, guest, *, preview=False, sample=False, display=False, local_board=False, single=False, scoped=False, ingress_preview=False, addon_tv=False, history_allowed=True, private_view=False):
+    def report(self, guest, *, preview=False, sample=False, display=False, local_board=False, single=False, scoped=False, ingress_preview=False, addon_tv=False, history_allowed=True, private_view=False, racing_scope=False):
         document = self.store.snapshot()
         settings, secrets = document['settings'], document['secrets']
         guest_mode=settings['flags']['guestMode']
@@ -458,6 +487,12 @@ class App:
             scenes=[row for row in scenes if row['id']!='homewatch']
         if not laundry_allowed:
             scenes=[row for row in scenes if row['id']!='laundry']
+        module_ids={'domestic','printer','infrastructure'}
+        modules_allowed=not (sample or display or guest or guest_mode) and has_ha and bool(settings['flags']['allowPrivate'])
+        if not modules_allowed:
+            scenes=[row for row in scenes if row['id'] not in module_ids]
+        else:
+            scenes=[row for row in scenes if row['id'] not in module_ids or row['configuration']=='configured']
         published_scenes = {row['id'] for row in scenes}
         configured_scenes = {row['id'] for row in scenes if row['configuration']=='configured'}
         data = {} if sample or (single and guest) else self.sources.read(source_document)
@@ -520,6 +555,19 @@ class App:
                 continue
             if row in addons:card={**card,'addon':'local','source':'Local add-on · Home Assistant'}
             selected_cards.setdefault(row['scene'],[]).append(card)
+        # A printer page in active-only mode is shown only on an explicit,
+        # fresh, configured status card; a missing or unsupported reading fails closed.
+        if 'printer' in published_scenes and settings['printerVisibility']=='active':
+            activity_id=settings['printerActivityCard']
+            activity_exists=any(row['id']==activity_id and row['scene']=='printer' and row['enabled'] and row['mode']=='status'
+                                for row in settings['customCards'])
+            activity=next((card for card in selected_cards.get('printer',[]) if card['id']==activity_id),None) if activity_exists else None
+            if not activity or activity.get('status')!='Live reading' or str(activity.get('value','')).lower() not in (
+                    'printing','running','active','preparing','preheating','heating','warming','paused','error'):
+                scenes=[row for row in scenes if row['id']!='printer']
+                published_scenes.discard('printer')
+                configured_scenes.discard('printer')
+                selected_cards.pop('printer',None)
         calendar_data = {'calendar':{'status':'guest'}} if calendar_masked else {}
         for scene, key in (('calendar','family_ical'),('work','work_ical')):
             if (not guest or scene in local_calendars) and scene in published_scenes and secrets[key]:
@@ -544,7 +592,7 @@ class App:
         # If an Admin save overlapped projection, do not send the old private snapshot.
         if not guest_mode and self.guest_mode():
             return self.report(True,preview=preview,sample=False,display=display,single=single,scoped=False)
-        if (local_calendars or laundry_allowed or watch_allowed or (single and not guest)) and self.store.snapshot()['revision']!=document['revision']:
+        if (local_calendars or laundry_allowed or watch_allowed or modules_allowed or (single and not guest)) and self.store.snapshot()['revision']!=document['revision']:
             return self.report(True,single=single,scoped=False)
         return {
             'revision':document['revision'],'guestMode':guest_mode,
@@ -560,7 +608,10 @@ class App:
             'video':settings['video'] if not single and settings['flags']['weatherVideo'] and not guest else '',
             'warningVideo':settings['warningVideo'] if not (single and scoped) and not sample and settings['flags']['showWarningVideo'] else '',
             'watchVideo':settings['watchVideo'] if not (single and scoped) and not sample and settings['flags']['showWatchVideo'] else '',
-            'weatherGraphics':settings['weatherGraphics'],
+            'weatherGraphics':settings['weatherGraphics'], 'displayMotion':settings['displayMotion'], 'seasonalTheme':settings['seasonalTheme'],
+            'racing':({'enabled':True,'view':settings['racing']['view']} if settings['racing']['enabled'] and self.racing.snapshot()['enabled']
+                      and not (sample or preview or display or guest_mode) and
+                      (racing_scope or (not guest and settings['flags']['allowPrivate'])) else {'enabled':False}),
             'weatherPresentation':{key:settings['flags'][key] for key in ('showWeatherNotices','interruptWeatherWarnings','weatherChime')},
             **({'powerHistory':history} if history else {}),
             'comfortAirMapped':bool(has_ha and 'comfort' in published_scenes and settings['mapping']['comfort_co2'] and not sample and (not guest or ingress_preview) and not display),
@@ -603,17 +654,19 @@ class Handler(BaseHTTPRequestHandler):
         self.send_header('Content-Length',str(len(body)))
         policy = BASE_POLICY
         if getattr(self.server,'single_wallboard',False):
-            policy += "; img-src 'self'; media-src 'self'"
+            policy += "; img-src 'self'; media-src 'self'; frame-src 'self'"
         elif self.server.role == 'viewer' or (self.server.role=='ingress' and self.route_path().startswith('/preview/')):
             policy=policy.replace("script-src 'self'","script-src 'self' https://www.youtube.com https://s.ytimg.com")
-            policy += "; img-src 'self'; media-src 'self'; frame-src https://www.youtube-nocookie.com"
+            policy += "; img-src 'self'; media-src 'self'; frame-src 'self' https://www.youtube-nocookie.com"
         elif self.server.role in ('admin','ingress'):
             policy += "; img-src 'self'"
         if self.server.role=='ingress':
             policy=policy.replace("frame-ancestors 'none'","frame-ancestors 'self'")
+        if self.route_path()=='/racing-frame.html':
+            policy=policy.replace("frame-ancestors 'none'","frame-ancestors 'self'")
         self.send_header('Content-Security-Policy',policy)
         self.send_header('X-Content-Type-Options','nosniff')
-        self.send_header('X-Frame-Options','SAMEORIGIN' if self.server.role=='ingress' else 'DENY')
+        self.send_header('X-Frame-Options','SAMEORIGIN' if self.server.role=='ingress' or self.route_path()=='/racing-frame.html' else 'DENY')
         self.send_header('Referrer-Policy','no-referrer')
         self.send_header('Cross-Origin-Resource-Policy','same-origin')
         self.send_header('Cache-Control','no-store')
@@ -857,6 +910,60 @@ class Handler(BaseHTTPRequestHandler):
         finally:
             app.robot_maps.release(self.connection)
 
+    def racing_tv_scope(self):
+        # Explicit local-only access does not grant access to any HA or camera data.
+        if not getattr(self.server,'single_wallboard',False) or not self.scoped_wallboard():return False
+        cfg=self.server.app.store.snapshot()['settings']['racing']
+        if cfg['tvAddress'] and cfg['tvAddress']!=self.client_address[0]:return False
+        if self.client_address[0]==self.server.server_address[0]=='127.0.0.1':return True
+        # A LAN racing viewer requires owner opt-in AND the exact configured TV subnet.
+        return cfg['audience']=='approved_tv' and getattr(self.server,'private_tv_subnet',None) is not None
+
+    def racing_stream(self,authorize):
+        app=self.server.app
+        def allowed():
+            settings=app.store.snapshot()['settings']
+            private_scope=self.racing_tv_scope() or settings['flags']['allowPrivate'] or bool(getattr(self.server,'open_tv',False)
+                          and getattr(self.server,'single_wallboard',False) and self.scoped_wallboard())
+            return (settings['racing']['enabled'] and not settings['flags']['guestMode'] and private_scope
+                    and (not settings['racing']['tvAddress'] or settings['racing']['tvAddress']==self.client_address[0])
+                    and app.racing.snapshot()['enabled'] and authorize())
+        if self.address().query or not allowed():
+            return self.json_response(404,{'error':'Racing unavailable.'})
+        if not app.racing_clients.acquire(blocking=False):
+            return self.json_response(503,{'error':'Racing display limit reached.'})
+        try:
+            self.send_response(200)
+            self.send_header('Content-Type','text/event-stream')
+            self.send_header('Cache-Control','no-store')
+            self.send_header('X-Content-Type-Options','nosniff')
+            self.send_header('Cross-Origin-Resource-Policy','same-origin')
+            self.send_header('Connection','close')
+            self.end_headers()
+            self.connection.settimeout(2)
+            start=monotonic();checked=start;last=None
+            while monotonic()-start<120:
+                now=monotonic()
+                if now-checked>=1:
+                    if not allowed():break
+                    checked=now
+                payload=app.racing.snapshot()
+                if not payload['enabled']:break
+                latest=payload['latest']
+                # Send each fresh packet once; repeat the idle/hold signal every
+                # 250 ms so the browser cannot continue a stale takeover.
+                key=(latest.get('timestamp_ms'),latest.get('mode'),latest.get('fresh'),
+                     int(now*4) if not latest.get('fresh') else None)
+                if key!=last:
+                    body=json.dumps(payload,allow_nan=False,separators=(',',':')).encode()
+                    self.wfile.write(b'data: '+body+b'\n\n');self.wfile.flush();last=key
+                sleep(1/60)
+        except (OSError,ValueError):
+            pass
+        finally:
+            app.racing_clients.release()
+            self.close_connection=True
+
     def do_GET(self):
         if not self.admin_lan_peer():
             return self.json_response(403,{'error':'Use the approved Admin HTTPS address.'})
@@ -867,9 +974,13 @@ class Handler(BaseHTTPRequestHandler):
             if not self.scoped_wallboard():
                 return self.json_response(403,{'error':'Use the approved Wallboard address.'})
             app=self.server.app
+            if path=='/household/api/racing':
+                authorize=lambda:self.racing_tv_scope() or self.private_wallboard()
+                if not authorize():return self.json_response(404,{'error':'Racing unavailable.'})
+                return self.racing_stream(authorize)
             if path=='/api/viewer':
                 return self.json_response(200,app.report(True,single=True,scoped=True,
-                    addon_tv=getattr(self.server,'addon_tv',False),history_allowed=False))
+                    addon_tv=getattr(self.server,'addon_tv',False),racing_scope=self.racing_tv_scope(),history_allowed=False))
             if path.startswith('/household/'):
                 if not self.private_wallboard_transport() or not app.household_owner.record:
                     return self.json_response(404,{'error':'Private viewer unavailable on this connection.'})
@@ -975,6 +1086,7 @@ class Handler(BaseHTTPRequestHandler):
                 'configured':{key:bool(value) for key,value in document['secrets'].items()},
                 'cameraRelay':app.owned_relay.status(),
                 'localAddons':app.local_addons.status(document['settings']['customCards']),
+                'racingStatus':app.racing_status(),
                 'cameraPreview':getattr(self.server,'camera_preview',{'status':'off','url':None}),
                 'displayLinkAvailable':bool(getattr(self.server,'display_url','')),
                  'householdViewer':urljoin(self.server.viewer_url,'household/') if role=='admin' and app.household_owner.record and getattr(self.server,'private_viewer_available',False) else '',
@@ -1063,6 +1175,10 @@ class Handler(BaseHTTPRequestHandler):
                     body=body.replace(b'src="/',b'src="./').replace(b'href="/',b'href="./')
                 return self.send(200,body,mimetypes.guess_type(file)[0] or 'text/plain')
         if role == 'viewer':
+            if path == '/household/api/racing':
+                authorize=lambda:bool((preview_owner or app.viewer_password) and app.session(self.cookie()))
+                if not authorize():return self.json_response(404,{'error':'Racing unavailable.'})
+                return self.racing_stream(authorize)
             if path == '/display/':
                 if not self.display_transport():
                     return self.json_response(403,{'error':'Private displays require HTTPS.'})
@@ -1346,6 +1462,7 @@ class Handler(BaseHTTPRequestHandler):
                     raise
                 if not saved:
                     return self.json_response(409, {'error':'Settings changed. Reload before saving.'})
+                app.sync_racing()
                 if not data['settings']['flags']['rehearsals']:
                     app.stage('normal')
                 return self.json_response(200, {'saved':True})

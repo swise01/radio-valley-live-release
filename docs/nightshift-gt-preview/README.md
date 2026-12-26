@@ -1,0 +1,2 @@
+# Nightshift GT Offline Demo
+Fictional pre-generated game telemetry only. This is a browser demo, not a receiver; it never connects to your console, Home Assistant or network services. Extract the ZIP, open a terminal in the included directory, and run `python3 -m http.server 5313 --bind 127.0.0.1` (Windows: `py -3 -m http.server 5313 --bind 127.0.0.1`). Open http://127.0.0.1:5313/ in a browser. Choose Touring, Race or Engineering. Ctrl+C stops the server. Source included; distributed under the repository AGPL-3.0 license.
