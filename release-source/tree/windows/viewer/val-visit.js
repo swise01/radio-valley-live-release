@@ -4,6 +4,8 @@ function newValVisit(){return {pin:null,sealed:false};}
 function visitCaption(visit,line,allowed,elapsedMs,remainingMs){
   if(visit.sealed)return null;
   if(!allowed||(visit.pin&&!line)){visit.sealed=true;return null;}
+  // New reviewed rows require fresh evidence every poll. A fallback must not keep an expired proof pinned.
+  if(visit.pin?.id?.startsWith('val54.')&&line?.id!==visit.pin.id){visit.sealed=true;return null;}
   if(visit.pin)return visit.pin;
   if(elapsedMs<0||elapsedMs>8000||remainingMs<4500){visit.sealed=true;return null;}
   if(!line)return null;

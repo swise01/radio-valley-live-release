@@ -1,4 +1,4 @@
-# Radio Valley Live 1.2.0 for Windows
+# Radio Valley Live 1.3.0 for Windows
 
 ## Guided Home Assistant setup (Experimental)
 

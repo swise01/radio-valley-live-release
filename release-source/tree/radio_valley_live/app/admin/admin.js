@@ -23,6 +23,9 @@ const requirements={
   calendar:'Requires a private Family iCal feed.',
   work:'Private Work iCal feed. Optional.',
   cameras:'Private go2rtc alias or HTTPS MP4 source. Home Assistant is optional.',
+  domestic:'Private custom cards for appliances, utilities and starter telemetry.',
+  printer:'Private printer status and readings. Configure activity under Optional features.',
+  infrastructure:'Private custom cards for network, storage and host health.',
 };
 const metricsByScene={outside:['now','weather'],indoor:['now','comfort'],demand:['now','power'],energy:['power'],current:['power'],runtime:['backup'],charge:['backup']};
 function updateVisibility(){
@@ -60,6 +63,20 @@ function confirmPoint(){
   get('point-status').textContent=confirmedPoint?
     'Point confirmed. Save settings to apply it.':'Enter a valid latitude and longitude first.';
 }
+function showRacingDestination(){
+  const port=Number(get('racing-port').value),valid=Number.isInteger(port)&&port>=1024&&port<=65535&&!(port>=5200&&port<=5300);
+  let host='';
+  try{
+    const url=new URL(model.tvViewer||model.viewer);
+    const octets=url.hostname.split('.').map(Number);
+    if(octets.length===4&&octets.every(n=>Number.isInteger(n)&&n>=0&&n<=255)&&
+       (octets[0]===10||(octets[0]===172&&octets[1]>=16&&octets[1]<=31)||(octets[0]===192&&octets[1]===168)))host=url.hostname;
+  }catch(_){}
+  const ingress=model.ingressTokenAvailable;
+  const destination=ingress?'Your Home Assistant host LAN IPv4 (see Settings → System → Network)':host?host+' (approved viewer LAN address; confirm it is the RVL host)':'RVL host active private IPv4 (see instructions below)';
+  get('racing-destination').textContent='Forza Data Out destination: '+destination+' · UDP '+(valid?String(port):'choose a valid port')+(ingress?' (map add-on UDP 5311 to the host port)':'');
+}
+get('racing-port').addEventListener('input',()=>{if(model)showRacingDestination();});
 function drawWeather(weather){
   for(const key of ['latitude','longitude'])get(key).value=weather[key]??'';
   get('nwsEnabled').checked=weather.enabled;
@@ -368,6 +385,17 @@ function draw(){
   get('integration').value=settings.useHomeAssistant?'ha':'standalone';
   get('display-time-format').value=settings.timeFormat;
   get('weather-graphics').value=settings.weatherGraphics;
+  get('temperature-unit').value=settings.temperatureUnit==='C'?'C':'F';
+  get('display-motion').value=settings.displayMotion;
+  get('seasonal-theme').value=settings.seasonalTheme;
+  get('printer-visibility').value=settings.printerVisibility;
+  get('racing-enabled').checked=settings.racing.enabled;
+  for(const key of ['source','port','game','view','grace','audience','tvAddress'])get('racing-'+key).value=settings.racing[key];
+  const rs=model.racingStatus;
+  get('racing-status').textContent=rs?.error?'Receiver failed to bind. Check the configured port and retry.':rs?.listening?'Listening · '+rs.validPackets+' valid packets / '+rs.rejectedPackets+' rejected (reload to refresh)':settings.racing.enabled?'Paused or not listening':'Disabled';
+  showRacingDestination();
+  drawPrinterActivity();
+  get('printer-activity-card').onchange=()=>model.settings.printerActivityCard=get('printer-activity-card').value;
 
   const viewer=model.tvViewer||model.viewer;
   get('open-viewer').href=viewer;
@@ -438,6 +466,7 @@ async function tempestAction(data){
       savedSettings.weather.temperatureSource=result.source;
       get('tempSource').querySelector('option[value="tempest"]').hidden=result.source!=='tempest';
       get('tempSource').value=result.source;
+      if(data.action==='choose'&&!wizard.hidden&&wizardPlan[wizardStep]==='tempest')enablePage('weather',true);
     }
     showTempest(result);
   }
@@ -540,6 +569,13 @@ async function saveSettings({guided=false}={}){
   settings.familyLayout=get('family-layout').value;
   settings.timeFormat=get('display-time-format').value;
   settings.weatherGraphics=get('weather-graphics').value;
+  settings.temperatureUnit=get('temperature-unit').value;
+  settings.displayMotion=get('display-motion').value;
+  settings.seasonalTheme=get('seasonal-theme').value;
+  settings.printerVisibility=get('printer-visibility').value;
+  settings.racing={enabled:get('racing-enabled').checked,source:get('racing-source').value.trim(),port:Number(get('racing-port').value),
+    game:get('racing-game').value,view:get('racing-view').value,grace:Number(get('racing-grace').value),audience:get('racing-audience').value,tvAddress:get('racing-tvAddress').value.trim()};
+  settings.printerActivityCard=get('printer-activity-card').value;
   settings.weather={
     enabled:get('nwsEnabled').checked, firstPointAutoEnable:firstPointAutoEnable&&!confirmedPoint, latitude:confirmedPoint?.latitude??null, longitude:confirmedPoint?.longitude??null,
     identification:get('nwsContact').value, temperatureSource:get('tempSource').value,
@@ -584,7 +620,17 @@ function makeSelect(options,value){
   for(const [key,title] of options)field.add(new Option(title,key));
   field.value=value;return field;
 }
+function drawPrinterActivity(){
+  const picker=get('printer-activity-card');
+  if(!picker||!model)return;
+  const chosen=model.settings.printerActivityCard;
+  picker.replaceChildren(new Option('Choose a mapped status card',''),
+    ...model.settings.customCards.filter(card=>card.scene==='printer'&&card.mode==='status'&&card.enabled).map(card=>new Option(card.title,card.id)));
+  picker.value=chosen||'';
+  if(!picker.value)model.settings.printerActivityCard='';
+}
 function drawCards(){
+  drawPrinterActivity();
   if(!model)return;
   const addons=model.localAddons;
   if(addons){
@@ -629,7 +675,8 @@ function drawCards(){
     circuit.onchange=()=>row.powerCircuit=circuit.checked;
     const hideUnavailable=checked(row.id+'-hide-unavailable',row.hideUnavailable===true);
     hideUnavailable.onchange=()=>row.hideUnavailable=hideUnavailable.checked;
-    enabled.onchange=()=>{row.enabled=enabled.checked;title.required=row.enabled;};
+    enabled.onchange=()=>{row.enabled=enabled.checked;title.required=row.enabled;drawPrinterActivity();};
+    if(['domestic','printer','infrastructure'].includes(scene)){row.guest=false;guest.checked=false;guest.disabled=true;}
     guest.onchange=()=>row.guest=guest.checked;
     const move=(delta)=>{
       const a=rows.indexOf(row),b=rows.indexOf(selected[index+delta]);
@@ -818,7 +865,7 @@ get('ha-sign-in-start').onclick=async ()=>{
       get('clear-ha_token').checked=false;
       haMethod='sign-in';
       drawHaConnection();
-      if(guided&&!wizard.hidden&&wizardPlan[wizardStep]==='ha'&&wizardPlan[wizardStep+1]==='house')moveWizard(1);
+      if(guided&&!wizard.hidden&&wizardPlan[wizardStep]==='ha'&&Boolean(wizardPlan[wizardStep+1]))moveWizard(1);
       return;
     }
     status.textContent='No sign-in result arrived within five minutes. Check the approval tab and local Admin connection. Your draft was kept.';
@@ -867,11 +914,14 @@ const wizardDevices=new Map();
 document.addEventListener('input',event=>{if(['ha_url','secret-ha_token','clear-ha_token'].includes(event.target.id))wizardDevices.clear();});
 let wizardSelectedPages=new Set(),wizardAddHA=false,wizardFromSaved=false,wizardIngressFirst=false,wizardIngressReady=false,wizardBuiltIn=false,wizardOpening=false,initialHADraft=null;
 let wizardSaved=false, initialCalendarSettings={}, initialCameraSettings={};
+let guidedFeatureHA=false;
 const laundryGuideFields=['washer_status','washer_progress','washer_power','dryer_status','dryer_progress','dryer_power'];
 const homeWatchContactSlots=Array.from({length:6},(_,i)=>'alarm_contact_'+(i+1));
 const homeWatchFields=['alarm_state','alarm_fault',...homeWatchContactSlots];
 const roborockGuideFields=['robot_vacuum','robot_battery','robot_activity','robot_room','robot_dock_fault','robot_dock_clean','robot_dock_dirty','robot_detergent','robot_dock_drying','robot_main_brush','robot_filter','robot_map'];
 const guidedPageFields={weather:['outside','weather_humidity','weather_wind','weather_rain'],power:['demand','energy','current'],comfort:['indoor','comfort_action'],backup:['runtime','charge'],laundry:laundryGuideFields,homewatch:homeWatchFields,roborock:roborockGuideFields};
+// Discovery stays conservative; advanced compatible readings remain available for manual mapping.
+const guidedManualFields=id=>id==='weather'?['outside',...Object.keys(model.settings.mapping).filter(k=>k.startsWith('weather_'))]:id==='comfort'?['indoor',...Object.keys(model.settings.mapping).filter(k=>k.startsWith('comfort_'))]:guidedPageFields[id]||[];
 const sceneRow=id=>model.settings.scenes.find(x=>x.id===id);
 function anyMappedForPage(id,keys){
   if(id==='roborock')return !!get('robot_vacuum').value.trim()&&!!get('robot_map').value.trim();
@@ -879,9 +929,19 @@ function anyMappedForPage(id,keys){
   return keys.some(key=>(id!=='laundry'||!key.endsWith('_progress'))&&!!get(key)?.value.trim());
 }
 function enablePage(id,value){const row=sceneRow(id);if(row)row.enabled=!!value;}
+function mappingSteps(){
+  return [...wizardSelectedPages].flatMap(id=>id==='laundry'?['map:washer','map:dryer']:['map:'+id]);
+}
+const mappingPage=kind=>['washer','dryer'].includes(kind)?'laundry':kind;
+const mappingFields=kind=>['washer','dryer'].includes(kind)?laundryGuideFields.filter(k=>k.startsWith(kind+'_')):guidedManualFields(kind);
 function computedWizardPlan(){
-  if(wizardAddHA)return ['ha','house','houseMapping','review'];
-  return [...(wizardIngressFirst?[]:['source']),...(get('integration').value==='ha'?[...(wizardIngressReady?[]:['ha']),'house','houseMapping']:[]),'weather','calendar','cameras','presentation','review'];
+  if(wizardAddHA)return ['ha','house',...mappingSteps(),'review'];
+  const weather=Boolean(sceneRow('weather')?.enabled||(guidedFeatureHA&&wizardSelectedPages.has('weather')));
+  return ['features',...(guidedFeatureHA?[...(wizardIngressReady?[]:['ha']),...mappingSteps()]:[]),
+    ...(weather?['weather','alerts',...(model.tempestAvailable?['tempest']:[])]:[]),
+    ...(sceneRow('calendar')?.enabled?['calendar']:[]),...(sceneRow('work')?.enabled?['work']:[]),
+    ...(sceneRow('cameras')?.enabled?['cameras']:[]),
+    'presentation','review'];
 }
 async function openWizard(addHA=false){
   if(!model||!wizard.hidden||wizardOpening)return;
@@ -908,6 +968,7 @@ async function openWizard(addHA=false){
   }
   wizardIngressFirst=ingress;wizardIngressReady=ready;wizardBuiltIn=builtIn;
   if(wizardIngressFirst)get('integration').value='ha';
+  guidedFeatureHA=get('integration').value==='ha';
   wizardStep=0;wizardSaved=false;
   wizardAutofill=new Map();wizardManualFields=new Set();wizardDevices.clear();
   wizardSelectedPages=new Set(['power','comfort','backup','laundry','homewatch','roborock'].filter(id=>sceneRow(id)?.enabled));
@@ -930,6 +991,7 @@ async function openWizard(addHA=false){
   drawWizard();
 }
 function restoreWizardFields(){
+  document.querySelector('.guided-camera-navigation')?.cleanup?.();
   const relayText=get('camera-local-relay-output');if(relayText){relayText.value='';relayText.hidden=true;}
   for(const [element,marker,hidden] of wizardMoves){marker.replaceWith(element);element.hidden=hidden;}
   wizardMoves=[];
@@ -941,7 +1003,7 @@ function putWizardField(element){
 }
 function closeWizard(){
   if(wizardBusy)return;
-  restoreWizardFields();wizard.hidden=true;get('ha-mapping-title').hidden=false;
+  restoreWizardFields();wizard.hidden=true;get('open-wizard').textContent='Guided setup';get('ha-mapping-title').hidden=false;
   if(wizardAddHA&&!wizardSaved&&initialHADraft){
     get('integration').value=initialHADraft.integration;
     get('ha_url').value=initialHADraft.url;
@@ -971,7 +1033,7 @@ function wizardButton(id,title,action){
   wizardContent.append(button);return button;
 }
 get('mapping').addEventListener('input',event=>{
-  if(wizard.hidden||wizardPlan[wizardStep]!=='houseMapping')return;
+  if(wizard.hidden||!wizardPlan[wizardStep]?.startsWith('map:'))return;
   wizardManualFields.add(event.target.id);
   wizardAutofill.delete(event.target.id);
   for(const group of wizardContent.querySelectorAll('[data-device-kind]'))group.refreshReadings?.();
@@ -1201,23 +1263,32 @@ function drawGuidedDevicePicker(kind,mapping){
   group.append(find,select,status,choices);if(kind==='homewatch')group.append(related);wizardContent.append(group);
 }
 function drawWizard(){
+  get('open-wizard').textContent='Use full settings';
   restoreWizardFields();
+  wizardContent.onchange=null;get('mapping').oninput=null;
   const step=wizardPlan[wizardStep];
-  const titles={source:'Do you use Home Assistant?',ha:'Connect Home Assistant',weather:'Set up local weather',
-                calendar:'Calendars',cameras:'Home Security Cameras',presentation:'Alerts and Val',house:'Choose Home Assistant pages',houseMapping:'Configure selected pages',review:'Ready to go on air'};
-  const copy={source:'Weather, calendars, RTSP cameras and Val work independently. Connect Home Assistant for device readings.',
+  const mappingKind=step?.startsWith('map:')?step.slice(4):'';
+  const titles={features:'Choose what your wallboard will show',source:'Do you use Home Assistant?',ha:'Connect Home Assistant',weather:'Choose your forecast location',tempest:'Do you have your own Tempest weather station?',alerts:'Choose weather alert preferences',
+                calendar:'Connect Family Calendar',work:'Connect Shift Calendar',cameras:'Home Security Cameras',presentation:'Meet Val',house:'Choose Home Assistant pages',houseMapping:'Configure selected pages',review:'Ready to go on air'};
+  const copy={features:'Choose the pages and sources you want first. Only your selections will need setup; you can edit them anytime in Admin.',source:'Weather, calendars, RTSP cameras and Val work independently. Connect Home Assistant for device readings.',
     ha:wizardIngressFirst?'Add your Home Assistant connection to use its devices on this wallboard. You can connect later in Admin.':'Connect to your Home Assistant instance, or choose Skip to finish without it.',
     weather:'For U.S. forecasts, choose your address or confirm a location. The suggested headline is yours to edit.',
-    calendar:'Optional. Family and Shift Calendar use separate iCalendar subscription links. Guest Mode hides both calendars.',
+    calendar:'Paste your private family calendar subscription link. Guest Mode hides these events.',work:'Paste your private work/shift calendar subscription link. Guest Mode hides these events.',tempest:'Optional upgrade. Your NWS forecast and alert settings stay in place. Use a local Tempest for current conditions if you have one.',alerts:'Watches and advisories are notices; urgent warnings interrupt by default. Choose optional sound and coverage preferences.',
     cameras:'Optional. Use private feeds without Home Assistant. Set up to six slots. Guest Mode hides all camera feeds.',
     presentation:'Val adds optional short, offline captions on ordinary pages. Val never speaks for the National Weather Service.',
     house:'Pick the pages you want. You can come back to Admin to add more.',
     houseMapping:'Use Find devices where available. Check each reading before saving. Pages without mapped readings stay off.',
     review:wizardSaved?'Your settings are saved. Open the TV when you’re ready.':'Review your pages, then save. Opening the TV is a separate step.'};
   get('wizard-progress').textContent='Step '+(wizardStep+1)+' of '+wizardPlan.length;
-  get('wizard-title').textContent=titles[step];
-  get('wizard-copy').textContent=copy[step];
-  if(['source','ha','house','houseMapping'].includes(step)){
+  wizard.dataset.stage=step==='features'?'features':'focused';
+  if(step!=='features'){
+    const progress=node('progress');progress.max=wizardPlan.length;progress.value=wizardStep+1;
+    progress.setAttribute('aria-label','Setup progress');get('wizard-progress').append(progress);
+  }
+
+  get('wizard-title').textContent=mappingKind?'Configure '+(model.labels[mappingKind]||({washer:'washer',dryer:'dryer'}[mappingKind])):titles[step];
+  get('wizard-copy').textContent=mappingKind?'Choose the device for this module, then check individual readings. Leave unavailable readings blank; you can finish in full settings later.':copy[step];
+  if(mappingKind||['source','ha','house'].includes(step)){
     get('wizard-copy').prepend(node('strong','Guided Home Assistant setup (Experimental). '));
     get('wizard-copy').append(' Discovery may miss readings. Select them manually or enter their entity IDs.');
   }
@@ -1225,11 +1296,65 @@ function drawWizard(){
   get('wizard-message').textContent='';
   get('wizard-back').hidden=wizardSaved||wizardStep===0;
   get('wizard-back').disabled=wizardStep===0;
-  get('wizard-skip').hidden=wizardAddHA||['source','house','houseMapping','calendar','cameras','review'].includes(step);
-  get('wizard-skip').textContent=step==='ha'&&wizardIngressFirst?'Continue without connecting':'Skip';
+  get('wizard-skip').hidden=(wizardAddHA&&!mappingKind)||['features','source','house','review'].includes(step);
+  get('wizard-skip').textContent=mappingKind?'Set up later':step==='ha'?'Continue without connecting':step==='tempest'?(get('tempSource').value==='tempest'?'Keep connected Tempest':'Skip Tempest'):'Skip for now';
   get('wizard-next').hidden=wizardSaved||step==='source'||(step==='cameras'&&!sceneRow('cameras')?.enabled);
   get('wizard-next').textContent=step==='review'?'Save settings':'Continue';
-  if(step==='source'){
+  if(step==='features'){
+    const sourceCards=[['weather','Weather','☀','Local observations, NWS forecasts and alerts'],['calendar','Family calendar','▦','Personal events from a private calendar subscription'],['work','Shift calendar','◷','Upcoming shifts and work times'],['cameras','Camera views','▣','Private RTSP or supported video feeds']];
+    const descriptions={weather:['☁','Outdoor readings from mapped sensors'],power:['ϟ','Demand, energy and current'],comfort:['◉','Climate, humidity and setpoints'],backup:['▰','Battery charge and estimated runtime'],laundry:['◎','Washer and dryer readings'],homewatch:['◇','Alarm status and selected contacts'],roborock:['◈','Robot status and a compatible floor map']};
+    const shell=node('div');shell.className='guided-module-shell';
+    const stack=node('div');stack.className='guided-module-stack';
+    const preview=node('aside');preview.className='guided-module-preview';
+    const bank=[];
+    const refresh=()=>{
+      wizardPlan=computedWizardPlan();get('wizard-progress').textContent='Step 1 of '+wizardPlan.length;
+      const chosen=sourceCards.filter(([id])=>sceneRow(id)?.enabled).map(([id,title])=>title);
+      if(guidedFeatureHA)for(const id of wizardSelectedPages){if(id!=='weather')chosen.push(model.labels[id]);else if(!chosen.includes('Weather'))chosen.push('Weather');}
+      preview.replaceChildren(node('strong','YOUR WALLBOARD'),node('p','Module preview · not live readings'));
+      const screen=node('div');screen.className='guided-screen';
+      const brand=node('div','◈  RADIO VALLEY LIVE');brand.className='guided-screen-brand';screen.append(brand);
+      const grid=node('div');grid.className='guided-screen-grid';
+      for(const title of ['Welcome',...chosen])grid.append(node('span',title));
+      screen.append(grid);preview.append(screen,node('p',(chosen.length+1)+' selected page'+(chosen.length?'s':'')+' · '+wizardPlan.length+' setup steps'));
+      for(const item of bank){
+        item.card.classList.toggle('selected',item.check.checked);
+        item.badge.textContent=item.check.checked?(item.configured()?'Configured · review':'Needs setup'):'Not selected';
+      }
+    };
+    const card=(title,icon,description,check,configured,change)=>{
+      const item=node('label');item.className='guided-module';
+      const mark=node('span',icon);mark.className='guided-module-icon';mark.setAttribute('aria-hidden','true');
+      const copy=node('span');copy.className='guided-module-copy';
+      const badge=node('small');badge.className='guided-module-state';
+      copy.append(node('strong',title),node('span',description),badge);
+      item.append(check,mark,copy);bank.push({card:item,check,badge,configured});
+      check.onchange=()=>{change(check.checked);refresh();};return item;
+    };
+    const base=node('fieldset');base.className='guided-module-group';base.append(node('legend','Independent modules'));
+    const baseGrid=node('div');baseGrid.className='guided-module-grid';base.append(baseGrid);
+    for(const [id,title,icon,description] of sourceCards){
+      const cb=input('guided-feature-'+id,'checkbox');cb.checked=Boolean(sceneRow(id)?.enabled);
+      baseGrid.append(card(title,icon,description,cb,()=>initiallyEnabled[id],on=>enablePage(id,on)));
+    }
+    stack.append(base);
+    const home=node('fieldset');home.className='guided-module-group';home.append(node('legend','Integrations'));
+    const connect=input('guided-feature-ha','checkbox');connect.checked=guidedFeatureHA;
+    const pages=node('div');pages.className='guided-module-grid';pages.hidden=!guidedFeatureHA;
+    home.append(card('Home Assistant','⌂','Connect once, then choose the devices and readings to display',connect,
+      ()=>wizardIngressReady||model.haSignIn==='connected'||model.configured.ha_token,on=>{guidedFeatureHA=on;get('integration').value=on?'ha':'standalone';pages.hidden=!on;}));
+    for(const id of Object.keys(guidedPageFields)){
+      const cb=input('guided-feature-ha-'+id,'checkbox');cb.checked=wizardSelectedPages.has(id);
+      const [icon,description]=descriptions[id];
+      pages.append(card(id==='weather'?'Home Assistant weather':model.labels[id],icon,description,cb,
+        ()=>anyMappedForPage(id,guidedManualFields(id)),on=>{if(on)wizardSelectedPages.add(id);else wizardSelectedPages.delete(id);}));
+    }
+    home.append(pages,node('p','Only chosen modules are mapped. Discovery is experimental; you can always enter a known entity ID.'));
+    stack.append(home);shell.append(stack,preview);wizardContent.append(shell);
+    wizardCheckbox('Allow private pages when Guest Mode is off','guided-feature-private',get('allowPrivate').checked,on=>{get('allowPrivate').checked=on;});
+    wizardContent.append(node('p','Private pages stay hidden until authorized. Guest Mode and existing safety controls remain in effect.'));
+    refresh();
+  }else if(step==='source'){
     for(const [id,title,value] of [['wizard-source-no','No, start without it','standalone'],['wizard-source-yes','Yes, connect it','ha']]){
       wizardButton(id,title,()=>{get('integration').value=value;wizardPlan=computedWizardPlan();moveWizard(1);});
     }
@@ -1245,18 +1370,27 @@ function drawWizard(){
     for(const field of mapping.querySelectorAll('label'))field.hidden=true;
     if(mayEnterHaToken()&&model.ingressTokenAvailable)wizardContent.append(node('p','Use your Home Assistant address and access token in this HTTPS add-on screen. Save the connection before discovering devices.'));
     else if(!model.haSignIn&&model.deviceDraftAvailable)wizardContent.append(node('p','Browser sign-in is available on the Radio Valley machine. On this secure Admin screen, use a Home Assistant access token, or continue without Home Assistant.'));
+  }else if(step==='tempest'){
+    const selected=get('tempSource').value==='tempest';
+    wizardContent.append(node('p',selected?'Your Tempest is already configured. Keep it, or manage the existing connection.':'No hardware required: NWS supplies nearby observations, forecasts and alerts. Mapped Home Assistant readings can also be retained.'));
+    let opened=false;
+    get('wizard-next').hidden=true;
+    const yes=wizardButton('wizard-tempest-yes',selected?'Manage my Tempest':'Yes, connect my Tempest',()=>{
+      if(opened)return;
+      opened=true;yes.hidden=true;no.hidden=true;
+      putWizardField(get('tempest-controls'));
+      get('wizard-next').hidden=false;get('wizard-skip').hidden=false;
+      wizardContent.append(node('p','Choosing or disconnecting a station applies that change immediately; your forecast settings stay in place. Save other settings at the end.'));
+    });
+    const no=wizardButton('wizard-tempest-no',selected?'Keep connected Tempest':'No, continue with current source',()=>moveWizard(1));
+    get('wizard-skip').hidden=true;
   }else if(step==='weather'){
     wizardCheckbox('Show the Weather page','wizard-weather',sceneRow('weather')?.enabled,x=>{wizardWeatherChosen=true;enablePage('weather',x);});
+    putWizardField(get('weather-unit-basics'));
     putWizardField(get('weather-address-basics'));
     putWizardField(get('weather-title-basics'));
-    const homeWeather=get('integration').value==='ha'&&wizardSelectedPages.has('weather')&&get('outside').value.trim();
-    wizardContent.append(node('p',homeWeather?
-      'Use Home Assistant for the mapped outdoor reading. Select a location here for National Weather Service forecasts and alerts.':
-      'Select a location for National Weather Service forecasts, alerts and nearby readings.'));
-    if(model.tempestAvailable){
-      wizardContent.append(node('p','A Tempest Hub can supply current readings without Home Assistant. Choosing a station saves only this weather source; your other changes stay in the wizard until you save.'));
-      putWizardField(get('tempest-controls'));
-    }
+    wizardContent.append(node('p','Select a location for National Weather Service forecasts and alerts. A directly connected station or mapped Home Assistant readings can supply current conditions.'));
+  }else if(step==='alerts'){
     const setupVideo=get('warning-video-basics');
     const video=node('select');video.id='wizard-warning-video';
     video.add(new Option('No','no'));video.add(new Option('Yes','yes'));
@@ -1265,56 +1399,35 @@ function drawWizard(){
     video.onchange=syncVideo;
     wizardContent.append(label('Use a local YouTube broadcast during severe weather?',video));
     putWizardField(setupVideo);syncVideo();
-    if(model.tempestAvailable){
-      wizardContent.append(node('p','Direct Tempest is optional. Selecting a heard station applies the current-observations source now; other wizard settings wait for Save.'));
-      putWizardField(get('tempest-controls'));
-    }
-    wizardContent.append(node('p','Need the map or other temperature sources? Choose Use full settings.'));
-  }else if(step==='presentation'){
-    const val=node('select');val.add(new Option('Yes, add captions','yes'));val.add(new Option('No captions','no'));
-    val.value=get('val-enabled').checked?'yes':'no';val.onchange=()=>{get('val-enabled').checked=val.value==='yes';};
-    wizardContent.append(label('Use Val captions?',val));
     wizardContent.append(node('p','Watches and advisories show on the board, and urgent weather warnings interrupt it by default. Change these choices intentionally in Admin.'));
     wizardCheckbox(flagLabels.weatherChime,'wizard-weather-chime',get('weatherChime').checked,on=>{get('weatherChime').checked=on;});
     wizardContent.append(node('p','If enabled here, select Enable weather chime on each TV after loading the page. Only newly received official weather alerts chime. Keep official warning delivery enabled separately.'));
     const preview=node('section');preview.setAttribute('role','status');preview.setAttribute('aria-live','polite');
     function showPreview(kind){
-      const urgent=kind==='warning';
-      const item=node('div');
-      Object.assign(item.style,{background:urgent?'#701a23':'#6c4709',color:'#fff',border:'2px solid '+(urgent?'#ff9a9c':'#ffcf71'),borderRadius:'8px',padding:urgent?'24px':'12px',marginTop:'10px'});
-      item.append(node('strong','SIMULATION ONLY · NO ACTION REQUIRED'),
-        node(urgent?'h3':'p',urgent?'Sample severe thunderstorm warning':'Sample severe thunderstorm watch'),
-        node('p',urgent?'Example interruption for a fictional area. No video or sound is loaded.':'Example notice above the normal rotation. No video or sound is loaded.'));
-      if(!urgent){const page=node('p','Weather page continues · example only');item.append(page);}
-      preview.replaceChildren(item);
+      const figure=node('figure');figure.className='guided-alert-preview';
+      const img=node('img');img.src=adminBase+'alert-preview-'+kind+'.png';
+      img.alt=kind==='warning'?'Fictional full-screen warning takeover':'Fictional '+kind+' masthead above a normal weather page';
+      const caption=node('figcaption', 'SIMULATION ONLY · No action required. Example captured from the installed viewer with fictional readings. No live weather event, video or sound is triggered.');
+      figure.append(img,caption);preview.replaceChildren(figure);
     }
-    for(const [name,kind] of [['Preview watch / advisory','watch'],['Preview warning','warning']]){
+    for(const [name,kind] of [['Preview watch','watch'],['Preview advisory','advisory'],['Preview warning','warning']]){
       const button=node('button',name);button.type='button';button.onclick=()=>showPreview(kind);wizardContent.append(button);
     }
     wizardContent.append(preview);
-  }else if(step==='calendar'){
-    const active=()=>['calendar','work'].some(key=>sceneRow(key)?.enabled);
-    const refresh=()=>{
-      get('family-settings').hidden=!sceneRow('calendar')?.enabled;
-      get('work-secret').hidden=!sceneRow('work')?.enabled;
-      help.hidden=get('work-secret').hidden;
-      familyHelp.hidden=get('family-settings').hidden;
-      privacy.closest('label').hidden=!active();
-      get('wizard-next').textContent=active()?'Continue':'Continue without calendars';
-    };
-    const toggle=(id,on)=>{enablePage(id,on);refresh();};
-    wizardCheckbox('Show Family Calendar','wizard-calendar',sceneRow('calendar')?.enabled,x=>toggle('calendar',x));
-    const familyHelp=node('p','In your calendar app, copy the private subscription link (iCal or webcal) and paste it below. This link can reveal your events; keep it private.');
-    wizardContent.append(familyHelp);
-    wizardCheckbox('Show Shift Calendar','wizard-work',sceneRow('work')?.enabled,x=>toggle('work',x));
-    const help=node('a','How to set up a Work Calendar');help.id='wizard-work-help';
-    help.href=adminBase+'work-calendar-help.html';help.target='_blank';help.rel='noopener noreferrer';
-    wizardContent.append(help);
-    const privacy=wizardCheckbox('Show private pages on this Wallboard when Guest Mode is off','wizard-private-choice',get('allowPrivate').checked,
-      enabled=>{get('allowPrivate').checked=enabled;});
-    putWizardField(get('family-settings'));
-    putWizardField(get('work-secret'));
-    refresh();
+  }else if(step==='presentation'){
+    const val=node('select');val.add(new Option('Yes, add captions','yes'));val.add(new Option('No captions','no'));
+    val.value=get('val-enabled').checked?'yes':'no';val.onchange=()=>{get('val-enabled').checked=val.value==='yes';};
+    wizardContent.append(label('Use Val captions?',val));
+    wizardContent.append(node('p','Val’s captions are optional and never speak for the National Weather Service. You can change this any time.'));
+  }else if(step==='calendar'||step==='work'){
+    const family=step==='calendar',key=family?'family_ical':'work_ical';
+    wizardCheckbox(family?'Show Family Calendar':'Show Shift Calendar','wizard-'+step,sceneRow(step)?.enabled,on=>{enablePage(step,on);get(family?'family-settings':'work-secret').hidden=!on;});
+    wizardContent.append(node('p',family?'Use your calendar app’s private subscription address.':'Use a dedicated work or shift-calendar subscription. Private links can reveal events; keep them private.'));
+    if(!family){const help=node('a','How to set up a Work Calendar');help.href=adminBase+'work-calendar-help.html';help.target='_blank';help.rel='noopener noreferrer';wizardContent.append(help);}
+    putWizardField(get(family?'family-settings':'work-secret'));
+    get(family?'family-settings':'work-secret').hidden=!sceneRow(step)?.enabled;
+    wizardCheckbox('Allow private Wallboard viewing when Guest Mode is off','wizard-private-choice',get('allowPrivate').checked,on=>{get('allowPrivate').checked=on;});
+    wizardContent.append(node('p',model.configured[key]?'A subscription is already saved. Leave the address blank to keep it.':'No subscription is saved yet.'));
   }else if(step==='cameras'){
     wizardContent.append(node('p','Do you want to set up RTSP feeds for home security cameras?'));
     wizardButton('wizard-cameras-no','No, continue',()=>{enablePage('cameras',false);get('cameras').querySelectorAll('[data-rtsp]').forEach(field=>field.value='');moveWizard(1);});
@@ -1325,6 +1438,23 @@ function drawWizard(){
 
     putWizardField(get('camera-settings'));
     get('camera-settings').hidden=!enabled;
+    if(enabled){
+      const host=get('cameras'),slots=[...host.querySelectorAll('[data-camera]')],count=get('camera-count');
+      const nav=node('div');nav.className='guided-camera-navigation';
+      const select=node('select');select.setAttribute('aria-label','Choose camera slot to configure');
+      const prev=node('button','Previous camera'),next=node('button','Next camera');prev.type=next.type='button';
+      const render=()=>{
+        const n=Math.max(1,Math.min(slots.length,Number(count.value)||1)),i=Math.min(n-1,Number(select.value)||0);
+        select.replaceChildren(...slots.slice(0,n).map((slot,k)=>new Option('Camera '+(k+1),String(k))));
+        select.value=String(i);prev.disabled=i===0;next.disabled=i===n-1;
+        slots.forEach((slot,k)=>slot.classList.toggle('guided-camera-fold',k!==i));
+      };
+      select.onchange=render;prev.onclick=()=>{select.value=String(Number(select.value)-1);render();};next.onclick=()=>{select.value=String(Number(select.value)+1);render();};
+      nav.append(prev,select,next);host.insertBefore(nav,slots[0]);count.addEventListener('change',render);count.addEventListener('input',render);
+      nav.cleanup=()=>{count.removeEventListener('change',render);count.removeEventListener('input',render);slots.forEach(slot=>slot.classList.remove('guided-camera-fold'));nav.remove();};
+      render();wizardContent.append(node('p','Set the number of slots, then configure one camera at a time. All entered addresses remain in the draft until Save.'));
+    }
+
   }else if(step==='house'){
     if(wizardBuiltIn)wizardContent.append(node('p','Connected through the Home Assistant app. The built-in grant has administrator access; Radio Valley uses it only to find devices and read readings for your selected cards.'));
     if(wizardAddHA){
@@ -1347,43 +1477,39 @@ function drawWizard(){
     }
     wizardCheckbox('Show private pages on this Wallboard when Guest Mode is off','wizard-house-private',get('allowPrivate').checked,on=>{get('allowPrivate').checked=on;});
     wizardContent.append(node('p','Private pages require the separate protected viewer; Guest Mode hides them there too.'));
-  }else if(step==='houseMapping'){
-    const mapping=get('mapping');
-    if(!wizardSelectedPages.size)wizardContent.append(node('p','No Home Assistant pages selected.'));
-    else{
-      for(const id of wizardSelectedPages)if(['weather','power','comfort'].includes(id))drawGuidedDevicePicker(id,mapping);
-      if(wizardSelectedPages.has('laundry')){
-        wizardContent.append(node('p','Pick your washer, dryer, or both. Leave a machine blank if it is not connected. Laundry is private, never shown in Guest Mode. Enable private viewing in Admin to show it.'));
-        drawGuidedDevicePicker('washer',mapping);
-        drawGuidedDevicePicker('dryer',mapping);
-      }
-      if(wizardSelectedPages.has('homewatch')){
-        wizardContent.append(node('p','Choose your alarm panel. Add only the linked door, window, or trouble sensors you want. If a sensor is not suggested, you can manually map a known entity below. Home Watch is private viewing only, and cannot control the alarm.'));
-        drawGuidedDevicePicker('homewatch',mapping);
-      }
-      if(wizardSelectedPages.has('roborock')){
-        wizardContent.append(node('p','Select your vacuum and its verified map. The private page stays hidden without a compatible map. A matching dock is optional.'));
-        drawGuidedDevicePicker('roborock',mapping);
-      }
-      if(wizardSelectedPages.has('comfort'))wizardContent.append(node('p','Use full settings → Map Home Assistant devices manually for humidity, setpoints, or extra temperature sensors.'));
-      putWizardField(mapping);
-      const manual=node('details');
-      manual.id='wizard-manual-fields';
-      manual.open=[...wizardSelectedPages].some(id=>!['weather','power'].includes(id));
-      manual.append(node('summary','Enter or edit entity IDs manually'),mapping);
-      wizardContent.append(manual);
-      const wanted=new Set([...wizardSelectedPages].flatMap(id=>guidedPageFields[id]));
-      for(const field of mapping.querySelectorAll('label')){
-        const input=field.querySelector('input');
-        field.hidden=!input||!wanted.has(input.id)||(!!input.value.trim()&&!['weather','power'].some(k=>guidedPageFields[k].includes(input.id)));
-      }
-      if(![...mapping.children].some(el=>!el.hidden))wizardContent.append(node('p','These pages already have sensors mapped.'));
+  }else if(mappingKind){
+    const mapping=get('mapping'),keys=mappingFields(mappingKind);
+    const count=()=>keys.filter(k=>get(k)?.value.trim()).length;
+    const summary=node('p');summary.id='guided-mapping-progress';summary.setAttribute('role','status');
+    const update=()=>{summary.textContent=count()+' of '+keys.length+' readings mapped. Mapped does not mean live verified.';get('wizard-skip').hidden=count()>0;};
+    update();wizardContent.append(summary);
+    if(mappingKind==='backup')wizardContent.append(node('p','Choose the known Home Assistant runtime and charge entities. Automatic UPS discovery is not available; leave unsupported readings blank.'));
+    else drawGuidedDevicePicker(mappingKind,mapping);
+    if(mappingKind==='roborock')wizardContent.append(node('p','The private vacuum page requires a compatible map; the dock is optional.'));
+    if(mappingKind==='homewatch')wizardContent.append(node('p','Choose only linked alarm contact and trouble sensors. Home Watch is read-only.'));
+    if(['washer','dryer'].includes(mappingKind))wizardContent.append(node('p','Leave this appliance blank if you do not own or connect it. Laundry stays private.'));
+    if(mappingKind==='comfort')wizardContent.append(node('p','Humidity, setpoint and additional readings are optional.'));
+    putWizardField(mapping);
+    const manual=node('details');manual.id='wizard-manual-fields';manual.open=mappingKind==='backup';
+    manual.append(node('summary','Enter or edit entity IDs manually'),mapping);wizardContent.append(manual);
+    for(const field of mapping.querySelectorAll('label')){
+      const input=field.querySelector('input');field.hidden=!input||!keys.includes(input.id);
     }
+    wizardContent.onchange=update;mapping.oninput=update;
   }else{
     if(!wizardAddHA&&!wizardFromSaved)enablePage('now',true);
     const list=node('ul');
     for(const row of model.settings.scenes.filter(row=>row.enabled))list.append(node('li',model.settings.pageCopy[row.id].headline||model.labels[row.id]));
     wizardContent.append(list);
+    if(!wizardSaved&&get('integration').value==='ha'){
+      const checks=node('fieldset');checks.append(node('legend','Home Assistant readiness'));
+      checks.append(node('p',checkedAccess|| (wizardBuiltIn&&wizardIngressReady?'Built-in connection verified by Home Assistant.':'Connection not independently confirmed in this session. Check your connection if readings are missing.')));
+      for(const id of wizardSelectedPages){
+        const keys=guidedManualFields(id),mapped=keys.filter(k=>get(k)?.value.trim()).length;
+        checks.append(node('p',model.labels[id]+': '+mapped+' of '+keys.length+' fields mapped'+(anyMappedForPage(id,keys)?'.':' · Not enough readings for this page.')+' Mappings are not proof of live readings.'));
+      }
+      wizardContent.append(checks);
+    }
     if(wizardAddHA)wizardContent.append(node('p','Save applies Home Assistant changes only. Your existing forecasts, alerts, calendars, cameras and other saved settings stay in place.'));
     if(!wizardAddHA&&['calendar','work'].some(key=>sceneRow(key)?.enabled)){
       wizardContent.append(node('p',get('allowPrivate').checked?
@@ -1420,16 +1546,32 @@ function wizardCalendarValid(key){
   }catch(_){return false;}
 }
 function moveWizard(delta){wizardStep=Math.max(0,Math.min(wizardPlan.length-1,wizardStep+delta));drawWizard();}
-get('open-wizard').onclick=()=>openWizard();
+get('open-wizard').onclick=()=>wizard.hidden?openWizard():closeWizard();
 get('guided-add-ha').onclick=()=>openWizard(true);
 get('manual-map-ha').onclick=()=>{
   get('integration').value='ha';updateVisibility();drawHaConnection();
   get('ha-mapping-title').focus();
 };
-get('wizard-close').onclick=closeWizard;
 get('wizard-back').onclick=()=>moveWizard(-1);
 get('wizard-skip').onclick=()=>{
   const step=wizardPlan[wizardStep];
+  if(step?.startsWith('map:')){
+    const page=mappingPage(step.slice(4));if(page!=='weather')enablePage(page,anyMappedForPage(page,guidedManualFields(page)));
+    moveWizard(1);return;
+  }
+  if(step==='tempest'||step==='alerts'||step==='presentation'){moveWizard(1);return;}
+  if(step==='calendar'||step==='work'){
+    const key=step==='calendar'?'family_ical':'work_ical';
+    enablePage(step,Boolean(initiallyEnabled[step]));
+    get('secret-'+key).value=initialCalendarSettings[step].value;
+    get('clear-'+key).checked=initialCalendarSettings[step].clear;
+    moveWizard(1);return;
+  }
+  if(step==='ha'&&!wizardAddHA){
+    guidedFeatureHA=false;get('integration').value='standalone';wizardIngressReady=false;wizardBuiltIn=false;
+    for(const id of Object.keys(guidedPageFields))if(id!=='weather')enablePage(id,false);
+    wizardPlan=computedWizardPlan();wizardStep=0;moveWizard(1);return;
+  }
   if(step==='ha'&&wizardIngressFirst){
     get('integration').value='standalone';
     get('secret-ha_token').value='';
@@ -1441,7 +1583,7 @@ get('wizard-skip').onclick=()=>{
     if(step==='ha'&&get('integration').value==='standalone')wizardStep=0;
     wizardPlan=computedWizardPlan();
   }else if(step==='weather'){
-    enablePage('weather',initiallyEnabled.weather);
+    enablePage('weather',initiallyEnabled.weather||get('tempSource').value==='tempest'||(guidedFeatureHA&&wizardSelectedPages.has('weather')&&!!get('outside').value.trim()));
     get('nwsEnabled').checked=initialNws;
   }else if(step==='calendar'){
     for(const [scene,key] of [['calendar','family_ical'],['work','work_ical']]){
@@ -1465,6 +1607,16 @@ get('wizard-skip').onclick=()=>{
 get('wizard-next').onclick=async()=>{
   const step=wizardPlan[wizardStep];
   const fail=message=>{get('wizard-message').textContent=message;};
+  if(step==='features'){
+    get('integration').value=guidedFeatureHA?'ha':'standalone';
+    if(!guidedFeatureHA){
+      wizardBuiltIn=false;wizardIngressReady=false;
+      for(const id of Object.keys(guidedPageFields))if(id!=='weather')enablePage(id,false);
+    }
+    if(guidedFeatureHA)for(const id of Object.keys(guidedPageFields))if(id!=='weather'&&!wizardSelectedPages.has(id))enablePage(id,false);
+    if(guidedFeatureHA&&wizardSelectedPages.has('weather'))enablePage('weather',true);
+    wizardPlan=computedWizardPlan();moveWizard(1);return;
+  }
   if(step==='ha'){
     const defer=wizardIngressFirst?'Continue without connecting':'Skip';
     if(!get('ha_url').value.trim()||!get('ha_url').checkValidity())return fail('Enter your Home Assistant address, or choose '+defer+'.');
@@ -1482,23 +1634,19 @@ get('wizard-next').onclick=async()=>{
       get('ha_url').value=origin;
     }
   }
-  if(step==='houseMapping'&&wizardAddHA){
-    for(const [id,keys] of Object.entries(guidedPageFields)){
-      if(id!=='weather'&&wizardSelectedPages.has(id)&&anyMappedForPage(id,keys))enablePage(id,true);
-    }
+  if(step?.startsWith('map:')){
+    const page=mappingPage(step.slice(4));
+    if(page!=='weather')enablePage(page,anyMappedForPage(page,guidedManualFields(page)));
+    else if(!wizardAddHA&&get('outside').value.trim()&&get('tempSource').value!=='tempest')get('tempSource').value='ha';
   }
-  if(step==='houseMapping'&&!wizardAddHA){
-    for(const [id,keys] of Object.entries(guidedPageFields))if(id!=='weather')enablePage(id,wizardSelectedPages.has(id)&&anyMappedForPage(id,keys));
-    if(!wizardSelectedPages.has('weather'))for(const key of guidedPageFields.weather)if(wizardAutofill.has(key)&&get(key).value===wizardAutofill.get(key))get(key).value='';
-  }
+  if(step==='alerts'&&get('showWarningVideo').checked&&!get('warningVideo').value.trim())return fail('Enter a public YouTube link or choose No.');
   if(step==='weather'){
-    if(get('showWarningVideo').checked&&!get('warningVideo').value.trim())return fail('Enter a public YouTube link or choose No.');
     if(get('nwsEnabled').checked&&!confirmedPoint)return fail('Select an address or confirm your coordinates to turn on forecasts.');
-    if(sceneRow('weather')?.enabled&&!get('nwsEnabled').checked&&!get('outside')?.value.trim())return fail('Set a forecast location or choose Skip.');
+    if(sceneRow('weather')?.enabled&&!get('nwsEnabled').checked&&!get('outside')?.value.trim()&&get('tempSource').value!=='tempest')return fail('Set a forecast location or choose Skip.');
   }
-  if(step==='calendar'||(step==='review'&&!wizardAddHA)){
+  if(step==='calendar'||step==='work'||(step==='review'&&!wizardAddHA)){
     for(const [scene,key,label] of [['calendar','family_ical','Family'],['work','work_ical','Work']]){
-      if(sceneRow(scene)?.enabled&&!wizardCalendarValid(key))
+      if((step==='review'||step===scene)&&sceneRow(scene)?.enabled&&!wizardCalendarValid(key))
         return fail('Enter a valid HTTPS or webcal '+label+' iCalendar link, or turn that calendar off.');
     }
   }
@@ -1512,11 +1660,10 @@ get('wizard-next').onclick=async()=>{
     if(!usingManaged&&fields.some(section=>section.querySelector('[data-rtsp]').value.trim()))return fail('Copy the local go2rtc setup first, or clear pasted RTSP links. They are not saved here.');
   }
   if(step!=='review'){
-    if(step==='house'&&wizardAddHA&&!wizardSelectedPages.size){moveWizard(2);return;}
-    if(step==='house'&&!wizardSelectedPages.size){for(const id of Object.keys(guidedPageFields))if(id!=='weather')enablePage(id,false);for(const key of guidedPageFields.weather)if(wizardAutofill.has(key)&&get(key).value===wizardAutofill.get(key))get(key).value='';moveWizard(2);return;}
+    if(step==='house'){wizardPlan=computedWizardPlan();wizardStep=wizardPlan.indexOf('house');}
     moveWizard(1);return;
   }
-  wizardBusy=true;get('wizard-next').disabled=true;get('wizard-back').disabled=true;get('wizard-close').disabled=true;
+  wizardBusy=true;get('wizard-next').disabled=true;get('wizard-back').disabled=true;get('open-wizard').disabled=true;
   restoreWizardFields();
   get('ha-save').hidden=false;
   try{
@@ -1526,7 +1673,7 @@ get('wizard-next').onclick=async()=>{
     wizardSaved=true;drawWizard();
     get('wizard-message').textContent='Settings saved.';
     if(!get('wizard-open-viewer').hidden)get('wizard-open-viewer').focus();
-  }finally{wizardBusy=false;get('wizard-next').disabled=false;get('wizard-back').disabled=false;get('wizard-close').disabled=false;}
+  }finally{wizardBusy=false;get('wizard-next').disabled=false;get('wizard-back').disabled=false;get('open-wizard').disabled=false;}
 };
 async function saveHomeAssistantOnly(){
   const settings=structuredClone(savedSettings),secrets={};
@@ -1538,8 +1685,8 @@ async function saveHomeAssistantOnly(){
     if(token)secrets.ha_token=token;
   }
   for(const id of wizardSelectedPages){
-    const keys=guidedPageFields[id];
-    if(!keys)continue;
+    const keys=guidedManualFields(id);
+    if(!keys.length)continue;
     for(const key of keys){const value=get(key).value.trim();if(value)settings.mapping[key]=value;}
     if(id==='weather'){
       if(settings.mapping.outside)settings.weather.temperatureSource='ha';

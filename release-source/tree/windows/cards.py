@@ -13,7 +13,7 @@ STATUSES = frozenset({
     'running', 'idle', 'paused', 'playing', 'standby', 'cooling', 'heating',
     'charging', 'discharging', 'error', 'docked', 'cleaning', 'returning', 'home',
     'not_home', 'wet', 'dry', 'clear', 'detected', 'active', 'inactive',
-    'connected', 'disconnected', 'ready', 'normal', 'armed_away', 'armed_home',
+    'connected', 'disconnected', 'ready', 'normal', 'printing', 'preparing', 'feeding', 'fermenting', 'discard', 'complete', 'completed', 'finished', 'warming', 'preheating', 'armed_away', 'armed_home',
     'armed_night', 'disarmed', 'triggered', 'full', 'empty',
 })
 UNIT = re.compile(r'[A-Za-z0-9 °%µμ·²³/._-]{1,18}')

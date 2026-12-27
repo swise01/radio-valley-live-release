@@ -5,6 +5,8 @@ using System.Drawing;
 using System.IO;
 using System.Net;
 using System.Net.Sockets;
+using System.Security.AccessControl;
+using System.Security.Principal;
 using System.Text;
 using System.Threading;
 using System.Web.Script.Serialization;
@@ -40,6 +42,20 @@ internal static class RadioValleyTray
         private readonly ContextMenuStrip menu = new ContextMenuStrip();
         private readonly ToolStripMenuItem title, admin, tv, share, shareAdmin, identity, updates, installUpdate, automatic, start, changePort;
         private readonly System.Windows.Forms.Timer timer = new System.Windows.Forms.Timer();
+        private readonly EventWaitHandle installerExit = CreateInstallerExit();
+        private static EventWaitHandle CreateInstallerExit()
+        {
+            var user=WindowsIdentity.GetCurrent().User;
+            var security=new EventWaitHandleSecurity();
+            security.SetAccessRuleProtection(true,false);
+            security.AddAccessRule(new EventWaitHandleAccessRule(user,EventWaitHandleRights.FullControl,AccessControlType.Allow));
+            try {bool created;return new EventWaitHandle(false,EventResetMode.AutoReset,
+                @"Local\WiseHQ.RadioValleyLive.Exit."+user.Value,out created,security);}
+            catch(UnauthorizedAccessException){return null;}
+            catch(WaitHandleCannotBeOpenedException){return null;}
+            catch(IOException){return null;}
+        }
+
         private Process owned, updater, helper;
         private Endpoint ready;
         private bool probing, checking, closing, retryScope;
@@ -391,6 +407,7 @@ internal static class RadioValleyTray
         private void Poll()
         {
             if (closing) return;
+            if(installerExit!=null&&installerExit.WaitOne(0)){ExitThread();return;}
             DateTime now = DateTime.UtcNow;
             if (automatic.Checked && now >= nextAuto && !checking) CheckUpdates(true);
             if (owned == null) return;
@@ -971,6 +988,7 @@ internal static class RadioValleyTray
                 StopChild(updater); updater = null;
                 StopChild(helper); helper = null;
                 timer.Dispose();
+                if(installerExit!=null)installerExit.Dispose();
                 tray.Dispose();
                 if (customIcon != null) customIcon.Dispose();
                 menu.Dispose();

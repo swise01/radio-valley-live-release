@@ -1,61 +1,91 @@
 # Radio Valley Live
 
-**A TV wallboard and wall calendar that looks like a local weather broadcast.** Run it on its own for weather and calendars, or connect Home Assistant to bring in readings from around the house. The TV opens the board in a browser. No Home Assistant dashboard or video encoder required.
+**Turn a TV into your own local-weather-style home dashboard.** A self-hosted wallboard for weather, calendars and everyday household information, with optional Home Assistant integration.
 
-[Try the browser demo](https://swise01.github.io/radio-valley-live-release/) · [Pick your installer](#install-v120) · [See screenshots](https://swise01.github.io/radio-valley-live-release/gallery.html) · [Help improve setup](#help-improve-setup)
+[Live demo](https://swise01.github.io/radio-valley-live-release/) · [Download](#download) · [Setup guide](INSTALL.md) · [Screenshot gallery](https://swise01.github.io/radio-valley-live-release/gallery.html) · [Build your own](#make-it-yours)
 
-[![Radio Valley Live Weather page in the public demo, with current conditions and forecast tiles](https://swise01.github.io/radio-valley-live-release/screenshots/visual-starter-weather.jpg)](https://swise01.github.io/radio-valley-live-release/)
+[![Radio Valley Live sample forecast: large local conditions, humidity, wind, and seven-day outlook against a dark sky](docs/screenshots/visual-starter-weather.jpg)](https://swise01.github.io/radio-valley-live-release/)
 
-## Start here
+*Fictional demo readings, not a live forecast.*
 
-| I want to… | Start with… |
+Radio Valley Live runs on a computer or home server and displays in a browser. Start with just a weather station-style screen and your calendar, or build a rotating dashboard that shows what matters in your home. Choose the pages you want; you don't need a dashboard designer, video encoder, subscription or Home Assistant to get started.
+
+## What can it show?
+
+| On its own | With optional Home Assistant |
 | --- | --- |
-| See what it looks like | [Open the demo](https://swise01.github.io/radio-valley-live-release/). Start with **Standalone** or **With Home Assistant**, or see my customized **Wise HQ** example. |
-| Put it on a TV | [Pick your installer](#install-v120), open **Admin**, choose your pages, then select **Open Wallboard TV**. |
-| Take it apart and make it mine | [Get the DIY starter kit](#build-and-customize) with the Python server, browser frontend, and example cards. |
+| U.S. National Weather Service conditions, forecasts and alerts | Indoor comfort, humidity and air quality |
+| Family and hourly shift calendars | Energy usage, power and backup power |
+| Camera views where supported | Laundry, security status and compatible vacuum maps |
+| Optional direct Tempest weather station | Custom mapped cards and device readings |
 
-The demo uses sample or recorded readings and doesn’t connect to my house. Its weather controls are rehearsals only. Try optional animated forecast cards; installed graphics remain static by default.
+- Large, readable, broadcast-inspired graphics intended for TVs, with configurable page rotation.
+- Ordinary weather notices stay visible; urgent warnings can take over the screen. Keep official emergency alert delivery enabled separately.
+- Meet Val, an optional on-screen presenter with short, offline captions.
+- Optional private pages, Guest Mode and protected administration.
+- Version 1.3 adds guided module selection, faster supported sensor updates, Domestic Affairs, 3D Printer and Infrastructure cards, seasonal themes and reduced-motion options.
 
-## Install
+## Download
 
-| Platform | Download | Setup |
+**Radio Valley Live 1.3.0** is the current release. Back up your configuration before upgrading. Previous stable versions remain available in [All releases](https://github.com/swise01/radio-valley-live-release/releases).
+
+| Platform | Download 1.3.0 | Guide |
 | --- | --- | --- |
-| Windows x64 | [Offline Setup EXE](https://github.com/swise01/radio-valley-live-release/releases/download/v1.2.1/Radio-Valley-Live-1.2.1-Windows-x64-Offline-Setup.exe) | [Windows guide](INSTALL.md#windows-x64). Includes the app and runtime; supports verified upgrades. The 1.2 tray adds an optional installer download command. |
-| Linux x64 | [Linux installer](https://github.com/swise01/radio-valley-live-release/releases/download/v1.2.0/Radio-Valley-Live-1.2.0-Linux-x64.run) | [Linux guide](INSTALL.md#linux-x64) |
-| Raspberry Pi ARM64 | [Pi installer](https://github.com/swise01/radio-valley-live-release/releases/download/v1.2.0/Radio-Valley-Live-1.2.0-Pi-ARM64.run) | [Pi guide](INSTALL.md#raspberry-pi-arm64). 64-bit OS; Pi 4/5 are the targets. |
-| Home Assistant OS | [Local add-on ZIP](https://github.com/swise01/radio-valley-live-release/releases/download/v1.2.0/Radio-Valley-Live-1.2.0-HAOS-Local-Addon.zip) | [HAOS guide](INSTALL.md#home-assistant-os). Copy the local add-on files first; this isn’t a one-click store install. |
-| macOS / DIY | [Python starter kit](https://github.com/swise01/radio-valley-live-release/releases/download/v1.1.0/Radio-Valley-Live-DIY-Starter-Kit.zip) | [Starter guide](starter-kit/README.md). The earlier DIY kit remains available; no native Mac installer. |
+| Windows x64 | [Offline Setup EXE](https://github.com/swise01/radio-valley-live-release/releases/download/v1.3.0/Radio-Valley-Live-1.3.0-Windows-x64-Offline-Setup.exe) | [Windows](INSTALL.md#windows-x64) |
+| Linux x64 | [Linux installer](https://github.com/swise01/radio-valley-live-release/releases/download/v1.3.0/Radio-Valley-Live-1.3.0-Linux-x64.run) | [Linux](INSTALL.md#linux-x64) |
+| Raspberry Pi ARM64 | [Pi installer](https://github.com/swise01/radio-valley-live-release/releases/download/v1.3.0/Radio-Valley-Live-1.3.0-Pi-ARM64.run) | [Pi](INSTALL.md#raspberry-pi-arm64) |
+| Home Assistant OS | [Local add-on ZIP](https://github.com/swise01/radio-valley-live-release/releases/download/v1.3.0/Radio-Valley-Live-1.3.0-HAOS-Local-Addon.zip) | [HAOS](INSTALL.md#home-assistant-os) |
+| macOS / DIY | [Python Starter Kit](https://github.com/swise01/radio-valley-live-release/releases/download/v1.1.0/Radio-Valley-Live-DIY-Starter-Kit.zip) | [DIY](starter-kit/README.md); no native Mac installer |
 
-[Windows 1.2.1 notes and checksums](https://github.com/swise01/radio-valley-live-release/releases/tag/v1.2.1) · [Linux, Pi, and HAOS 1.2.0 notes and checksums](https://github.com/swise01/radio-valley-live-release/releases/tag/v1.2.0)
+[Release notes](RELEASE-NOTES.md) · [SHA-256 checksums](https://github.com/swise01/radio-valley-live-release/releases/download/v1.3.0/SHA256SUMS.txt) · [All releases](https://github.com/swise01/radio-valley-live-release/releases)
 
-Keep antivirus protection on. If Windows flags a download, stop and report it. Keep Admin protected and share the read-only TV view only on a private network you trust; don’t forward its port to the internet.
+Previous stable downloads: [Windows 1.2.1](https://github.com/swise01/radio-valley-live-release/releases/tag/v1.2.1) · [Linux/Pi/HAOS 1.2.0](https://github.com/swise01/radio-valley-live-release/releases/tag/v1.2.0).
 
-## What can I put on it?
+Windows Offline Setup includes the application and runtime; it doesn't need to download the app while installing. Pi targets 64-bit Pi 4/5; Pi 3 support and experimental local camera playback have limited coverage. HAOS uses a local add-on ZIP, not a one-click App Store install. Platform requirements and limitations are in the [installation guide](INSTALL.md).
 
-- **Without Home Assistant:** U.S. National Weather Service forecasts and alerts, a family calendar, a general hourly shift calendar, and optional cameras where supported.
-- **With Home Assistant:** Add supported comfort, power, backup-power, laundry, home-status, and robot vacuum readings. Choose only the pages you want. Vacuum maps depend on a compatible integration.
-- **On supported builds:** Direct Tempest is a separate, optional listening mode. Pi camera playback is experimental and off unless you enable it. See the [install guide](INSTALL.md) for platform limits.
-- **When guests are over:** Windows 1.2.1 uses the same password-free, approved HTTP TV address in Home and Guest Mode. Save Guest Mode in Admin to hide private information. Other platform builds and older versions retain their existing Guest-only viewer and supported protected preview options.
+## Set up your wallboard
 
-### Connecting Home Assistant
+1. Install the package for your platform and open Admin.
+2. In Guided Setup, choose the pages you'd like to see. Connect Home Assistant only if you want its device readings.
+3. Choose Fahrenheit or Celsius, then configure a forecast location and alert preferences if using weather. If you own a Tempest, you can optionally connect it afterwards.
+4. Select devices or map readings for your chosen pages. Review the configuration and save.
+5. Open **Wallboard TV** in a browser on an authorized display.
 
-**Guided setup is experimental.** It can find a device without matching every reading. Use the individual field’s entity picker for missing readings where one is available. The HAOS add-on normally connects through its built-in path. Standalone installs offer browser sign-in over trusted HTTPS where supported, with **Add token manually** as a fallback. Private LAN HTTP is supported for manual token entry but does not encrypt the token in transit. See the [connection steps](INSTALL.md#configure-the-wallboard).
+[![RC6 Guided Setup choosing optional Home Assistant modules with a preview of selected pages](docs/prerelease-preview/rc6-guided-setup.png)](INSTALL.md#configure-the-wallboard)
 
-## Build and customize
+*Guided setup example, configured with fictional data only.*
 
-For the geeks out there who want the assembly kit instead of the polished installer, here you go.
+Guided Home Assistant discovery is experimental; it may not match every entity. You can use individual field selection, manual entity IDs and full settings. Browser sign-in requires trusted HTTPS where supported; manual token entry on explicitly entered private LAN HTTP is available but does not encrypt the token in transit. See [connection help](INSTALL.md#configure-the-wallboard).
 
-- **[DIY Starter Kit](https://github.com/swise01/radio-valley-live-release/releases/download/v1.1.0/Radio-Valley-Live-DIY-Starter-Kit.zip)** · A working Python backend and plain HTML/CSS/JS frontend, with fictional data, example cards, and Val’s offline captions. [Browse or fork the source](starter-kit/).
-- **[Optional examples](https://github.com/swise01/radio-valley-live-release/releases/download/v1.1.0/Radio-Valley-Live-DIY-Examples.zip)** · See [Val’s standby caption bank and synthetic connector](starter-kit/examples/val-standby/) and [how the backend reads the NWS API](starter-kit/examples/nws/).
-- **[Build from source](BUILD.md)** · Or grab just the right piece from the [component map](components/README.md): cards and Home Assistant, the managed camera relay, NWS weather, or Val. [Local card add-ons](docs/LOCAL_CARD_ADDONS.md) can extend an existing board.
+## Privacy, safety and updates
 
-## Help improve setup
+- The public demo uses sample or recorded readings and doesn't connect to my home. Its weather alert controls are rehearsals.
+- Keep Admin protected and share the read-only TV only on a trusted private network. The Windows 1.2.1/1.3 TV address supports Home and Guest Mode on the same approved HTTP link; other versions/platforms retain their existing access model. Guest Mode hides private pages. Never forward the viewer or Admin port to the internet.
+- Some integrations fetch data from external services (such as NWS and your calendar provider); they require network access.
+- Verify each downloaded file's SHA-256. Keep antivirus protection enabled; if a warning appears, stop and report it. The checksum identifies the release file, not an independent publisher signature.
+- [Updating and rolling back](INSTALL.md#updates-and-rollback): Windows 1.2.0/1.2.1 and 1.3.0 have a user-invoked stable updater; prereleases remain manual opt-in. Linux/Pi and the local HAOS add-on use manual update paths. The older RC1 version needs special attention before moving to a final 1.3.0 build.
 
-I’ve done the best I can with the installers and first-run setup. I’m more at home building the graphics and the backend than packaging them for every machine, and I know there’s room to make the first five minutes easier. If you like the project and know a cleaner way to install it or connect Home Assistant, I’d really appreciate your help.
+See [tested versus supported features](RELEASE-NOTES.md#testing-and-limitations) for the exact scope of verification.
 
-Good places to start: fewer steps on a fresh install, clearer errors when something doesn’t connect, and Home Assistant setup that lets people pick a device instead of hunting for entity IDs. An issue with a better workflow is just as useful as a pull request.
+## Optional bonus: Nightshift GT
 
-Bugs are welcome, too. [Open an issue](https://github.com/swise01/radio-valley-live-release/issues/new) with the OS, package version, the step that broke, and what you expected. Please leave out tokens, private calendar links, camera URLs, and passwords. Thanks for trying it and being patient while I work through the rough spots.
+I built a Forza telemetry dashboard for my own living room and thought other racing fans might enjoy it. It is completely optional. With the receiver disabled (the default), it doesn't listen for race data. If you want it, enable Racing Telemetry in Admin, configure the console's private address and the game’s Data Out destination, and choose which displays may see it.
+
+[Set up Forza telemetry](INSTALL.md#optional-racing-telemetry) · [Nightshift GT Solo](https://github.com/swise01/radio-valley-live-release/releases/download/v1.3.0-rc.1/Nightshift-GT-Solo-1.0.0-RC1.zip) · [Offline racing demo](https://github.com/swise01/radio-valley-live-release/releases/download/v1.3.0-rc.1/Nightshift-GT-Offline-Demo-1.0.0-RC1.zip)
+
+## Make it yours
+
+For the geeks out there who just want the assembly kit like I did, here you go.
+
+- [DIY Starter Kit](https://github.com/swise01/radio-valley-live-release/releases/download/v1.1.0/Radio-Valley-Live-DIY-Starter-Kit.zip) — Python backend, plain HTML/CSS/JS frontend, sample cards and Val's offline captions. [Source](starter-kit/).
+- [DIY examples](https://github.com/swise01/radio-valley-live-release/releases/download/v1.1.0/Radio-Valley-Live-DIY-Examples.zip) — [Val's connector and caption examples](starter-kit/examples/val-standby/) and [the NWS API](starter-kit/examples/nws/).
+- [Component map](components/README.md), [build guide](BUILD.md), [1.3.0 corresponding source](release-source/README.md) and [optional local card add-ons](docs/LOCAL_CARD_ADDONS.md).
+
+## Help improve it
+
+This started as my own home dashboard. I've put a lot of work into making it something others can use, but I know there are bugs and different setups I haven't seen yet. If you have a simpler installation method, a card idea, or a fix, I'd love to see it.
+
+[Open an issue](https://github.com/swise01/radio-valley-live-release/issues/new) with your OS, package version, the step that broke and the expected behavior. Leave out passwords, tokens, private calendar links, camera URLs and household data. Pull requests and feedback are very welcome.
 
 Created by **Steven Wise** · [AGPL-3.0](LICENSE) · Bundled components have their own license notices.
 

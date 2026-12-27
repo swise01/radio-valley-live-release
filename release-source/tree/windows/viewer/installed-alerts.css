@@ -38,3 +38,9 @@
 .installed-warning-controls{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:10px 0}
 .installed-warning-controls a{color:#a9e3ff}
 @media(max-width:740px){#installed-header-alert{grid-column:1/-1;grid-row:2}.masthead:is([data-alert-tier="advisory"],[data-alert-tier="watch"]) .time{grid-column:2;grid-row:1}.masthead:is([data-alert-tier="advisory"],[data-alert-tier="watch"]) #possible-rail{display:none!important}.installed-warning-masthead{grid-template-columns:1fr;gap:5px;padding:12px;min-height:0}.installed-warning-brand,.installed-warning-source{font-size:10px}.installed-warning-headline #installed-alert-title{font-size:34px}.installed-warning-strip{padding:8px 12px}#installed-alert-screen .installed-alert-body,#installed-alert-screen .installed-alert-body:has(#installed-warning-video:not([hidden])){grid-template-columns:1fr;align-content:start;padding:16px}.installed-warning-controls button{min-height:44px}}
+
+/* Header-only notices retain the scene, weather graphics and current playback. */
+#installed-header-details{justify-self:center;background:#ffffff12;border:1px solid #e7f1ff66;color:#f5fbff;border-radius:5px;font:inherit;font-size:clamp(10px,.85vw,15px);padding:3px 9px;cursor:pointer}
+#installed-header-details:focus-visible{outline:3px solid #fff;outline-offset:2px}
+body[data-header-notice] #installed-header-alert{gap:2px}
+body[data-header-notice] #installed-header-title{font-size:clamp(18px,2.55vw,48px)}

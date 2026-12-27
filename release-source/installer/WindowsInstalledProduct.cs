@@ -98,21 +98,54 @@ internal static class WindowsInstalledProduct {
    if(!File.Exists(marker)||new FileInfo(marker).Length!=Owner.Length||File.ReadAllText(marker,Encoding.ASCII)!=Owner||!File.Exists(helper))
     throw new IOException("Setup could not verify the existing program folder. It was not replaced.");
    string version=key.GetValue("DisplayVersion",null) as string;
-   StableVersion(version);
+   ParseReleaseVersion(version);
    return version;
   }
  }
- internal static Version StableVersion(string text) {
-  if(!Regex.IsMatch(text??"",@"\A(?:0|[1-9][0-9]{0,5})\.(?:0|[1-9][0-9]{0,5})(?:\.(?:0|[1-9][0-9]{0,5}))?\z"))
-   throw new IOException("The verified package or installed entry does not have a valid stable version.");
-  var parsed=new Version(text);
-  return new Version(parsed.Major,parsed.Minor,Math.Max(0,parsed.Build));
+ internal struct ReleaseVersion {
+  internal readonly Version Number;
+  internal readonly int Candidate;
+  internal ReleaseVersion(Version number,int candidate){Number=number;Candidate=candidate;}
+  internal int CompareTo(ReleaseVersion other) {
+   int n=Number.CompareTo(other.Number);if(n!=0)return n;
+   if(Candidate==other.Candidate)return 0;
+   if(Candidate==0)return 1;
+   if(other.Candidate==0)return -1;
+   return Candidate.CompareTo(other.Candidate);
+  }
+ }
+ internal static ReleaseVersion ParseReleaseVersion(string text) {
+  var match=Regex.Match(text??"",@"\A(0|[1-9][0-9]{0,5})\.(0|[1-9][0-9]{0,5})(?:\.(0|[1-9][0-9]{0,5}))?(?:-rc\.([1-9][0-9]{0,5}))?\z");
+  if(!match.Success||(match.Groups[4].Success&&!match.Groups[3].Success))
+   throw new IOException("The verified package or installed entry does not have a valid release version.");
+  return new ReleaseVersion(new Version(Int32.Parse(match.Groups[1].Value,CultureInfo.InvariantCulture),
+   Int32.Parse(match.Groups[2].Value,CultureInfo.InvariantCulture),match.Groups[3].Success?Int32.Parse(match.Groups[3].Value,CultureInfo.InvariantCulture):0),
+   match.Groups[4].Success?Int32.Parse(match.Groups[4].Value,CultureInfo.InvariantCulture):0);
+ }
+ // The published RC1 inadvertently registered numeric 1.3.0. Recognize only
+ // that exact published manifest and verify every listed payload file.
+ internal const string LegacyRc1ManifestSha="f248a4a1d7d701e46cf6ff9f85476df6d040ff3b6570b5a958a5b1f706ab953b";
+ internal static bool LegacyRc1Verified(string directory) {
+  try {
+   string manifest=Path.Combine(directory,"SHA256SUMS.txt");Guard(manifest);
+   if(!File.Exists(manifest)||new FileInfo(manifest).Length!=100327)return false;
+   using(var sha=SHA256.Create())using(var stream=File.OpenRead(manifest))
+    if(BitConverter.ToString(sha.ComputeHash(stream)).Replace("-","").ToLowerInvariant()!=LegacyRc1ManifestSha)return false;
+   VerifyPayloadManifest(directory,false);
+   return true;
+  }catch(IOException){return false;}catch(UnauthorizedAccessException){return false;}
+ }
+ internal static int CompareUpgrade(string installed,string candidate,bool exactLegacyRc1) {
+  var from=ParseReleaseVersion(installed);var to=ParseReleaseVersion(candidate);
+  if(installed=="1.3.0"&&(candidate=="1.3.0-rc.2"||candidate=="1.3.0-rc.3"||candidate=="1.3.0-rc.4"||candidate=="1.3.0-rc.5"||candidate=="1.3.0-rc.6")&&exactLegacyRc1)
+   from=ParseReleaseVersion("1.3.0-rc.1");
+  return to.CompareTo(from);
  }
  internal static void RequireNewer(string installed,string candidate) {
-  var from=StableVersion(installed);
-  var to=StableVersion(candidate);
-  if(to==from)throw new IOException("This version is already installed. Setup made no changes; same-version reinstall is not supported.");
-  if(to<from)throw new IOException("This package is older than the installed version. Setup made no changes.");
+  bool exact=installed=="1.3.0"&&(candidate=="1.3.0-rc.2"||candidate=="1.3.0-rc.3"||candidate=="1.3.0-rc.4"||candidate=="1.3.0-rc.5"||candidate=="1.3.0-rc.6")&&LegacyRc1Verified(ProgramDirectory);
+  int comparison=CompareUpgrade(installed,candidate,exact);
+  if(comparison==0)throw new IOException("This version is already installed. Setup made no changes; same-version reinstall is not supported.");
+  if(comparison<0)throw new IOException("This package is older than the installed version, or the earlier candidate cannot be verified. Setup made no changes.");
  }
  static bool OwnedRegistryKey(RegistryKey key) {
   return key!=null&&(string)key.GetValue("WiseHQOwner","")==Owner&&
@@ -125,7 +158,7 @@ internal static class WindowsInstalledProduct {
   if(RegistrationMatches())Registry.CurrentUser.DeleteSubKey(RegistryPath,false);
  }
  static void Register(string version) {
-  StableVersion(version);
+  ParseReleaseVersion(version);
   using(var existing=Registry.CurrentUser.OpenSubKey(RegistryPath,false))
    if(existing!=null)throw new IOException("A Windows Installed Apps entry already exists.");
   try {
@@ -202,7 +235,7 @@ internal static class WindowsInstalledProduct {
    }
   }
  }
- internal static void VerifyPayloadManifest(string staged) {
+ internal static void VerifyPayloadManifest(string staged,bool requireExactInventory=true) {
   string stagedPath=Path.GetFullPath(staged).TrimEnd(Path.DirectorySeparatorChar);
   string manifest=Path.Combine(stagedPath,"SHA256SUMS.txt");
   Guard(manifest);
@@ -235,8 +268,8 @@ internal static class WindowsInstalledProduct {
    }
   }
   if(checkedPaths.Count==0)throw new IOException("The Windows package manifest was empty.");
-  WalkVerifiedFiles(stagedPath,stagedPath,checkedPaths);
-  if(checkedPaths.Count!=0)throw new IOException("The Windows package was incomplete.");
+  if(requireExactInventory)WalkVerifiedFiles(stagedPath,stagedPath,checkedPaths);
+  if(requireExactInventory&&checkedPaths.Count!=0)throw new IOException("The Windows package was incomplete.");
  }
  static void PrepareProgram(string staged) {
   CheckTree(staged);
@@ -281,12 +314,37 @@ internal static class WindowsInstalledProduct {
    key.SetValue("DisplayVersion",before,RegistryValueKind.String);
   }
  }
+ // Sharing/access-denied errors are not proof of the original failure.
+ // Retry only the guarded rename, never an altered/reparse-point destination.
+ internal static bool TransientMoveError(Exception error) {
+  int code=error.HResult&0xffff;
+  return (error is IOException||error is UnauthorizedAccessException)&&(code==32||code==33||code==5);
+ }
+ internal static void RetryMove(Action move,int timeoutMs) {
+  Stopwatch time=Stopwatch.StartNew();
+  while(true) {
+   try {move();return;}
+   catch(Exception e) {
+    if(!TransientMoveError(e))throw;
+    if(time.ElapsedMilliseconds>=timeoutMs)
+     throw new IOException("Windows did not release the program folder in time. Setup kept the previous installation. Retry after the temporary lock clears.",e);
+    Thread.Sleep((int)Math.Min(250,Math.Max(1,timeoutMs-time.ElapsedMilliseconds)));
+   }
+  }
+ }
+ internal static void MoveVerifiedDirectory(string source,string destination,int timeoutMs=30000) {
+  RetryMove(()=>{
+   Guard(source);Guard(destination);
+   if(!Directory.Exists(source)||Exists(destination))throw new IOException("The verified program paths changed. Setup did not overwrite a folder.");
+   Directory.Move(source,destination);
+  },timeoutMs);
+ }
  internal static void SwapVerifiedPrograms(string active,string staged,string prior,Action update,Action rollback) {
   bool movedOld=false,movedNew=false,mayHaveChangedMetadata=false;
   try {
    Guard(active);Guard(staged);Guard(prior);
-   Directory.Move(active,prior);movedOld=true;
-   Directory.Move(staged,active);movedNew=true;
+   MoveVerifiedDirectory(active,prior);movedOld=true;
+   MoveVerifiedDirectory(staged,active);movedNew=true;
    mayHaveChangedMetadata=true;
    update();
   }catch {
@@ -294,8 +352,8 @@ internal static class WindowsInstalledProduct {
    // Never overwrite a newly appeared path, even during an attempted rollback.
    Exception failure=null;
    try {
-    if(movedNew){Guard(active);Guard(staged);Directory.Move(active,staged);}
-    if(movedOld){Guard(prior);Guard(active);Directory.Move(prior,active);}
+    if(movedNew){Guard(active);Guard(staged);MoveVerifiedDirectory(active,staged);}
+    if(movedOld){Guard(prior);Guard(active);MoveVerifiedDirectory(prior,active);}
    }catch(Exception e){failure=e;}
    if(mayHaveChangedMetadata&&failure==null)try{rollback();}catch(Exception e){failure=e;}
    if(failure!=null)throw new IOException("Setup could not automatically restore the previous installation. Its files were kept. Contact support.",failure);
@@ -303,7 +361,7 @@ internal static class WindowsInstalledProduct {
   }
  }
  internal static bool Complete(string workspace,string staged,string installed,string version,bool startup) {
-  StableVersion(version);
+  ParseReleaseVersion(version);
   CheckWorkspace(workspace);
   string full=Path.GetFullPath(staged);
   if(!full.StartsWith(Path.GetFullPath(workspace)+Path.DirectorySeparatorChar,PathCompare))
@@ -312,7 +370,7 @@ internal static class WindowsInstalledProduct {
   if(installed!=null)RequireNewer(installed,version);
   PrepareProgram(full);
   if(installed==null) {
-   Directory.Move(full,ProgramDirectory);
+   MoveVerifiedDirectory(full,ProgramDirectory);
    try {
     var links=Links();AddLink(links[0]);AddLink(links[1]);if(startup)AddLink(links[2]);
     Register(version);
@@ -380,27 +438,57 @@ internal static class WindowsInstalledProduct {
   return false;
  }
 
- static void StopOwnProcesses(Action trayStopped=null) {
+ // The private event is supported by new trays. Older candidates have no
+ // event and fall back to exact verified image handles, never image-name kills.
+ internal static string TrayExitEventName() {
+  return @"Local\WiseHQ.RadioValleyLive.Exit."+WindowsIdentity.GetCurrent().User.Value;
+ }
+ static bool RequestTrayExit() {
+  try {using(var exit=EventWaitHandle.OpenExisting(TrayExitEventName(),System.Security.AccessControl.EventWaitHandleRights.Modify)){exit.Set();return true;}}
+  catch(WaitHandleCannotBeOpenedException){return false;}
+  catch(UnauthorizedAccessException){return false;}
+ }
+ internal static void StopOwnedProcesses(string root,Action trayStopped=null) {
   int session=Process.GetCurrentProcess().SessionId;
-  foreach(string name in new[]{"RadioValleyTray","python","pythonw","go2rtc"}) {
-   foreach(Process proc in Process.GetProcessesByName(name))using(proc) {
+  // Shut the tray first; this prevents it respawning the runtime during the swap.
+  foreach(Process proc in Process.GetProcessesByName("RadioValleyTray"))using(proc) {
+   bool ours=false;
+   try {
+    if(proc.SessionId!=session||!ExactProgramPath(proc.MainModule.FileName,root))continue;
+    ours=true;
+    if(proc.HasExited)continue;
+    if(trayStopped!=null)trayStopped();
+    bool requested=Same(root,ProgramDirectory)&&RequestTrayExit();
+    if(!requested)try{requested=proc.CloseMainWindow();}catch(InvalidOperationException){}
+    if(requested&&proc.WaitForExit(10000))continue;
+    if(!proc.HasExited)proc.Kill();
+    if(!proc.WaitForExit(8000))throw new IOException("Setup could not stop its verified tray process. The existing installation was kept.");
+   }catch(InvalidOperationException){}
+   catch(System.ComponentModel.Win32Exception e){if(ours)throw new IOException("Setup could not stop its verified tray process. The existing installation was kept.",e);}
+  }
+  // A prior tray might have launched the runtime or an owned relay. Re-scan
+  // until two quiet passes; never stop unrelated Python or PowerShell processes.
+  Stopwatch settling=Stopwatch.StartNew();int quiet=0;
+  while(quiet<2) {
+   bool found=false;
+   foreach(string name in new[]{"python","pythonw","go2rtc"})foreach(Process proc in Process.GetProcessesByName(name))using(proc) {
     bool ours=false;
     try {
-     if(proc.SessionId!=session||!ExactProgramPath(proc.MainModule.FileName,ProgramDirectory))continue;
-     ours=true;
-     if(!proc.HasExited){
-      proc.Kill();
-      if(name=="RadioValleyTray"&&trayStopped!=null)trayStopped();
-      if(!proc.WaitForExit(3500))throw new IOException("Close Radio Valley Live and try again.");
-     }
+     if(proc.SessionId!=session||!ExactProgramPath(proc.MainModule.FileName,root))continue;
+     ours=true;if(proc.HasExited)continue;
+     found=true;proc.Kill();
+     if(!proc.WaitForExit(8000))throw new IOException("Setup could not stop its verified application runtime. The existing installation was kept.");
     }catch(InvalidOperationException){}
-     catch(System.ComponentModel.Win32Exception e){
-      if(ours)throw new IOException("Close the running Radio Valley Live app and try again.",e);
-      // Another user's process could not be inspected. Never select it by guessed PID.
-     }
+    catch(System.ComponentModel.Win32Exception e){if(ours)throw new IOException("Setup could not stop its verified application runtime. The existing installation was kept.",e);}
+   }
+   quiet=found?0:quiet+1;
+   if(quiet<2) {
+    if(settling.ElapsedMilliseconds>=15000)throw new IOException("Setup could not settle its verified runtime processes. The existing installation was kept.");
+    Thread.Sleep(250);
    }
   }
  }
+ static void StopOwnProcesses(Action trayStopped=null) {StopOwnedProcesses(ProgramDirectory,trayStopped);}
 
 #if RVL_UNINSTALL
  static string Scratch(string id) {

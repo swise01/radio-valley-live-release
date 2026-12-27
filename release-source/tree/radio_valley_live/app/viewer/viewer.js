@@ -236,7 +236,10 @@ function renderMedia(row,kind,alertMedia={}){
   const pages=Math.ceil(rows.length/size);
   cameraPage=pages?Math.min(cameraPage,pages-1):cameraPage;
   const cameras=pages?rows.slice(cameraPage*size,(cameraPage+1)*size):null;
-  const weatherVideo=row?.id==='weather'?(alertMedia.watch?alertMedia.watchVideo||'':kind==='normal'?state.video:''):'';
+  // A header notice must not tear down an already playing weather source.
+  // A user-selected watch clip remains available only when no normal clip is configured.
+  const weatherVideo=row?.id==='weather'?(kind==='normal'||alertMedia.noninterrupting?
+    (state.video||alertMedia.watchVideo||''):''):'';
   const key=cameras&&(kind==='normal'||alertMedia.noninterrupting)?JSON.stringify([cameraPage,pages,cameras]):weatherVideo;
   if(key===mediaKey)return;
   mediaKey=key;
@@ -314,12 +317,29 @@ function renderInstalledAlert(official,primary,test,kind,feedStatus){
   const strip=get('installed-alert-strip'),screen=get('installed-alert-screen');
   const full=Boolean((primary?.tier==='warning'&&(['civil','test'].includes(primary.presentation)||state?.weatherPresentation?.interruptWeatherWarnings!==false))||(!primary&&['warning','civil','test'].includes(kind)));
   const banner=Boolean(!full&&(primary||test||feedStatus==='unknown'||feedStatus==='stale'));
-  strip.hidden=!banner;screen.hidden=!full;
+  screen.hidden=!full;
   get('notice').hidden=true;
   const header=document.querySelector('body > header'),headerAlert=get('installed-header-alert');
   const headerTier=banner&&(primary?.tier==='advisory'||primary?.tier==='watch'||(!primary&&test&&['advisory','watch'].includes(kind)))?(primary?.tier??kind):'';
   header.dataset.alertTier=headerTier;
   headerAlert.hidden=!headerTier;
+  const detailsButton=get('installed-header-details');
+  const headerKey=headerTier?JSON.stringify([headerTier,primary?.event??test?.title,primary?.sent,primary?.expires]):'';
+  if(headerAlert.dataset.noticeKey!==headerKey){
+    headerAlert.dataset.noticeKey=headerKey;
+    if(detailsButton)detailsButton.setAttribute('aria-expanded','false');
+  }
+  // Verified watch/advisory and fictional header rehearsals are compact masthead
+  // notices by default. Detailed official instructions stay available on demand.
+  if(detailsButton){
+    detailsButton.hidden=!headerTier;
+    detailsButton.onclick=()=>{
+      const expanded=detailsButton.getAttribute('aria-expanded')!=='true';
+      detailsButton.setAttribute('aria-expanded',String(expanded));
+      strip.hidden=!expanded;
+    };
+  }
+  strip.hidden=!banner||Boolean(headerTier&&detailsButton?.getAttribute('aria-expanded')!=='true');
   if(headerTier){
     get('installed-header-label').textContent=primary?(feedStatus==='live'?'OFFICIAL NWS POINT ALERT':'LAST RECEIVED · LIVE STATUS UNAVAILABLE'):'TEST ONLY · NO ACTION REQUIRED';
     get('installed-header-title').textContent=primary?.event??test.title;
@@ -376,6 +396,9 @@ function renderInstalledAlert(official,primary,test,kind,feedStatus){
   }
 }
 
+const optionalModuleIds=new Set(['domestic','printer','infrastructure']);
+const moduleWideDisplay=matchMedia('(min-width: 900px) and (min-height: 600px)');
+moduleWideDisplay.addEventListener?.('change',()=>{if(optionalModuleIds.has(scene()?.id)){cardPage=0;render();}});
 function renderCustom(row, hidden){
   const section=get('custom-reading');
   const cards=!hidden&&row?state?.customCards?.[row.id]??[]:[];
@@ -383,14 +406,24 @@ function renderCustom(row, hidden){
   const circuits=cards.filter(item=>item.powerCircuit);
   const other=cards.filter(item=>!item.powerCircuit);
   const pages=circuits.length?[circuits.slice(0,3)]:[];
-  let used=0;
+  const expanded=optionalModuleIds.has(row?.id)&&moduleWideDisplay.matches;
+  let used=0,gridRow=0;
   for(const reading of [...other,...circuits.slice(3)]){
     const width=reading.layout==='wide'?2:1;
-    if(!pages.length||(circuits.length&&pages.length===1)||used+width>3){pages.push([]);used=0;}
+    if(!pages.length||(circuits.length&&pages.length===1)){pages.push([]);used=0;gridRow=0;}
+    if(used+width>3){
+      if(expanded&&gridRow===0){gridRow=1;used=0;}
+      else{pages.push([]);used=0;gridRow=0;}
+    }
     pages.at(-1).push(reading);used+=width;
   }
   cardPage=Math.min(cardPage,Math.max(0,pages.length-1));
-  get('custom-grid').replaceChildren(...(pages[cardPage]??[]).map(card));
+  const current=pages[cardPage]??[];
+  get('custom-grid').replaceChildren(...current.map(reading=>{
+    const item=card(reading);
+    if(optionalModuleIds.has(row?.id))item.dataset.moduleReading=reading.status==='Live reading'?'live':'unavailable';
+    return item;
+  }));
   get('card-navigation').hidden=pages.length<2;
   get('card-page').textContent=pages.length>1?(cardPage+1)+' / '+pages.length:'';
   get('card-previous').disabled=cardPage===0;
@@ -521,6 +554,18 @@ function verified(){
     valEnteredAt=performance.now();
   }
 }
+function seasonalAccent(pref,day){
+  if(!pref||pref==='off')return '';
+  if(pref!=='auto')return ['winter','spring','summer','autumn','halloween','christmas','newyear','independence'].includes(pref)?pref:'';
+  const parts=typeof day==='string'&&/^[0-9]{4}-[0-9]{2}-[0-9]{2}$/.test(day)?day.split('-').map(Number):null;
+  if(!parts)return '';
+  const month=parts[1],date=parts[2];
+  if(month===12&&date>=1&&date<=25)return 'christmas';
+  if((month===12&&date>=31)||(month===1&&date===1))return 'newyear';
+  if(month===10&&date>=24)return 'halloween';
+  if(month===7&&date===4)return 'independence';
+  return month===12||month<=2?'winter':month<=5?'spring':month<=8?'summer':'autumn';
+}
 function render(){
   if(!stale)observeWeatherTrend(state?.weather?.current);
   renderWeatherMasthead(demo?fictionalWeather:state?.weather?.current, !stale&&!state?.critical?.active?.length);
@@ -541,6 +586,12 @@ function render(){
   const restored=demo&&kind==='restored';
   const outage=kind==='offline'||kind==='disconnected'||restored;
   const blocked=outage||['warning','civil','test'].includes(kind);
+  // Keep the notice presentation separate from the active scene runtime.
+  // Only verified NWS advisory/watch or labelled rehearsal can be header-only;
+  // stale/unknown feeds and true warning takeovers retain their own gates.
+  const onlyNotices=official.length>0&&official.every(alert=>['watch','advisory'].includes(alert.tier));
+  const verifiedHeaderOnly=!blocked&&!stale&&feedStatus==='live'&&weather?.coverage==='verified'&&onlyNotices;
+  const headerOnly=verifiedHeaderOnly||(!blocked&&!stale&&Boolean(test)&&['watch','advisory'].includes(kind));
   const samples=state?.sampleReadings&&row?(demo?row:fixture.get(row.id)):null;
   const cards=row&&state.cards[row.id]?.length?state.cards[row.id]:null;
   const weatherView=row?.id==='weather';
@@ -567,11 +618,25 @@ function render(){
     readings=readings.filter(item=>item.label!=='Outside');
     readings.unshift(outsideCard);
   }
+  readings=readings.map(displayTemperatureEntry);
   document.body.dataset.scenario=restored?'restored':outage?'offline':kind;
   document.body.dataset.scene=row?.id??'now';
-  document.body.toggleAttribute('data-weather-motion',state?.weatherGraphics==='animated'&&row?.id==='weather'&&
-    kind==='normal'&&!stale&&!test&&!primary&&!document.hidden&&
+  const reduced=state?.displayMotion==='reduced'||matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.body.toggleAttribute('data-reduced-motion',reduced);
+  document.body.toggleAttribute('data-header-notice',headerOnly);
+  document.body.dataset.seasonalTheme=((kind==='normal'&&!primary&&!test)||verifiedHeaderOnly)&&!stale&&!state?.critical?.active?.length?
+    seasonalAccent(state?.seasonalTheme,state?.houseClock?.today||localDay(new Date())):'';
+  document.body.toggleAttribute('data-weather-motion',!reduced&&state?.weatherGraphics==='animated'&&row?.id==='weather'&&
+    ((kind==='normal'&&!primary&&!test)||headerOnly)&&!stale&&!document.hidden&&
     (!weather?.enabled||weather.forecast?.status==='live'&&weather.alerts?.status==='live'));
+  // Optional racing is subordinate to the normal broadcast and verified public weather status.
+  // Verified non-takeover notices stay visible without stopping telemetry.
+  const weatherSafe=weather?.enabled===false||(weather?.enabled===true&&feedStatus==='live'&&weather?.coverage==='verified'&&(!official.length||verifiedHeaderOnly));
+  window.RVLRacing?.update({permitted:!demo&&!ingress&&!display&&!stale&&!blocked&&!test&&
+    !state?.guestMode&&state?.racing?.enabled===true&&weatherSafe&&
+    (!primary||verifiedHeaderOnly)&&!state?.critical?.active?.length&&performance.now()>=rehearsalUntil,
+    view:state?.racing?.view,reduced,watch:verifiedHeaderOnly?official.map(alert=>alert.event).slice(0,2).join(' · '):'',
+    noticeTier:verifiedHeaderOnly?(official.some(a=>a.tier==='watch')?'watch':'advisory'):''});
   document.body.dataset.theme=state?.theme??'slate';
   const definition=row?(demo?row:row.id==='laundry'&&!state?.sampleReadings?null:fixture.get(row.id)):null;
   const configuredTitle=row?.headline||(!demo&&row?.id==='comfort'?'Comfort & Context':'')||(!demo&&row?.id==='weather'?'Local Futurecast':definition?.title);
@@ -585,6 +650,13 @@ function render(){
   else if(!outage&&!test?.scene&&!demo&&state&&(!row||row.configuration==='unconfigured')){
     get('scene-title').textContent=row?(row.headline||row.title):'No pages enabled';
     get('scene-summary').textContent=row?'Not configured':'Enable a page and connect its data sources in Admin settings.';
+  }
+  else if(!outage&&!test?.scene&&!demo&&!interruptOfficial&&optionalModuleIds.has(row?.id)){
+    const mapped=state?.customCards?.[row.id]??[];
+    const count=mapped.filter(reading=>reading.status==='Live reading').length;
+    const label=count===mapped.length&&count?'All readings current':count?'Some readings unavailable':'Waiting for fresh readings';
+    get('scene-summary').textContent=mapped.length?label+' · '+count+' / '+mapped.length+' connected':'No readings mapped yet';
+    get('eyebrow').textContent=({domestic:'HOUSEHOLD MONITOR',printer:'WORKSHOP MONITOR',infrastructure:'SYSTEMS MONITOR'})[row.id];
   }
   else if(!outage&&row?.id==='now'&&state?.welcomeText)get('scene-summary').textContent=state.welcomeText;
   else if(!outage&&weatherView&&weather?.enabled)get('scene-summary').textContent=(weather.daily?.length||pointForecast.length)?
@@ -686,10 +758,10 @@ function render(){
   const activeWatch=official.some(alert=>alert.tier==='watch'&&Date.parse(alert.expires)>Date.now());
   const allowWatchVideo=!demo&&!state?.sampleReadings&&!blocked&&feedStatus==='live'&&weather?.coverage==='verified'&&
     performance.now()>=rehearsalUntil&&primary?.tier==='watch';
-  renderRobotMap(row,kind);
+  renderRobotMap(row,headerOnly?'normal':kind);
   renderMedia(stale||row?.configuration==='unconfigured'?null:row,kind,{
     watch:activeWatch,watchVideo:allowWatchVideo?state?.watchVideo:'',
-    noninterrupting:Boolean(primary&&!blocked&&!stale)
+    noninterrupting:headerOnly||Boolean(primary&&!blocked&&!stale)
   });
   if(demo&&typeof renderPossible==="function")renderPossible(row,blocked);
 }
@@ -813,14 +885,37 @@ if(demo){
 }else{
   render();
   let pollTimer,inFlight=false;
+  async function waitForPowerEvent(){
+    const cursor=state?.instantPower;
+    if((!household&&!ingress)||display||stale||bad||lossSinceMs||document.hidden||
+       !['now','power'].includes(active)||state?.guestMode||!cursor||
+       ['warning','civil','test','offline','restored','disconnected'].includes(lastKind)||
+       !/^[a-f0-9]{32}$/.test(cursor.boot)||!Number.isSafeInteger(cursor.sequence))return false;
+    const endpoint=ingress?'api/viewer-events':'/household/api/viewer-events';
+    try{
+      const query=new URLSearchParams({boot:cursor.boot,since:String(cursor.sequence)});
+      const response=await fetch(endpoint+'?'+query,{cache:'no-store',signal:AbortSignal.timeout(2400)});
+      if(!response.ok)return false;
+      const next=await response.json();
+      return next.boot===cursor.boot&&Number.isSafeInteger(next.sequence)&&next.sequence>cursor.sequence;
+    }catch(_){return false;}
+  }
   async function poll(){
     if(inFlight)return;
     clearTimeout(pollTimer);
     inFlight=true;
-    try{await refresh();}
+    const started=performance.now();
+    let changed=false;
+    try{
+      await refresh();
+      // Wake the same ordinary viewer projection early; never render a raw
+      // event or postpone the 2.5 s full alert/guest/rotation polling cadence.
+      if(performance.now()-started<300)changed=await waitForPowerEvent();
+    }
     finally{
       inFlight=false;
-      pollTimer=setTimeout(poll,bad||lossSinceMs?10000:2500);
+      const interval=bad||lossSinceMs?10000:2500;
+      pollTimer=setTimeout(poll,changed?100:Math.max(100,interval-(performance.now()-started)));
     }
   }
   window.addEventListener('online',poll);

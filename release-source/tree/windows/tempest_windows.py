@@ -13,6 +13,9 @@ from time import monotonic
 
 PRIVATE=tuple(IPv4Network(s) for s in ('10.0.0.0/8','172.16.0.0/12','192.168.0.0/16'))
 PORT=50222
+# Cold NetTCPIP/NetAdapter module import can exceed 12 seconds on real Windows.
+# Keep the process bounded; caller performs discovery in a background worker.
+INVENTORY_TIMEOUT=45
 IP_PKTINFO=19
 SIO_GET_EXTENSION_FUNCTION_POINTER=0xc8000006
 WSAID_WSARECVMSG=uuid.UUID('f689d7c8-6f1f-436b-8a53-e54fe351c322')
@@ -24,6 +27,7 @@ ALIGN=C.sizeof(C.c_void_p)
 # Fixed local read-only commands. Never interpolate interface/addresses into code.
 INVENTORY=r"""
 $ErrorActionPreference='Stop'
+$ProgressPreference='SilentlyContinue'
 [Console]::OutputEncoding=[System.Text.UTF8Encoding]::new($false)
 $rows=@()
 $profiles=@(Get-NetConnectionProfile)
@@ -74,20 +78,32 @@ def eligible(rows):
     least=min(row['Metric'] for row in candidates.values())
     return [r for r in candidates.values() if r['Metric']==least]
 
+class InventoryError(OSError):
+    """A bounded, user-actionable verification failure without raw command output."""
+
+
 def inventory():
     if sys.platform!='win32':
-        raise OSError('Native Windows is required for this receiver.')
+        raise InventoryError('Native Windows is required for this receiver.')
     try:
         from scripts.launch_windows import POWERSHELL
         cp=subprocess.run([POWERSHELL,'-NoLogo','-NoProfile','-NonInteractive','-Command',INVENTORY],
-                          timeout=12,capture_output=True,text=True,encoding="utf-8",check=True,
+                          timeout=INVENTORY_TIMEOUT,capture_output=True,text=True,encoding="utf-8",check=True,
                           creationflags=getattr(subprocess,'CREATE_NO_WINDOW',0))
+    except subprocess.TimeoutExpired as e:
+        raise InventoryError('Windows network verification timed out. The first network check can take longer on a busy PC. Retry Listen when Windows is ready.') from e
+    except subprocess.CalledProcessError as e:
+        raise InventoryError('Windows could not read its network adapter and route information. Check Windows network permissions, then retry Listen.') from e
+    except OSError as e:
+        raise InventoryError('Windows PowerShell network verification could not start. Check Windows system access, then retry Listen.') from e
+    try:
         if len(cp.stdout)>32768:raise ValueError
         result=json.loads(cp.stdout.lstrip('\ufeff'))
         if not isinstance(result,list):raise ValueError
         return eligible(result)
-    except (OSError,ValueError,subprocess.SubprocessError) as e:
-        raise OSError('Private Windows Tempest adapter could not be verified.') from e
+    except (ValueError,TypeError) as e:
+        raise InventoryError('Windows returned incomplete network information. Retry Listen; no adapter was approved.') from e
+
 
 @dataclass(frozen=True)
 class WindowsScope:

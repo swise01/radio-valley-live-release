@@ -1,16 +1,14 @@
-# Radio Valley Live 1.2.0 Windows x64 Offline Setup source
+# Radio Valley Live 1.3.0 Windows x64 Offline Setup source
 
-This archive contains the installer and uninstaller source for the Windows x64 Offline Setup. The installer embeds the released 1.2.0 Windows app ZIP; it does not download the app. Optional network integrations and update checking are separate.
+The stable release embeds the verified Windows app ZIP. It does not download the application. Keep Windows protections enabled; exact 1.3.0 native/AV test results are separate from packaging verification.
 
-- Windows app ZIP: **Radio-Valley-Live-1.2.0-Windows-x64.zip**, SHA-256 **23a4be8f53851e1d2dac5066b803fcd740914e55f35405d178d3c4da745f7eee**.
-- Offline Setup EXE: **Radio-Valley-Live-1.2.0-Windows-x64-Offline-Setup.exe**, SHA-256 **51499b599405f531205c7de102208f4ddf37d825cda08018e91f9ae673ef8fb2**.
-- The corresponding app source and build instructions are available alongside these files in the [v1.2.0 release](https://github.com/swise01/radio-valley-live-release/releases/tag/v1.2.0).
+- App ZIP: `Radio-Valley-Live-1.3.0-Windows-x64.zip` SHA-256 `3ef4e98692d7065d5b20372f0899cca84ba763c87b8229ca9bed172593d2b5bb`
+- Offline EXE: `Radio-Valley-Live-1.3.0-Windows-x64-Offline-Setup.exe` SHA-256 `cff69ecc6477ad0b9103e41e5eab5493a2aca237f64d6e66a1579ad30475452e`
 
-## Rebuild the installer
+## Rebuild
+1. Obtain the exact 1.3.0 Windows app ZIP and verify the SHA-256. Place it at `installer/payload.zip`.
+2. Set RVL_DOTNET to .NET SDK 8.0.428's dotnet executable, RVL_CSC to its Roslyn csc.dll, and RVL_NET48_REF to the .NET Framework 4.8 reference assemblies directory in Microsoft.NETFramework.ReferenceAssemblies.net48 1.0.3 from NuGet. Verify official SDK and NuGet checksums; do not disable trust validation.
+3. Run `bash work/compile.sh`.
+4. Run `python3 work/verify.py deliverables/Radio-Valley-Live-1.3.0-Windows-x64-Offline-Setup.exe installer/payload.zip` to validate PE x64 GUI, exact embedded ZIP and payload manifest. Different toolchains may produce different bytes.
 
-1. Download the current app ZIP from the v1.2.0 release, confirm the SHA-256 above, and place it at **installer/payload.zip**. The rebuild does not require any earlier app download.
-2. Set **RVL_DOTNET** to the dotnet executable and **RVL_CSC** to Roslyn's csc.dll. The release was compiled with .NET SDK **8.0.428**. Set **RVL_NET48_REF** to the .NET Framework 4.8 reference assemblies directory from **Microsoft.NETFramework.ReferenceAssemblies.net48 1.0.3**.
-3. Run **bash work/compile.sh**. It builds the per-user uninstaller, then embeds it and the exact app ZIP in the installer.
-4. Run **python3 work/verify.py deliverables/Radio-Valley-Live-1.2.0-Windows-x64-Offline-Setup.exe installer/payload.zip**. It checks the Windows executable type, the embedded app ZIP, and all 970 app manifest hashes without running the installer.
-
-Keep antivirus and SmartScreen enabled. If you build a different binary, verify and scan that file separately.
+1.3.0 keeps RC5's automatic verified process shutdown, bounded transient lock handling and rollback. RC5→RC6 native upgrade with the old tray active passed and retained configuration. This does not establish exact final 1.3.0 native testing or AV status. The stable updater continues to exclude prereleases.

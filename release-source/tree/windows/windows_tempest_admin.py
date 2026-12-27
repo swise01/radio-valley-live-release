@@ -26,6 +26,14 @@ class WindowsTempestAdmin:
         self.choice=None
         self.invalid=False
         self.message=''
+        self.pending=False
+        self.worker_running=False
+        self.generation=0
+        self.options=[]
+    def cancel_check(self):
+        self.generation+=1
+        self.pending=False
+        self.options=[]
     def controller(self,choice,scope,active=False):
         from tempest_udp import TempestControl
         folder=self.root/'tempest-windows'
@@ -37,7 +45,7 @@ class WindowsTempestAdmin:
         self.invalid=False
         self.message=''
         return control
-    def resume(self):
+    def resume(self, options=None):
         from tempest_udp import TempestControl
         pin=self.root/'tempest-windows'/'tempest-station.json'
         legacy=not pin.exists() and not pin.is_symlink()
@@ -47,7 +55,7 @@ class WindowsTempestAdmin:
         saved=json.loads(pin.read_text(encoding='utf-8'))
         if not isinstance(saved,dict):raise ValueError
         key=identity(saved) if legacy else saved.get('scope')
-        for choice,scope in adapter_choices():
+        for choice,scope in adapter_choices() if options is None else options:
             if identity(choice)!=key:continue
             if not legacy:return self.controller(choice,scope,active=True)
             folder=self.root/('tempest-scope-'+key)

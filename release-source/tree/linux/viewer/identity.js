@@ -55,9 +55,26 @@ function currentWeatherArt(condition){
  img.addEventListener('error',()=>{const fallback=currentIcon(condition,true);if(fallback)slot.replaceChildren(fallback);else slot.remove();},{once:true});
  img.src=new URL(key+'.webp',conditionArtRoot).href;slot.append(img);return slot;
 }
+function preferredTemperatureUnit(){return state?.temperatureUnit==='C'?'°C':'°F';}
+function convertTemperature(value,from,to=preferredTemperatureUnit()){
+ if(!Number.isFinite(value)||!['°F','°C'].includes(from)||!['°F','°C'].includes(to) )return value;
+ return Math.round((from===to?value:from==='°C'?value*1.8+32:(value-32)/1.8)*10)/10;
+}
+function displayTemperatureEntry(entry){
+ if(!entry||typeof entry!=='object')return entry;
+ if(Array.isArray(entry)){
+   const row=[...entry],m=/^(-?\d+(?:\.\d+)?)\s*(°[CF])$/.exec(String(row[1]));
+   if(m)row[1]=String(convertTemperature(Number(m[1]),m[2]))+' '+preferredTemperatureUnit();
+   return row;
+ }
+ if(['°F','°C'].includes(entry.unit)&&Number.isFinite(Number(entry.value))&&entry.value!==null&&entry.value!==''){
+   return {...entry,value:convertTemperature(Number(entry.value),entry.unit),unit:preferredTemperatureUnit()};
+ }
+ return entry;
+}
 function renderWeatherMasthead(current,allowed){
  const el=document.getElementById('weatherMasthead');if(!el)return;
- const t=current?.temperature,icon=currentIcon(current?.condition);
+ const t=displayTemperatureEntry(current?.temperature),icon=currentIcon(current?.condition);
  el.hidden=!allowed||!Number.isFinite(t?.value);
  el.replaceChildren();
  if(el.hidden)return;
@@ -91,7 +108,7 @@ function renderWeatherTrend(el,sample){
   for(const row of rows){if(!Number.isFinite(row[key])){open=false;continue;}if(!sample&&previous!==null&&row[0]-previous>1800000)open=false;path+=(open?' L':'M')+xpos(row[0])+','+ypos(row[key]);open=true;previous=row[0];}
   const line=document.createElementNS(ns,'path');line.setAttribute('class',cls);line.setAttribute('d',path);svg.append(line);
  }
- section.append(svg,el('small','','Solid: temperature (°F) · Dashed: dew point (°F) · Bars: relative humidity (%) · '+(sample?'Fictional sample':'Observed this browser session')));
+ section.append(svg,el('small','','Solid: temperature ('+preferredTemperatureUnit()+') · Dashed: dew point ('+preferredTemperatureUnit()+') · Bars: relative humidity (%) · '+(sample?'Fictional sample':'Observed this browser session')));
  return section;
 }
 
@@ -128,7 +145,7 @@ function animateForecastTile(tile,day,status,sample){
 }
 function renderWeatherIdentity(host,current,days,status,sample,daylight){
  const el=(tag,cls,text)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(text!==undefined)e.textContent=text;return e};
- const reading=(v,u)=>v!=null?String(v)+(u==='°F'||u==='°C'||u==='%'||u==='°'?u:u?' '+u:''):'Unavailable';
+ const reading=(v,u)=>{const x=displayTemperatureEntry({value:v,unit:u});return x.value!=null?String(x.value)+(x.unit==='°F'||x.unit==='°C'||x.unit==='%'||x.unit==='°'?x.unit:x.unit?' '+x.unit:''):'Unavailable';};
  const source=(item)=>[item?.source,item?.at?'Observed '+clockText(new Date(item.at)):null].filter(Boolean).join(' · ');
  const wrap=el('div','identity-weather-content');
  const top=el('div','rvl-weather-current');
@@ -158,7 +175,7 @@ function renderWeatherIdentity(host,current,days,status,sample,daylight){
    const grid=el('div','rvl-forecast-grid');
    for(const day of days){
      const tile=el('article','glass rvl-forecast-card');
-     tile.append(el('b','',day.label),el('strong','','H '+(day.high==null?'—':day.high+'°')+' · L '+(day.low==null?'—':day.low+'°')));
+     tile.append(el('b','',day.label),el('strong','','H '+(day.high==null?'—':Math.round(convertTemperature(day.high,'°F'))+preferredTemperatureUnit())+' · L '+(day.low==null?'—':Math.round(convertTemperature(day.low,'°F'))+preferredTemperatureUnit())));
      const low=day.low,icon=currentIcon(day.dayText||day.nightText);
      if(icon){
        const placement=el('span','rvl-forecast-art');
@@ -192,7 +209,9 @@ let comfortRevision;
 function observeComfort(data){
  const allowed=(data?.singleWallboard?!data.wallboardGuest:household)&&data?.privateAllowed&&!data?.guestMode&&data?.linkedHA&&!data?.sampleReadings;
  if(!allowed||comfortRevision!==data?.revision){comfortHistory.clear();comfortRevision=data?.revision;}
- if(!allowed||data.rehearsal||data.weather?.alerts?.value?.length)return;
+ const w=data.weather,alerts=w?.alerts?.value??[];
+ if(!allowed||data.rehearsal||
+    (w?.enabled&&(w?.coverage!=='verified'||w?.alerts?.status!=='live'||alerts.some(a=>!['watch','advisory'].includes(a.tier)))))return;
  const now=Date.now(),cutoff=now-12*3600000;
  for(const rows of comfortHistory.values())for(const [key,row] of rows)if(row.at<cutoff)rows.delete(key);
  for(const entry of data.cards?.comfort??[]){
@@ -215,7 +234,7 @@ function comfortTrend(kind,enabledLabels){
  if(!series.length)return null;
  const make=(tag,text)=>{const e=document.createElement(tag);if(text)e.textContent=text;return e;};
  const chart=make('section');chart.className='rvl-comfort-trend';
- const header=make('header');header.append(make('strong',kind==='temperature'?'Temperature · °F':'Humidity · % RH'));
+ const header=make('header');header.append(make('strong',kind==='temperature'?'Temperature · '+preferredTemperatureUnit():'Humidity · % RH'));
  const legend=make('small');legend.className='rvl-comfort-legend';
  for(const [,name,color,dashed] of series){const mark=make('span',name),swatch=make('i');swatch.style.borderColor=color;if(dashed)swatch.className='dashed';mark.prepend(swatch);legend.append(mark);}
  header.append(legend);chart.append(header);
@@ -224,7 +243,7 @@ function comfortTrend(kind,enabledLabels){
  const values=groups.flat().map(x=>x.value);
  const low=kind==='humidity'?0:values.length?Math.floor((Math.min(...values)-1)/5)*5:null;
  const high=kind==='humidity'?100:values.length?Math.ceil((Math.max(...values)+1)/5)*5:null;
- const scale=make('small');if(values.length)for(const mark of [high,Math.round((high+low)/2),low])scale.append(make('span',String(mark)));
+ const scale=make('small');if(values.length)for(const mark of [high,Math.round((high+low)/2),low])scale.append(make('span',String(kind==='temperature'?Math.round(convertTemperature(mark,'°F')):mark)));
  scale.className='rvl-comfort-scale';chart.append(scale);
  const svg=forecastSvg('rvl-comfort-chart','0 0 800 82',['M0 8H800 M0 41H800 M0 74H800']);
  svg.setAttribute('preserveAspectRatio','none');

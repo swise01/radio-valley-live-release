@@ -94,7 +94,12 @@ main > [hidden], #settings > [hidden]{display:none!important}
 #wizard-content>label input[type=checkbox]{order:-1;width:19px;height:19px;accent-color:#8be4fa;margin:0 5px 0 0}
 #wizard-content :is(#wizard-source-no,#wizard-source-yes):hover,#wizard-content>label:has(input[type=checkbox]):hover{background:#1b4762}
 #wizard-actions{padding-top:14px;border-top:1px solid #476781}
-#wizard-actions #wizard-close{margin-left:auto}
+#wizard-actions #wizard-next{margin-left:auto}
+#wizard-actions{display:flex;flex-wrap:wrap;align-items:center}
+@media(max-width:550px){#wizard-actions button{min-width:0;max-width:100%;white-space:normal}#wizard-actions #wizard-next{margin-left:auto}}
+#wizard-content:has(#wizard-tempest-yes:not([hidden])){display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:10px}
+#wizard-content:has(#wizard-tempest-yes:not([hidden]))>p{grid-column:1/-1;margin:0}
+#wizard-content :is(#wizard-tempest-yes,#wizard-tempest-no){min-height:48px;text-align:left;font-weight:700}
 #quick-setup :is(button,label)[hidden]{display:none}
 #quick-setup #wizard-content ul{padding:0;list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,195px),1fr));gap:9px}
 #quick-setup #wizard-content li{padding:12px;background:#0a2336;border-left:3px solid #99ebd8}
@@ -109,3 +114,63 @@ main > [hidden], #settings > [hidden]{display:none!important}
 @media(max-width:550px){
   #wizard-manual-fields input[type=text],#wizard-content [data-device-kind] label select{flex:none;width:100%}
 }
+
+/* Feature-first guided setup: consistent generous, tappable choices. */
+#quick-setup .guided-features{display:grid;gap:7px;padding:12px}
+#quick-setup .guided-features>div:not([hidden]){display:grid;gap:7px;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))}
+#quick-setup .guided-features label:has(input[type=checkbox]){display:flex;align-items:center;gap:10px;background:#0c2236;border:1px solid #345267;padding:9px 10px;border-radius:4px;cursor:pointer;font-weight:600}
+#quick-setup .guided-features label:hover{background:#1b4762}
+#quick-setup .guided-features input[type=checkbox]{order:-1;width:19px;height:19px;flex:none;accent-color:#8be4fa}
+#quick-setup .guided-features p{margin:3px 0 0}
+
+/* Module catalog and explicit preview: no new data flow or external assets. */
+main:has(.guided-module-shell){max-width:1220px}
+.guided-module-shell{display:grid;grid-template-columns:minmax(0,1fr) minmax(240px,.42fr);gap:14px;align-items:start}
+.guided-module-stack,.guided-module-group{display:grid;gap:10px;min-width:0}
+.guided-module-group{border-color:#48718d;background:#0c2236}
+.guided-module-grid:not([hidden]){display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,245px),1fr));gap:9px}
+label.guided-module{display:grid;grid-template-columns:20px 36px minmax(0,1fr);gap:10px;align-items:center;margin:0;padding:12px;border:1px solid #36566d;border-radius:9px;background:#102b41;cursor:pointer;min-height:96px}
+label.guided-module.selected{border-color:#8ae0dc;background:#153c4d}
+label.guided-module:hover{background:#1b4762}
+.guided-module input[type=checkbox]{width:20px;height:20px;accent-color:#8be4fa;margin:0}
+.guided-module-icon{display:grid;place-items:center;width:36px;height:36px;border:1px solid #54809d;border-radius:7px;background:#193c53;color:#b8e9ff;font-size:23px}
+.guided-module-copy{display:grid;gap:4px;min-width:0}
+.guided-module-copy>strong{font-size:1.03rem;line-height:1.18}
+.guided-module-copy>span{font-size:.8rem;color:#b6cede;line-height:1.25}
+.guided-module-state{justify-self:start;padding:2px 7px;border-radius:10px;border:1px solid #48677a;font-size:.71rem;font-weight:700;letter-spacing:.02em}
+.guided-module.selected .guided-module-state{background:#214b4e;color:#c4f8e7;border-color:#548d87}
+.guided-module-preview{position:sticky;top:12px;min-width:0;padding:15px;border:1px solid #48718d;border-radius:12px;background:linear-gradient(150deg,#122e44,#0a1828)}
+.guided-module-preview>strong{font-size:.78rem;color:#8ad9ff;letter-spacing:.13em}
+.guided-module-preview>p{font-size:.8rem;margin:7px 0}
+.guided-screen{border:2px solid #6f9cb4;border-radius:9px;background:#081827;padding:9px;min-height:152px}
+.guided-screen-brand{border-bottom:1px solid #4b7792;padding-bottom:6px;font-size:.63rem;letter-spacing:.08em;color:#a9e4ff;font-weight:850}
+.guided-screen-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;margin-top:8px}
+.guided-screen-grid span{font-size:.69rem;overflow-wrap:anywhere;padding:8px;background:#15354b;border-radius:4px;border:1px solid #3c6580}
+@media(max-width:740px){.guided-module-shell{grid-template-columns:1fr}.guided-module-preview{position:static}}
+
+/* Guided mode only: compact station masthead so the selection catalog has room. */
+main:has(#quick-setup:not([hidden])){padding-top:16px;padding-bottom:20px}
+main:has(#quick-setup:not([hidden]))>.admin-masthead{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 15px;margin-bottom:12px;min-height:60px}
+main:has(#quick-setup:not([hidden]))>.admin-masthead h1{font-size:clamp(19px,2.4vw,29px);padding-left:33px;margin:0;line-height:1.1}
+main:has(#quick-setup:not([hidden]))>.admin-masthead .admin-mark{left:15px;top:50%;transform:translateY(-50%);font-size:24px}
+main:has(#quick-setup:not([hidden]))>.admin-masthead>p{display:none}
+main:has(#quick-setup:not([hidden]))>.admin-masthead .actions{margin:0;align-items:center;justify-content:flex-end}
+main:has(#quick-setup:not([hidden]))>.admin-masthead .actions>*{font-size:.87rem}
+main:has(#quick-setup:not([hidden])) #quick-setup{gap:10px;padding:clamp(12px,2vw,20px)}
+main:has(.guided-module-shell) .guided-module{min-height:80px;padding:9px}
+@media(max-width:550px){main:has(#quick-setup:not([hidden]))>.admin-masthead{align-items:flex-start;flex-wrap:wrap}main:has(#quick-setup:not([hidden]))>.admin-masthead .admin-mark{top:12px;transform:none}main:has(#quick-setup:not([hidden]))>.admin-masthead .actions{width:100%;justify-content:flex-start}}
+
+/* Focused steps use a quiet progress indicator; initial module catalog is unchanged. */
+#quick-setup[data-stage=focused] .wizard-progress{display:flex;align-items:center;gap:13px}
+#quick-setup[data-stage=focused] .wizard-progress progress{width:min(35%,150px);height:7px;accent-color:#8be4fa;flex:none}
+#quick-setup[data-stage=focused] #guided-mapping-progress{background:#102b41;border-left:3px solid #8adee2;padding:8px 10px;margin:0 0 10px}
+#quick-setup[data-stage=focused] #wizard-manual-fields{padding:10px 0}
+
+/* Compact only the optional Tempest stage; full Settings panel is unchanged. */
+#quick-setup[data-stage=focused] #tempest-controls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;padding:12px}
+#quick-setup[data-stage=focused] #tempest-controls>:is(h3,p,label,div,small){grid-column:1/-1;margin:0}
+#quick-setup[data-stage=focused] #tempest-controls>button{min-height:38px;margin:0}
+#quick-setup[data-stage=focused] #tempest-controls[hidden]{display:none}
+@media(max-width:550px){#quick-setup[data-stage=focused] #tempest-controls{grid-template-columns:1fr}}
+
+.guided-alert-preview{margin:12px 0 0}.guided-alert-preview img{display:block;max-width:100%;height:auto;border:1px solid #61839b;border-radius:4px}.guided-alert-preview figcaption{font-size:.9rem;color:#e8d839;padding:8px 0}

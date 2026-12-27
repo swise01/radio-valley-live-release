@@ -1,0 +1,16 @@
+# Nightshift GT Solo
+**Completely optional, gloriously unnecessary.** Built for a spare TV at home and shared for anyone else who wants a giant Forza telemetry dashboard. No Radio Valley Live, Home Assistant, cloud account, WLED, or third-party Python packages required. It is a separate download, not a replacement for the main RVL installer.
+
+## Install and drive
+1. Download the Nightshift GT Solo ZIP, verify its SHA-256 against the release manifest and extract it to a regular folder. Have Python 3.11 or newer installed. Windows, macOS, Linux and Raspberry Pi OS use the same source package; native Windows runtime and physical Pi performance are not yet verified.
+2. On Windows open a terminal in the extracted folder and run `start.cmd`. On Linux/macOS/Pi run `sh ./start.sh`. Enter the game console or PC's private IPv4 when asked. For repeat use, specify it directly: `start.cmd --source 192.168.1.50 --game fh5` or `sh ./start.sh --source 192.168.1.50 --game fh5`. All addresses in examples are fictional.
+3. In the game's Data Out settings, enable the feature, enter the running computer's LAN IPv4 and UDP port 5311. If the game and Solo run on the same computer, use its LAN address. Only allow the incoming UDP port from your trusted gaming network. Use the printed browser link (default http://127.0.0.1:5312/).
+4. Automatic switches between Touring and Race when live packet fields indicate race context; Engineering exposes more inputs. Choose Full screen to hide the controls (Esc to exit). No data is saved or uploaded. Ctrl+C stops the listener and server.
+5. For an optional remote TV, explicitly choose both the server's local IPv4 and the TV/browser's IPv4: `sh ./start.sh --source 192.168.1.50 --game fh5 --lan-ip 192.168.1.20 --tv 192.168.1.30` (same flags on Windows). On that TV open http://192.168.1.20:5312/. Restrict TCP 5312 to the selected TV using your firewall. The HTTP link is not encrypted; use only a trusted private LAN. Never port-forward UDP or HTTP, and do not expose Solo publicly. Only the listed source supplies data, and only the server itself plus the explicitly approved TV can read it.
+6. Port conflict? Stop the other receiver or pick another allowed Data Out port with `--udp-port`; use the same port in Forza. `--http-port` changes the web address. `--hold 6` retains a clearly labeled paused frame up to six seconds. `--help` lists all settings. Choose the matching profile (`auto`, `fh4`, `fh5`, `fh6`, `fm8`). Auto uses only compatible fields when packet layouts overlap.
+
+If no live fields appear, confirm the source and destination IPs, game Data Out is enabled and you are driving, and the firewall permits the selected UDP port. Some fields are title- or race-specific; missing information stays blank. Tire temperature is raw game data until units are verified. Vehicle ID is provided by the game; no vehicle-name database is included. Solo is only a dashboard, not a weather alert receiver.
+
+**Update or remove:** stop the program, extract the newer Solo ZIP to a separate folder and start using the same arguments. To remove Solo delete its extracted directory. No persistent service is installed; it does not modify an existing RVL installation.
+
+Licensed AGPL-3.0; complete source included. User-created dashboard; not affiliated with or endorsed by Forza or Microsoft.

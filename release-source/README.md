@@ -1,5 +1,9 @@
-# Radio Valley Live 1.2.0 corresponding source
+# Radio Valley Live 1.3.0 corresponding source
 
-Start with the [1.2.0 build guide](../BUILD.md). The active Windows installer is [Offline Setup](../windows-offline/README.md). The historical online installer and replay script do not recreate the published offline EXE. Keep them out of the offline build.
+The four platform trees contain the server, Admin, browser viewer, and bundled local assets for the 1.3.0 release. The Windows offline installer includes the application ZIP and does not fetch the app from the network.
 
-This directory contains the four platform source trees, Windows Setup sources, the managed go2rtc patch and build recipe, and release packaging scripts. It does not contain your individual configuration or demo data.
+- The [1.3.0 release downloads](https://github.com/swise01/radio-valley-live-release/releases/tag/v1.3.0) contain the corresponding platform trees and bundled runtimes. Verify each download with the published SHA-256 manifest before using it as a dependency input. The Python server, Admin and viewer are available here for development; installer packaging adds platform-specific runtime files.
+- The [offline Windows build](../windows-offline/README.md) compiles setup with the exact 1.3.0 app ZIP. Historical online installer and replay scripts are not the offline build.
+- Regression fixtures in `checks/` exercise private module projection, source state, racing receiver gates, Windows update/Tempest behavior and browser setup.
+- See the [build guide](../BUILD.md) for verifying the current publication, rebuilding Windows Offline Setup and working with the platform source; earlier packaging recipes are historical.
+- No household configuration, access credentials or real household readings are required or included in these source trees.

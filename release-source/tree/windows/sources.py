@@ -56,6 +56,10 @@ class SupervisorReadSource:
             headers['Content-Type']='application/json'
         return build_opener(ProxyHandler({}), NoRedirect()).open(Request(url,data=data,headers=headers),timeout=3)
 
+    def event_credential(self):
+        # Only the fixed internal read-only event client uses this credential.
+        return self._credential
+
     def ready(self):
         try:
             row=json.loads(bounded(SUPERVISOR_CORE+'/api/',1024,self))
@@ -689,27 +693,35 @@ def device_draft_templates(origin, token, kind):
     return device_templates(settings,token,kind,transport=_draft_template_transport)
 
 
-def custom_cards(settings, token):
+def custom_cards(settings, token, *, event_stamps=None):
     enabled={row['id'] for row in settings['scenes'] if row['enabled']}
     rows=[row for row in settings['customCards'] if row['enabled'] and row['scene'] in enabled]
     entities=set(row['entity'] for row in rows)
     with ThreadPoolExecutor(max_workers=4) as pool:
         results=dict(zip(entities,pool.map(lambda entity:entity_state(settings,token,entity),entities)))
+    if event_stamps is not None:
+        from fast_events import timestamp
+        for card in rows:
+            row=results.get(card['entity'])
+            if card.get('powerCircuit') and isinstance(row,dict):
+                stamp=timestamp(row.get('last_reported') or row.get('last_updated'))
+                if stamp is not None:event_stamps['card:'+card['id']]=stamp
     return {row['id']:render_card(row,results.get(row['entity'])) for row in rows}
 
 
-def metrics(settings, token):
+def metrics(settings, token, *, event_rows=None, selected=None):
     base = settings['ha_url']
     if not settings['useHomeAssistant'] or not base or not token:
         return {}
     cards = {}
     enabled={row['id'] for row in settings['scenes'] if row['enabled']}
     for key, name in settings['mapping'].items():
+        if selected is not None and key not in selected:continue
         if METRICS[key][0] in ('laundry','homewatch','roborock') or not name or (METRICS[key][0] not in enabled and not ('now' in enabled and key in ('outside',))):
             continue
         try:
-            row = json.loads(bounded(base+'/api/states/'+quote(name, safe='.'), 16384, token))
-            if row.get('attributes',{}).get('restored') is True:
+            row = event_rows.get(name) if event_rows is not None else json.loads(bounded(base+'/api/states/'+quote(name, safe='.'), 16384, token))
+            if not isinstance(row,dict) or row.get('attributes',{}).get('restored') is True:
                 continue
             if key=='demand' and (not name.startswith('sensor.') or row.get('entity_id',name)!=name or
                     row.get('attributes',{}).get('device_class') not in (None,'power')):
@@ -767,6 +779,8 @@ def metrics(settings, token):
                 cards['outside_reading']={'value':raw,'unit':unit,'source':'Home Assistant outside sensor',
                                           'at':stamp.isoformat()}
             continue
+        if key in ('demand','current'):
+            cards.setdefault('_instant_at',{})[key]=stamp.timestamp()
         if key=='demand':
             cards['_demand_time']=stamp.timestamp()
         scene, label = METRICS[key]
@@ -932,11 +946,15 @@ class CachedSources:
                 self.active = self.executor.submit(self.refresh, document)
             return self.cards if self.revision == revision and monotonic()-self.started <= self.refresh_seconds+20 else {}
 
+    def ready(self, document):
+        with self.lock:
+            return self.revision==document['revision'] and monotonic()-self.started<=self.refresh_seconds+20
+
     @staticmethod
     def refresh(document):
         settings, secrets = document['settings'], document['secrets']
         cards = metrics(settings, secrets['ha_token'])
-        cards['custom_cards']=custom_cards(settings,secrets['ha_token'])
+        cards['custom_cards']=custom_cards(settings,secrets['ha_token'],event_stamps=cards.setdefault('_instant_at',{}))
         if settings['flags']['allowPrivate'] and not settings['flags']['guestMode']:
             enabled = {row['id'] for row in settings['scenes'] if row['enabled']}
             for scene, key in (('calendar','family_ical'),('work','work_ical')):

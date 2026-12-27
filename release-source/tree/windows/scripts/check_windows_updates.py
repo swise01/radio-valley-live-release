@@ -24,6 +24,7 @@ ARCH = 'x64'
 MAX_RESPONSE = 1_000_000
 NUMBER = r'(?:0|[1-9][0-9]{0,5})'
 PATTERN = re.compile(rf'({NUMBER})\.({NUMBER})(?:\.({NUMBER}))?\Z')
+CANDIDATE_PATTERN = re.compile(rf'({NUMBER})\.({NUMBER})\.({NUMBER})-rc\.([1-9][0-9]{{0,5}})\Z')
 CHANNEL = 'stable'
 PY_WINDOWS = 'https://www.python.org/downloads/windows/'
 PY_SOURCE = 'https://www.python.org/downloads/source/'
@@ -43,10 +44,14 @@ class NoRedirect(HTTPRedirectHandler):
 def version(value, tagged=False):
     if not isinstance(value, str) or (tagged and not value.startswith('v')):
         raise ValueError('Expected a stable numeric version.')
-    match = PATTERN.fullmatch(value[1:] if tagged else value)
-    if match is None:
-        raise ValueError('Expected a stable numeric version.')
-    return tuple(int(n or 0) for n in match.groups())
+    raw=value[1:] if tagged else value
+    match = PATTERN.fullmatch(raw)
+    if match is not None:
+        return tuple(int(n or 0) for n in match.groups())+(1_000_000,)
+    # Only an installed version may be a candidate. Official fetches remain stable-only.
+    match=CANDIDATE_PATTERN.fullmatch(raw) if not tagged else None
+    if match is None:raise ValueError('Expected a valid release version.')
+    return tuple(int(n) for n in match.groups())
 
 
 def fetch_latest(opener=None):
@@ -132,7 +137,7 @@ def check_runtime(listing=fetch_python_listing, info=None, platform_name=None, a
     summary={'installed':installed,'series':'3.14','architecture':'x64','support':support}
     if plat!='win32' or arch!='win-amd64' or sys.implementation.name!='cpython' or tuple(vi[:2])!=PY_SERIES or vi[3]!='final':
         return {**summary,'state':'unsupported_runtime'}
-    baseline=tuple(vi[:3])
+    baseline=tuple(vi[:3])+(1_000_000,)
     try:
         windows=PythonListing(PY_WINDOWS,PY_EMBED)
         windows.feed(listing(PY_WINDOWS));windows.close()
@@ -191,10 +196,12 @@ def safe_notes(body):
 
 
 def classify(current, info):
-    if (not isinstance(current, Mapping) or current.get('architecture') != ARCH
-            or current.get('channel') != CHANNEL):
-        raise ValueError('This checker only supports the packaged Windows x64 stable build.')
+    if not isinstance(current,Mapping) or current.get('architecture')!=ARCH:
+        raise ValueError('This checker only supports packaged Windows x64.')
     installed = version(current.get('version'))
+    expected_channel='candidate' if installed[3]!=1_000_000 else CHANNEL
+    if current.get('channel')!=expected_channel:
+        raise ValueError('The installed release channel does not match its version.')
     if not isinstance(info, Mapping) or info.get('draft') is not False or info.get('prerelease') is not False:
         raise ValueError('The release was not a verified stable release.')
     tag = info.get('tag_name')
@@ -231,9 +238,11 @@ def main(argv=None):
     current = None
     try:
         metadata = json.loads((ROOT / 'WINDOWS-BUILD.json').read_text(encoding='utf-8'))
-        if not isinstance(metadata, Mapping) or metadata.get('architecture') != ARCH or metadata.get('channel') != CHANNEL:
+        if not isinstance(metadata, Mapping) or metadata.get('architecture') != ARCH or metadata.get('channel') not in (CHANNEL,'candidate'):
             raise ValueError('This checker is for the packaged Windows x64 stable build only.')
-        version(metadata.get('version'))
+        parsed=version(metadata.get('version'))
+        if metadata.get('channel')!=('candidate' if parsed[3]!=1_000_000 else CHANNEL):
+            raise ValueError('Installed release channel does not match its version.')
         current = metadata
     except FileNotFoundError:
         update = {'state':'check_failed', 'reason':'build_metadata_missing'}

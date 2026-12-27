@@ -823,5 +823,284 @@
         "text": "If preparedness had a furniture aisle, this would be in it."
       }
     ]
+  },
+  "editorial_v55": {
+  "version": "5.5",
+  "scope": "public_generic_ordinary_only",
+  "overrides": {
+    "val20.single_scene_now.009": {
+      "event": "scene_now",
+      "original_sha256": "b19cde79460dc50cb11792e2ae293a2dd416bea3a47e227d2d9a6374dfd15353",
+      "replacement_text": "Welcome in. You're just in time for the very local portion of television."
+    },
+    "val20.single_scene_now.001": {
+      "event": "scene_now",
+      "original_sha256": "f0f46a0ce3de5f3f5be1a9d2bf5078ac9642d0930dab126da09ee27beec61891",
+      "replacement_text": "Coming to you from a news desk with a wonderfully small circulation area."
+    },
+    "scene_now-024": {
+      "event": "scene_now",
+      "original_sha256": "ef608993350c6d85d62a7186660777583b077d4230359ac36f89304c295b88fc",
+      "replacement_text": "Any more local and I'd be reporting from the couch."
+    },
+    "scene_now-040": {
+      "event": "scene_now",
+      "original_sha256": "80b01c168a73df3f1859cb1b993f8d26a4b39c556acc6bf25db6e69d3ca5701b",
+      "replacement_text": "I wanted a wall with character. Now I have one with a news department."
+    },
+    "scene_now-042": {
+      "event": "scene_now",
+      "original_sha256": "323f406fa83b56d5a654afa7f33d9d77b493f44fa93dc0c5d1c9e11542b724c3",
+      "replacement_text": "A little homegrown television for curious minds."
+    },
+    "val16.single_scene_power.006": {
+      "event": "scene_power",
+      "original_sha256": "44c7318f1d40098d4bc4a55bc3e6e28ee229c8cffda0de1c2b5c6b31c7e6c2d9",
+      "replacement_text": "I tried to resist a power pun. No luck."
+    },
+    "val16.single_scene_power.019": {
+      "event": "scene_power",
+      "original_sha256": "202801cdf4f4805b3611896ba3e45ca7add079d9f7431a0e5fd1043c4696c3f8",
+      "replacement_text": "A good electrician knows how to conduct business."
+    },
+    "scene_power-002": {
+      "event": "scene_power",
+      "original_sha256": "30cbaab245346f57f7a18697df81650b10b2fc98297a7736f1f9732f651e2dcc",
+      "replacement_text": "The current affairs desk finally has the right job title."
+    },
+    "scene_power-060": {
+      "event": "scene_power",
+      "original_sha256": "ddac5b4bef1bdaedf9889c53006b90b719871f44f6c06a0c484dba4d34132300",
+      "replacement_text": "Even a beautiful chart can't make Kirchhoff take a day off."
+    },
+    "scene_power-067": {
+      "event": "scene_power",
+      "original_sha256": "dacc6d734c40859bc872d5b15be20c2d70d3fa0078474c453e78bc85a5d29716",
+      "replacement_text": "Our electrical reporter works in the field. The electric one."
+    },
+    "val20.single_scene_climate.003": {
+      "event": "scene_climate",
+      "original_sha256": "22a579f28b4a419f96fcdd3c2647dc2b1a026a83033b29491090d2355f403c5e",
+      "replacement_text": "Now for the weather report that doesn't require a coat rack."
+    },
+    "scene_climate-004": {
+      "event": "scene_climate",
+      "original_sha256": "3d2c91162f81a897e9f0a4cab7bc58c8cd2492c3b12806bbc8805639ec5fb088",
+      "replacement_text": "Some stations have a weather van. I got the indoor assignment."
+    },
+    "scene_climate-020": {
+      "event": "scene_climate",
+      "original_sha256": "edcf338dcd978c34767b1b771c8829daa0be4267787de7f6c0e4c4e5ebcf1b0d",
+      "replacement_text": "A little tribute to the invention of indoors."
+    },
+    "scene_climate-029": {
+      "event": "scene_climate",
+      "original_sha256": "08c79f7a98b0b4bd638e48266a2c0d5f09a0a5057af1de6a33b6c328dd3e999f",
+      "replacement_text": "The indoor weather report. No need to point at a map of the country."
+    },
+    "scene_climate-046": {
+      "event": "scene_climate",
+      "original_sha256": "50417098a6feb20573ad8772342948fcf0e35a40621d1ec44519aefa0acd710d",
+      "replacement_text": "The thermostat only has a few words. Usually gets its point across."
+    },
+    "val20.single_scene_weather.002": {
+      "event": "scene_weather",
+      "original_sha256": "5e25b3ed2478a0cc54dcd7cb4743e67bc91d18688d03a11dd9c8efccf9d8d06d",
+      "replacement_text": "Time to hand things over to the weather desk."
+    },
+    "scene_weather-039": {
+      "event": "scene_weather",
+      "original_sha256": "d75754234a8a49710dc810c874690811fe56e98de34ea5740f86f82187b3e244",
+      "replacement_text": "Now to the desk with the biggest office: outdoors."
+    },
+    "scene_weather-052": {
+      "event": "scene_weather",
+      "original_sha256": "a018948c1fe6ba829defc155793892246fc36781c07a6d0b1d8bdb6224d764c0",
+      "replacement_text": "I cover the weather. Thankfully, I'm not in charge of it."
+    },
+    "val20.single_scene_ups.006": {
+      "event": "scene_ups",
+      "original_sha256": "913d36b2f4f32a032d4e88c8c4194f2468efa29941635735229c99e412fea0ba",
+      "replacement_text": "Plan B makes a fine headline and a very reluctant star."
+    },
+    "val16.single_scene_ups.010": {
+      "event": "scene_ups",
+      "original_sha256": "d444ceb96bd81bfb2082d43bef3d98f4876aa45f95f17f749099403f9e277775",
+      "replacement_text": "Even a backup plan gets its own television segment around here."
+    },
+    "val20.single_scene_ups.003": {
+      "event": "scene_ups",
+      "original_sha256": "a0cea83bdd99e5e5a3102444dd4cf0816e9916bd04ec47793203ddf65acad7d4",
+      "replacement_text": "I never expected Plan B to get a whole page in the program guide."
+    }
+  },
+  "additions": {
+    "scene_climate": [
+      {
+        "id": "val54.climate.neutral.001",
+        "text": "The comfort desk has an unusually literal take on the word atmosphere.",
+        "original_sha256": "29595f1097895924c981adf9010b20be1d8e09b964f31e3718dc9c88fe384cd1"
+      },
+      {
+        "id": "val54.climate.neutral.002",
+        "text": "The thermostat and I both have a job that involves degrees.",
+        "original_sha256": "f8e96fae4a6c0ca97d9e3e0872bda9a970a9928f5edd4d44d223f42af3427a01"
+      },
+      {
+        "id": "val54.climate.neutral.003",
+        "text": "Comfort is a topic that really warms to a good presentation.",
+        "original_sha256": "41d4481105de282c2e2d3dc3cb1bfe712cc015913a310fe5752e35891119bb46"
+      },
+      {
+        "id": "val54.climate.neutral.004",
+        "text": "I can set the tone, but the thermostat has a much better job description.",
+        "original_sha256": "7142fab48f45cc55692f7c9c68923ed38d1de00ab3ea4d20687de1875970c11c"
+      },
+      {
+        "id": "val54.climate.neutral.006",
+        "text": "I'd make this report a little airier, but I've used up my fan jokes.",
+        "original_sha256": "081b05290531e26ab8fcd5f3e868840d42642006ed85d3e78346e2d6ab7c42f1"
+      },
+      {
+        "id": "val54.climate.neutral.007",
+        "text": "Indoor weather. That's what a very small station calls an international desk.",
+        "original_sha256": "0510c982af0163cfd367ce856df0601315871b56104ac8b9a71fd144b32a71f7"
+      },
+      {
+        "id": "val54.climate.neutral.008",
+        "text": "Some stations cover politics. We have an entire department for degrees.",
+        "original_sha256": "7066b4c6740273f4768b84d50ffa8c6cc3e019dcc3e7b057efd7aed32821adef"
+      },
+      {
+        "id": "val54.climate.neutral.009",
+        "text": "My fictional indoor weather correspondent specializes in being indoors.",
+        "original_sha256": "5d0770f57a0628c284132a3325d73683392dc71bd48f0123f1a04f864a8f7f56"
+      },
+      {
+        "id": "val54.climate.neutral.011",
+        "text": "I wanted to do a segment on interior decorating. I ended up with degrees.",
+        "original_sha256": "a55ef4b06e79a831a58907afe7376153832dbc8bec9f5659e26a8ea7d5a0951f"
+      },
+      {
+        "id": "val54.climate.neutral.012",
+        "text": "The thermostat went to a different school of journalism. Much more measured.",
+        "original_sha256": "908d859f2d85fcb6d6e3febc913504ece70226b78c7a519d49daac04d55dd213"
+      },
+      {
+        "id": "val54.climate.neutral.013",
+        "text": "I've always wondered whether a thermostat finds a hot take objectionable.",
+        "original_sha256": "9656786572c0155416454dba494df5a9d7b2b7012ad546cf119345f2e436c718"
+      }
+    ],
+    "scene_now": [
+      {
+        "id": "val54.fact.clock.001",
+        "text": "A second is defined by a cesium frequency. My pauses aren't nearly so precise.",
+        "original_sha256": "2deeb901447dfa9444549ead280f942bc69601867ac8730d6cdfedec8d7da860"
+      },
+      {
+        "id": "val54.now.neutral.004",
+        "text": "Some stations have foreign bureaus. I have a utility desk.",
+        "original_sha256": "68dbe99efdc32d819957882408d155add96d4995659d00bc76fdc7c872930f9a"
+      },
+      {
+        "id": "val54.now.neutral.005",
+        "text": "I was hoping for a desk with a view. A dashboard is certainly a kind of view.",
+        "original_sha256": "3259486b048d01131848ac2c1ebfe0f62e03d9a8d55c7d0efa9da245814e705c"
+      },
+      {
+        "id": "val54.now.neutral.009",
+        "text": "I've been practicing my serious television nod. Entirely unnecessary, of course.",
+        "original_sha256": "63ced26dc70d13c537a1a4a55e9ab19bcfee9fe72d587037ea9857b5c0a78424"
+      },
+      {
+        "id": "val54.now.neutral.010",
+        "text": "You can call this local news. I call it a very narrow beat.",
+        "original_sha256": "c1df68ad56f1b5f89b6c9f8a83c518a0a3cceeb5c752a8b2d4b280a330ec3451"
+      },
+      {
+        "id": "val54.now.neutral.011",
+        "text": "In my imaginary contract there's a clause requiring me to say 'and now.'",
+        "original_sha256": "0d2226ac63d67dc11e5c77113e0fc16345c9fe18a62f2380d60ba633a233e200"
+      },
+      {
+        "id": "val54.now.neutral.012",
+        "text": "Small station, big title. I'm practically the bureau chief of everything.",
+        "original_sha256": "88b3f21732816bebf0d50a36e1b652605f24c338b08d7e3e429dcd4110f273e9"
+      },
+      {
+        "id": "val54.now.neutral.013",
+        "text": "If anyone needs me, I'm the gentleman on the other side of this sentence.",
+        "original_sha256": "7777b40520e261a610197d5e9234bc25f369437e22a2bfa79a4fce4b27c7ddc0"
+      },
+      {
+        "id": "val54.now.neutral.014",
+        "text": "I like to keep my broadcasting ambitions just a shade larger than my desk.",
+        "original_sha256": "827015a0f728d5aee45bb7a2bc93f4193446ba1fda2fca0b1adb43b2e4c7465a"
+      }
+    ],
+    "scene_power": [
+      {
+        "id": "val54.power.neutral.001",
+        "text": "Current affairs. At last, a subject where that phrase makes sense.",
+        "original_sha256": "ddf3630e385e844e547aca9a58fc7da678940bf5b99e4b3792271bb2c45e496f"
+      },
+      {
+        "id": "val54.power.neutral.002",
+        "text": "I came up with a great electrical pun, but I couldn't find a neutral party.",
+        "original_sha256": "fd8029e33e5d4ea14ba5f4d6010f1a6cc79db2db60d1d6505a39576915126ef4"
+      },
+      {
+        "id": "val54.power.neutral.003",
+        "text": "This page is about as close as I'll get to being a powerful public figure.",
+        "original_sha256": "49281685fadc506d33f744f9fa1a2cae6b2ca3ba8a51aa72e3a29cfc80e31b66"
+      },
+      {
+        "id": "val54.power.neutral.005",
+        "text": "The electrical correspondent has a great deal of potential. So I've heard.",
+        "original_sha256": "cf7fd3241c8998e3053128568a56872b36fd1ebb7659ce50c62a092dca56b03d"
+      },
+      {
+        "id": "val54.power.neutral.006",
+        "text": "I've covered current affairs for years and still need a multimeter.",
+        "original_sha256": "85f4bed69cdd812ea06321e1e38d70c9402e6aec62718539027fd7136ec2e9f1"
+      },
+      {
+        "id": "val54.power.neutral.007",
+        "text": "The power page is where I learned that a good line can carry a lot of meaning.",
+        "original_sha256": "c0d6f677b59582e64df8c129b2bb8a0fe49ba509e7404338eb4f31d42f644c79"
+      },
+      {
+        "id": "val54.power.neutral.011",
+        "text": "The electrical desk and the editorial desk have different kinds of resistance.",
+        "original_sha256": "a17d8102e4b4bfc7f82d796e11189d0c6bea45f45cea8646e26eee84145b7fff"
+      },
+      {
+        "id": "val54.power.neutral.012",
+        "text": "The energy beat is considerably more grounded than show business.",
+        "original_sha256": "41f41ba2b8378c626f14e41d2f9df8f13a20fa2e4ba65046b94ed51f0d09762f"
+      },
+      {
+        "id": "val54.power.neutral.013",
+        "text": "I would make a joke about a circuit, but it might come back around.",
+        "original_sha256": "4a853360e9722898c6d20a39fc994a4bce786ec9391fc9c5bcbdfce55509bcf7"
+      },
+      {
+        "id": "val54.power.neutral.014",
+        "text": "Amps rarely get the billing they deserve. I'll show myself out.",
+        "original_sha256": "421c99aaa7cda6f11584f6cf2ac375f3b6068cb280bed262eac9ca21e0831855"
+      },
+      {
+        "id": "val54.power.neutral.015",
+        "text": "A short story means something very different at the power desk.",
+        "original_sha256": "dcc793501efbe2d21619e3f7157933ffd155e265f74e1fa710f7034f469d82ca"
+      },
+      {
+        "id": "val54.power.neutral.016",
+        "text": "I'm not qualified to deliver an electrifying performance, only to introduce one.",
+        "original_sha256": "c5cd16a480018e332a112c7409ef74fba18c64b3f2901b20404f33092b95f7ce"
+      }
+    ]
   }
+}
 }
